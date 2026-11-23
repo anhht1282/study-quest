@@ -197,6 +197,7 @@
         ])
       ]),
       reviewCard(units, d),
+      MQ.examCard ? MQ.examCard() : null,
       chips,
       trail
     ]);

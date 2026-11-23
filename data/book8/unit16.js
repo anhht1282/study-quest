@@ -353,6 +353,12 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Cẩn thận biểu đồ gây hiểu lầm: trục không bắt đầu từ 0, thang đo không đều, thiếu nhãn.",
           "Luôn có tiêu đề, nhãn trục và đơn vị."
         ],
+        extend: [
+          "Đồ thị phân tán (scatter graph) biểu diễn HAI số đo của cùng một đối tượng (ví dụ chiều cao và cân nặng của mỗi bạn): mỗi cặp số là một dấu ×. Nhìn hình dạng các điểm để thấy mối tương quan: hai số đo cùng tăng là tương quan dương; một cái tăng, cái kia giảm là tương quan âm; các điểm rải lung tung là không có tương quan.",
+          "Đường thẳng khớp nhất (line of best fit) là một đường thẳng kẻ bằng thước, đi GẦN các điểm nhất có thể, số điểm ở hai bên đường gần bằng nhau. Nó không bắt buộc đi qua gốc tọa độ (0, 0), không cần đi qua điểm nào, và đi xuống (hệ số góc âm) khi tương quan âm.",
+          "Muốn kết luận về một mối liên hệ cần NHIỀU điểm dữ liệu: chỉ vài điểm thì chưa thấy được xu hướng. Cách cải thiện cuộc điều tra là thu thập thêm dữ liệu (mẫu lớn hơn), ví dụ hỏi cả lớp thay vì vài bạn.",
+          "Đồ họa thông tin (infographic) dùng hình vẽ và biểu tượng để kể về dữ liệu. Nó gây hiểu lầm khi kích thước các hình không tỉ lệ với số liệu (hình to hơn nhưng số nhỏ hơn), hoặc khi hình vẽ 3D: mắt so sánh cả thể tích nên chênh lệch trông lớn hơn thật. Cũng kiểm tra: các phần trăm có cộng đủ 100% không, có cho biết hỏi bao nhiêu người không."
+        ],
         example: {
           q: "Nhiệt độ ghi mỗi giờ trong một ngày nên dùng biểu đồ nào?",
           steps: ["Dữ liệu thay đổi theo thời gian", "Đồ thị đường theo thời gian cho thấy xu hướng", "Chọn biểu đồ đoạn thẳng theo thời gian."],

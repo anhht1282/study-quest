@@ -55,17 +55,21 @@
     if (p.review && !pool.items.length) { setTimeout(function () { MQ.ui.go("map"); }, 0); return h("div"); }
     let U = pool.unit;   // in review mode it switches to each question's own unit (see ask)
     let curItem = null;  // 🔁 review mode: the section card being asked ({ unit, sec, q })
-    const run = MQ.adaptive.createRun(U, pool.questions, MQ.adaptive.startLevelFor(U, pool.questions));
+    // 🔥 climb: the learner chose "harder" after a good run — start above their level, no warm-up
+    const climb = !!p.climb && !p.review && !p.mine;
+    const start = MQ.adaptive.startLevelFor(U, pool.questions);
+    const run = MQ.adaptive.createRun(U, pool.questions, climb ? Math.min(3, start + 0.5) : start, { climb: climb });
     if (p.boss || p.mine) run.length = Math.min(p.mine ? 10 : 8, pool.questions.length);
+    if (climb) run.length = Math.min(4, pool.questions.length);
     if (p.review) run.length = pool.items.length;
-    const summary = { ok: 0, xp: 0, hints: 0, fixed: 0, combo: 0, bestCombo: 0, perfect: true };
+    const summary = { ok: 0, xp: 0, hints: 0, fixed: 0, combo: 0, bestCombo: 0, perfect: true, challenges: 0, levelUps: 0 };
     const starsBefore = pool.sec ? MQ.state.starsFor(MQ.state.sectionMastery(U, pool.sec)) : 0;
     const bossBefore = p.boss ? MQ.state.challengeMastery(U) : 0;
     // review pays a fixed +2 XP, so a countdown promising "full 10 XP" would mislead
     const useTimer = MQ.state.get().settings.timer !== false && !p.mine && !p.review;
     let stopTick = function () {};
 
-    const root = h("section.play" + (p.boss ? ".boss-mode" : ""));
+    const root = h("section.play" + (p.boss ? ".boss-mode" : "") + (climb ? ".climb-mode" : ""));
     const head = h("div.play-head");
     const stage = h("div.play-stage");
     root.appendChild(head);
@@ -80,7 +84,7 @@
       const lv = MQ.adaptive.levelLabel(run.level);
       head.innerHTML = "";
       head.appendChild(h("button.btn.ghost", { onclick: exit }, "✕ " + t("play.exit")));
-      head.appendChild(h("div.play-title", pool.title));
+      head.appendChild(h("div.play-title", (climb ? "🔥 " : "") + pool.title));
       head.appendChild(h("div.dots", Array.from({ length: run.length }, function (_, i) {
         return h("i" + (i < run.done.length ? ".done" : i === run.done.length ? ".cur" : ""));
       })));
@@ -149,16 +153,46 @@
 
     function ask() {
       stopTick();
+      if (!p.review && !p.mine && MQ.adaptive.offerChallenge(run)) {
+        MQ.adaptive.markOffered(run);
+        show(offerCard());
+        return;
+      }
       const item = p.review ? pool.items[run.done.length] : null;
       const q = p.review ? (item ? item.q : null) : MQ.adaptive.next(run);
       curItem = item;
       if (item) U = item.unit;
+      show(q ? questionCard(q, false) : finish());
+    }
+    function show(el) {
       renderHead();
       stage.innerHTML = "";
-      stage.appendChild(q ? questionCard(q) : finish());
+      stage.appendChild(el);
     }
 
-    function questionCard(q) {
+    // 🔥 Opt-in stretch: on a first-try streak the learner may take a harder question for double XP (first solve
+    // only, like all XP). Choosing it is the point — a challenge you picked is far more exciting than one imposed.
+    function offerCard() {
+      const card = h("article.card.challenge-offer", [
+        h("div.co-flame", "🔥"),
+        h("h2", t("challenge.offer", { n: summary.combo })),
+        h("p", t("challenge.offer.sub")),
+        h("div.row", [
+          h("button.btn.co-yes", { onclick: function () {
+            const q = MQ.adaptive.nextChallenge(run);
+            show(q ? questionCard(q, true) : finish());
+          } }, "🔥 " + t("challenge.yes")),
+          h("button.btn.ghost", { onclick: function () {
+            const q = MQ.adaptive.next(run);
+            show(q ? questionCard(q, false) : finish());
+          } }, t("challenge.no"))
+        ])
+      ]);
+      setTimeout(function () { MQ.fx.pop(card.querySelector(".co-flame"), "jump"); MQ.ui.mood("wow", 1500); }, 60);
+      return card;
+    }
+
+    function questionCard(q, challenge) {
       const k = "q." + q.id;
       // 🎲 a review variant carries its own text in both languages; the book's translations would show old numbers
       const tx = q.tr
@@ -194,6 +228,7 @@
         const labels = isLabelChoices(q.choices || []);
         input = h("div.choices" + (labels ? ".label-choices" : ""), displayOrder(q.choices || []).map(function (i, pos) {
           const b = btnByIndex[i] = h("button.choice", {
+            "data-i": i,
             onclick: function () {
               if (closed) return;
               if (q.type === "mc") {
@@ -283,16 +318,26 @@
         const reviewed = p.review && curItem ? MQ.state.reviewAnswer(curItem.unit, curItem.sec, true) : 0;
         const gained = MQ.state.recordAnswer(U.id, q, true, hints, f) + reviewed;
         praise(q, tries, hints, tm);
-        summary.ok += 1; summary.xp += gained;
+        const bonus = challenge && gained ? gained : 0;     // ×2: the same again on top, first solve only
+        if (bonus) MQ.state.addXp(bonus);
+        if (challenge) summary.challenges += 1;
+        summary.ok += 1; summary.xp += gained + bonus;
         if (tries > 1) summary.fixed += 1;
         MQ.ui.renderHud();
         MQ.ui.mood(q.diff === 3 ? "wow" : "happy");
         MQ.fx.confetti(checkBtn, q.diff === 3 ? 36 : 22);
-        if (gained) MQ.fx.floatText(checkBtn, "+" + gained + " XP");
+        if (gained) MQ.fx.floatText(checkBtn, "+" + (gained + bonus) + " XP" + (bonus ? " 🔥×2" : ""));
+        if (challenge) { MQ.fx.banner(t("challenge.won"), t(bonus ? "challenge.won.sub" : "challenge.won.again"), "gold"); MQ.fx.fireworks(3); }
         MQ.ui.badge("first");
         if (tries > 1) MQ.ui.badge("persist");
         if (q.diff === 3 && hints === 0 && tries === 1) MQ.ui.badge("selfmade");
-        MQ.adaptive.report(run, q, true, hints, tries);
+        const moved = MQ.adaptive.report(run, q, true, hints, tries);
+        // ⬆️ the climb is visible: a short level-up moment (unless a challenge offer is next — that is the moment)
+        if (moved.up && !challenge && !MQ.adaptive.offerChallenge(run)) {
+          summary.levelUps += 1;
+          const lv = MQ.adaptive.levelLabel(run.level);
+          setTimeout(function () { MQ.fx.banner(t("band.up", { lv: t(lv.key) }), t("band.up.sub"), "cool"); }, 900);
+        }
         say(MQ.tutor.onRight(q, hints, tries), "good");
         if (q.type === "mc") btnByIndex[q.answer].classList.add("right");
         reveal(true, gained);
@@ -332,7 +377,8 @@
         q.skill ? h("span.pill.skill", q.skill) : null,
         tm.el
       ]);
-      return h("article.card.qcard", [
+      return h("article.card.qcard" + (challenge ? ".challenge" : ""), { "data-qid": q.id, "data-unit": U.id }, [
+        challenge ? h("div.challenge-ribbon", "🔥 " + t("challenge.ribbon")) : null,
         qMeta,
         MQ.ui.bi("p.q", qText),
         q.svg ? h("div.figure", { svg: q.svg }) : null,
@@ -433,6 +479,7 @@
         ]),
         m !== null ? MQ.ui.stars(MQ.state.starsFor(m)) : null,
         h("p", finishMessage()),
+        climbOffer(great),
         h("label.lbl", "📓 " + t("finish.journal")), note,
         h("div.row", [
           h("button.btn", {
@@ -446,7 +493,7 @@
               exit();
             }
           }, t("finish.save")),
-          p.review ? null : h("button.btn.ghost", { onclick: function () { MQ.ui.go("play", p); } }, t("finish.again"))
+          p.review ? null : h("button.btn.ghost", { onclick: function () { MQ.ui.go("play", Object.assign({}, p, { climb: false })); } }, t("finish.again"))
         ])
       ]);
       setTimeout(function () {
@@ -461,6 +508,17 @@
         }
       }, 300);
       return card;
+    }
+
+    // 🔥 After a good run, invite the next step: a short run that starts higher. Shown only when harder unsolved
+    // questions exist, so "harder" is always real.
+    function climbOffer(great) {
+      if (!great || p.review || p.mine) return null;
+      if (!MQ.adaptive.hasHarder(U, pool.questions, run.level - 0.2)) return null;
+      return h("div.climb-offer", [
+        h("p", [h("b", "🔥 " + t("climb.title")), " " + t("climb.sub")]),
+        h("button.btn.co-yes", { onclick: function () { MQ.ui.go("play", Object.assign({}, p, { climb: true })); } }, t("climb.go"))
+      ]);
     }
 
     function stat(v, l) { return h("div.stat", [h("b", v), h("span", l)]); }

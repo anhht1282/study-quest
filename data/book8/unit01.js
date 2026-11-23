@@ -42,6 +42,12 @@
           "ƯCLN: lấy các thừa số nguyên tố chung với số mũ NHỎ nhất. BCNN: lấy mọi thừa số nguyên tố với số mũ LỚN nhất.",
           "Hai số nguyên tố khác nhau luôn có ƯCLN = 1 và BCNN = tích của chúng."
         ],
+        extend: [
+          "Dấu hiệu chia hết: một số chia hết cho 2 khi chữ số cuối chẵn; cho 5 khi chữ số cuối là 0 hoặc 5; cho 10 khi chữ số cuối là 0.",
+          "Chia hết cho 4: chỉ cần xét số tạo bởi HAI chữ số cuối (7 312 có 12 = 4 × 3 nên chia hết cho 4). Chia hết cho 8: xét số tạo bởi BA chữ số cuối (5 120 có 120 = 8 × 15).",
+          "Chia hết cho 3 hoặc 9: cộng tất cả các chữ số; tổng chia hết cho 3 (hoặc 9) thì số đó cũng chia hết. Ví dụ 4 527: 4 + 5 + 2 + 7 = 18 nên 4 527 chia hết cho 9.",
+          "Khi có chữ số bị che: nếu dấu hiệu chỉ dùng các chữ số nhìn thấy thì kết luận chắc chắn (chắc chắn đúng hoặc chắc chắn sai); nếu dấu hiệu cần cả chữ số bị che thì thử vài giá trị – có thể đúng, có thể sai."
+        ],
         example: {
           q: "Tìm ƯCLN và BCNN của 120 và 75.",
           steps: ["120 = 2³ × 3 × 5 và 75 = 3 × 5².", "ƯCLN: lấy số mũ nhỏ nhất: không có thừa số 2 chung; 3¹ và 5¹ → 3 × 5 = 15.", "BCNN: lấy số mũ lớn nhất: 2³ × 3 × 5² = 8 × 3 × 25 = 600."],
@@ -92,6 +98,10 @@
           "Chia cũng cùng quy tắc dấu: hai số cùng dấu cho thương dương, khác dấu cho thương âm.",
           "Phép chia là phép ngược của phép nhân nên dùng để tìm số còn thiếu: x ÷ −4 = 8 thì x = 8 × (−4).",
           "Thứ tự: làm trong ngoặc trước, rồi lũy thừa, rồi nhân chia, cuối cùng cộng trừ. Ước lượng bằng cách làm tròn các số."
+        ],
+        extend: [
+          "Cộng và trừ số nguyên âm (ôn lại Stage 7): cộng một số âm là trừ đi: 6 + (−8) = 6 − 8 = −2. Trừ một số âm là cộng thêm: 3 − (−5) = 3 + 5 = 8. Trên trục số, cộng thì đi sang phải, trừ thì đi sang trái.",
+          "Ô vuông kỳ diệu (magic square): mọi hàng, mọi cột và hai đường chéo có cùng tổng. Tìm một hàng (cột, đường chéo) đã đủ ba số để biết tổng; rồi tìm hàng hay cột chỉ còn thiếu MỘT ô: ô đó = tổng − hai số đã biết. Ví dụ tổng là −6 và đã có 4, −7 thì ô thiếu là −6 − 4 − (−7) = −3."
         ],
         example: {
           q: "Tính (−3 + −5) × −6.",

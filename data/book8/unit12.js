@@ -136,6 +136,10 @@ window.GAME_DATA.units.push({
         "Tổng số lượng phải là bội của tổng số phần (a + b) khi các lượng đều nguyên.",
         "Để so sánh tỉ lệ của hai hỗn hợp, đổi mỗi tỉ số thành phân số của toàn thể rồi quy đồng, hoặc đổi ra số thập phân, phần trăm."
       ],
+      "extend": [
+        "Mua loại nào lợi hơn (better value): giá và lượng tỉ lệ thuận, nên đưa hai loại về cùng MỘT đơn vị để so. Cách 1: giá cho 1 đơn vị = giá ÷ lượng (xu cho 1 ml, đồng cho 1 g); giá MỘT đơn vị thấp hơn là lợi hơn. Cách 2: lượng mua được với cùng số tiền = lượng ÷ giá × số tiền (ml cho $1); mua được NHIỀU hơn là lợi hơn.",
+        "Khi giải thích phải viết ra HAI con số so sánh được (cùng đơn vị, ví dụ 0,20 xu/ml và 0,25 xu/ml) rồi nói loại nào lợi hơn. Chỉ chọn tên một loại mà không có số thì không được điểm. Ví dụ: túi 200 g giá 90 xu → 0,45 xu/g; túi 500 g giá $2 → 0,4 xu/g, túi lớn lợi hơn."
+      ],
       "example": {
         "q": "Sơn hồng A pha đỏ : trắng = 3 : 5, sơn hồng B pha đỏ : trắng = 4 : 7. Màu nào đậm hơn?",
         "steps": [

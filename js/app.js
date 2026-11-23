@@ -39,8 +39,12 @@
       (m ? m[kind] || [] : all).forEach(function (i) { files.push(base + kind + "/unit" + nn(i) + ".js"); });
     });
     if (!m || m.photos) files.push(base + "photos.js");     // real photos beside figures (MQ.photos)
+    // 📝 exam papers + key-term cards (~2 MB) load only when the learner opens them (MQ.exam.ensure)
+    MQ.examFiles = ((m && m.exams) || []).map(function (n) { return base + "exams/" + n + ".js"; });
     return files;
   }
+
+  MQ.loadScript = loadScript;
 
   function boot() {
     document.title = MQ.BOOKS[MQ.book].title;

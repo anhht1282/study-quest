@@ -106,6 +106,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Hai góc trong cùng phía (nằm giữa hai đường song song, cùng một phía cát tuyến) bù nhau: tổng bằng 180°.",
           "Một chứng minh phải nêu lý do cho từng bước: «đối đỉnh», «đồng vị», «so le trong», «kề bù»."
         ],
+        extend: ["Tên các loại góc: góc nhọn nhỏ hơn 90°; góc vuông đúng 90°; góc tù lớn hơn 90° nhưng nhỏ hơn 180°; góc bẹt đúng 180°; góc phản (reflex) lớn hơn 180°. Vì hai góc đối đỉnh luôn bằng nhau, nếu một góc là góc tù thì góc đối đỉnh với nó cũng là góc tù với cùng số đo, còn hai góc kề bên của nó là góc nhọn (180° trừ góc tù)."],
         example: {
           q: "Hai đường thẳng song song bị một cát tuyến cắt. Góc phía trên-trái ở đỉnh dưới là 65°. Tìm góc phía dưới-phải ở đỉnh trên (so le trong với nó) và nêu lý do.",
           steps: ["Góc phía trên-trái ở đỉnh trên = 65° vì đồng vị với góc 65° ở đỉnh dưới.", "Góc phía dưới-phải ở đỉnh trên đối đỉnh với góc đó nên cũng = 65°.", "Kết luận: góc so le trong = 65° (đồng vị rồi đối đỉnh)."],
@@ -162,6 +163,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Chứng minh: a + b + c = 180° và c + d = 180° nên d = a + b.",
           "Tổng ba góc ngoài (mỗi đỉnh lấy một góc) của một tam giác luôn bằng 360°."
         ],
+        extend: ["Tam giác cân (isosceles triangle) có hai cạnh bằng nhau, trên hình đánh dấu bằng vạch nhỏ giống nhau. Hai góc ở đáy (đối diện hai cạnh bằng nhau) cũng bằng nhau. Nếu đề cho hai góc đáy dưới dạng biểu thức chứa x, hãy cho hai biểu thức bằng nhau để lập phương trình, ví dụ 3x + 10 = x + 50 → 2x = 40 → x = 20 (mỗi góc đáy 70°)."],
         example: {
           q: "Tam giác ABC có góc A = 50°, góc B = 65°. Kéo dài BC về phía C. Tính góc ngoài tại C.",
           steps: ["Góc ngoài tại C bằng tổng hai góc trong không kề: A + B", "= 50° + 65° = 115°", "Kiểm tra: góc C = 180° − 115° = 65°; 65° + 115° = 180° ✔"],
@@ -216,6 +218,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Tam giác vuông biết cạnh huyền và một cạnh góc vuông (RHS): vẽ cạnh, dựng góc vuông, rồi dùng cung bằng cạnh huyền từ đầu kia.",
           "Đường trung trực của đoạn thẳng đi qua trung điểm và vuông góc; đường phân giác chia góc thành hai góc bằng nhau. Không tẩy các nét dựng."
         ],
+        extend: ["Trong tam giác vuông, cạnh huyền (hypotenuse) là cạnh đối diện với góc vuông. Nó luôn là cạnh dài nhất của tam giác. Tam giác không có góc vuông thì không có cạnh huyền."],
         example: {
           q: "Nêu các bước dựng tam giác ABC có AB = 5 cm, BC = 4 cm, AC = 4,5 cm.",
           steps: ["Vẽ đoạn AB = 5 cm.", "Mở compa 4,5 cm, đặt mũi tại A, vẽ một cung.", "Mở compa 4 cm, đặt mũi tại B, vẽ cung cắt cung trước tại C.", "Nối AC và BC."],

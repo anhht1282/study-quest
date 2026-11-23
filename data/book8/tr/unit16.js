@@ -109,6 +109,12 @@ window.GAME_TR.push({
       "Which type of diagram joins points in time order? Name it."
     ],
     "ex.16.5.twist": "If you want to compare the highest temperatures of 5 cities on the same day, which type of diagram should you use?",
+    "s.16.5.extend": [
+      "A scatter graph shows TWO measurements of the same thing (for example the height and the mass of each learner): each pair of values is one cross. The pattern of the points shows the correlation: both measurements rising together is positive correlation; one rising while the other falls is negative correlation; points scattered all over show no correlation.",
+      "A line of best fit is a straight line drawn with a ruler that passes as CLOSE to the points as possible, with roughly the same number of points on each side. It does not have to go through the origin (0, 0), it need not pass through any point, and it slopes down (negative gradient) when the correlation is negative.",
+      "To draw a conclusion about a relationship you need MANY data points: a few points cannot show a trend. The way to improve the investigation is to collect more data (a bigger sample), for example ask the whole class instead of a few learners.",
+      "An infographic uses pictures and icons to tell the story of some data. It misleads when the sizes of the pictures are not in proportion to the numbers (a bigger shape for a smaller number), or when the pictures are 3D: the eye compares volumes, so differences look bigger than they are. Also check: do the percentages add up to 100%, and does it say how many people were asked?"
+    ],
     "s.16.6.learn": [
       "Mean = total ÷ number of values; median = middle value; mode = value that occurs most often; range = largest − smallest.",
       "When there is a very large or very small value (an outlier), the mean is pulled off, and the median is more reliable.",

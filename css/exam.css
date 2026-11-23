@@ -1,0 +1,119 @@
+/* 📝 Exam review (js/view-exam.js): one card per paper question, parts inside, thinking hints and lesson links. */
+.exam-entry { margin: 10px 0 4px; border-left: 6px solid var(--gold);
+  background: linear-gradient(135deg, var(--card), color-mix(in srgb, var(--gold) 12%, var(--card))); }
+.exam-entry h3 { margin: 0 0 2px; }
+.exam-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
+.exam-card h3 { margin-top: 0; }
+.exam-rules { margin: 10px 0; padding: 14px 18px; }
+.exam-rules h3 { margin: 0 0 4px; }
+.exam-rules ul { margin: 0; padding-left: 20px; }
+.exam-qs { display: grid; gap: 12px; }
+.exam-q { padding: 0; overflow: hidden; }
+.exam-q > summary { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; }
+.exam-q > summary::-webkit-details-marker { display: none; }
+.exam-q[open] > summary { border-bottom: 1px dashed var(--line); }
+.exam-qid { flex: none; min-width: 44px; padding: 4px 8px; border-radius: 10px; text-align: center; font-weight: 800;
+  background: color-mix(in srgb, var(--gold) 22%, var(--card)); box-shadow: inset 0 0 0 2px var(--gold); }
+.exam-topic { flex: 1; font-weight: 600; }
+.exam-topic .sub { display: block; font-weight: 400; }
+.exam-qprog { flex: none; font-size: .85rem; color: var(--ink-soft); }
+.exam-paper { margin: 10px 18px 0; color: var(--ink-soft); }
+.exam-item { margin: 12px 18px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper-2, var(--card)); }
+.exam-item.done { border-color: color-mix(in srgb, var(--good) 55%, var(--line)); box-shadow: inset 4px 0 0 var(--good); }
+.exam-item-head { display: flex; gap: 10px; align-items: baseline; }
+.exam-iid { flex: none; font-weight: 800; }
+.exam-ask { flex: 1; margin: 0; }
+.exam-marks { flex: none; font-size: .8rem; color: var(--ink-soft); white-space: nowrap; }
+.exam-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
+.exam-field { display: inline-flex; gap: 6px; align-items: center; }
+.exam-flabel { font-weight: 700; }
+.exam-in { min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: inherit; font: inherit; max-width: 100%; }
+input.exam-in { width: 13em; }
+.exam-in:focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 70%, transparent); outline-offset: 1px; }
+.exam-field.ok .exam-in { border-color: var(--good); }
+.exam-field.bad .exam-in { border-color: var(--bad); }
+.exam-mark { font-weight: 800; }
+.exam-field.ok .exam-mark { color: var(--good); }
+.exam-field.bad .exam-mark { color: var(--bad); }
+.exam-fb { margin: 6px 0 0; min-height: 1.2em; font-size: .9rem; }
+.exam-open { margin-top: 8px; }
+.exam-note { width: 100%; box-sizing: border-box; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: inherit; font: inherit; padding: 8px 10px; }
+.exam-self { display: flex; gap: 6px; align-items: center; margin-top: 6px; font-size: .9rem; }
+.exam-think { margin-top: 6px; }
+.exam-hints { margin: 6px 0; padding-left: 22px; }
+.exam-hints li { margin: 4px 0; animation: rise .3s var(--ease) both; }
+.exam-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.exam-link { text-align: left; }
+.exam-back { margin-right: 8px; }
+.exam-focus { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
+@media (max-width: 560px) {
+  .exam-item { margin: 10px; }
+  .exam-item-head { flex-wrap: wrap; }
+  input.exam-in { width: 100%; }
+  .exam-field { width: 100%; }
+}
+@media (pointer: coarse) { .exam-link, .exam-fields .btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .exam-hints li { animation: none; } }
+
+/* Material from the paper, redrawn: retold text, data tables and figures */
+.exam-stim { margin: 12px 18px 0; display: grid; gap: 10px; }
+.exam-item .exam-stim { margin: 10px 0 0; }
+.exam-stim-text { margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent, currentColor); background: var(--paper-2, var(--card)); border-radius: 0 10px 10px 0; }
+.exam-fig, .exam-table { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--paper-2, var(--card)); border: 1px solid var(--line); }
+.exam-fig .figure { max-width: 560px; margin: 0 auto; }
+.exam-fig figcaption, .exam-table figcaption { font-size: .9em; color: var(--ink-soft); margin-top: 6px; }
+.exam-table figcaption { margin: 0 0 6px; }
+.exam-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.exam-table table { border-collapse: collapse; min-width: 100%; font-variant-numeric: tabular-nums; }
+.exam-table th, .exam-table td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+.exam-table thead th { background: var(--card); }
+@media (max-width: 560px) { .exam-stim { margin: 10px 10px 0; } .exam-table th, .exam-table td { padding: 5px 6px; } }
+/* a wide table must scroll inside its box, not stretch the grid track (and the page) on a phone */
+.exam-stim { grid-template-columns: minmax(0, 1fr); }
+.exam-stim > * { min-width: 0; }
+.exam-stim-text { overflow-wrap: anywhere; }
+
+/* 📖 model answer, the "why" bridge and the self-marking scheme */
+.exam-key { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); }
+.exam-key:not(.closed) { border-style: solid; border-color: var(--gold, var(--line)); background: var(--card); }
+.exam-key h4 { margin: 0 0 6px; }
+.exam-key-answer { font-weight: 600; margin-bottom: 8px; }
+.exam-key-why { padding: 8px 10px; border-radius: 10px; background: var(--paper-2, var(--card)); margin-bottom: 8px; }
+.exam-key-why strong { display: block; margin-bottom: 4px; font-size: .9em; }
+.exam-scheme ul { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 6px; }
+.exam-scheme li label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.exam-scheme li input { margin-top: 3px; flex: none; }
+.exam-scheme li.hit { background: color-mix(in srgb, var(--gold, #e8b400) 14%, transparent); border-radius: 8px; padding: 2px 4px; }
+.exam-hit { font-size: .85em; color: var(--ink-soft); white-space: nowrap; }
+.exam-score { font-weight: 700; margin: 4px 0 0; }
+@media (pointer: coarse) { .exam-scheme li input { width: 22px; height: 22px; } }
+
+/* 🔑 key terms: underlined words in the paper, a strip of chips per question, and the look-up card */
+.term { display: inline; padding: 0 1px; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  text-decoration: underline dotted 2px; text-decoration-color: var(--gold, currentColor); text-underline-offset: 3px; border-radius: 4px; }
+.term:hover, .term:focus-visible { background: color-mix(in srgb, var(--gold, #e8b400) 22%, transparent); outline: none; }
+.term-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 18px 0; }
+.term-strip-title { font-size: .85em; color: var(--ink-soft); margin-right: 2px; }
+.term-chip { font-size: .85em; }
+.term-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(0, 0, 0, .35); padding: 12px; }
+.term-card { width: min(560px, 100%); max-height: 80vh; overflow-y: auto; background: var(--card); color: var(--ink);
+  border-radius: 18px; padding: 14px 16px 16px; box-shadow: 0 -6px 30px rgba(0, 0, 0, .25); animation: term-up .18s ease-out; }
+.term-head { display: flex; align-items: flex-start; gap: 10px; }
+.term-head h3 { margin: 0; flex: 1; }
+.term-row { margin-top: 10px; }
+.term-row strong { display: block; font-size: .88em; color: var(--ink-soft); margin-bottom: 2px; }
+.term-fig { margin: 10px auto 0; max-width: 320px; }
+.term-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+@keyframes term-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 700px) { .term-sheet { align-items: center; } }
+@media (max-width: 560px) { .term-strip { margin: 10px 10px 0; } }
+@media (prefers-reduced-motion: reduce) { .term-card { animation: none; } }
+/* 🖼️ pictures on a key-term card: lesson figure / real photo first, then the words */
+.term-visuals { display: grid; gap: 8px; margin-top: 10px; }
+.term-visuals.multi { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }   /* one column on a phone */
+.term-visuals .term-fig { margin: 0; max-width: none; padding: 8px; border-radius: 12px; background: var(--paper-2); }
+.term-visuals .figure { max-width: 360px; margin: 0 auto; }
+.term-visuals .fig-photos img { width: 100%; height: auto; max-height: 190px; object-fit: cover; border-radius: 8px; }   /* keep the words in view */
+.term-visuals figcaption { font-size: .85em; color: var(--ink-soft); margin-top: 4px; }
+.term-visuals .figure svg { max-height: 210px; }   /* a picture never pushes the words off a phone screen */

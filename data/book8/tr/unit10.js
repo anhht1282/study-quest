@@ -11,6 +11,7 @@ window.GAME_TR.push({
     "g.3.def": "The number we multiply the old value by to get the new value (a 20% increase means multiplying by 1.2).",
     "g.4.def": "The starting value, always the denominator when working out a percentage change.",
     "g.5.def": "The change divided by the original value, then multiplied by 100%.",
+    "s.10.1.extend": ["For a pure number (not a real quantity such as a price or a mass), 'decrease by p%' still works when p is more than 100: work out p% of the number and subtract it, so the new value can be negative. Example: 20 decreased by 150%: 150% of 20 is 30, new value 20 − 30 = −10, absolute change = new − old = −10 − 20 = −30. For a decrease the absolute change is always negative (it equals −p% of the old value). A real quantity cannot decrease by more than 100%."],
     "s.10.1.learn": [
       "Absolute change = new value − old value. Percentage change = change ÷ OLD value × 100%.",
       "To increase a value by p%: work out p% of it and ADD it on. To decrease: work out p% and SUBTRACT it.",

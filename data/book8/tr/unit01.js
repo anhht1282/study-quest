@@ -21,6 +21,12 @@ window.GAME_TR.push({
       "HCF: take the common prime factors with the SMALLEST power. LCM: take every prime factor with the LARGEST power.",
       "Two different prime numbers always have HCF = 1 and LCM = their product."
     ],
+    "s.1.1.extend": [
+      "Divisibility tests: a number is divisible by 2 when its last digit is even; by 5 when its last digit is 0 or 5; by 10 when its last digit is 0.",
+      "Divisible by 4: look only at the number made by the LAST TWO digits (7312 ends in 12 = 4 × 3, so it divides by 4). Divisible by 8: look at the LAST THREE digits (5120 ends in 120 = 8 × 15).",
+      "Divisible by 3 or 9: add up all the digits; if the digit sum divides by 3 (or 9), so does the number. Example 4527: 4 + 5 + 2 + 7 = 18, so 4527 is divisible by 9.",
+      "When some digits are hidden: if a test uses only the digits you can see, the answer is certain (must be true or must be false); if the test needs a hidden digit, try a few values – it could be true or false."
+    ],
     "ex.1.1.q": "Find the HCF and LCM of 120 and 75.",
     "ex.1.1.steps": [
       "120 = 2³ × 3 × 5 and 75 = 3 × 5².",
@@ -39,6 +45,10 @@ window.GAME_TR.push({
       "Division follows the same sign rule: two numbers with the same sign give a positive quotient, different signs give a negative quotient.",
       "Division is the inverse of multiplication, so it can be used to find a missing number: if x ÷ −4 = 8 then x = 8 × (−4).",
       "Order of operations: brackets first, then indices (powers), then multiplication and division, and finally addition and subtraction. Estimate by rounding the numbers."
+    ],
+    "s.1.2.extend": [
+      "Adding and subtracting negative integers (Stage 7 revision): adding a negative number means taking away: 6 + (−8) = 6 − 8 = −2. Subtracting a negative number means adding: 3 − (−5) = 3 + 5 = 8. On a number line, adding moves right and subtracting moves left.",
+      "Magic square: every row, every column and both diagonals have the same total. Find a row (column or diagonal) that already has all three numbers to get the total; then find a row or column with only ONE empty cell: that cell = total − the two known numbers. For example, if the total is −6 and you already have 4 and −7, the missing cell is −6 − 4 − (−7) = −3."
     ],
     "ex.1.2.q": "Work out (−3 + −5) × −6.",
     "ex.1.2.steps": [

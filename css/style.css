@@ -335,8 +335,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .trail::before { left: 22px; }
   .node, .node.project { width: 100%; justify-self: stretch !important; }
   .unit-head { flex-direction: column; }
-  .hud-nav { margin-left: 0; width: 100%; gap: 6px; }
-  .hud-nav .btn { padding: 6px 10px; font-size: .8rem; white-space: nowrap; flex: 1; }
+  .hud-nav { margin-left: 0; width: 100%; gap: 6px; flex-wrap: wrap; }   /* 4 buttons do not fit one 375 px row */
+  .hud-nav .btn { padding: 6px 10px; font-size: .8rem; white-space: nowrap; flex: 1 1 auto; }
   .glossary dl { grid-template-columns: 1fr; }
   .unit-bar { grid-template-columns: 1fr 1fr 40px; }
 }
@@ -508,3 +508,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lab-go { font-weight: 700; }
 .lab-busy { color: var(--muted, inherit); font-style: italic; }
 .lab-note { margin: 6px 0 0; font-weight: 600; min-height: 1.2em; }
+
+/* 🔥 momentum: opt-in challenge offer, challenge question, climb invitation */
+.challenge-offer { text-align: center; padding: 22px 18px; border: 2px solid var(--gold); animation: co-in .35s ease-out; }
+.challenge-offer .co-flame { font-size: 3rem; line-height: 1; }
+.challenge-offer h2 { margin: 8px 0 6px; }
+.challenge-offer .row { justify-content: center; gap: 10px; flex-wrap: wrap; }
+.btn.co-yes { background: linear-gradient(135deg, #ff8a00, #e52e71); color: #fff; border: 0; font-weight: 700; }
+.btn.co-yes:hover, .btn.co-yes:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
+.qcard.challenge { box-shadow: 0 0 0 2px #ff8a00, 0 8px 26px rgba(229, 46, 113, .18); }
+.challenge-ribbon { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+  color: #fff; background: linear-gradient(135deg, #ff8a00, #e52e71); }
+.climb-offer { margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px; border: 2px dashed #ff8a00; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.climb-offer p { margin: 0; flex: 1 1 220px; }
+.play.climb-mode .play-title { color: #e8590c; }
+@keyframes co-in { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .challenge-offer { animation: none; } }

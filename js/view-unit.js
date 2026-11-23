@@ -137,11 +137,11 @@
   }
 
   // Sections with detailed ideas are learnt card by card (MQ.learnSteps); the list stays one tap away.
-  function learnBody(u, sec, ideas) {
-    const flip = function () { listView = !listView; MQ.ui.go("learn", { id: u.id, sec: sec.id }); };
+  function learnBody(u, sec, ideas, p) {
+    const flip = function () { listView = !listView; MQ.ui.go("learn", { id: u.id, sec: sec.id, back: p.back }); };
     if (sec.learnDetail && !listView) {
       return MQ.learnSteps.mount({
-        ideas: ideas, keywords: sec.keywords,
+        ideas: ideas, keywords: sec.keywords, start: p.idea,
         srcLabel: function (p) { return t("learn.src", { p: p }); }
       }, flip);
     }
@@ -158,7 +158,18 @@
     const title = I.pick(sec.title, sec.titleVi);
     const learn = MQ.ui.biItems(I.pair(u, "s." + sec.id + ".learn", sec.learn || []));
 
+    // Opened from the 📝 exam review: a way back to the question, and a jump to the idea / "Going further" box.
+    if (p.focus === "extend" || (p.idea != null && (listView || !sec.learnDetail))) {
+      setTimeout(function () {
+        const el = p.focus === "extend" ? document.querySelector(".learn-extend")
+          : document.querySelectorAll(".learn-list > li:not(.learn-fig)")[p.idea];
+        if (!el) return;
+        el.classList.add("exam-focus");
+        if (el.scrollIntoView) el.scrollIntoView({ block: "center" });
+      }, 40);
+    }
     return h("section.learn", [
+      p.back ? h("button.btn.back.exam-back", { onclick: function () { MQ.ui.go("exam", p.back); } }, "← " + t("exam.backTo", { q: p.back.q })) : null,
       back(I.c(u, "u.realm", u.realm || u.titleVi), function () { MQ.ui.go("unit", { id: u.id }); }),
       h("p.kicker", t("learn.kicker", { id: sec.id })),
       h("h1", title.main),
@@ -167,7 +178,7 @@
         h("h3", "💡 " + t("learn.key")),
         sec.learnPages ? h("p.tiny.learn-note", t("learn.fromBook")) : null,
         keywordStrip(sec),
-        learnBody(u, sec, ideasOf(u, sec, learn))
+        learnBody(u, sec, ideasOf(u, sec, learn), p)
       ]),
       sec.extend && sec.extend.length ? h("div.card.learn-extend", [
         h("h3", "🔭 " + t("learn.extend")),

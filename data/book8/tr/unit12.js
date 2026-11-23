@@ -59,6 +59,10 @@ window.GAME_TR.push({
       "The total amount must be a multiple of the total number of parts (a + b) when all the amounts are whole numbers.",
       "To compare the proportions of two mixtures, change each ratio to a fraction of the whole then find a common denominator, or change to decimals or percentages."
     ],
+    "s.12.3.extend": [
+      "Which is better value: price and amount are in direct proportion, so bring both items to ONE common unit before comparing. Way 1: price of one unit = price ÷ amount (cents per ml, cents per g); the LOWER price per unit is better value. Way 2: amount you get for the same money = amount ÷ price × money (ml for $1); getting MORE is better value.",
+      "An explanation must show TWO figures that can be compared (same unit, e.g. 0.20 cents/ml and 0.25 cents/ml) and then say which is better. Naming an item with no figures earns no mark. Example: a 200 g bag for 90 cents → 0.45 cents/g; a 500 g bag for $2 → 0.4 cents/g, so the big bag is better value."
+    ],
     "ex.12.3.q": "Pink paint A is mixed red : white = 3 : 5, pink paint B is mixed red : white = 4 : 7. Which colour is darker?",
     "ex.12.3.steps": [
       "Fraction of red in A: 3/8; in B: 4/11.",

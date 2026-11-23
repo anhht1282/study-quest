@@ -145,6 +145,9 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Hình thang ghép hai bản sao thành hình bình hành đáy (a + b), nên diện tích là một nửa.",
           "Nếu biết diện tích, dùng phép tính ngược để tìm chiều cao hoặc một đáy."
         ],
+        extend: [
+          "Đổi đơn vị diện tích: 1 cm = 10 mm nên một ô vuông cạnh 1 cm chứa 10 × 10 = 100 ô vuông cạnh 1 mm, tức 1 cm² = 100 mm² (không phải 10!). Đổi mm² sang cm² thì chia cho 100: 500 mm² = 5 cm². Cách khác: đổi các độ dài sang cùng một đơn vị TRƯỚC rồi mới tính. Ví dụ một hình chữ nhật cao 2 cm = 20 mm có diện tích 600 mm² thì dài 600 ÷ 20 = 30 mm = 3 cm."
+        ],
         example: {
           q: "Hình thang có hai đáy 7 cm, 13 cm và chiều cao 8 cm. Tính diện tích.",
           steps: ["Công thức ½ × (a + b) × h", "½ × (7 + 13) × 8 = ½ × 20 × 8", "= 80 cm²."],

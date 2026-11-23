@@ -12,6 +12,7 @@ window.GAME_TR.push({
     "g.5.def": "Faces, vertices and edges of a solid: flat surfaces, corners, and the lines where two faces meet.",
     "g.6.def": "The view from above.",
     "g.7.def": "The view from the front / from the side.",
+    "s.8.1.extend": ["Two shapes are congruent if they have the same shape AND the same size: cut one out and it fits exactly on the other, even if you must turn it or flip it over. A shape that is only enlarged or shrunk is NOT congruent. Tip: compare the lengths of the two diagonals of two rhombuses.", "Diagonals of quadrilaterals: a square has diagonals that are perpendicular AND equal. Rectangle: equal diagonals, but perpendicular only when it is a square. Rhombus: perpendicular diagonals, but equal only when it is a square. A trapezium in general: diagonals neither perpendicular nor equal (only an isosceles trapezium has equal diagonals).", "Line of symmetry: fold the shape along it and the two halves match exactly. On a square grid every shaded square needs its mirror image across the line shaded too; the line can be a diagonal of the grid.", "Rotational symmetry of order n: turning the shape once round its centre, it looks exactly the same in n positions. Order 2 means it looks the same after a half turn (180°): every shaded square needs the square directly opposite it through the centre (same distance, other side) shaded too.", "The interior angles of a quadrilateral add up to 360°: one diagonal splits it into two triangles, 2 × 180° = 360°. Angles around a point add up to 360°; angles next to each other on a straight line add up to 180°. An angle bigger than 180° (but less than 360°) is a reflex angle; a quadrilateral that is 'dented in' has a reflex angle at the dent.", "Diagonals of a kite and a parallelogram: a kite's two diagonals always cross at right angles, and the diagonal on its line of symmetry cuts the other one in half – but a kite's four sides are NOT all equal (only two pairs of adjacent sides are). A parallelogram in general: the diagonals cut each other in half, but they are neither perpendicular nor equal."],
     "s.8.1.learn": [
       "A regular n-sided polygon has n equal sides, n lines of symmetry and rotational symmetry of order n.",
       "Seven quadrilaterals to remember: square, rectangle, parallelogram, rhombus, kite, trapezium, isosceles trapezium.",
@@ -37,6 +38,12 @@ window.GAME_TR.push({
       "π ≈ 3.14 or 3.142 or 22/7. The π button on a calculator gives a more accurate value.",
       "Given C, find the diameter: d = C ÷ π; find the radius: r = C ÷ 2π.",
       "Perimeter of a semicircle = half the circumference of the circle + the diameter. Always add the straight edge too."
+    ],
+    "s.8.2.extend": [
+      "Parts of a circle: the centre is the middle point; a radius is a straight line from the centre to a point on the circle; a diameter is a straight line through the centre joining two points on the circle (d = 2r).",
+      "A chord is a straight line joining any two points on the circle – the diameter is the longest chord. A tangent is a straight line that touches the circle at exactly one point on the outside.",
+      "The circumference is the line all the way round the circle, so it is CURVED; part of it is called an arc. Radius, diameter, chord and tangent are all STRAIGHT lines.",
+      "Area of a circle (studied fully in Stage 9): A = πr², where r is the radius. If you are given the diameter, first find r = d ÷ 2, then square r, and finally multiply by π. Example r = 10 cm: A = π × 100 ≈ 314 cm². Area is measured in square units (cm², mm²); the circumference is a length (cm, mm)."
     ],
     "ex.8.2.q": "Work out the circumference of a circle with radius 4 m (π = 3.14), rounded to 1 decimal place.",
     "ex.8.2.steps": [

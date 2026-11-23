@@ -23,6 +23,7 @@ window.GAME_TR.push({
       "Co-interior angles (between the two parallel lines, on the same side of the transversal) are supplementary: they add up to 180°.",
       "A proof must give a reason for each step: 'vertically opposite', 'corresponding', 'alternate', 'angles on a straight line'."
     ],
+    "s.5.1.extend": ["Names of angles: an acute angle is less than 90°; a right angle is exactly 90°; an obtuse angle is more than 90° but less than 180°; a straight angle is exactly 180°; a reflex angle is more than 180°. Because vertically opposite angles are always equal, if one angle is obtuse the angle opposite it is obtuse too with the same size, while the two angles next to it are acute (180° minus the obtuse angle)."],
     "ex.5.1.q": "Two parallel lines are crossed by a transversal. The upper-left angle at the lower crossing is 65°. Find the lower-right angle at the upper crossing (alternate to it) and give reasons.",
     "ex.5.1.steps": [
       "The upper-left angle at the upper crossing = 65° because it is corresponding to the 65° angle at the lower crossing.",
@@ -54,6 +55,8 @@ window.GAME_TR.push({
       "Is there another way to check, using the sum of the three angles of a triangle?"
     ],
     "ex.5.2.twist": "If angle A = 50° and the exterior angle at C is 130°, how many degrees is angle B?",
+    "s.5.2.extend": ["An isosceles triangle has two equal sides, marked with matching small dashes on a diagram. The two base angles (opposite the equal sides) are equal too. If the paper gives the two base angles as expressions in x, set them equal to make an equation, e.g. 3x + 10 = x + 50 → 2x = 40 → x = 20 (each base angle is 70°)."],
+    "s.5.3.extend": ["In a right-angled triangle, the hypotenuse is the side opposite the right angle. It is always the longest side. A triangle with no right angle has no hypotenuse."],
     "s.5.3.learn": [
       "To construct a triangle given two angles and the side between them (ASA): draw the side, draw the two angles at its ends; where the two rays cross is the third vertex.",
       "Given two sides and the angle between them (SAS): draw the angle first, measure the two sides along the two rays, then join the ends.",

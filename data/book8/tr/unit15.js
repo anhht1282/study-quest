@@ -41,6 +41,9 @@ window.GAME_TR.push({
       "Two copies of a trapezium fit together to make a parallelogram with base (a + b), so the area is half of that.",
       "If you know the area, use the inverse operation to find the height or one of the parallel sides."
     ],
+    "s.15.2.extend": [
+      "Changing area units: 1 cm = 10 mm, so a square with 1 cm sides holds 10 × 10 = 100 squares with 1 mm sides, so 1 cm² = 100 mm² (not 10!). To change mm² to cm², divide by 100: 500 mm² = 5 cm². Another way: change the lengths to the same unit FIRST, then calculate. For example, a rectangle 2 cm = 20 mm high with area 600 mm² is 600 ÷ 20 = 30 mm = 3 cm long."
+    ],
     "ex.15.2.q": "A trapezium has parallel sides 7 cm and 13 cm and height 8 cm. Work out the area.",
     "ex.15.2.steps": [
       "Formula ½ × (a + b) × h",

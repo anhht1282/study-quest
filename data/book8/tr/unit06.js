@@ -13,6 +13,7 @@ window.GAME_TR.push({
     "g.6.def": "A sample that reflects the characteristics of the population (it has boys, girls, different ages ...).",
     "g.7.def": "A way of choosing a sample or wording a question that pushes the results towards one side.",
     "g.8.def": "A prepared table for recording observed data or answers.",
+    "s.6.1.extend": ["A two-way table records data by two features at once, e.g. rows are class 8A/8B and columns are walk/cycle. The cells in a row add up to the Total at the end of the row; the cells in a column add up to the Total at the bottom; the bottom-right cell is the grand total.", "To fill the gaps: find a row or a column with only ONE missing cell and take the total minus the known cells. Each cell you fill opens up another row or column. Finally check every row and every column.", "Interview or questionnaire? An interview: the interviewer can explain a question that is not understood, ask more when an answer is unclear, and almost everyone asked gives a response; but it takes time, so fewer people can be asked. A questionnaire: it can go to many people at once, it is quick and cheap, and people can answer without giving their name; but many people do not return it or misread a question."],
     "s.6.1.learn": [
       "First, decide which data you need to collect and what type it is: discrete, continuous or categorical.",
       "There are many ways to collect it: self-completion questionnaires, face-to-face interviews, observing and recording on a sheet (counting vehicles, timing), or doing an experiment.",

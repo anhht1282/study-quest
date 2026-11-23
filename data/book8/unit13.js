@@ -65,6 +65,10 @@ window.GAME_DATA.units.push({
         "Liệt kê có hệ thống: hai xúc xắc có bảng 6 × 6 = 36 kết quả; đồng xu và xúc xắc có 2 × 6 = 12; ba đồng xu có 8 kết quả (vẽ sơ đồ cây).",
         "Cẩn thận: HT và TH là hai kết quả khác nhau, nên hai đồng xu có 4 kết quả đồng khả năng chứ không phải 3."
       ],
+      "extend": [
+        "Hai biến cố loại trừ nhau (mutually exclusive) không thể xảy ra cùng một lúc: một số không thể vừa chẵn vừa lẻ; một trận đấu không thể vừa thắng vừa thua. Vì vậy câu 'hai biến cố đó xảy ra cùng lúc' chắc chắn sai.",
+        "Câu 'chắc chắn đúng', 'có thể đúng' hay 'chắc chắn sai'? Thử vài trường hợp khác nhau: nếu có trường hợp làm câu đúng VÀ có trường hợp làm câu sai thì câu đó chỉ 'có thể đúng'. Ví dụ với năm số bất kỳ, số chẵn có thể nhiều hơn hoặc ít hơn số lẻ."
+      ],
       "example": {
         "q": "Gieo hai xúc xắc cân đối. Tìm xác suất để tổng hai mặt nhỏ hơn hoặc bằng 4.",
         "steps": [

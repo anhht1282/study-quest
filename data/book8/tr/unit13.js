@@ -12,6 +12,7 @@ window.GAME_TR.push({
     "g.5.def": "A table or diagram that lists all the possible outcomes.",
     "g.6.def": "The number of times an event happens divided by the total number of trials in an experiment.",
     "g.7.def": "Calculated from equally likely outcomes: number of successful outcomes / total number of outcomes.",
+    "s.13.1.extend": ["Two mutually exclusive events cannot happen at the same time: a number cannot be both even and odd; a match cannot be both won and lost. So the statement 'those two events happen together' must be false.", "Must be true, could be true or must be false? Try a few different cases: if some case makes the statement true AND some case makes it false, the statement only 'could be true'. For example, with any five numbers there can be more even numbers than odd ones, or fewer."],
     "s.13.1.learn": [
       "The probability of an event is between 0 (impossible) and 1 (certain); the probabilities of all outcomes add up to 1.",
       "The complement A' means 'A does not happen': P(A') = 1 − P(A). For example P(not red) = 1 − P(red).",

@@ -32,6 +32,7 @@ window.GAME_TR.push({
       "Is there a notation to write the repeating part briefly, and what is this kind of decimal called?"
     ],
     "ex.7.1.twist": "When you convert 1/7 to a decimal, how many digits are in the repeating part? (Try dividing.)",
+    "s.7.2.extend": ["Equivalent fractions have the same value: multiply or divide the numerator and the denominator by the same number, e.g. 2/5 = 4/10 = 6/15. To test whether fractions are equivalent, simplify each one (divide top and bottom by the HCF) and compare.", "The fraction of a shape that is shaded = shaded area ÷ area of the whole shape. Split the shape into equal squares and count; a triangle that is half a square (cut along a diagonal) counts as 1/2 a square. Compare two fractions by giving them a common denominator.", "A percentage is a fraction out of 100: 30% = 30/100 = 3/10, 25% = 1/4, 75% = 3/4. To change a fraction to a percentage multiply by 100%, e.g. 2/5 = 40%. A percentage with a fraction such as 2½% = 2.5/100 = 25/1000 = 1/40."],
     "s.7.2.learn": [
       "To compare fractions, you can write them over a common denominator and compare the numerators, or convert them all to decimals.",
       "Convert fractions greater than 1 to mixed numbers, compare the whole parts first, then the fraction parts.",
@@ -108,6 +109,7 @@ window.GAME_TR.push({
       "How do you write 21/2 as a mixed number?"
     ],
     "ex.7.5.twist": "If you divide 7 by 3/2, is the result larger or smaller than 7? What is the value (as a fraction)?",
+    "s.7.6.extend": ["Multiplying two fractions: multiply the numerators together and the denominators together, a/b × c/d = (a × c)/(b × d), then simplify. You can cancel across before multiplying to keep the numbers small: 3/4 × 2/9 → divide 3 and 9 by 3, divide 2 and 4 by 2 → 1/2 × 1/3 = 1/6."],
     "s.7.6.learn": [
       "Mental addition and subtraction: change one fraction to have the same denominator as the other (1/3 + 1/6 = 2/6 + 1/6 = 1/2).",
       "Cross method: a/b − c/d = (a×d − b×c)/(b×d), for example 4/5 − 3/4 = (16 − 15)/20 = 1/20.",

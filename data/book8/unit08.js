@@ -272,6 +272,7 @@
           "Hình diều: hai cặp cạnh kề bằng nhau, một cặp góc đối bằng nhau. Hình thang cân: một cặp cạnh song song, hai cạnh bên bằng nhau, hai cặp góc bằng nhau.",
           "Thứ bậc các tứ giác: hình vuông là hình chữ nhật đặc biệt và cũng là hình thoi đặc biệt; hình thoi là hình bình hành và hình diều đặc biệt."
         ],
+        extend: ["Hai hình bằng nhau (congruent) nếu có cùng hình dạng VÀ cùng kích thước: cắt một hình ra thì đặt khít lên hình kia, kể cả khi phải xoay hay lật. Hình chỉ được phóng to hay thu nhỏ thì KHÔNG bằng nhau. Mẹo: so độ dài hai đường chéo của hai hình thoi.", "Đường chéo của tứ giác: hình vuông có hai đường chéo vuông góc VÀ bằng nhau. Hình chữ nhật: đường chéo bằng nhau, nhưng chỉ vuông góc khi nó là hình vuông. Hình thoi: đường chéo vuông góc, nhưng chỉ bằng nhau khi nó là hình vuông. Hình thang nói chung: đường chéo không vuông góc và không bằng nhau (riêng hình thang cân có đường chéo bằng nhau).", "Trục đối xứng: gấp hình theo đường đó thì hai nửa trùng khít. Trên lưới ô vuông, mỗi ô tô màu phải có ô ảnh qua trục cũng tô màu; trục có thể là đường chéo của lưới.", "Đối xứng quay bậc n: quay hình quanh tâm một vòng thì có n vị trí hình trông y hệt ban đầu. Bậc 2 nghĩa là quay nửa vòng (180°) hình vẫn như cũ: mỗi ô tô màu phải có ô đối diện qua tâm (cách tâm như nhau, ở phía bên kia) cũng tô màu.", "Tổng các góc trong của một tứ giác bằng 360°: kẻ một đường chéo chia nó thành hai tam giác, 2 × 180° = 360°. Các góc quanh một điểm cộng lại bằng 360°; các góc kề nhau trên một đường thẳng cộng lại bằng 180°. Góc lớn hơn 180° (nhỏ hơn 360°) gọi là góc phản (reflex angle); một tứ giác bị \"lõm vào\" có một góc phản ở chỗ lõm.", "Đường chéo của hình diều và hình bình hành: hai đường chéo của hình diều luôn vuông góc với nhau, và đường chéo nằm trên trục đối xứng chia đôi đường chéo kia – nhưng bốn cạnh của hình diều KHÔNG bằng nhau hết (chỉ hai cặp cạnh kề bằng nhau). Hình bình hành nói chung: hai đường chéo cắt nhau tại trung điểm mỗi đường, nhưng không vuông góc và không bằng nhau."],
         example: {
           q: "Vẽ phác một hình bát giác đều, mô tả các cạnh và tính đối xứng. Hình có bao nhiêu trục đối xứng?",
           steps: ["Bát giác đều có 8 cạnh bằng nhau.", "Có 8 trục đối xứng.", "Xoay một vòng nó trùng khít 8 lần: đối xứng quay bậc 8."],
@@ -289,6 +290,12 @@
           "π ≈ 3,14 hoặc 3,142 hoặc 22/7. Nút π trên máy tính cho giá trị chính xác hơn.",
           "Biết C, tìm đường kính: d = C ÷ π; tìm bán kính: r = C ÷ 2π.",
           "Chu vi hình bán nguyệt = nửa chu vi đường tròn + đường kính. Luôn cộng cả cạnh thẳng."
+        ],
+        extend: [
+          "Các phần của đường tròn: tâm là điểm chính giữa; bán kính là đoạn thẳng nối tâm với một điểm trên đường tròn; đường kính là đoạn thẳng đi qua tâm, nối hai điểm trên đường tròn (d = 2r).",
+          "Dây cung (chord) là đoạn thẳng nối hai điểm bất kỳ trên đường tròn – đường kính là dây cung dài nhất. Tiếp tuyến (tangent) là đường thẳng chạm đường tròn tại đúng một điểm ở bên ngoài.",
+          "Chu vi (circumference) là đường bao quanh hình tròn nên nó CONG; một phần của nó gọi là cung (arc). Bán kính, đường kính, dây cung và tiếp tuyến đều là đường THẲNG.",
+          "Diện tích hình tròn (học kỹ ở Stage 9): A = πr², với r là bán kính. Nếu đề cho đường kính thì lấy r = d ÷ 2 trước, rồi bình phương r, cuối cùng nhân với π. Ví dụ r = 10 cm: A = π × 100 ≈ 314 cm². Diện tích đo bằng đơn vị vuông (cm², mm²), còn chu vi đo bằng đơn vị dài (cm, mm)."
         ],
         example: {
           q: "Tính chu vi đường tròn bán kính 4 m (π = 3,14), làm tròn 1 chữ số thập phân.",

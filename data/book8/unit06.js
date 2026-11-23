@@ -43,6 +43,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Nếu không thể hỏi tất cả mọi người, ta lấy mẫu; mẫu phải đại diện cho tổng thể.",
           "Luôn nêu lý do vì sao em chọn phương pháp đó."
         ],
+        extend: ["Bảng hai chiều (two-way table) ghi dữ liệu theo hai đặc điểm cùng lúc, ví dụ hàng là lớp 8A/8B, cột là đi bộ/đi xe. Các ô trong một hàng cộng lại bằng ô Tổng cuối hàng; các ô trong một cột cộng lại bằng ô Tổng cuối cột; ô góc dưới bên phải là tổng tất cả.", "Điền ô trống: tìm một hàng hoặc một cột chỉ còn thiếu MỘT ô, lấy tổng trừ các ô đã biết. Điền xong ô đó sẽ mở ra hàng hay cột khác. Cuối cùng kiểm tra lại mọi hàng và mọi cột.", "Phỏng vấn (interview) hay phiếu hỏi (questionnaire)? Phỏng vấn: người hỏi giải thích được câu hỏi khó hiểu, hỏi thêm khi câu trả lời chưa rõ, và hầu như ai được hỏi cũng trả lời; nhưng tốn thời gian nên hỏi được ít người hơn. Phiếu hỏi: phát cho nhiều người cùng lúc, nhanh và rẻ, người trả lời có thể giấu tên; nhưng nhiều người không gửi lại hoặc hiểu sai câu hỏi."],
         example: {
           q: "Hiệu trưởng muốn biết học sinh có hài lòng với độ dài giờ ra chơi không. Em thu thập dữ liệu gì và bằng cách nào?",
           steps: ["Dữ liệu: ý kiến (hài lòng / không), cộng thêm khối lớp và giới tính vì ý kiến có thể khác nhau.", "Chọn mẫu: lấy ngẫu nhiên vài bạn nam và bạn nữ mỗi lớp.", "Cách thu thập: phỏng vấn ngắn hoặc phiếu hỏi; ghi vào bảng có cột khối lớp, giới tính, ý kiến."],

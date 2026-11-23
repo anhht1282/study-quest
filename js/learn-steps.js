@@ -195,7 +195,7 @@ MQ.learnSteps = (function () {
     const result = [];          // per idea: "first" | "later" | "skip"
     const swaps = pickSwaps(heads, dets, pool, 3, nouns(pool, heads.concat.apply(heads, dets)));
     const swapResult = [];      // per swap: "first" | "later" | "skip"
-    let idx = 0;
+    let idx = Number.isInteger(ctx.start) && ctx.start > 0 && ctx.start < ideas.length ? ctx.start : 0;   // deep link
 
     const bar = h("i");
     const count = h("span.step-count");

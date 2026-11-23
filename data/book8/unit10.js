@@ -45,6 +45,7 @@ window.GAME_DATA.units.push({
       id: "10.1",
       title: "Percentage increases and decreases",
       titleVi: "Phần trăm tăng và giảm",
+      extend: ["Với một số thuần (không phải số lượng thật như giá tiền hay khối lượng), \"giảm p%\" vẫn tính được khi p lớn hơn 100: lấy p% của số đó rồi trừ đi, kết quả mới có thể là số âm. Ví dụ 20 giảm 150%: 150% của 20 là 30, giá trị mới 20 − 30 = −10, thay đổi tuyệt đối = mới − cũ = −10 − 20 = −30. Khi giảm, thay đổi tuyệt đối luôn là số âm (nó bằng −p% của giá trị cũ). Với số lượng thật thì không thể giảm quá 100%."],
       learn: ["Thay đổi tuyệt đối = giá trị mới − giá trị cũ. Phần trăm thay đổi = thay đổi ÷ giá trị CŨ × 100%.","Để tăng một giá trị lên p%: tính p% của nó rồi CỘNG vào. Để giảm: tính p% rồi TRỪ đi.","Giá trị gốc luôn là mẫu số: từ 75 lên 105 tăng 30 ÷ 75 = 40%, nhưng từ 105 xuống 75 giảm 30 ÷ 105 ≈ 28,6%.","Tăng p% rồi giảm p% không trở về giá cũ vì hai lần tính trên hai cơ sở khác nhau.","Phần trăm tăng có thể lớn hơn 100%, nhưng phần trăm giảm không thể vượt quá 100%."],
       example: {
         q: "Thư viện có 2800 cuốn sách. Tìm số sách nếu (a) tăng 84%, (b) giảm 37%.",
