@@ -169,7 +169,8 @@
       }, 40);
     }
     return h("section.learn", [
-      p.back ? h("button.btn.back.exam-back", { onclick: function () { MQ.ui.go("exam", p.back); } }, "← " + t("exam.backTo", { q: p.back.q })) : null,
+      p.back ? h("button.btn.back.exam-back", { onclick: function () { MQ.ui.go(p.back.route || "exam", p.back); } },
+        "← " + (p.back.route === "cramTopic" ? t("cram.backTo") : t("exam.backTo", { q: p.back.q }))) : null,
       back(I.c(u, "u.realm", u.realm || u.titleVi), function () { MQ.ui.go("unit", { id: u.id }); }),
       h("p.kicker", t("learn.kicker", { id: sec.id })),
       h("h1", title.main),

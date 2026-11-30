@@ -6,7 +6,8 @@ window.MQ = window.MQ || {};
 MQ.BOOKS = {
   "7": { subject: "math", stage: "Stage 7", emoji: "🏝️", book: "Learner's Book 7", short: "Book 7", title: "Math Quest 7" },
   "8": { subject: "math", stage: "Stage 8", emoji: "🏔️", book: "Learner's Book 8", short: "Book 8", title: "Math Quest 8" },
-  "s7": { subject: "sci", stage: "Stage 7", emoji: "🔬", book: "Science Learner's Book 7", short: "Science 7", title: "Science Quest 7" }
+  "s7": { subject: "sci", stage: "Stage 7", emoji: "🔬", book: "Science Learner's Book 7", short: "Science 7", title: "Science Quest 7" },
+  "e8": { subject: "eng", stage: "Stage 8", emoji: "📚", book: "English Learner's Book 8", short: "English 8", title: "English Quest 8" }
 };
 
 // Map strands per subject: unit.strand (English, as in the data) -> UI label key and colour class.
@@ -22,6 +23,11 @@ MQ.STRANDS = {
     "Chemistry": { key: "strand.chem", cls: "s-chem" },
     "Physics": { key: "strand.phys", cls: "s-phys" },
     "Earth and space": { key: "strand.earth", cls: "s-earth" }
+  },
+  eng: {
+    "Fiction": { key: "strand.fic", cls: "s-fic" },
+    "Non-fiction": { key: "strand.nf", cls: "s-nf" },
+    "Poetry and drama": { key: "strand.pd", cls: "s-pd" }
   }
 };
 

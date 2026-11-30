@@ -22,6 +22,7 @@
       h("button.btn.ghost.back", { onclick: function () { MQ.ui.go("map"); } }, "← " + t("hud.map")),
       h("h1", "📝 " + t("exam.title")),
       h("p.muted", t("exam.intro")),
+      MQ.cramCard ? MQ.cramCard() : null,
       list.length ? h("div.exam-list", list.map(function (ex) {
         const p = E.progress(ex);
         return h("article.card.exam-card", [

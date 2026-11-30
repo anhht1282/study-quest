@@ -37,7 +37,7 @@ body[data-book="8"] { --sea: #b4532f; --sea-deep: #86391c; }
 }
 
 /* Science 7: forest-lab green; strand colours for biology / chemistry / physics / earth & space */
-:root { --bio: #3f9142; --chem: #c4572e; --phys: #3a6fc4; --earth: #9a6b2f; }
+:root { --bio: #3f9142; --chem: #c4572e; --phys: #3a6fc4; --earth: #9a6b2f; --fic: #8a4fb8; --nf: #2a8a8a; --pd: #c2477a; }
 body[data-book="s7"] { --sea: #2f7d4f; --sea-deep: #1d5735; }
 @media (prefers-color-scheme: dark) {
   body[data-book="s7"] { --sea: #5fbf86; --sea-deep: #3b8f5d; }
@@ -170,6 +170,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .node:hover { transform: translateY(-4px) scale(1.01); }
 .node.s-bio, .unit.s-bio { --c: var(--bio); } .node.s-chem, .unit.s-chem { --c: var(--chem); }
 .node.s-phys, .unit.s-phys { --c: var(--phys); } .node.s-earth, .unit.s-earth { --c: var(--earth); }
+.node.s-fic, .unit.s-fic { --c: var(--fic); } .node.s-nf, .unit.s-nf { --c: var(--nf); } .node.s-pd, .unit.s-pd { --c: var(--pd); }
 .node.s-num { --c: var(--num); } .node.s-alg { --c: var(--alg); } .node.s-geo { --c: var(--geo); } .node.s-sta { --c: var(--sta); }
 .node.next { box-shadow: var(--shadow), inset 6px 0 0 var(--c), 0 0 0 3px var(--gold); }
 .node.done .node-title::after { content: " ✓"; color: var(--good); }

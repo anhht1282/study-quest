@@ -10,7 +10,7 @@ MQ.DICT = (function () {
     "ui.stars": ["{n} sao", "{n} stars"],
     "rank.0": ["Tân binh", "Rookie"], "rank.1": ["Nhà thám hiểm", "Explorer"], "rank.2": ["Người dẫn đường", "Pathfinder"],
     "rank.3": ["Thuyền trưởng", "Captain"], "rank.4": ["Nhà toán học trẻ", "Young Mathematician"], "rank.5": ["Huyền thoại", "Legend"],
-    "hud.map": ["Bản đồ", "Map"], "hud.books.title": ["Chọn phần: Toán 7, Toán 8 hoặc Khoa học 7", "Choose a part: Maths 7, Maths 8 or Science 7"],
+    "hud.map": ["Bản đồ", "Map"], "hud.books.title": ["Chọn phần: Toán 7, Toán 8, Khoa học 7 hoặc Tiếng Anh 8", "Choose a part: Maths 7, Maths 8, Science 7 or English 8"],
     "hud.creator": ["Xưởng ra đề", "Question Lab"], "hud.journey": ["Hành trình", "My Journey"], "hud.lang": ["Ngôn ngữ", "Language"],
     "lang.vi": ["Tiếng Việt", "Vietnamese"], "lang.en": ["Tiếng Anh", "English"],
     "lang.both": ["Song ngữ: tiếng Anh kèm phụ đề tiếng Việt", "Bilingual: English with Vietnamese subtitles"],
@@ -18,6 +18,8 @@ MQ.DICT = (function () {
     "book.7.title": ["Quần đảo Khởi Nguyên", "Origin Archipelago"], "book.8.title": ["Lục địa Viễn Chinh", "Frontier Continent"],
     "book.7.blurb": ["Số nguyên, biểu thức, phân số, đối xứng, xác suất… 16 chương nền móng.", "Integers, expressions, fractions, symmetry, probability… 16 foundation units."],
     "book.s7.part": ["Khoa học 7", "Science 7"], "book.s7.title": ["Phòng thí nghiệm Rừng Xanh", "Greenwood Laboratory"],
+    "book.e8.part": ["Tiếng Anh 8", "English 8"], "book.e8.title": ["Thư viện Ngàn Câu Chuyện", "Library of a Thousand Stories"],
+    "book.e8.blurb": ["Thiên nhiên, đảo bí ẩn, anh hùng, quái vật, những lựa chọn… 9 chương đọc – viết – phân tích văn bản.", "Nature, strange islands, heroes, monsters, choices… 9 units of reading, writing and text analysis."],
     "book.s7.blurb": ["Tế bào, chất và cấu trúc, lực và năng lượng, vi sinh vật, điện… 9 chương khám phá.", "Cells, materials, forces and energy, microorganisms, electricity… 9 discovery units."],
     "book.8.blurb": ["Lũy thừa, phân tích nhân tử, đường song song, hệ số góc, lăng trụ… 16 chương nâng cao.", "Indices, factorising, parallel lines, gradients, prisms… 16 next-level units."],
     "levelup.title": ["Lên cấp rồi!", "Level up!"],
@@ -40,13 +42,15 @@ MQ.DICT = (function () {
     "strand.num": ["Số học", "Number"], "strand.alg": ["Đại số", "Algebra"],
     "strand.bio": ["Sinh học", "Biology"], "strand.chem": ["Hóa học", "Chemistry"],
     "strand.phys": ["Vật lý", "Physics"], "strand.earth": ["Trái Đất & vũ trụ", "Earth & space"],
+    "strand.fic": ["Truyện & tiểu thuyết", "Fiction"], "strand.nf": ["Văn bản thông tin & nghị luận", "Non-fiction"],
+    "strand.pd": ["Thơ & kịch", "Poetry and drama"],
     "strand.geo": ["Hình học & đo lường", "Geometry & measure"], "strand.sta": ["Thống kê & xác suất", "Statistics & probability"],
     "char.animal": ["Con vật", "Animal"], "char.color": ["Màu sắc", "Colour"], "char.acc": ["Phụ kiện", "Accessory"],
     "char.trait": ["Tính cách (tạo biệt danh)", "Personality (makes your nickname)"],
     "char.locked": ["Mở khóa khi em có huy hiệu “{badge}”", "Unlocks with the “{badge}” badge"],
     "welcome.name": ["Em tên là gì?", "What's your name?"], "welcome.name.ph": ["Tên của em", "Your name"],
     "welcome.name.need": ["Em nhập tên trước nhé!", "Please type your name first!"],
-    "welcome.lead": ["3 phần phiêu lưu theo 3 cuốn sách: Toán 7, Toán 8 và Khoa học 7. Mỗi chương là một vùng đất. Cú Mèo sẽ hỏi gợi mở — nhưng lời giải là của em.", "Three adventures for three books: Maths 7, Maths 8 and Science 7. Every unit is a land to explore. Owl will ask guiding questions — but the answers are yours."],
+    "welcome.lead": ["4 phần phiêu lưu theo 4 cuốn sách: Toán 7, Toán 8, Khoa học 7 và Tiếng Anh 8. Mỗi chương là một vùng đất. Cú Mèo sẽ hỏi gợi mở — nhưng lời giải là của em.", "Four adventures for four books: Maths 7, Maths 8, Science 7 and English 8. Every unit is a land to explore. Owl will ask guiding questions — but the answers are yours."],
     "welcome.char": ["Tạo nhân vật của em", "Create your character"], "welcome.start": ["Bắt đầu hành trình →", "Start the adventure →"],
     "books.kicker": ["Thư viện phiêu lưu", "Adventure library"], "books.title": ["{name} ơi, hôm nay mình vào phần nào?", "{name}, which part shall we explore today?"],
     "books.sub": ["Mỗi phần tương ứng một cuốn Learner's Book, có bản đồ, cấp độ và tiến trình riêng.", "Each part follows one Learner's Book, with its own map, levels and progress."],
@@ -458,6 +462,18 @@ MQ.DICT = (function () {
     "import.bad@sci": ["File không đúng định dạng tiến trình Science Quest.", "This isn't a Science Quest progress file."]
   });
 
+  // English wording: MQ.t uses "<key>@eng" instead of "<key>" while the English book is open.
+  add({
+    "howto.word@eng": ["Nhập một từ hoặc cụm từ tiếng Anh ngắn — viết hoa hay thường đều được.", "Type a short English word or phrase — capitals don't matter."],
+    "rank.4@eng": ["Nhà văn trẻ", "Young Writer"],
+    "badge.creator.desc@eng": ["Tự ra một câu hỏi tiếng Anh của riêng em", "Make up your own English question"],
+    "boss.intro@eng": ["Những câu hỏi khó kiểu đề tiếng Anh Việt Nam: chia từ, tìm lỗi sai, viết lại câu, đọc hiểu.", "Tricky questions in the style of Vietnamese English tests: word formation, error spotting, sentence transformation, reading."],
+    "tutor.right.fixed@eng": ["Tuyệt! Em đã tự sửa được lỗi — người viết giỏi luôn đọc lại và sửa bài. Lần trước em đã nghĩ sai ở đâu?", "Brilliant! You fixed your own mistake — good writers always reread and revise. Where did your thinking go wrong last time?"],
+    "creator.title@eng": ["Tự ra câu hỏi tiếng Anh của riêng em", "Make your own English question"],
+    "motto.4@eng": ["Một câu văn hay đáng để đọc lại hai lần.", "A good sentence is worth reading twice."],
+    "import.bad@eng": ["File không đúng định dạng tiến trình English Quest.", "This isn't an English Quest progress file."]
+  });
+
   // 💡 Spark points and 🚀 extension quests
   add({
     "sim.numberline.title": ["Thử nghiệm: nhảy trên trục số", "Try it: jumps on a number line"],
@@ -505,6 +521,7 @@ MQ.DICT = (function () {
     "spark.title.3": ["Nhà phát minh", "Inventor"], "spark.title.4": ["Nhà toán học trẻ", "Young Mathematician"],
     "spark.title.5": ["Nhà nghiên cứu", "Researcher"], "spark.title.6": ["Giáo sư nhí", "Little Professor"],
     "spark.title.4@sci": ["Nhà khoa học trẻ", "Young Scientist"],
+    "spark.title.4@eng": ["Nhà văn trẻ", "Young Writer"],
     "spark.card": ["Điểm sáng tạo", "Spark points"],
     "spark.sub": ["💡 thưởng cho việc mở rộng có suy nghĩ: tìm thêm đáp án, tự ra đề, nhiều cách giải, tìm quy luật. Làm lại hay làm trùng không được thêm điểm.", "💡 rewards thoughtful extension work: more answers, your own problems, several methods, patterns. Repeats and duplicates earn nothing extra."],
     "spark.none": ["Chưa có danh hiệu — làm các nhiệm vụ 🚀 Mở rộng để nhận 💡.", "No title yet — do 🚀 Extension quests to earn 💡."],
@@ -669,6 +686,36 @@ MQ.DICT = (function () {
     "exam.fig": ["Hình trong đề", "Figure from the paper"],
     "exam.link.sec": ["Bài {id}", "Lesson {id}"], "exam.link.idea": ["ý {n}", "idea {n}"], "exam.link.extend": ["mục Mở rộng", "Going further"],
     "exam.backTo": ["Về đề ôn – câu {q}", "Back to exam – question {q}"]
+  });
+
+  // ⚡ crash review (js/view-cram.js)
+  add({
+    "cram.title": ["Ôn cấp tốc", "Crash review"],
+    "cram.go": ["Bắt đầu ôn cấp tốc", "Start the crash review"],
+    "cram.entry": ["{n} chủ đề được tổng hợp từ các đề thi thật, có ví dụ dễ hiểu, điều cần nhớ, chỗ dễ mất điểm và thẻ để em tự kiểm tra.", "{n} topics drawn from the real papers, with easy examples, things to remember, places where marks slip away and cards to check yourself."],
+    "cram.known": ["Em đã nhớ được {n}/{total} thẻ — cố lên nhé!", "You know {n}/{total} cards — keep going!"],
+    "cram.asked": ["{n} câu trong đề thi", "{n} exam questions"],
+    "cram.easy": ["Hiểu nhanh qua ví dụ đời thường", "Understand it through everyday examples"],
+    "cram.easy.how": ["Em đọc phần này trước nhé: những hình ảnh quen thuộc sẽ giúp em hiểu vì sao, rồi việc ghi nhớ ở dưới sẽ dễ hơn nhiều.", "Read this part first: familiar pictures help you understand why, and then remembering the points below becomes much easier."],
+    "cram.core": ["Những điều em cần nhớ", "Things to remember"],
+    "cram.traps": ["Cẩn thận kẻo mất điểm", "Watch out — easy marks to lose"],
+    "cram.asks": ["Đề thi thật đã hỏi ({n} câu)", "Asked in the real papers ({n} questions)"],
+    "cram.asks.how": ["Bấm vào để mở đúng câu đó và thử làm lại nhé.", "Tap to open that question and have another go."],
+    "cram.cards": ["Em tự kiểm tra nào", "Check yourself"],
+    "cram.flip": ["Xem đáp án", "Show the answer"],
+    "cram.got": ["Em nhớ rồi", "I knew it"],
+    "cram.again": ["Em chưa nhớ", "Not yet"],
+    "cram.all": ["Tất cả", "All"],
+    "cram.deck.go": ["Thử trí nhớ với 10 thẻ", "Test your memory with 10 cards"],
+    "cram.deck.done": ["Giỏi lắm! Em đã nhớ {got}/{n} thẻ. Thẻ nào chưa nhớ sẽ quay lại ở lượt sau.", "Well done! You knew {got}/{n} cards. The ones you missed will come back next round."],
+    "cram.deck.again": ["Chơi lượt mới", "Play another round"],
+    "cram.deck.topic": ["Đọc lại chủ đề này", "Read this topic again"],
+    "cram.backTo": ["Về Ôn cấp tốc", "Back to the crash review"],
+    "cram.strand.skill": ["🧭 Cách làm bài & kỹ năng", "🧭 Exam technique & skills"],
+    "cram.strand.bio": ["🌿 Sinh học", "🌿 Biology"],
+    "cram.strand.chem": ["🧪 Hoá học", "🧪 Chemistry"],
+    "cram.strand.phys": ["⚡ Vật lí", "⚡ Physics"],
+    "cram.strand.earth": ["🌍 Trái Đất & Vũ trụ", "🌍 Earth and space"]
   });
 
   return D;

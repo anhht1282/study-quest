@@ -1,0 +1,60 @@
+/* ⚡ Crash review (js/view-cram.js): strand-coloured topic tiles, fact / trap cards, recall cards. */
+.cram { --cram-acc: var(--gold); }
+.cram-entry { margin: 12px 0 4px; border-left: 6px solid #e4572e;
+  background: linear-gradient(135deg, var(--card), color-mix(in srgb, #e4572e 12%, var(--card))); }
+.cram-entry h3 { margin: 0 0 4px; }
+.cram-deck-entry { display: grid; gap: 8px; margin: 12px 0; padding: 14px 18px; }
+.cram-deck-entry p { margin: 0; font-weight: 700; }
+
+.cram-strand { --cram-acc: var(--gold); margin-top: 22px; }
+.cram-bio { --cram-acc: #2e9e5b; }
+.cram-chem { --cram-acc: #8b5cf6; }
+.cram-phys { --cram-acc: #f59e0b; }
+.cram-earth { --cram-acc: #3b82f6; }
+.cram-skill { --cram-acc: #e4572e; }
+.cram-strand h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 3px solid var(--cram-acc); display: inline-block; }
+.cram-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cram-tile { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; text-align: left; cursor: pointer;
+  font: inherit; color: inherit; padding: 14px; border: 1px solid var(--line); border-top: 4px solid var(--cram-acc);
+  transition: transform .15s ease, box-shadow .15s ease; }
+.cram-tile:hover, .cram-tile:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px color-mix(in srgb, var(--cram-acc) 25%, transparent); }
+.cram-tile:active { transform: translateY(0); }
+.cram-tile.done { background: color-mix(in srgb, var(--good) 10%, var(--card)); }
+.cram-icon { grid-row: span 3; font-size: 1.8rem; line-height: 1; }
+.cram-ttl { font-weight: 700; }
+.cram-ttl .sub { display: block; font-weight: 400; }
+.cram-meta { color: var(--ink-soft); }
+.cram-tile .bar { grid-column: 2; }
+
+.cram-body { display: grid; gap: 12px; margin-top: 10px; }
+.cram-fig { margin: 0; }
+.cram-core, .cram-traps, .cram-asks, .cram-cards { padding: 14px 18px; margin: 0; }
+.cram-core h3, .cram-traps h3, .cram-asks h3, .cram-cards h3 { margin: 0 0 6px; }
+.cram-core ol, .cram-traps ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.cram-core li .sub, .cram-traps li .sub, .cram-q .sub, .cram-a .sub { display: block; }
+.cram-core { border-left: 6px solid var(--good); }
+.cram-easy { padding: 14px 18px; margin: 0; border-left: 6px solid #3b82f6; background: color-mix(in srgb, #3b82f6 7%, var(--card)); }
+.cram-easy h3 { margin: 0 0 2px; }
+.cram-easy-list { display: grid; gap: 12px; margin-top: 10px; }
+.cram-easy-item { display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: start; padding: 10px 12px;
+  border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.cram-easy-icon { font-size: 1.7rem; line-height: 1.1; text-align: center; }
+.cram-easy-t { margin: 0 0 4px; font-weight: 800; }
+.cram-easy-b { margin: 0; line-height: 1.5; }
+.cram-easy-t .sub, .cram-easy-b .sub { display: block; font-weight: 400; }
+.cram-traps { border-left: 6px solid #e4572e; background: color-mix(in srgb, #e4572e 7%, var(--card)); }
+.cram-asks, .cram-cards { margin-top: 12px; }
+.cram-ask-list { display: grid; gap: 6px; }
+.cram-ask { text-align: left; }
+.cram-card-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cram-card { padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); background: var(--paper-2, var(--card)); }
+.cram-card.known { border-style: solid; border-color: color-mix(in srgb, var(--good) 60%, var(--line)); box-shadow: inset 4px 0 0 var(--good); }
+.cram-q { margin: 0 0 8px; font-weight: 700; }
+.cram-a { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--good) 12%, var(--card)); }
+.cram-rate { display: flex; gap: 8px; flex-wrap: wrap; }
+.cram-rate .btn.on { box-shadow: inset 0 0 0 2px var(--good); }
+.cram-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.cram-stage { display: grid; gap: 10px; max-width: 560px; margin-top: 12px; }
+.cram-stage .cram-card { padding: 18px; font-size: 1.05rem; }
+.cram-end { padding: 16px 18px; }
+@media (prefers-reduced-motion: reduce) { .cram-tile { transition: none; } .cram-tile:hover { transform: none; } }
