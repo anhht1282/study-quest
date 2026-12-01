@@ -980,7 +980,7 @@
         { en: "Safety: read the hazard labels, do not spill on your skin, and ==know what to do if you spill==.", vi: "An toàn: đọc nhãn cảnh báo, không làm đổ lên da, và ==biết phải làm gì nếu làm đổ==." },
         { en: "1. Put on safety glasses. 2. Pour a little liquid into a clean test tube. 3. Test it with universal indicator.", vi: "1. Đeo kính bảo hộ. 2. Rót một ít chất lỏng vào ống nghiệm sạch. 3. Thử bằng chỉ thị vạn năng." },
         { en: "4. Record the colour and the pH. 5. Record the type: strongly or weakly acidic, neutral, weakly or strongly alkaline.", vi: "4. Ghi màu và pH. 5. Ghi loại: acid mạnh hay yếu, trung tính, kiềm yếu hay mạnh." },
-        { en: "Sample results: lemon juice pH 4, weakly acidic; salt water green; soap solution pH 8, weakly alkaline; cola yellow, pH 4.", vi: "Kết quả mẫu: nước chanh pH 4, acid yếu; nước muối xanh lục; nước xà phòng pH 8, kiềm yếu; cola vàng, pH 4." }
+        { en: "Sample results: lemon juice pH 2, strongly acidic; salt water green; soap solution pH 9, weakly alkaline; soda water yellow, pH 4.", vi: "Kết quả mẫu: nước chanh pH 2, acid mạnh; nước muối xanh lục; nước xà phòng pH 9, kiềm yếu; nước soda vàng, pH 4." }
       ], ideas: [8] },
       { q: [
         { en: "Fill in the gaps in the sample table: which colour, pH or type is missing for each liquid?", vi: "Điền chỗ trống trong bảng mẫu: mỗi chất lỏng còn thiếu màu, pH hay loại gì?" },

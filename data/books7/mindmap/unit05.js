@@ -516,9 +516,9 @@
             note: { vi: "Đeo kính; rót ít chất lỏng vào ống sạch; thử bằng chỉ thị vạn năng; ghi màu và pH.", en: "Goggles on; pour a little liquid into a clean tube; test with universal indicator; record colour and pH." } },
           { vi: "Ghi loại chất lỏng", en: "Name each liquid's type", icon: "🏷️", src: "5.6:8.3", lead: { en: "→ finally", vi: "→ cuối cùng" },
             note: { vi: "Ghi acid mạnh/yếu, trung tính, kiềm mạnh/yếu.", en: "Record strongly or weakly acidic, neutral, strongly or weakly alkaline." } },
-          { vi: "Nước chanh pH 4, xà phòng 8", en: "Lemon pH 4, soap pH 8", icon: "🍋", src: "5.6:8.4", lead: { en: "finds", vi: "thấy" },
-            note: { vi: "Bảng mẫu: nước chanh pH 4 – acid yếu; nước muối xanh lục; xà phòng pH 8 – kiềm yếu; cola vàng, pH 4.",
-                    en: "Sample table: lemon juice pH 4 – weak acid; salt water green; soap solution pH 8 – weak alkali; cola yellow, pH 4." } }
+          { vi: "Nước chanh pH 2, xà phòng 9", en: "Lemon pH 2, soap pH 9", icon: "🍋", src: "5.6:8.4", lead: { en: "finds", vi: "thấy" },
+            note: { vi: "Bảng mẫu: nước chanh pH 2 – acid mạnh; nước muối xanh lục; xà phòng pH 9 – kiềm yếu; nước soda vàng, pH 4.",
+                    en: "Sample table: lemon juice pH 2 – strong acid; salt water green; soap solution pH 9 – weak alkali; soda water yellow, pH 4." } }
         ] }
       ] },
       { id: "ph", vi: "Thang pH", en: "pH scale", icon: "📏", src: ["5.6:7", "5.6:7.0"], lead: { en: "measure on the", vi: "đo trên" },
