@@ -170,7 +170,7 @@ window.GAME_QUESTS = window.GAME_QUESTS || [];
             { id: "persist", text: "là chất bền: trong hồ, sau 150 năm vẫn còn hơn một nửa", has: [2] },
             { id: "living", text: "là sinh vật sống", has: [0, 1, 3, 4] },
             { id: "proto", text: "là động vật nguyên sinh cực nhỏ", has: [3] },
-            { id: "chicks", text: "số con non giảm khi DDT được dùng và tăng lại sau khi DDT bị cấm", has: [4] },
+            { id: "chicks", text: "số con non giảm khi DDT được dùng và tăng lại vài năm sau khi DDT bị cấm", has: [4] },
             { id: "harm", text: "bị DDT làm hại hoặc giết chết", has: [1, 4] }
           ],
           sample: { item: 2, prop: "persist" }
@@ -274,7 +274,7 @@ window.GAME_QUESTS = window.GAME_QUESTS || [];
         "q.7.4-x1.ask": "Which one doesn't belong? Five things from the story of malaria and DDT — find a reason for each that makes only it different.",
         "q.7.4-x1.why": "Looking at an environmental problem from several sides is what you need when you argue as WHO or WWF in the lesson's project.",
         "q.7.4-x1.items": ["the fungus inside a log", "a mosquito", "DDT", "the microorganism that causes malaria", "a bald eagle"],
-        "q.7.4-x1.props": ["is decomposing dead wood", "carries the microorganism that causes malaria", "is persistent: in a lake, more than half is still there after 150 years", "is a living organism", "is a microscopic protozoan", "its number of young fell while DDT was used and rose again after DDT was banned", "is harmed or killed by DDT"],
+        "q.7.4-x1.props": ["is decomposing dead wood", "carries the microorganism that causes malaria", "is persistent: in a lake, more than half is still there after 150 years", "is a living organism", "is a microscopic protozoan", "its number of young fell while DDT was used and rose again a few years after DDT was banned", "is harmed or killed by DDT"],
         "q.7.4-x2.ask": "Midway Atoll is thousands of miles from anywhere DDT was used. Scientists test the black-footed albatrosses living there. What do you predict?",
         "q.7.4-x2.why": "This shows that a substance that is not broken down can travel along food chains to very distant places — important when you discuss DDT.",
         "q.7.4-x2.options": ["The birds contain DDT", "No DDT, because nobody sprays it there", "Only if the wind blows the spray to the island"],

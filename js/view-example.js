@@ -43,6 +43,8 @@
     const root = h("div.card.example.lab", [
       h("div.lab-head", [h("h3", "🧪 " + t("lab.title")), ledger]),
       stepper, MQ.ui.bi("p.q", I.pair(unit, K + ".q", ex.q)),
+      // 🖼️ the situation drawn, with what is known and what to find (data/book<N>/lab, LAB_GUIDE.md)
+      MQ.labScene && MQ.labScene.of(unit.id, sec.id) ? MQ.labScene.render(MQ.labScene.of(unit.id, sec.id)) : null,
       ex.goal ? h("div.lab-goal", [h("p.kicker", t("lab.goal")), MQ.ui.bi("p", I.pair(unit, K + ".goal", ex.goal))]) : null,
       stepsList, body
     ]);
@@ -66,6 +68,11 @@
       body.innerHTML = "";
       body.appendChild([predictPhase, stepPhase, comparePhase, createPhase][phase]());
       renderLedger();
+    }
+    // a revealed step: its calculation stands out as a coloured chip
+    function stepText(p) {
+      const calc = MQ.labScene ? MQ.labScene.step : function (s) { return [s]; };
+      return h("span", calc(p.main).concat(p.sub ? [h("span.sub", { lang: "vi" }, calc(p.sub))] : []));
     }
     function owl(p) {
       const pair = typeof p === "string" ? { main: p, sub: null } : p;
@@ -103,7 +110,7 @@
           const text = idea.value.trim();
           lab.ideas[i] = text;
           stepsList.appendChild(h("li.step-in", [
-            MQ.ui.bi("span", steps[i]),
+            stepText(steps[i]),
             text ? h("small.my-idea", t("lab.idea.mine") + ": " + text) : null
           ]));
           body.innerHTML = "";

@@ -128,6 +128,8 @@
       h("div.card.cram-cards", [h("h3", "🃏 " + t("cram.cards")),
         h("div.cram-card-list", x.cards.map(function (card, k) { return cardView(c, { card: card, key: R.cardKey(x, k) }); }))]),
       h("div.exam-links", [h("span.tiny", t("exam.review"))].concat(x.links.map(function (l) { return lessonButton(l, back); }))),
+      MQ.mindmapButton ? h("div.exam-links", x.links.map(function (l) { return l.unit; })
+        .filter(function (n, k, a) { return a.indexOf(n) === k; }).map(function (n) { return MQ.mindmapButton(n); })) : null,
       h("div.cram-nav", [nav(i - 1), nav(i + 1)])
     ]);
   });

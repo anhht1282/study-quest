@@ -112,7 +112,7 @@ window.GAME_QUESTS = window.GAME_QUESTS || [];
           items: ["vỏ Trái Đất", "lớp manti", "lõi ngoài", "lõi trong"],
           props: [
             { id: "crust", text: "là lớp ngoài cùng, bằng đá rắn", has: [0] },
-            { id: "mantle", text: "là đá nóng chảy có thể chảy, nằm ngay dưới vỏ", has: [1] },
+            { id: "mantle", text: "là đá rất nóng, chảy rất chậm, nằm ngay dưới vỏ", has: [1] },
             { id: "outer", text: "là kim loại nóng chảy, chủ yếu sắt và niken", has: [2] },
             { id: "inner", text: "là kim loại rắn ở tâm Trái Đất", has: [3] },
             { id: "feni", text: "chủ yếu là sắt và niken", has: [2, 3] },
@@ -290,7 +290,7 @@ window.GAME_QUESTS = window.GAME_QUESTS || [];
         "q.6.3-x1.ask": "Which one doesn't belong? Four layers of the Earth — find a reason for each that makes only it different from the other three.",
         "q.6.3-x1.why": "Knowing the layers of the Earth well is the basis for understanding why tectonic plates can move in topic 6.4.",
         "q.6.3-x1.items": ["the crust", "the mantle", "the outer core", "the inner core"],
-        "q.6.3-x1.props": ["is the outermost layer, made of solid rock", "is molten rock that can flow, just below the crust", "is molten metal, mostly iron and nickel", "is solid metal at the centre of the Earth", "is mostly iron and nickel", "is solid", "is molten"],
+        "q.6.3-x1.props": ["is the outermost layer, made of solid rock", "is very hot rock that flows very slowly, just below the crust", "is molten metal, mostly iron and nickel", "is solid metal at the centre of the Earth", "is mostly iron and nickel", "is solid", "is molten"],
         "q.6.3-x2.ask": "If Wegener's idea is right — all the land was once one big continent — what do you predict you will find where the coasts of two continents fit together like jigsaw pieces?",
         "q.6.3-x2.why": "A good scientific idea must predict something we can check — that is how Wegener found his evidence.",
         "q.6.3-x2.options": ["The rock types and fossils on both sides match", "The rock types and fossils on both sides are completely different", "Only the shapes of the coasts match, nothing else is alike"],

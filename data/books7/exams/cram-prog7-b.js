@@ -160,8 +160,8 @@ window.GAME_CRAM = window.GAME_CRAM || [];
     core: [
       T("Trái Đất có 4 lớp: **vỏ Trái Đất** bằng đá rắn ở ngoài cùng; **manti** là đá rất nóng, có thể chảy chậm; **lõi ngoài** ở thể lỏng; **lõi trong** ở thể rắn. Lõi được làm từ **sắt và niken**.",
         "The Earth has 4 layers: the **crust** of solid rock on the outside; the **mantle** of very hot rock that can flow slowly; a liquid **outer core**; and a solid **inner core**. The core is made of **iron and nickel**."),
-      T("Vỏ Trái Đất bị chia thành nhiều mảnh lớn gọi là **mảng kiến tạo**. Các mảng này trôi rất chậm trên lớp manti và **magma** (đá nóng chảy) bên dưới.",
-        "The crust is broken into big pieces called **tectonic plates**. They drift very slowly on the mantle and the **magma** (melted rock) below."),
+      T("Vỏ Trái Đất bị chia thành nhiều mảnh lớn gọi là **mảng kiến tạo**. Các mảng này di chuyển rất chậm trên lớp manti bên dưới; **magma** (đá nóng chảy) từ lớp manti trồi lên qua các khe nứt.",
+        "The crust is broken into big pieces called **tectonic plates**. They move very slowly over the mantle below; **magma** (melted rock) rises from the mantle through cracks."),
       T("Vì sao các mảng di chuyển? Nhiệt từ lõi làm đá manti nóng lên và **nổi lên**, khi lên gần mặt thì nguội đi và **chìm xuống**. Dòng chuyển động vòng tròn này gọi là **dòng đối lưu**, và nó kéo các mảng trôi theo.",
         "Why do the plates move? Heat from the core warms the mantle rock so it **rises**; near the top it cools and **sinks**. This circling flow is called a **convection current**, and it drags the plates along."),
       T("Ở **ranh giới giữa các mảng** thường xảy ra **động đất** và **núi lửa** phun trào, và khi hai mảng xô vào nhau thì **núi** được đẩy lên.",

@@ -66,6 +66,16 @@
     ]);
   }
 
+  // 🧠 the unit's mind map: the whole unit at a glance, before or after the lessons
+  function mindmapCta(u) {
+    if (!MQ.mindmap || !MQ.mindmap.find(u.id)) return null;
+    return h("article.card.mm-entry.mm-unit-cta", [
+      h("h3", "🧠 " + t("mm.unit", { n: u.id })),
+      h("p.tiny", t("mm.unitEntry")),
+      h("button.btn", { onclick: function () { MQ.ui.go("mindmap", { id: u.id }); } }, t("mm.open") + " ▸")
+    ]);
+  }
+
   MQ.ui.route("unit", function (p) {
     const u = MQ.unit(p.id);
     const s = MQ.strandOf(u);
@@ -81,6 +91,7 @@
           MQ.ui.bi("p.story", I.pair(u, "u.story", u.story || ""))
         ])
       ]),
+      mindmapCta(u),
       h("div.grid-sections", u.sections.map(function (sec, i) { return sectionCard(u, sec, i); })),
       bossCard(u),
       u.project ? h("article.card.project-cta", [
@@ -117,6 +128,7 @@
       return {
         head: x,
         page: pages[i],
+        visual: MQ.visual ? MQ.visual.of(u.id, sec.id, i) : null,
         details: details[i] && details[i].length ? MQ.ui.biItems(I.pair(u, "s." + sec.id + ".learnDetail." + i, details[i])) : [],
         figs: (sec.figures || []).map(function (f, n) { return { svg: f.svg, photos: f.photos, cap: caps[n], at: f.at == null ? learn.length - 1 : f.at }; })
           .filter(function (f) { return f.at === i; }),
@@ -129,6 +141,7 @@
     return ideas.reduce(function (out, it) {
       const li = biRich("li", it.head);
       if (it.page) li.appendChild(h("span.learn-src", { title: t("learn.src.title") }, "📘 " + t("learn.src", { p: it.page })));
+      if (it.visual) li.appendChild(MQ.visual.render(it.visual));
       if (it.details.length) li.appendChild(h("ul.learn-detail", it.details.map(function (y) { return biRich("li", y); })));
       return out.concat([li], it.figs.map(function (f) {
         return h("li.learn-fig", [h("figure", [f.photos ? MQ.photos.view(f.photos) : null, h("div.figure", { svg: f.svg }), MQ.ui.bi("figcaption", f.cap)])]);
@@ -136,17 +149,42 @@
     }, []);
   }
 
+  // How a lesson is read: 📖 the book page (when the lesson has one: the whole lesson in English, like the book),
+  // 🃏 card by card with quick checks (MQ.learnSteps), or 📋 the whole list. The choice is kept for the session.
+  let learnMode = null;
+  function modeOf(sec, page) {
+    if (learnMode === "page" && !page) return sec.learnDetail ? "cards" : "list";
+    if (learnMode) return learnMode === "cards" && !sec.learnDetail ? "list" : learnMode;
+    return page ? "page" : listView ? "list" : sec.learnDetail ? "cards" : "list";
+  }
+  function modeBar(u, sec, page, mode, p) {
+    if (!page && !sec.learnDetail) return null;
+    const go = function (m) { return function () { learnMode = m; listView = m === "list"; MQ.ui.go("learn", { id: u.id, sec: sec.id, back: p.back }); }; };
+    const b = function (m, label) { return h("button.btn.ghost.small" + (mode === m ? ".on" : ""), { "aria-pressed": String(mode === m), onclick: go(m) }, label); };
+    return h("div.learn-modes", [page ? b("page", t("learn.mode.page")) : null, sec.learnDetail ? b("cards", t("learn.cards")) : null, b("list", t("learn.mode.list"))]);
+  }
+
   // Sections with detailed ideas are learnt card by card (MQ.learnSteps); the list stays one tap away.
   function learnBody(u, sec, ideas, p) {
-    const flip = function () { listView = !listView; MQ.ui.go("learn", { id: u.id, sec: sec.id, back: p.back }); };
-    if (sec.learnDetail && !listView) {
+    const page = MQ.bookPage && MQ.bookPage.of(u.id, sec.id);
+    // opened at one idea (from an exam question, a cram topic or the mind map): that idea's card
+    const mode = p.idea != null && !learnMode && sec.learnDetail ? "cards" : modeOf(sec, page);
+    const bar = modeBar(u, sec, page, mode, p);
+    if (mode === "page") {
+      return h("div", [bar, MQ.bookPage.render(page, { unit: u.id, sec: sec.id, keywords: sec.keywords }),
+        sec.learnDetail ? h("div.row.center", [h("button.btn", { onclick: function () {
+          learnMode = "cards"; MQ.ui.go("learn", { id: u.id, sec: sec.id, back: p.back });
+        } }, t("learn.toCards"))]) : null]);
+    }
+    const flip = function () { listView = !listView; learnMode = listView ? "list" : "cards"; MQ.ui.go("learn", { id: u.id, sec: sec.id, back: p.back }); };
+    if (mode === "cards") {
       return MQ.learnSteps.mount({
         ideas: ideas, keywords: sec.keywords, start: p.idea,
         srcLabel: function (p) { return t("learn.src", { p: p }); }
       }, flip);
     }
     return h("div", [
-      sec.learnDetail ? h("div.row.step-top", [h("button.btn.ghost.small", { onclick: flip }, t("learn.cards"))]) : null,
+      bar || (sec.learnDetail ? h("div.row.step-top", [h("button.btn.ghost.small", { onclick: flip }, t("learn.cards"))]) : null),
       h("ul.learn-list" + (sec.learnDetail ? ".learn-detailed" : ""), learnItems(ideas))
     ]);
   }
@@ -170,9 +208,10 @@
     }
     return h("section.learn", [
       p.back ? h("button.btn.back.exam-back", { onclick: function () { MQ.ui.go(p.back.route || "exam", p.back); } },
-        "← " + (p.back.route === "cramTopic" ? t("cram.backTo") : t("exam.backTo", { q: p.back.q }))) : null,
+        "← " + (p.back.route === "cramTopic" ? t("cram.backTo") : p.back.route === "mindmap" ? t("mm.backTo") : t("exam.backTo", { q: p.back.q }))) : null,
       back(I.c(u, "u.realm", u.realm || u.titleVi), function () { MQ.ui.go("unit", { id: u.id }); }),
       h("p.kicker", t("learn.kicker", { id: sec.id })),
+      MQ.mindmapButton && !(p.back && p.back.route === "mindmap") ? MQ.mindmapButton(u.id) : null,
       h("h1", title.main),
       title.sub ? h("p.en", title.sub) : null,
       h("div.card.learn-card", [
@@ -181,7 +220,10 @@
         keywordStrip(sec),
         learnBody(u, sec, ideasOf(u, sec, learn), p)
       ]),
-      sec.extend && sec.extend.length ? h("div.card.learn-extend", [
+      // 🔭 with a book page: "Did you know?" cards; otherwise the plain list
+      MQ.bookPage && MQ.bookPage.of(u.id, sec.id) && MQ.bookPage.of(u.id, sec.id).extend
+        ? h("div.card.learn-extend.bx-wrap", [MQ.bookPage.extend(MQ.bookPage.of(u.id, sec.id), { keywords: sec.keywords })])
+        : sec.extend && sec.extend.length ? h("div.card.learn-extend", [
         h("h3", "🔭 " + t("learn.extend")),
         h("p.tiny", t("learn.extend.note")),
         h("ul.learn-list", MQ.ui.biItems(I.pair(u, "s." + sec.id + ".extend", sec.extend)).map(function (x) { return MQ.ui.bi("li", x); }))

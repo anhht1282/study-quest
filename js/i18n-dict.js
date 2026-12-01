@@ -86,6 +86,12 @@ MQ.DICT = (function () {
     "learn.keywords": ["Từ khoá in đậm trong sách", "Key words (bold in the book)"],
     "learn.step": ["Ý {n}/{total}", "Idea {n} of {total}"],
     "learn.next": ["Tiếp ▸", "Next ▸"],
+    "vz.toVi": ["Đổi hình sang tiếng Việt", "Show the pictures in Vietnamese"],
+    "vz.toEn": ["Đổi hình về tiếng Anh", "Show the pictures in English"],
+    "learn.mode.page": ["📖 Trang sách", "📖 Book page"],
+    "learn.mode.list": ["📋 Danh sách", "📋 List"],
+    "learn.toCards": ["🃏 Học từng thẻ và kiểm tra nhanh ▸", "🃏 Card by card with quick checks ▸"],
+    "learn.more": ["📖 Xem chi tiết ({n} dòng)", "📖 Read the details ({n} lines)"],
     "learn.prev": ["◂ Trước", "◂ Back"],
     "learn.check": ["Kiểm tra nhanh ▸", "Quick check ▸"],
     "learn.check.kicker": ["Kiểm tra nhanh", "Quick check"],
@@ -716,6 +722,39 @@ MQ.DICT = (function () {
     "cram.strand.chem": ["🧪 Hoá học", "🧪 Chemistry"],
     "cram.strand.phys": ["⚡ Vật lí", "⚡ Physics"],
     "cram.strand.earth": ["🌍 Trái Đất & Vũ trụ", "🌍 Earth and space"]
+  });
+
+  // 🧠 Mind maps (js/view-mindmap.js)
+  add({
+    "mm.title": ["Sơ đồ tư duy", "Mind maps"],
+    "mm.entry": ["Mỗi chương là một mạng kiến thức: từ khoá, hình và các mũi tên nối ý này với ý kia. Chạm một ô để xem giải thích.", "Each unit as a web of ideas: keywords, icons and arrows joining one idea to another. Tap a box to read about it."],
+    "mm.go": ["Mở sơ đồ tư duy", "Open the mind maps"],
+    "mm.intro": ["Chọn một chương. Mỗi nhánh màu là một bài; mũi tên nét đứt nối các ý liên quan giữa các bài.", "Choose a unit. Each coloured branch is a lesson; dashed arrows join related ideas across lessons."],
+    "mm.unit": ["Sơ đồ tư duy chương {n}", "Unit {n} mind map"],
+    "mm.unitEntry": ["Nhìn cả chương trong một sơ đồ — xem trước khi học, ôn lại sau khi học.", "The whole unit in one map — look before the lessons, revise after them."],
+    "mm.open": ["Mở sơ đồ", "Open the map"],
+    "mm.nodes": ["{b} nhánh · {n} ý · {l} liên kết", "{b} branches · {n} ideas · {l} links"],
+    "mm.how": ["Chạm một nhánh để mở · kéo ô để xếp lại · chụm 2 ngón để phóng to", "Tap a branch to open it · drag a box to move it · pinch to zoom"],
+    "mm.recall": ["Tự nhớ", "Recall"],
+    "mm.recall.how": ["Tự nhớ: các ô dấu ? đang bị che — nhìn hình gợi ý, nhớ lại rồi chạm để kiểm tra", "Recall: boxes with ? are hidden — use the icon as a clue, recall, then tap to check"],
+    "mm.zoomIn": ["Phóng to", "Zoom in"],
+    "mm.zoomOut": ["Thu nhỏ", "Zoom out"],
+    "mm.outline": ["Dàn ý", "Outline"],
+    "mm.map": ["Sơ đồ", "Map"],
+    "mm.lesson": ["Mở bài {id}", "Open lesson {id}"],
+    "mm.backTo": ["Về sơ đồ tư duy", "Back to the mind map"],
+    "mm.toUnit": ["Vào chương", "Go to the unit"],
+    "mm.prev": ["Chương trước", "Previous unit"],
+    "mm.next": ["Chương sau", "Next unit"],
+    "mm.none": ["Chưa có sơ đồ tư duy cho phần này.", "No mind maps for this part yet."],
+    "mm.links": ["Liên kết", "Links"],
+    "mm.expand": ["Mở hết các nhánh", "Open every branch"],
+    "mm.collapse": ["Thu gọn hết", "Fold every branch"],
+    "mm.reset": ["Xếp lại như ban đầu", "Put the boxes back in place"],
+    "mm.openOne": ["Mở {n} ý", "Open {n} ideas"],
+    "mm.foldOne": ["Thu nhánh này", "Fold this branch"],
+    "mm.fit": ["Xem cả sơ đồ", "Show the whole map"],
+    "mm.hiddenBox": ["Ô bị che — chạm để xem", "Hidden box — tap to see it"]
   });
 
   return D;

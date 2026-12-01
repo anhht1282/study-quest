@@ -35,7 +35,7 @@
     for (let i = 1; i <= UNIT_COUNT; i++) all.push(i);
     const nn = function (i) { return i < 10 ? "0" + i : String(i); };
     const files = (m ? m.units : all).map(function (i) { return base + "unit" + nn(i) + ".js"; });
-    ["tr", "wb", "hsg", "quests"].forEach(function (kind) {   // translations, Workbook, advanced problems, 🚀 quests
+    ["tr", "wb", "hsg", "quests", "mindmap", "visual", "page", "lab"].forEach(function (kind) {   // translations, Workbook, advanced problems, 🚀 quests, 🧠 maps, 🖼️ idea pictures, 📖 book pages
       (m ? m[kind] || [] : all).forEach(function (i) { files.push(base + kind + "/unit" + nn(i) + ".js"); });
     });
     if (!m || m.photos) files.push(base + "photos.js");     // real photos beside figures (MQ.photos)

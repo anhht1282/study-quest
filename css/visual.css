@@ -1,0 +1,108 @@
+/* 🖼️ Visual idea cards (js/visual.js): one picture-like block under a key idea. */
+.vz { position: relative; --v0: #2f7fd8; --v1: #e07b1f; --v2: #8b5cf6; margin: 14px 0 6px; padding: 14px; border-radius: 18px;
+  background: color-mix(in srgb, var(--paper-2, var(--paper)) 70%, var(--card)); border: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { .vz { --v0: #79aaff; --v1: #ffab5c; --v2: #b29bff; } }
+.vz-c0 { --v: var(--v0); } .vz-c1 { --v: var(--v1); } .vz-c2 { --v: var(--v2); }
+/* 🌐 English ⇄ Tiếng Việt: one switch for every picture */
+.vz-lang { float: right; margin: -4px -4px 6px 8px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink-soft); font: 700 .78rem var(--font-body); cursor: pointer; touch-action: manipulation; }
+.vz-lang:hover, .vz-lang:focus-visible { color: var(--ink); border-color: var(--ink-soft); }
+.vz-title { clear: none; margin: 0 0 10px; font: 800 .95rem var(--font-head); color: var(--ink-soft); text-transform: none; }
+.vz .sub { display: block; font-size: .82em; font-weight: 500; color: var(--ink-soft); font-style: italic; }
+.vz .kw { color: var(--v, var(--sea-deep, var(--ink))); }
+.vz-icon { font-size: 1.15em; line-height: 1; }
+.vz-big { font-size: 1.9rem; line-height: 1; }
+.vz-huge { font-size: 3rem; line-height: 1; }
+.vz-name { font-weight: 700; line-height: 1.25; }
+.vz-note { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 700; text-align: center; }
+
+/* compare / sort: columns with a coloured head */
+.vz-cols, .vz-bins { display: grid; gap: 10px; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+.vz-n2 { --n: 2; } .vz-n3 { --n: 3; }
+.vz-col, .vz-bin { border-radius: 14px; background: var(--card); border: 2px solid color-mix(in srgb, var(--v) 55%, transparent); overflow: hidden; }
+.vz-col-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  background: color-mix(in srgb, var(--v) 16%, var(--card)); border-bottom: 2px solid color-mix(in srgb, var(--v) 30%, transparent); }
+.vz-col-head .vz-name { color: color-mix(in srgb, var(--v) 70%, var(--ink)); }
+.vz-rows { list-style: none; margin: 0; padding: 8px 10px; display: grid; gap: 6px; }
+.vz-rows li { display: grid; grid-template-columns: 1.3em 1fr; gap: 4px; align-items: start; font-size: .95rem; }
+.vz-yes { color: var(--good, #2e9e5b); font-weight: 900; } .vz-no { color: var(--bad, #d64545); font-weight: 900; }
+.vz-dot { color: var(--v); font-weight: 900; text-align: center; }
+.vz-items { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
+.vz-item { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: .9rem; font-weight: 600;
+  background: color-mix(in srgb, var(--v) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--v) 35%, transparent); }
+.vz-item .sub { display: inline; margin-left: 4px; }
+
+/* flow: steps joined by arrows */
+.vz-flow { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 6px; }
+.vz-step { flex: 1 1 0; min-width: 96px; max-width: 170px; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 8px;
+  border-radius: 14px; background: var(--card); border: 2px solid color-mix(in srgb, var(--v0) 40%, transparent); text-align: center; font-size: .92rem; }
+.vz-arrow, .vz-loop { align-self: center; font: 900 1.5rem/1 var(--font-head); color: var(--v0); }
+.vz-loop { color: var(--v1); }
+
+/* equation */
+.vz-eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.vz-chem { display: grid; justify-items: center; gap: 4px; min-width: 84px; padding: 10px; border-radius: 14px; text-align: center;
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--v0) 35%, transparent); font-size: .92rem; }
+.vz-eq-arrow ~ .vz-chem { border-color: color-mix(in srgb, var(--v1) 55%, transparent); background: color-mix(in srgb, var(--v1) 9%, var(--card)); }
+.vz-plus { font: 900 1.4rem var(--font-head); color: var(--ink-soft); }
+.vz-eq-arrow { display: grid; justify-items: center; gap: 0; min-width: 70px; }
+.vz-over { font-size: .8rem; font-weight: 700; color: var(--v1); text-align: center; }
+.vz-long-arrow { font-size: 2rem; color: var(--ink); }
+
+/* parts: the whole, then each part with its job */
+.vz-parts { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.vz-hub { display: grid; justify-items: center; gap: 6px; padding: 14px; min-width: 110px; border-radius: 50%; aspect-ratio: 1; align-content: center;
+  text-align: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--v0) 18%, var(--card)), var(--card));
+  border: 3px solid color-mix(in srgb, var(--v0) 45%, transparent); }
+.vz-part-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.vz-part-list > li { width: 100%; box-sizing: border-box; }
+.vz-part { display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 12px;
+  background: var(--card); border-left: 4px solid var(--v0); }
+.vz-job { display: block; font-size: .88rem; color: var(--ink-soft); }
+.vz-job .sub { font-size: .9em; }
+
+/* numbers */
+.vz-nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.vz-num { flex: 1 1 120px; max-width: 220px; display: grid; justify-items: center; gap: 2px; padding: 12px; border-radius: 14px;
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--v1) 40%, transparent); text-align: center; }
+.vz-value { font: 900 1.9rem/1.1 var(--font-head); color: var(--v1); }
+
+/* details behind a fold when the idea has a picture */
+.step-more { margin-top: 8px; }
+.step-more > summary { cursor: pointer; font-weight: 700; color: var(--ink-soft); font-size: .92rem; padding: 4px 0; }
+
+@media (max-width: 560px) {
+  .vz-n3 { --n: 1; }
+  .vz-flow { flex-direction: column; align-items: stretch; }
+  .vz-flow .vz-arrow, .vz-flow .vz-loop { align-self: center; transform: rotate(90deg); }
+  .vz-flow .vz-step { max-width: none; grid-template-columns: 2.2rem 1fr; justify-items: start; align-items: center; text-align: left; }
+  .vz-flow .vz-big { font-size: 1.6rem; }
+  .vz-parts { grid-template-columns: 1fr; }
+  .vz-hub { justify-self: center; }
+}
+
+/* 🧪 lab scenes (js/lab-scene.js): the situation drawn, Known / Find, calculations that stand out */
+.ls { position: relative; margin: 12px 0; padding: 12px 14px; border-radius: 18px; background: color-mix(in srgb, var(--paper-2, var(--paper)) 70%, var(--card));
+  border: 1px solid var(--line); }
+.ls .vz-lang { position: static; float: none; display: block; margin: 0 0 6px auto; }
+.ls-svg { max-width: 560px; margin: 0 auto; }
+.ls-svg svg { width: 100%; height: auto; display: block; }
+.ls figcaption { text-align: center; font-size: .85rem; color: var(--ink-soft); margin: 4px 0 8px; }
+.ls-board { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.ls-col { padding: 8px 10px; border-radius: 14px; background: var(--card); border: 2px solid color-mix(in srgb, var(--good, #2e9e5b) 35%, transparent); }
+.ls-find { border-color: color-mix(in srgb, #e07b1f 50%, transparent); }
+.ls-head { margin: 0 0 6px; font: 800 .8rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.ls-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ls-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 12px; font-size: .92rem;
+  background: color-mix(in srgb, var(--good, #2e9e5b) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--good, #2e9e5b) 30%, transparent); }
+.ls-chip.ls-q { background: color-mix(in srgb, #e07b1f 12%, var(--card)); border-color: color-mix(in srgb, #e07b1f 40%, transparent); font-weight: 700; }
+.ls-icon { font-size: 1.2rem; line-height: 1; }
+.ls-val { font: 800 1rem var(--font-head); color: var(--ink); }
+.ls-calc { padding: 1px 7px; border-radius: 7px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: color-mix(in srgb, #2f7fd8 14%, var(--card)); color: var(--ink); border: 1px solid color-mix(in srgb, #2f7fd8 35%, transparent); }
+.lab-reveal { counter-reset: lstep; list-style: none; padding-left: 0; display: grid; gap: 8px; }
+.lab-reveal > li { counter-increment: lstep; position: relative; padding: 8px 12px 8px 44px; border-radius: 12px; background: var(--card);
+  border: 1px solid var(--line); }
+.lab-reveal > li::before { content: counter(lstep); position: absolute; left: 10px; top: 8px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font: 800 .85rem var(--font-head); color: #fff; background: var(--gold, #c9a227); }
+@media (max-width: 560px) { .ls-board { grid-template-columns: 1fr; } }
