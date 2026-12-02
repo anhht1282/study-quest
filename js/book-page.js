@@ -104,11 +104,49 @@ MQ.bookPage = (function () {
   function diagram(f) {
     const box = h("div.bp-svg", { svg: f.svg });
     box.querySelectorAll("text[data-vi]").forEach(function (tx) { tx.setAttribute("data-en", tx.textContent); });
-    return h("figure.bp-fig" + (f.wide ? ".bp-wide" : ""), [box,
-      f.caption ? h("figcaption", [h("span", { lang: "en" }, f.caption.en), viLine("span", f.caption.vi)]) : null]);
+    const cap = f.caption ? h("figcaption", [h("span", { lang: "en" }, f.caption.en), viLine("span", f.caption.vi)]) : null;
+    if (!f.photo) return h("figure.bp-fig" + (f.wide ? ".bp-wide" : ""), [box, cap]);
+    // 📷 a real photo with our labels on top comes first; the drawn diagram stays one tap away
+    const pic = photo(f.photo);
+    box.hidden = true;
+    const tab = function (label, show) {
+      return h("button.bp-tab", { type: "button", "aria-pressed": String(show === pic), onclick: function () {
+        pic.hidden = show !== pic;
+        box.hidden = show !== box;
+        tabs.querySelectorAll(".bp-tab").forEach(function (b) { b.setAttribute("aria-pressed", String(b === this)); }, this);
+      } }, label);
+    };
+    const tabs = h("div.bp-tabs", { role: "group" }, [tab("📷 Photo", pic), tab("📐 Diagram", box)]);
+    return h("figure.bp-fig.bp-has-photo" + (f.wide ? ".bp-wide" : ""), [tabs, pic, box, cap]);
+  }
+  /**
+   * A real photo with labels: each label { at: [x, y], to: [x, y], en, vi } (percent of the picture) has a dot on
+   * the part (at), a leader line, and a word chip at `to`.
+   */
+  function photo(p) {
+    const lines = svgNode("svg", { class: "bp-plines", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" });
+    (p.labels || []).forEach(function (l) {
+      [["bp-pline-halo"], ["bp-pline"]].forEach(function (c) {
+        lines.appendChild(svgNode("line", { class: c[0], x1: l.at[0], y1: l.at[1], x2: l.to[0], y2: l.to[1], "vector-effect": "non-scaling-stroke" }));
+      });
+    });
+    const pos = function (xy) { return { left: xy[0] + "%", top: xy[1] + "%" }; };
+    const kids = [h("img", { src: p.src, width: p.w, height: p.h, alt: "", loading: "lazy", decoding: "async" }), lines];
+    (p.labels || []).forEach(function (l) {
+      kids.push(h("span.bp-pdot", { style: pos(l.at), "aria-hidden": "true" }));
+      kids.push(h("span.bp-plbl", { style: pos(l.to), "data-en": l.en, "data-vi": l.vi }, showVi() ? l.vi : l.en));
+    });
+    const c = MQ.photos ? MQ.photos.credit(p) : { text: [p.by, p.lic].filter(Boolean).join(" · "), href: null };
+    const by = c.href ? h("a", { href: c.href, target: "_blank", rel: "noopener noreferrer" }, c.text) : c.text;
+    return h("div.bp-photo", [h("div.bp-pframe", kids), h("small.fig-credit", ["📷 ", by])]);
+  }
+  function svgNode(tag, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    return el;
   }
   function swapLabels(root, vi) {
-    root.querySelectorAll(".bp-svg text[data-vi]").forEach(function (tx) {
+    root.querySelectorAll(".bp-svg text[data-vi], .bp-plbl[data-vi]").forEach(function (tx) {
       tx.textContent = vi ? tx.getAttribute("data-vi") : tx.getAttribute("data-en");
     });
   }

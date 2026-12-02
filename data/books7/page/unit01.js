@@ -221,12 +221,12 @@
             { en: "A microscope **magnifies**: cells look much larger than they really are.",
               vi: "Kính hiển vi **phóng to (magnifies)**: tế bào trông lớn hơn nhiều so với thật." }
           ], ideas: [0] },
-          { fig: { svg: figLeafPhoto, caption: { en: "Part of a leaf as it looks through a microscope", vi: "Một phần chiếc lá nhìn qua kính hiển vi" } } },
+          { fig: { svg: figLeafPhoto, photo: {"src": "img/s7/u1-1.webp", "w": 800, "h": 600, "by": "Juan Carlos Fonseca Mata", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Chloroplasts_-_Microscopic_view_of_Elodea_canadensis.jpg", "labels": [{"en": "one cell", "vi": "một tế bào", "at": [44, 31], "to": [50, 12]}, {"en": "cell wall", "vi": "thành tế bào", "at": [31, 33], "to": [16, 48]}, {"en": "chloroplasts", "vi": "lục lạp", "at": [75, 30], "to": [82, 46]}]}, caption: { en: "Part of a leaf as it looks through a microscope", vi: "Một phần chiếc lá nhìn qua kính hiển vi" } } },
 
           { h: { en: "Parts of a plant cell", vi: "Các bộ phận của tế bào thực vật" } },
           { key: { en: "A plant cell has seven parts, each with its own job.",
                    vi: "Tế bào thực vật có bảy bộ phận, mỗi bộ phận có một việc riêng." } },
-          { fig: { svg: figLeafCell, caption: { en: "A cell from a leaf", vi: "Một tế bào lá" } } },
+          { fig: { svg: figLeafCell, photo: {"src": "img/s7/p1-plantcell.webp", "w": 960, "h": 480, "by": "Andrei Savitsky", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Листик_мха_под_микроскопом.jpg", "labels": [{"en": "cell wall", "vi": "thành tế bào", "at": [40, 35], "to": [22, 22]}, {"en": "chloroplast", "vi": "lục lạp", "at": [50.5, 31], "to": [66, 18]}, {"en": "sap vacuole", "vi": "không bào", "at": [34, 48], "to": [22, 70]}]}, caption: { en: "A cell from a leaf", vi: "Một tế bào lá" } } },
           { pts: [
             { en: "**Cell wall**: strong and stiff, it ==keeps the cell in shape==. Every plant cell has one.",
               vi: "**Thành tế bào (cell wall)**: chắc và cứng, ==giữ cho tế bào đúng hình dạng==. Mọi tế bào thực vật đều có." },
@@ -285,7 +285,7 @@
           { h: { en: "Microscopes", vi: "Kính hiển vi" } },
           { key: { en: "Scientists use a ==microscope== to see very small objects.",
                    vi: "Các nhà khoa học dùng ==kính hiển vi (microscope)== để nhìn những vật rất nhỏ." }, ideas: [7] },
-          { fig: { svg: figMicroscope, caption: { en: "A microscope", vi: "Kính hiển vi" } } },
+          { fig: { svg: figMicroscope, photo: {"src": "img/s7/p1-microscope.webp", "w": 800, "h": 970, "by": "Amada44", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Olympus_CH2_microscope_3.jpg", "labels": [{"en": "eyepiece", "vi": "thị kính", "at": [18, 8], "to": [12, 2.5]}, {"en": "objective lenses", "vi": "vật kính", "at": [31, 40], "to": [13, 33]}, {"en": "stage", "vi": "bàn kính", "at": [22, 48], "to": [9, 56]}, {"en": "focussing knob", "vi": "ốc chỉnh", "at": [80, 65], "to": [86, 52]}, {"en": "light source", "vi": "nguồn sáng", "at": [42, 78], "to": [15, 76]}]}, caption: { en: "A microscope", vi: "Kính hiển vi" } } },
           { pts: [
             { en: "Eyepiece: you look down it.",
               vi: "Thị kính: em nhìn qua đó." },
@@ -346,7 +346,7 @@
             { en: "Nobody knows exactly how many cells a person has; one estimate is about 100 trillion (100 000 000 000 000).",
               vi: "Không ai biết chính xác một người có bao nhiêu tế bào; một ước tính là khoảng 100 nghìn tỉ (100 000 000 000 000)." }
           ], ideas: [0] },
-          { fig: { svg: figAnimalCell, caption: { en: "An animal cell", vi: "Một tế bào động vật" } } },
+          { fig: { svg: figAnimalCell, photo: {"src": "img/s7/u1-13.webp", "w": 800, "h": 828, "by": "Fritzmann2002", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Human_Cheek_Cells_(Methylene_Blue_Stain).jpg", "labels": [{"en": "nucleus", "vi": "nhân", "at": [32, 46], "to": [24, 32]}, {"en": "cytoplasm", "vi": "tế bào chất", "at": [42, 49], "to": [62, 38]}, {"en": "cell membrane", "vi": "màng tế bào", "at": [21, 50], "to": [16, 64]}]}, caption: { en: "An animal cell", vi: "Một tế bào động vật" } } },
           { pts: [
             { en: "Compare it with the leaf cell: the same parts, but no cell wall, chloroplasts or large sap vacuole.",
               vi: "So sánh với tế bào lá: cùng các bộ phận đó, nhưng không có thành tế bào, lục lạp hay không bào lớn." },
@@ -461,7 +461,7 @@
             { en: "Smaller than most body cells, they squeeze through a **capillary**, the tiniest blood vessel.",
               vi: "Nhỏ hơn hầu hết các tế bào khác, chúng lọt qua được **mao mạch (capillary)** – mạch máu nhỏ nhất." }
           ], ideas: [2] },
-          { fig: { svg: figRbc, caption: { en: "Red blood cells", vi: "Hồng cầu" } } },
+          { fig: { svg: figRbc, photo: {"src": "img/s7/p1-rbc.webp", "w": 640, "h": 480, "by": "Echinaceapallida", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Blood-rbcs.jpg", "labels": [{"en": "red blood cell", "vi": "hồng cầu", "at": [45, 42], "to": [40, 57]}, {"en": "thin centre, no nucleus", "vi": "giữa mỏng, không nhân", "at": [73, 39], "to": [74, 23]}]}, caption: { en: "Red blood cells", vi: "Hồng cầu" } } },
           { pts: [
             { en: "Their cytoplasm is full of **haemoglobin**, a red **pigment** (coloured substance) that carries oxygen.",
               vi: "Tế bào chất của chúng chứa đầy **hemoglobin (haemoglobin)**, một **sắc tố (pigment)** (chất màu) đỏ mang oxygen." },
@@ -474,7 +474,7 @@
             { en: "For example, signals from the brain make muscles move.",
               vi: "Ví dụ, tín hiệu từ não làm cơ cử động." }
           ], ideas: [4] },
-          { fig: { svg: figNeurone, caption: { en: "A neurone", vi: "Tế bào thần kinh" } } },
+          { fig: { svg: figNeurone, photo: {"src": "img/s7/p1-neurone.webp", "w": 1000, "h": 564, "by": "Berkshire Community College Bioscience Image Library", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Nervous_Tissue_Spinal_Cord_Motor_Neuron_(41850850342).jpg", "labels": [{"en": "cell body", "vi": "thân tế bào", "at": [43, 38], "to": [30, 22]}, {"en": "nucleus", "vi": "nhân", "at": [46, 43], "to": [64, 34]}, {"en": "axon", "vi": "sợi trục", "at": [15, 47], "to": [12, 62]}, {"en": "dendrite", "vi": "sợi nhánh", "at": [53, 15], "to": [68, 8]}, {"en": "dendrite", "vi": "sợi nhánh", "at": [55, 67], "to": [72, 76]}]}, caption: { en: "A neurone", vi: "Tế bào thần kinh" } } },
           { pts: [
             { en: "The **axon** is a very long strand of cytoplasm; signals travel along it very fast.",
               vi: "**Sợi trục (axon)** là một sợi tế bào chất rất dài; tín hiệu chạy dọc nó rất nhanh." },
@@ -487,7 +487,7 @@
             { en: "They line the tubes from your mouth to your lungs.",
               vi: "Chúng lót các ống dẫn từ miệng xuống phổi." }
           ], ideas: [6] },
-          { fig: { svg: figCiliated, caption: { en: "A ciliated cell", vi: "Tế bào có lông" } } },
+          { fig: { svg: figCiliated, photo: {"src": "img/s7/u1-23.webp", "w": 800, "h": 819, "by": "Louisa Howard, Charles Daghlian", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Bronchiolar_epithelium_1_-_SEM.jpg", "labels": [{"en": "cilia", "vi": "lông rung", "at": [42, 44], "to": [22, 30]}, {"en": "cell surface", "vi": "bề mặt tế bào", "at": [30, 75], "to": [24, 88]}]}, caption: { en: "A ciliated cell", vi: "Tế bào có lông" } } },
           { pts: [
             { en: "Other cells in that lining make sticky **mucus**, which traps dust and bacteria as you breathe in.",
               vi: "Các tế bào khác trong lớp lót đó tạo ra **chất nhầy (mucus)** dính, giữ lại bụi và vi khuẩn khi em hít vào." },
@@ -510,14 +510,14 @@
             { en: "A long, thin extension lets water pass easily from the soil into the cell.",
               vi: "Một phần kéo dài, mảnh giúp nước dễ dàng đi từ đất vào tế bào." }
           ], ideas: [9] },
-          { fig: { svg: figRootHair, caption: { en: "A root hair cell", vi: "Tế bào lông hút" } } },
+          { fig: { svg: figRootHair, photo: {"src": "img/s7/p1-roothair.webp", "w": 1000, "h": 759, "by": "Krzysztof Ziarnek, Kenraiz", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Carduus_nutans_kz04.jpg", "labels": [{"en": "root hairs", "vi": "lông hút", "at": [66, 70], "to": [85, 72]}, {"en": "seed", "vi": "hạt", "at": [25, 27], "to": [18, 45]}]}, caption: { en: "A root hair cell", vi: "Tế bào lông hút" } } },
           { pts: [
             { en: "**Palisade cells** in leaves make food by photosynthesis.",
               vi: "**Tế bào mô giậu (palisade cell)** trong lá tạo thức ăn bằng quang hợp." },
             { en: "They have lots of chloroplasts full of chlorophyll, which absorbs energy from sunlight to make the food.",
               vi: "Chúng có rất nhiều lục lạp chứa diệp lục; diệp lục hấp thụ năng lượng ánh sáng mặt trời để tạo thức ăn." }
           ], ideas: [10] },
-          { fig: { svg: figPalisade, caption: { en: "A palisade cell", vi: "Tế bào mô giậu" } } },
+          { fig: { svg: figPalisade, photo: {"src": "img/s7/p1-palisade.webp", "w": 960, "h": 722, "by": "Berkshire Community College Bioscience Image Library", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Angiosperm_Morphology_Adaxial_Epidermis_in_Ligustrum_(36845195186).jpg", "labels": [{"en": "upper epidermis", "vi": "biểu bì trên", "at": [55, 22], "to": [30, 5]}, {"en": "palisade cell", "vi": "tế bào mô giậu", "at": [62, 60], "to": [80, 66]}, {"en": "nucleus", "vi": "nhân", "at": [52, 48], "to": [68, 42]}, {"en": "chloroplasts", "vi": "lục lạp", "at": [25, 55], "to": [12, 46]}, {"en": "cell wall", "vi": "thành tế bào", "at": [47, 62], "to": [33, 84]}]}, caption: { en: "A palisade cell", vi: "Tế bào mô giậu" } } },
           { q: [
             { en: "Suggest why root hair cells have no chloroplasts.",
               vi: "Thử giải thích vì sao tế bào lông hút không có lục lạp." },
@@ -557,14 +557,14 @@
             { en: "Similar cells side by side, each with a cell wall and a nucleus – the thin layer you peeled for your slide in 1.1.",
               vi: "Các tế bào giống nhau xếp sát nhau, mỗi tế bào có thành và nhân – chính là lớp mỏng em bóc làm tiêu bản ở bài 1.1." }
           ], ideas: [2] },
-          { fig: { svg: figOnion, caption: { en: "Onion epidermis", vi: "Biểu bì vảy hành" } } },
+          { fig: { svg: figOnion, photo: {"src": "img/s7/p1-onion.webp", "w": 635, "h": 768, "by": "Mccloughlin", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Onion_epidermis_high_power.jpg", "labels": [{"en": "nucleus", "vi": "nhân", "at": [52.5, 45.5], "to": [70, 36]}, {"en": "cell wall", "vi": "thành tế bào", "at": [43, 49], "to": [24, 58]}, {"en": "cytoplasm", "vi": "tế bào chất", "at": [40, 60], "to": [58, 70]}]}, caption: { en: "Onion epidermis", vi: "Biểu bì vảy hành" } } },
           { pts: [
             { en: "**Ciliated epithelium**: an animal tissue lining the tubes down to the lungs.",
               vi: "**Biểu mô có lông (ciliated epithelium)**: mô động vật lót các ống dẫn xuống phổi." },
             { en: "A row of ciliated cells whose cilia wave together, like grass in the wind.",
               vi: "Một hàng tế bào có lông, các lông rung cùng vẫy, như cỏ lay trong gió." }
           ], ideas: [3] },
-          { fig: { svg: figEpithelium, caption: { en: "Ciliated epithelium", vi: "Biểu mô có lông" } } },
+          { fig: { svg: figEpithelium, photo: {"src": "img/s7/p1-epith.webp", "w": 880, "h": 587, "by": "Berkshire Community College Bioscience Image Library", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Epithelial_Tissues_Pseudostratified_Columnar_Epithelium_(26915091897).jpg", "labels": [{"en": "cilia", "vi": "lông rung", "at": [62, 59], "to": [78, 44]}, {"en": "ciliated cell", "vi": "tế bào có lông", "at": [55, 66], "to": [82, 66]}, {"en": "nucleus", "vi": "nhân", "at": [44, 73], "to": [30, 92]}]}, caption: { en: "Ciliated epithelium", vi: "Biểu mô có lông" } } },
           { q: [
             { en: "What is the function of ciliated epithelium? (Hint: think about what a ciliated cell does.)",
               vi: "Biểu mô có lông có chức năng gì? (Gợi ý: nghĩ về việc một tế bào có lông làm.)" },
@@ -593,7 +593,7 @@
             { en: "**upper epidermis**, **palisade layer**, **spongy layer**, **lower epidermis**.",
               vi: "**biểu bì trên (upper epidermis)**, **lớp mô giậu (palisade layer)**, **lớp mô xốp (spongy layer)**, **biểu bì dưới (lower epidermis)**." }
           ], ideas: [6] },
-          { fig: { svg: figLeaf, wide: true, caption: { en: "Part of a leaf, cut open: one organ made of several tissues", vi: "Một phần chiếc lá cắt ngang: một cơ quan gồm nhiều mô" } } },
+          { fig: { svg: figLeaf, wide: true, photo: {"src": "img/s7/p1-leaf.webp", "w": 992, "h": 704, "by": "Berkshire Community College Bioscience Image Library", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Angiosperm_Morphology_The_Mesophytic_Dicotyledonous_Leaf_of_Ligustrum_(36845190976).jpg", "labels": [{"en": "upper epidermis", "vi": "biểu bì trên", "at": [40, 17], "to": [30, 4.5]}, {"en": "palisade layer", "vi": "lớp mô giậu", "at": [32, 28], "to": [72, 7]}, {"en": "spongy layer", "vi": "lớp mô xốp", "at": [45, 72], "to": [54, 60]}, {"en": "air space", "vi": "khoảng trống chứa khí", "at": [30, 55], "to": [17, 50]}, {"en": "vein", "vi": "gân lá", "at": [82, 60], "to": [88, 44]}, {"en": "lower epidermis", "vi": "biểu bì dưới", "at": [15, 83], "to": [14, 94]}]}, caption: { en: "Part of a leaf, cut open: one organ made of several tissues", vi: "Một phần chiếc lá cắt ngang: một cơ quan gồm nhiều mô" } } },
           { pts: [
             { en: "Organs work together too. An **organ system** is ==a set of organs that carry out the same function==.",
               vi: "Các cơ quan cũng làm việc cùng nhau. **Hệ cơ quan (organ system)** là ==một nhóm cơ quan cùng thực hiện một chức năng==." },
