@@ -1,0 +1,191 @@
+/* 🗺️ 3D world map (js/view-world.js): a full-bleed canvas under the HUD with HTML floating over it. */
+html:has(#app[data-view="books"] .world), body:has(#app[data-view="books"] .world),
+html:has(#app[data-view="map"] .world), body:has(#app[data-view="map"] .world) { overflow: hidden; overscroll-behavior: none; }
+
+.world {
+  position: fixed; left: 0; right: 0; bottom: 0; top: var(--hud-h, 0px); overflow: hidden;
+  background: linear-gradient(#9fd8f0, #dff1f7); color: #1f2a44;
+}
+.world-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+.world-canvas:active { cursor: grabbing; }
+.world-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.world-label {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  font-family: var(--font-head); font-weight: 700; font-size: .82rem; line-height: 1.2; color: #1f2a44;
+  background: rgba(255, 250, 240, .9); border-radius: 99px; padding: 3px 10px;
+  box-shadow: 0 2px 8px -3px rgba(15, 20, 35, .5); transition: opacity .25s;
+}
+.world-label.land { font-size: 1rem; padding: 5px 14px; }
+.world-label.site { background: rgba(31, 42, 68, .86); color: #fff6dc; }
+.world-label.secret { background: rgba(242, 193, 78, .95); }
+.world-label.next { background: #e0a526; color: #1f2a44; }
+.world-label.next::before { content: "➤ "; }
+.world-label.on { background: #1f2a44; color: #fff6dc; font-size: .95rem; z-index: 2; }
+.world-label.dim { opacity: .25; }
+
+.world-top {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 14px;
+  padding: 12px max(14px, env(safe-area-inset-right)) 28px max(14px, env(safe-area-inset-left)); pointer-events: none;
+  background: linear-gradient(rgba(255, 250, 240, .82), rgba(255, 250, 240, 0));
+}
+.world-top > * { pointer-events: auto; }
+.world-title { flex: 1 1 240px; min-width: 0; pointer-events: none; }
+.world-title h1 { margin: 0; font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem); line-height: 1.1; color: #1f2a44; }
+.world-title .kicker { color: #135966; }
+.world-title .tiny { margin: 2px 0 0; color: #3b4660; }
+.world-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.world-tools .btn, .world-flatbar .btn { padding: 7px 13px; font-size: .88rem; background: rgba(255, 250, 240, .92); color: #1f2a44; }
+.world-chips { flex: 1 1 100%; margin: 0; }
+.world-chips .chip { padding: 4px 12px; font-size: .82rem; background: rgba(255, 250, 240, .92); color: #1f2a44; border-color: #d9c9a6; }
+.world-chips .chip.on { background: #1f2a44; color: #fff6dc; border-color: #1f2a44; }
+
+.world-hint {
+  position: absolute; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0;
+  font-size: .78rem; color: #1f2a44; background: rgba(255, 250, 240, .78); border-radius: 99px; padding: 4px 12px;
+  white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  animation: world-hint 9s forwards;
+}
+@keyframes world-hint { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.world-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-family: var(--font-head); font-size: 1.3rem; color: #135966; pointer-events: none; }
+.world-skip { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(46px, calc(env(safe-area-inset-bottom) + 36px)); z-index: 3; }
+
+/* Description card: a side panel on wide screens, a bottom sheet on phones */
+.world-card {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: min(340px, calc(100vw - 32px)); z-index: 4;
+  background: var(--card); color: var(--ink); border-radius: var(--radius-l); padding: 22px 22px 20px;
+  box-shadow: 0 18px 40px -18px rgba(15, 20, 35, .7); max-height: 70%; overflow: auto;
+}
+.world-card[hidden] { display: none; }
+.world-card h2 { margin: 4px 0 6px; font-size: 1.45rem; line-height: 1.15; }
+.world-card p { margin: 6px 0; }
+.world-card .sub { display: block; font-size: .86em; color: var(--ink-soft); font-weight: 400; }
+.world-card .btn.big { margin-top: 10px; }
+.world-card .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.world-card-x { position: absolute; top: 8px; right: 8px; padding: 4px 10px; box-shadow: none; }
+.world-stat { font-weight: 600; background: var(--paper-2); border-radius: 99px; padding: 4px 12px; display: inline-block; }
+.world-card.world-card-in { animation: world-card-in .32s var(--ease); }
+@keyframes world-card-in { from { opacity: 0; transform: translateY(-50%) translateX(24px); } }
+@media (max-width: 720px) {
+  .world-card { left: 8px; right: 8px; top: auto; bottom: max(8px, env(safe-area-inset-bottom)); transform: none; width: auto; max-height: 56%; padding: 16px 18px; }
+  .world-card h2 { font-size: 1.25rem; }
+  @keyframes world-card-in { from { opacity: 0; transform: translateY(30px); } }
+  .world-title .tiny { display: none; }
+  .world-top { gap: 6px 10px; padding-top: 8px; }
+  .world-tools, .world-chips { flex: 1 1 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .world-tools::-webkit-scrollbar, .world-chips::-webkit-scrollbar { display: none; }
+  .world-tools .btn, .world-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  .world-tools .btn { padding: 6px 10px; font-size: .8rem; }
+  .world-title h1 { font-size: 1.15rem; }
+  .world-hint, .world-blurb { display: none; }
+  .world-card .sub { font-size: .8em; }
+  .world-label { font-size: .72rem; padding: 2px 8px; }
+}
+
+/* Keyboard and screen-reader way in: one button per place, shown only while focused */
+.world-a11y { position: absolute; left: 8px; bottom: 44px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
+.world-a11y button { position: absolute; left: -9999px; }
+.world-a11y button:focus-visible { position: static; padding: 8px 14px; border-radius: 99px; border: 2px solid #1f2a44; background: #fff6dc; color: #1f2a44; font: inherit; font-weight: 600; }
+
+/* Flat screens when the 3D map is switched off */
+.world-flatbar { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+/* Logbook and secrets (inside MQ.ui.modal) */
+.world-log h2, .world-secret h2 { margin: 0 0 6px; }
+.world-log-list { margin: 12px 0 0; display: grid; gap: 8px; max-height: 56vh; overflow: auto; padding: 2px; }
+.world-log-row { border: 0; font: inherit; color: inherit; text-align: left; width: 100%; display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: var(--radius-s); background: var(--paper-2); opacity: .75; }
+.world-log-row > span:last-child { display: grid; }
+button.world-log-row { cursor: pointer; }
+.world-log-row.got { opacity: 1; box-shadow: inset 0 0 0 2px var(--gold); }
+.world-log-row.ready { opacity: 1; box-shadow: inset 0 0 0 2px var(--sea); }
+.world-log-ico { font-size: 1.5rem; width: 1.8rem; text-align: center; }
+.world-secret .sub, .world-log .sub { display: block; font-size: .88em; color: var(--ink-soft); font-weight: 400; }
+.world-answer { margin-top: 10px; padding: 10px 14px; border-radius: var(--radius-s); background: var(--paper-2); }
+.world-answer[hidden] { display: none; }
+
+/* 🧭 Compass (inside MQ.ui.modal) */
+.modal:has(.compass) { max-width: 780px; max-height: 92vh; overflow: auto; }
+.compass h2 { margin: 0 0 4px; }
+.compass-lands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.compass-land { background: var(--paper-2); border-radius: var(--radius-s); padding: 12px; border: 2px solid transparent; }
+.compass-land.here { border-color: var(--accent, #c4572e); }
+.compass-land h3 { margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.compass-here { font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--accent, #c4572e); color: #fff; }
+.compass-land > .tiny { margin: 2px 0 8px; }
+.compass-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.compass-item { border: 0; font: inherit; color: inherit; text-align: left; display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: var(--radius-s); background: var(--card); cursor: pointer; min-height: 48px; }
+.compass-item > span:last-child { display: grid; line-height: 1.2; }
+.compass-item:hover:not(.off) { outline: 2px solid var(--accent, #c4572e); }
+.compass-item.off { opacity: .45; cursor: default; }
+.compass-ico { font-size: 1.4rem; }
+@media (max-width: 720px) {
+  .compass-lands { grid-template-columns: 1fr; }
+  .hud-compass { padding-inline: 10px; }
+}
+
+/* 🏕️ A unit as a place, and the 🧊 concept model */
+.world-label.model { background: #2b2350; color: #fff; font-weight: 700; }
+.world-watch { background: var(--paper-2); border-radius: var(--radius-s); padding: 8px 10px; font-size: .92rem; }
+.world-card > .card { box-shadow: none; background: none; padding: 0; margin: 0; border: 0; animation: none; }
+.world-card > details.card > dl { max-height: 42vh; overflow: auto; }
+.world-card .story { font-size: .95rem; }
+.modal:has(.model-view) { max-width: 880px; padding: 14px; }
+.model-view { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.model-stage { position: relative; border-radius: var(--radius-s); overflow: hidden; height: min(62vh, 480px); background: #9fd8f0; }
+.model-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.model-stage .world-labels { position: absolute; inset: 0; pointer-events: none; }
+.model-hint { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-size: .75rem; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); pointer-events: none; }
+.model-words h2 { margin: 0 0 6px; }
+.model-btn { margin: 4px 0; }
+@media (max-width: 720px) {
+  .model-view { grid-template-columns: 1fr; }
+  .model-stage { height: 46vh; }
+}
+
+/* Calm labels: a number badge by default; the name appears for the place that is hovered, chosen or suggested */
+.world-label .full { display: none; }
+.world-label.on .full, .world-label.hover .full, .world-label.next .full { display: inline; }
+.world-label.quiet:not(.on):not(.hover):not(.next) { visibility: hidden; }
+.world-label.hover { z-index: 3; background: #fff; }
+
+/* 🔎 Search inside the compass */
+.search-box { display: flex; gap: 8px; align-items: center; background: var(--card); border: 2px solid #d9cdb4; border-radius: 99px; padding: 6px 14px; margin: 8px 0 4px; }
+.search-box:focus-within { border-color: #c4572e; }
+.search-input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 1.05rem; color: inherit; padding: 4px 0; }
+.search-list { display: grid; gap: 6px; max-height: 60vh; overflow: auto; margin-top: 8px; padding: 2px; }
+.search-list[hidden], .compass-lands[hidden] { display: none; }
+.search-row { border: 0; font: inherit; color: inherit; text-align: left; display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-radius: var(--radius-s); background: var(--paper-2); cursor: pointer; }
+.search-row:hover, .search-row:focus-visible { outline: 2px solid #c4572e; }
+.search-row > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.search-idea { font-size: .92rem; }
+.search-where { opacity: .75; }
+
+/* What is learnt at a place: lesson list on a unit's card, key words and key ideas on a lesson's card */
+.world-lessons-k { margin: 10px 0 4px; }
+.world-lessons { display: grid; gap: 4px; margin-bottom: 8px; }
+.world-lesson { border: 0; font: inherit; font-size: .9rem; color: inherit; text-align: left; padding: 5px 10px; border-radius: var(--radius-s); background: var(--paper-2); cursor: pointer; }
+.world-lesson:hover { outline: 2px solid #c4572e; }
+.world-lesson b { color: #c4572e; }
+.world-kw { margin: 8px 0 0; }
+.world-learn ul { margin: 2px 0 0; padding-left: 18px; font-size: .9rem; display: grid; gap: 4px; }
+.world-learn .sub { font-size: .86em; }
+.world-card { max-height: calc(100% - 24px); overflow: auto; }
+
+/* 🧠 the mind maps must be easy to find: their own button in the top bar and a bright label on the tree */
+.world-mm { background: #1f7a6c; color: #fff; border-color: #1f7a6c; }
+.world-label.site.mm { background: #1f7a6c; color: #fff; font-size: .95rem; padding: 4px 12px; z-index: 2; }
+
+/* 📖 Word cards of a unit (MQ.unitParts.glossaryDeck) */
+.gloss-deck .kicker { margin: 0 0 10px; }
+.gloss-card { padding: 18px 18px 14px; border-radius: var(--radius-l); background: linear-gradient(160deg, #fff7df, #ffe9b8); border: 2px solid var(--gold); box-shadow: 0 10px 22px -16px rgba(31, 42, 68, .6); color: #1f2a44; }
+.gloss-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gloss-term { margin: 0; font-family: var(--font-head); font-size: 1.9rem; line-height: 1.1; color: #135966; overflow-wrap: anywhere; }
+.gloss-vi { margin: 4px 0 10px; font-size: 1.02rem; font-weight: 600; color: #8a4b1c; }
+.gloss-def { border-top: 2px dashed rgba(31, 42, 68, .18); padding-top: 10px; }
+.gloss-def p { margin: 0; font-size: 1.02rem; line-height: 1.45; color: #1f2a44; }
+.gloss-def .sub { display: block; margin-top: 6px; font-size: .9rem; color: #55607a; font-style: italic; }
+.gloss-say { font-size: 1.1rem; flex: 0 0 auto; }
+.gloss-ctl { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 10px; }
+.gloss-count { font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.gloss-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gloss-chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 4px 11px; font: 600 .86rem var(--font-body); cursor: pointer; }
+.gloss-chip.on { background: var(--sea); border-color: var(--sea); color: #fff; }

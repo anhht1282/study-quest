@@ -404,7 +404,7 @@
         { en: "Metals are good conductors of electricity: an ==electric current can flow through them==.", vi: "Kim loại dẫn điện tốt: ==dòng điện có thể chạy qua chúng==." },
         { en: "Copper is used for electrical wiring: it conducts electricity well and is flexible.", vi: "Đồng được dùng làm dây điện: nó dẫn điện tốt và mềm dẻo." }
       ], ideas: [6] },
-      { fig: { svg: figCable, caption: { en: "An electric cable", vi: "Một sợi dây cáp điện" } } },
+      { fig: { svg: figCable, photo: {"src": "img/s7/p5-cable.webp", "w": 900, "h": 1005, "by": "Votpuske", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cross-cut_of_an_electric_vehicle_charging_cable.jpg", "labels": [{"en": "copper core", "vi": "lõi đồng", "at": [43, 48], "to": [30, 12]}, {"en": "plastic around each core", "vi": "nhựa bọc từng lõi", "at": [59, 42], "to": [72, 25]}, {"en": "plastic covering", "vi": "vỏ nhựa", "at": [28, 58], "to": [22, 85]}]}, caption: { en: "An electric cable", vi: "Một sợi dây cáp điện" } } },
       { pts: [
         { en: "Remember: the surface of most metals goes dull after a while.", vi: "Nhớ rằng: bề mặt phần lớn kim loại sẽ xỉn dần sau một thời gian." },
         { en: "Big lumps of metal are hard to bend, so it is hard to test whether they are flexible.", vi: "Cục kim loại to rất khó uốn, nên khó thử xem nó có mềm dẻo không." },
@@ -714,7 +714,7 @@
         { en: "An evaporating dish holds a mixture of water and copper sulfate.", vi: "Bát bay hơi chứa hỗn hợp nước và đồng sulfate." },
         { en: "In a warm room the water evaporates, leaving the copper sulfate in the dish.", vi: "Ở phòng ấm, nước bay hơi, để lại đồng sulfate trong bát." }
       ], ideas: [1] },
-      { fig: { svg: figEvap, caption: { en: "The water evaporates; the copper sulfate stays in the dish", vi: "Nước bay hơi; đồng sulfate ở lại trong bát" } } },
+      { fig: { svg: figEvap, photo: {"src": "img/s7/p5-cuso4.webp", "w": 900, "h": 666, "by": "Crystal Titan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Copper_Sulfate_Crystals.jpg", "labels": [{"en": "copper sulfate is left", "vi": "đồng sulfate ở lại", "at": [45, 45], "to": [50, 12]}, {"en": "blue crystals", "vi": "tinh thể xanh lam", "at": [70, 72], "to": [72, 88]}]}, caption: { en: "The water evaporates; the copper sulfate stays in the dish", vi: "Nước bay hơi; đồng sulfate ở lại trong bát" } } },
 
       { h: { en: "Food dye and water", vi: "Phẩm màu và nước" } },
       { key: { en: "A **condenser** separates water from food dye because they have ==different boiling points==.",
@@ -746,14 +746,14 @@
         { en: "You need: a beaker of sandy, salty water, a **filter funnel**, filter paper and a **conical flask**.", vi: "Cần: cốc nước có cát và muối, **phễu lọc (filter funnel)**, giấy lọc và **bình tam giác (conical flask)**." },
         { en: "Also: an evaporating dish, a tripod, a clay pipe triangle, a Bunsen burner, tongs and safety glasses.", vi: "Thêm: bát bay hơi, kiềng ba chân, tam giác sứ, đèn Bunsen, kẹp và kính bảo hộ." }
       ], ideas: [5] },
-      { fig: { svg: figFilter, caption: { en: "Filtering: the sand stays on the filter paper", vi: "Lọc: cát ở lại trên giấy lọc" } } },
+      { fig: { svg: figFilter, photo: {"src": "img/s7/p5-filter.webp", "w": 540, "h": 806, "by": "Suman6395", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Gravity_Filtration.jpg", "labels": [{"en": "filter paper", "vi": "giấy lọc", "at": [38, 42], "to": [22, 20]}, {"en": "filter funnel", "vi": "phễu lọc", "at": [38, 47], "to": [72, 45]}, {"en": "conical flask", "vi": "bình tam giác", "at": [28, 72], "to": [72, 66]}, {"en": "clear liquid", "vi": "chất lỏng trong", "at": [40, 84], "to": [65, 91]}]}, caption: { en: "Filtering: the sand stays on the filter paper", vi: "Lọc: cát ở lại trên giấy lọc" } } },
       { pts: [
         { en: "1. Fold a **filter paper**, put it in the filter funnel and stand the funnel in the conical flask.", vi: "1. Gấp **giấy lọc (filter paper)**, đặt vào phễu lọc rồi đặt phễu lên bình tam giác." },
         { en: "2. Pour the mixture in slowly, so none runs down the outside of the paper.", vi: "2. Rót hỗn hợp vào thật từ từ để không chảy xuống phía ngoài giấy." },
         { en: "Do not touch the wet filter paper – ==it tears easily==.", vi: "Đừng động vào giấy lọc ướt – ==nó rất dễ rách==." },
         { en: "3. When all of it has been filtered, leave the filter paper (with the sand) somewhere warm to dry.", vi: "3. Lọc hết xong, để giấy lọc (có cát) ở chỗ ấm cho khô." }
       ], ideas: [6] },
-      { fig: { svg: figHeat, caption: { en: "Evaporating the clear liquid", vi: "Làm bay hơi chất lỏng trong" } } },
+      { fig: { svg: figHeat, photo: {"src": "img/s7/p5-tripod.webp", "w": 525, "h": 868, "by": "NagayaS", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Laboratory_tripod_with_other_lab_equipments.jpg", "labels": [{"en": "beaker", "vi": "cốc", "at": [45, 15], "to": [20, 12]}, {"en": "gauze", "vi": "lưới", "at": [87, 37], "to": [80, 50]}, {"en": "tripod", "vi": "kiềng ba chân", "at": [30, 62], "to": [20, 50]}, {"en": "Bunsen burner", "vi": "đèn Bunsen", "at": [55, 73], "to": [40, 91]}]}, caption: { en: "Evaporating the clear liquid", vi: "Làm bay hơi chất lỏng trong" } } },
       { pts: [
         { en: "4. Pour the clear liquid from the flask into an evaporating basin. Wear safety glasses.", vi: "4. Đổ chất lỏng trong từ bình vào bát bay hơi. Đeo kính bảo hộ." },
         { en: "Heat it gently; ==when the liquid starts to spit, take it off the heat==.", vi: "Đun nhẹ; ==khi chất lỏng bắt đầu bắn thì lấy ra khỏi nguồn nhiệt==." },
@@ -896,7 +896,7 @@
         { en: "Three beakers look exactly alike: one holds water, one acid and one alkali.", vi: "Ba cốc trông giống hệt nhau: một cốc nước, một cốc acid, một cốc kiềm." },
         { en: "An indicator turns one colour in an acid and ==a different colour in an alkali==.", vi: "Chất chỉ thị đổi sang một màu trong acid và ==một màu khác trong kiềm==." }
       ], ideas: [0] },
-      { fig: { svg: figCabbage, caption: { en: "Red cabbage juice shows which beaker holds which liquid", vi: "Nước bắp cải tím cho biết cốc nào chứa chất gì" } } },
+      { fig: { svg: figCabbage, photo: {"src": "img/s7/p5-cabbage.webp", "w": 1000, "h": 931, "by": "Alessandro e Damiano", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Extract_of_red_cabbage_in_the_beacker_(pH_indicator).jpg", "labels": [{"en": "red cabbage juice", "vi": "nước bắp cải tím", "at": [14, 80], "to": [22, 92]}, {"en": "acid → red", "vi": "acid → đỏ", "at": [40, 50], "to": [36, 80]}, {"en": "neutral → purple", "vi": "trung tính → tím", "at": [61, 52], "to": [60, 91]}, {"en": "alkali → yellow", "vi": "kiềm → vàng", "at": [94, 52], "to": [80, 80]}]}, caption: { en: "Red cabbage juice shows which beaker holds which liquid", vi: "Nước bắp cải tím cho biết cốc nào chứa chất gì" } } },
       { pts: [
         { en: "Red cabbage juice is an indicator: ==red in acids, blue in water, yellow in alkalis==.", vi: "Nước bắp cải tím là chất chỉ thị: ==đỏ trong acid, xanh lam trong nước, vàng trong kiềm==." },
         { en: "Hydrochloric acid turns red, water stays blue and sodium hydroxide turns yellow.", vi: "Hydrochloric acid hoá đỏ, nước vẫn xanh lam, sodium hydroxide hoá vàng." },
@@ -915,7 +915,7 @@
         { en: "We usually use litmus paper: absorbent paper soaked in litmus solution.", vi: "Ta thường dùng giấy quỳ: giấy thấm được ngâm trong dung dịch quỳ." },
         { en: "A neutral substance is neither an acid nor an alkali. Litmus is purple in water, so ==water is neutral==.", vi: "Chất trung tính không phải acid cũng không phải kiềm. Quỳ có màu tím trong nước, nên ==nước là chất trung tính==." }
       ], ideas: [2] },
-      { fig: { svg: figLitmus, caption: { en: "The three colours of litmus", vi: "Ba màu của quỳ" } } },
+      { fig: { svg: figLitmus, photo: {"src": "img/s7/p5-litmus.webp", "w": 900, "h": 873, "by": "Meganbeckett27", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Blue_and_red_litmus_paper.JPG", "labels": [{"en": "blue litmus paper", "vi": "giấy quỳ xanh", "at": [52, 40], "to": [28, 50]}, {"en": "red litmus paper", "vi": "giấy quỳ đỏ", "at": [60, 80], "to": [40, 92]}]}, caption: { en: "The three colours of litmus", vi: "Ba màu của quỳ" } } },
       { pts: [
         { en: "Hydrochloric acid: red – acid. Lemon juice: red – acid.", vi: "Hydrochloric acid: đỏ – acid. Nước chanh: đỏ – acid." },
         { en: "Sodium hydroxide: blue – alkali. Calcium hydroxide: blue – alkali.", vi: "Sodium hydroxide: xanh lam – kiềm. Calcium hydroxide: xanh lam – kiềm." },
@@ -935,7 +935,7 @@
         { en: "Also: test tubes and a rack, safety glasses, some laboratory chemicals and ethanol.", vi: "Thêm: ống nghiệm và giá, kính bảo hộ, một số hoá chất phòng thí nghiệm và ethanol." },
         { en: "Safety: work carefully and read every hazard label – ==ethanol is flammable==.", vi: "An toàn: làm cẩn thận và đọc mọi nhãn cảnh báo – ==ethanol dễ cháy==." }
       ], ideas: [4] },
-      { fig: { svg: figMortar, caption: { en: "Crush, add ethanol, crush again, then move the liquid to a test tube", vi: "Nghiền, thêm ethanol, nghiền tiếp, rồi chuyển chất lỏng sang ống nghiệm" } } },
+      { fig: { svg: figMortar, photo: {"src": "img/s7/p5-mortar.webp", "w": 900, "h": 600, "by": "Nadina Wiórkiewicz (Nadine90)", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mortar_and_pestle-laboratory.jpg", "labels": [{"en": "pestle", "vi": "chày", "at": [61, 30], "to": [40, 14]}, {"en": "mortar", "vi": "cối", "at": [30, 75], "to": [18, 90]}]}, caption: { en: "Crush, add ethanol, crush again, then move the liquid to a test tube", vi: "Nghiền, thêm ethanol, nghiền tiếp, rồi chuyển chất lỏng sang ống nghiệm" } } },
       { pts: [
         { en: "1–2. Cut up the plant material; crush some of it in the mortar with the pestle.", vi: "1–2. Cắt nhỏ nguyên liệu; cho một ít vào cối và nghiền bằng chày." },
         { en: "3–4. Add a little ethanol with a pipette and crush again ==until the colour comes out==.", vi: "3–4. Dùng ống nhỏ giọt thêm ít ethanol và nghiền tiếp ==cho đến khi màu tiết ra==." },

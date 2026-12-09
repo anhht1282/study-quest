@@ -291,7 +291,7 @@
       { h: { en: "Think like a scientist: Linking weight and mass", vi: "Tư duy như nhà khoa học: Liên hệ trọng lượng và khối lượng" } },
       { key: { en: "Hang masses on a force meter, measure their weights and graph weight against mass.",
                vi: "Treo quả nặng vào lực kế, đo trọng lượng của chúng và vẽ đồ thị trọng lượng theo khối lượng." }, ideas: [10] },
-      { fig: { svg: figForceMeter, caption: { en: "Finding the weight of masses with a force meter", vi: "Đo trọng lượng các quả nặng bằng lực kế" } } },
+      { fig: { svg: figForceMeter, photo: {"src": "img/s7/p3-forcemeter.webp", "w": 800, "h": 1117, "by": "Желуденко Павло", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Демонстраційний_динамометр.jpg", "labels": [{"en": "hang it from here", "vi": "treo lên giá ở đây", "at": [53, 8], "to": [78, 10]}, {"en": "scale in newtons (N)", "vi": "thang chia niutơn (N)", "at": [51, 29], "to": [24, 12]}, {"en": "pointer: 0 N", "vi": "kim chỉ: 0 N", "at": [50.5, 62], "to": [76, 84]}, {"en": "hook: hang masses here", "vi": "móc: treo quả nặng vào", "at": [46, 91], "to": [27, 84]}]}, caption: { en: "Finding the weight of masses with a force meter", vi: "Đo trọng lượng các quả nặng bằng lực kế" } } },
       { pts: [
         { en: "You need: a force meter, a clamp stand, a mass hanger and masses.",
           vi: "Cần: lực kế, giá kẹp, móc treo quả nặng và các quả nặng." },
@@ -1198,7 +1198,7 @@
       { fig: { svg: figStoreTransfer, caption: { en: "Store or transfer? Thermal energy is both", vi: "Dự trữ hay truyền đi? Nhiệt năng là cả hai" } } },
       { p: { en: "One object can have ==many types of energy at the same time==. A bus driving uphill has chemical, kinetic, thermal, sound, electrical, gravitational potential and elastic energy.",
              vi: "Một vật có thể có ==nhiều dạng năng lượng cùng lúc==. Chiếc xe buýt lên dốc có hoá năng, động năng, nhiệt năng, năng lượng âm, điện năng, thế năng hấp dẫn và năng lượng đàn hồi." }, ideas: [7] },
-      { fig: { svg: figBus, caption: { en: "This bus has many types of energy", vi: "Chiếc xe buýt này có nhiều dạng năng lượng" }, wide: true } },
+      { fig: { svg: figBus, photo: {"src": "img/s7/p3-bus.webp", "w": 736, "h": 491, "by": "Martin Addison", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Climbing_Station_Road_-_geograph.org.uk_-_3263571.jpg", "labels": [{"en": "kinetic – moving", "vi": "động năng – xe đang chạy", "at": [30, 50], "to": [22, 10]}, {"en": "electrical – lights", "vi": "điện năng – đèn", "at": [79.5, 71.5], "to": [76, 85]}, {"en": "elastic – squeezed tyres", "vi": "đàn hồi – lốp bị nén", "at": [34.5, 82], "to": [28, 91]}]}, caption: { en: "This bus has many types of energy", vi: "Chiếc xe buýt này có nhiều dạng năng lượng" }, wide: true } },
       { q: [
         { en: "How will you learn the different energy stores and transfers? Can you think of a trick to help you remember them?",
           vi: "Em sẽ học các dạng dự trữ và truyền năng lượng thế nào? Em có nghĩ ra mẹo nào giúp nhớ chúng không?" }
@@ -1693,7 +1693,7 @@
         { en: "Task: present how the machine works using gravitational potential, kinetic, thermal, mass, weight, gravity and height.",
           vi: "Nhiệm vụ: trình bày cách cỗ máy hoạt động, dùng các từ thế năng hấp dẫn, động năng, nhiệt năng, khối lượng, trọng lượng, lực hấp dẫn và độ cao." }
       ], ideas: [11] },
-      { fig: { svg: figJoule, caption: { en: "Joule's machine (1845)", vi: "Cỗ máy của Joule (1845)" } } },
+      { fig: { svg: figJoule, photo: {"src": "img/s7/p3-joule.webp", "w": 632, "h": 956, "by": "Gaius Cornelius", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Joule's_heat_apparatus.JPG", "labels": [{"en": "wood turns", "vi": "trục gỗ quay", "at": [38, 28], "to": [68, 24]}, {"en": "string", "vi": "sợi dây", "at": [40, 41], "to": [68, 38]}, {"en": "paddle", "vi": "cánh khuấy", "at": [26, 82], "to": [14, 62]}, {"en": "can for the water", "vi": "bình đựng nước", "at": [76, 72], "to": [74, 50]}]}, caption: { en: "Joule's machine (1845)", vi: "Cỗ máy của Joule (1845)" } } },
       { q: [
         { en: "Was all the energy changed the way Joule wanted? If not, where did the wasted energy go?",
           vi: "Có phải mọi năng lượng đều chuyển hoá theo đúng ý Joule? Nếu không, năng lượng hao phí đã đi đâu?" },

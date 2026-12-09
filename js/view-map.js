@@ -84,8 +84,12 @@
     ]);
   });
 
-  // Library: the two parts of the game, one per Learner's Book.
-  MQ.ui.route("books", function () {
+  // The flat screens. js/view-world.js owns the "books" and "map" routes: it shows the 3D world when the
+  // device can, and these otherwise (list mode, reduced motion, no WebGL, file://).
+  MQ.flat = {};
+
+  // Library: the parts of the game, one per Learner's Book.
+  MQ.flat.books = function () {
     const name = MQ.state.get().profile.name;
     return h("section.books", [
       h("div.books-head", [
@@ -119,7 +123,7 @@
         ]);
       }))
     ]);
-  });
+  };
 
   function suggestion(units) {
     return units.find(function (u) { return MQ.state.unitProgress(u) < 0.6; }) || null;
@@ -162,7 +166,7 @@
     ]);
   }
 
-  MQ.ui.route("map", function (params) {
+  MQ.flat.map = function (params) {
     const units = MQ.units();
     const filter = params.strand || "all";
     const next = suggestion(units);
@@ -202,7 +206,7 @@
       chips,
       trail
     ]);
-  });
+  };
 
   // 🔁 "Today's review": only shown once something has been solved. No streaks, nothing lost on missed days.
   function reviewCard(units, d) {

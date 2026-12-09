@@ -18,6 +18,45 @@
     ]);
   }
 
+  // 📖 The unit's key words as a deck of word cards (used by the 3D unit scene): one big card at a time with the
+  // English term, how to say it, its Vietnamese meaning and the definition; chips jump to any word.
+  function glossaryDeck(u) {
+    const words = u.glossary || [];
+    if (!words.length) return null;
+    let at = 0;
+    const chips = h("div.gloss-chips", words.map(function (g, i) {
+      return h("button.gloss-chip", { type: "button", onclick: function () { show(i); } }, g.en);
+    }));
+    const term = h("h3.gloss-term"), vi = h("p.gloss-vi"), def = h("div.gloss-def"), count = h("span.gloss-count");
+    const canSpeak = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+    const speak = canSpeak ? h("button.btn.small.gloss-say", { type: "button", "aria-label": t("gloss.say"), title: t("gloss.say"), onclick: function () {
+      const s = new window.SpeechSynthesisUtterance(words[at].en);
+      s.lang = "en-GB"; s.rate = 0.9;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(s);
+    } }, "🔊") : null;
+    const card = h("div.gloss-card", [h("div.gloss-top", [term, speak]), vi, def]);
+    const prev = h("button.btn.ghost.small", { type: "button", "aria-label": t("bookfig.prev"), onclick: function () { show(at - 1); } }, "◀");
+    const next = h("button.btn.small", { type: "button", onclick: function () { show(at + 1); } }, t("gloss.next") + " ▶");
+    function show(i) {
+      at = (i + words.length) % words.length;
+      const g = words[at];
+      term.textContent = g.en;
+      vi.textContent = g.vi || "";
+      def.textContent = "";
+      def.appendChild(MQ.ui.bi("p", I.pair(u, "g." + at + ".def", g.def || "")));
+      count.textContent = (at + 1) + " / " + words.length;
+      Array.prototype.forEach.call(chips.children, function (c, k) { c.classList.toggle("on", k === at); });
+      MQ.fx.pop(card, "jump");
+    }
+    show(0);
+    return h("div.gloss-deck", [
+      h("p.kicker", "📖 " + t("place.glossary") + " · " + words.length),
+      card,
+      h("div.gloss-ctl", [prev, count, next]),
+      chips
+    ]);
+  }
+
   // "🚀 Mở rộng" line on a stage card: locked until 1 star, then a shortcut to the stage's quests.
   function questLine(u, s) {
     const qs = s.quests || [];
@@ -76,7 +115,9 @@
     ]);
   }
 
-  MQ.ui.route("unit", function (p) {
+  // The flat unit hub. The "unit" route belongs to js/view-place.js, which shows the unit as a 3D place when it can.
+  MQ.unitParts = { boss: bossCard, mindmap: mindmapCta, glossary: glossary, glossaryDeck: glossaryDeck, questLine: questLine };
+  MQ.flat.unit = function (p) {
     const u = MQ.unit(p.id);
     const s = MQ.strandOf(u);
     const title = I.pick(u.title, u.titleVi);
@@ -105,7 +146,7 @@
       ]) : null,
       glossary(u)
     ]);
-  });
+  };
 
   const biRich = function (sel, p) { return MQ.learnSteps.biRich(sel, p); };
   let listView = false;         // "📋 Show all" (whole list) instead of card by card, kept for the session
@@ -132,7 +173,8 @@
         details: details[i] && details[i].length ? MQ.ui.biItems(I.pair(u, "s." + sec.id + ".learnDetail." + i, details[i])) : [],
         figs: (sec.figures || []).map(function (f, n) { return { svg: f.svg, photos: f.photos, cap: caps[n], at: f.at == null ? learn.length - 1 : f.at }; })
           .filter(function (f) { return f.at === i; }),
-        sims: (sec.sims || []).filter(function (x) { return x.at === i; }).map(function (x) { return x.id; })
+        sims: (sec.sims || []).filter(function (x) { return x.at === i; }).map(function (x) { return x.id; }),
+        bookfigs: MQ.bookfig ? MQ.bookfig.of(u.id, sec.id, i) : []          // 📖 the book's own figures, played step by step
       };
     });
   }
@@ -145,7 +187,8 @@
       if (it.details.length) li.appendChild(h("ul.learn-detail", it.details.map(function (y) { return biRich("li", y); })));
       return out.concat([li], it.figs.map(function (f) {
         return h("li.learn-fig", [h("figure", [f.photos ? MQ.photos.view(f.photos) : null, h("div.figure", { svg: f.svg }), MQ.ui.bi("figcaption", f.cap)])]);
-      }), it.sims.map(function (id) { return h("li.learn-fig", [MQ.sims.mount(id)]); }));
+      }), it.bookfigs.map(function (f) { return h("li.learn-fig", [MQ.bookfig.mount(f)]); }),
+        it.sims.map(function (id) { return h("li.learn-fig", [MQ.sims.mount(id)]); }));
     }, []);
   }
 
@@ -171,7 +214,11 @@
     const mode = p.idea != null && !learnMode && sec.learnDetail ? "cards" : modeOf(sec, page);
     const bar = modeBar(u, sec, page, mode, p);
     if (mode === "page") {
-      return h("div", [bar, MQ.bookPage.render(page, { unit: u.id, sec: sec.id, keywords: sec.keywords }),
+      // 📖 the book's figures played step by step: a strip under the page, with a jump chip at the top
+      const figs = MQ.bookfig ? MQ.bookfig.ofSec(u.id, sec.id) : [];
+      const strip = figs.length ? h("section.bf-strip", [h("h3.bf-strip-title", "🎞️ " + t("bookfig.strip", { n: figs.length }))].concat(figs.map(function (f) { return MQ.bookfig.mount(f); }))) : null;
+      const jump = strip ? h("button.btn.small.bf-jump", { type: "button", onclick: function () { strip.scrollIntoView({ behavior: "smooth", block: "start" }); } }, "🎞️ " + t("bookfig.strip", { n: figs.length }) + " ↓") : null;
+      return h("div", [bar, jump, MQ.bookPage.render(page, { unit: u.id, sec: sec.id, keywords: sec.keywords }), strip,
         sec.learnDetail ? h("div.row.center", [h("button.btn", { onclick: function () {
           learnMode = "cards"; MQ.ui.go("learn", { id: u.id, sec: sec.id, back: p.back });
         } }, t("learn.toCards"))]) : null]);
@@ -212,6 +259,7 @@
       back(I.c(u, "u.realm", u.realm || u.titleVi), function () { MQ.ui.go("unit", { id: u.id }); }),
       h("p.kicker", t("learn.kicker", { id: sec.id })),
       MQ.mindmapButton && !(p.back && p.back.route === "mindmap") ? MQ.mindmapButton(u.id) : null,
+      MQ.modelButton ? MQ.modelButton(u.id) : null,              // 🧊 the unit's 3D model (js/view-place.js)
       h("h1", title.main),
       title.sub ? h("p.en", title.sub) : null,
       h("div.card.learn-card", [

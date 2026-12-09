@@ -49,11 +49,12 @@ MQ.state = (function () {
       sparkLog: [],           // last SPARK_LOG entries: { at, k, p, why: { key, vars } }
       review: {},             // 🔁 "u1#1.1" card -> { box: 0..5, due: day, n }; "u1:1.1-03" first-solve seed (js/review.js)
       reviewDay: { day: 0, n: 0 },  // 🔁 review answers counted today (daily cap across runs)
+      world: { seen: {}, secrets: {}, shown: {} },   // 🗺️ 3D map: unit level already played, secrets opened (time), secrets revealed (js/world-logic.js)
       settings: { sessionMin: 25, sound: false, timer: true }
     };
   };
 
-  const QUEST_KEYS = 60, RESULT_KEYS = 40, SPARK_LOG = 200, REVIEW_KEYS = 5000;
+  const QUEST_KEYS = 60, RESULT_KEYS = 40, SPARK_LOG = 200, REVIEW_KEYS = 5000, WORLD_KEYS = 200;
   let data = null; // assigned after the helpers below are initialised
 
   // UI message in the current language (falls back to Vietnamese when the dictionary is absent, e.g. in tests)
@@ -102,11 +103,27 @@ MQ.state = (function () {
     }
     sanitizeSpark(src, d);
     sanitizeReview(src, d);
+    sanitizeWorld(src, d);
     if (isObj(src.settings)) {
       d.settings.sessionMin = Math.min(90, Math.max(10, Number(src.settings.sessionMin) || 25));
       d.settings.timer = src.settings.timer !== false;
     }
     return d;
+  }
+
+  // 🗺️ map memory: small numbers under short keys; anything else is dropped.
+  function sanitizeWorld(src, d) {
+    const w = isObj(src.world) ? src.world : {};
+    const part = function (o, fix) {
+      const out = {};
+      if (isObj(o)) Object.keys(o).slice(0, WORLD_KEYS).forEach(function (k) { out[str(k, 40)] = fix(Number(o[k]) || 0); });
+      return out;
+    };
+    d.world = {
+      seen: part(w.seen, function (n) { return Math.max(0, Math.min(4, Math.floor(n))); }),
+      secrets: part(w.secrets, function (n) { return Math.max(0, n); }),
+      shown: part(w.shown, function (n) { return n ? 1 : 0; })
+    };
   }
 
   function cleanWhy(w) {
@@ -409,12 +426,27 @@ MQ.state = (function () {
 
   function reset() { data = blank(); save(); }
 
+  // 🗺️ the map has played these changes: remember them so they are not played again
+  function worldMark(seen, shown) {
+    update(function (d) {
+      Object.keys(seen || {}).forEach(function (k) { d.world.seen[k] = Math.max(d.world.seen[k] || 0, seen[k]); });
+      Object.keys(shown || {}).forEach(function (k) { d.world.shown[k] = 1; });
+    });
+  }
+  // 🗺️ the learner opened a secret; returns true the first time
+  function worldOpen(id) {
+    if (data.world.secrets[id]) return false;
+    update(function (d) { d.world.secrets[id] = Date.now(); });
+    return true;
+  }
+
   return {
     get: get, update: update, recordAnswer: recordAnswer, addXp: addXp, answerOf: answerOf,
     sectionMastery: sectionMastery, starsFor: starsFor, challengeMastery: challengeMastery,
     unitProgress: unitProgress, skillStats: skillStats, award: award, addMinutes: addMinutes,
     exportJson: exportJson, importJson: importJson, reset: reset, claimWhy: claimWhy,
     exampleOf: exampleOf, finishExample: finishExample, questOf: questOf, finishQuest: finishQuest,
-    reviewAnswer: reviewAnswer, reviewLeft: reviewLeft
+    reviewAnswer: reviewAnswer, reviewLeft: reviewLeft,
+    worldMark: worldMark, worldOpen: worldOpen
   };
 })();

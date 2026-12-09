@@ -43,6 +43,11 @@ MQ.ui = (function () {
     const root = document.getElementById("app");
     const old = document.querySelector("#fx-layer .fx-banner");   // celebrations belong to the screen that raised them
     if (old) old.remove();
+    if (typeof MQ.ui.leave === "function") {                     // the screen being left cleans up (3D map: renderer, listeners)
+      const leave = MQ.ui.leave;
+      MQ.ui.leave = null;
+      try { leave(); } catch (e) { console.warn("MathQuest: screen clean-up failed", e); }
+    }
     root.innerHTML = "";
     root.appendChild(routes[name](params || {}));
     root.setAttribute("data-view", name);
@@ -110,6 +115,7 @@ MQ.ui = (function () {
     ]));
     hud.appendChild(h("nav.hud-nav", [
       langSwitch(),
+      h("button.btn.ghost.hud-compass", { "data-act": "compass", onclick: function () { if (MQ.compass) MQ.compass.open(); }, title: t("compass.title") }, "🧭 " + t("compass.short")),
       h("button.btn.ghost.book-switch", { onclick: function () { go("books"); }, title: t("hud.books.title") },
         MQ.BOOKS[MQ.book].emoji + " " + t("book." + MQ.book + ".part") + " · " + MQ.BOOKS[MQ.book].short),
       h("button.btn.ghost", { onclick: function () { go("creator"); } }, "✏️ " + t("hud.creator")),

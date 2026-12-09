@@ -355,7 +355,7 @@
             { en: "3. Holding the tongs at arm's length, put the ribbon into the Bunsen flame.", vi: "3. Cầm kẹp xa người (duỗi thẳng tay), đưa dải magnesium vào lửa đèn Bunsen." },
             { en: "4. As soon as it catches fire, take it out of the flame.", vi: "4. Khi nó vừa bắt lửa thì lấy ra khỏi ngọn lửa." }
           ], ideas: [6] },
-          { fig: { svg: figBurnMg, caption: { en: "Grey ribbon → dazzling flame → white magnesium oxide", vi: "Dải kim loại xám → ngọn lửa chói → magnesium oxide màu trắng" }, wide: true } },
+          { fig: { svg: figBurnMg, photo: {"src": "img/s7/p8-burnmg.webp", "w": 895, "h": 898, "by": "Scohen2017", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Blue_Money.jpg", "labels": [{"en": "burning magnesium", "vi": "magnesium đang cháy", "at": [72, 43], "to": [36, 30]}, {"en": "magnesium oxide smoke", "vi": "khói magnesium oxide", "at": [76, 20], "to": [46, 10]}, {"en": "tongs", "vi": "kẹp", "at": [52, 54.5], "to": [70, 72]}]}, caption: { en: "Grey ribbon → dazzling flame → white magnesium oxide", vi: "Dải kim loại xám → ngọn lửa chói → magnesium oxide màu trắng" }, wide: true } },
           { pts: [
             { en: "Not every metal has the same chemical properties as magnesium. Try holding copper, zinc or iron in the flame and record what happens.",
               vi: "Không phải kim loại nào cũng có tính chất hoá học giống magnesium. Thử hơ đồng, kẽm hoặc sắt trong lửa và ghi lại kết quả." }
@@ -497,7 +497,7 @@
             { en: "The acid is added slowly, and the flask is shaken each time some acid goes in.",
               vi: "Acid được thêm từ từ, và lắc bình mỗi lần thêm acid." }
           ], ideas: [2] },
-          { fig: { svg: figBurettes, caption: { en: "Using a burette to add acid to a flask of alkali", vi: "Dùng buret thêm acid vào bình đựng kiềm" }, wide: true } },
+          { fig: { svg: figBurettes, photo: {"src": "img/s7/p8-burette.webp", "w": 750, "h": 1334, "by": "Kengksn", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Acid_and_Base_Titration.jpg", "labels": [{"en": "burette", "vi": "buret", "at": [62.5, 24], "to": [84, 18]}, {"en": "tap", "vi": "khoá buret", "at": [70, 54], "to": [86, 46]}, {"en": "clamp stand", "vi": "giá kẹp", "at": [7, 45], "to": [24, 36]}, {"en": "conical flask", "vi": "bình nón", "at": [42, 72], "to": [20, 66]}, {"en": "alkali + indicator", "vi": "kiềm + chất chỉ thị", "at": [58, 89], "to": [24, 90]}]}, caption: { en: "Using a burette to add acid to a flask of alkali", vi: "Dùng buret thêm acid vào bình đựng kiềm" }, wide: true } },
           { pts: [
             { en: "Diagram 1: no acid added yet; the pH in the flask is about 13. As acid goes in, the pH falls.",
               vi: "Hình 1: chưa thêm acid; pH trong bình khoảng 13. Khi thêm acid, pH giảm dần." },
@@ -848,7 +848,7 @@
             { en: "A gas added to a liquid made a solid: calcium hydroxide + carbon dioxide → calcium carbonate + water.",
               vi: "Thêm khí vào chất lỏng mà tạo ra chất rắn: calcium hydroxide + carbon dioxide → calcium carbonate + nước." }
           ], ideas: [10] },
-          { fig: { svg: figPrecipitate, caption: { en: "Two precipitates: silver chloride, and calcium carbonate in limewater", vi: "Hai kết tủa: silver chloride, và calcium carbonate trong nước vôi trong" }, wide: true } },
+          { fig: { svg: figPrecipitate, photo: {"src": "img/s7/p8-agcl.webp", "w": 608, "h": 749, "by": "Luisbrudna", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Silver_chloride_(AgCl).jpg", "labels": [{"en": "white precipitate", "vi": "kết tủa trắng", "at": [56.6, 70], "to": [80, 60]}, {"en": "clear solution", "vi": "dung dịch trong", "at": [40.8, 66.7], "to": [16, 78]}, {"en": "test tube", "vi": "ống nghiệm", "at": [35.5, 12], "to": [14, 24]}]}, caption: { en: "Two precipitates: silver chloride, and calcium carbonate in limewater", vi: "Hai kết tủa: silver chloride, và calcium carbonate trong nước vôi trong" }, wide: true } },
 
           { h: { en: "Think like a scientist: Chemical reactions or not?", vi: "Tư duy như nhà khoa học: Có phải phản ứng hoá học không?" } },
           { key: { en: "Try some of eight experiments and use the clues to decide ==whether a reaction happened==.",

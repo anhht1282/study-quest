@@ -624,7 +624,7 @@
         { en: "Read the volume at ==the bottom of the meniscus==, with your eye level with it.",
           vi: "Đọc thể tích ở ==đáy của mặt khum==, mắt đặt ngang với nó." }
       ], ideas: [5] },
-      { fig: { svg: figMeniscus, caption: { en: "Reading a measuring cylinder", vi: "Đọc ống đong" } } },
+      { fig: { svg: figMeniscus, photo: {"src": "img/s7/p2-cylinder.webp", "w": 800, "h": 889, "by": "Leandro Maranghetti Lourenço", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Menisco_18mL-2.jpg", "labels": [{"en": "meniscus", "vi": "mặt khum", "at": [62, 66.5], "to": [80, 55]}, {"en": "read here", "vi": "đọc ở đây", "at": [50, 69.5], "to": [80, 80]}, {"en": "scale (ml)", "vi": "thang chia (ml)", "at": [39, 40], "to": [17, 33]}, {"en": "water", "vi": "nước", "at": [50, 88], "to": [18, 88]}]}, caption: { en: "Reading a measuring cylinder", vi: "Đọc ống đong" } } },
       { pts: [
         { en: "Measure temperature with a **thermometer**.",
           vi: "Đo nhiệt độ bằng **nhiệt kế (thermometer)**." },
@@ -633,7 +633,7 @@
         { en: "Keep your eye level with ==the top of the liquid==.",
           vi: "Đặt mắt ngang với ==đỉnh cột chất lỏng==." }
       ], ideas: [6] },
-      { fig: { svg: figThermometer, caption: { en: "A thermometer", vi: "Nhiệt kế" } } },
+      { fig: { svg: figThermometer, photo: {"src": "img/s7/p2-thermometer.webp", "w": 800, "h": 967, "by": "Martinvl", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:CelsiusKelvinThermometer.jpg", "labels": [{"en": "top of the liquid", "vi": "đỉnh cột chất lỏng", "at": [44, 23.5], "to": [72, 13]}, {"en": "liquid rises when hot", "vi": "chất lỏng dâng lên khi nóng", "at": [44, 44], "to": [70, 38]}, {"en": "scale in °C", "vi": "thang chia độ (°C)", "at": [40.5, 55], "to": [20, 57]}, {"en": "bulb", "vi": "bầu nhiệt kế", "at": [44.5, 87], "to": [72, 87]}, {"en": "this is −10 °C", "vi": "đây là −10 °C", "at": [36, 69], "to": [70, 63]}]}, caption: { en: "A thermometer", vi: "Nhiệt kế" } } },
       { q: [
         { en: "The book shows three measuring cylinders, A, B and C, with scales up to 100 cm³. Read the volume of water in each.",
           vi: "Sách cho ba ống đong A, B, C có vạch chia đến 100 cm³. Đọc thể tích nước trong mỗi ống." },
@@ -655,7 +655,7 @@
           vi: "Làm theo nhóm hai hoặc ba; thống nhất các biện pháp an toàn khác với thầy cô trước khi bắt đầu." }
       ], ideas: [7] },
       { vz: 7 },
-      { fig: { svg: figApparatus, caption: { en: "Apparatus for heating water", vi: "Dụng cụ đun nước" } } },
+      { fig: { svg: figApparatus, photo: {"src": "img/s7/p2-heating.webp", "w": 525, "h": 868, "by": "NagayaS", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Laboratory_tripod_with_other_lab_equipments.jpg", "labels": [{"en": "beaker", "vi": "cốc thí nghiệm", "at": [34.5, 17], "to": [15, 10]}, {"en": "gauze", "vi": "lưới tản nhiệt", "at": [16, 36], "to": [16, 47]}, {"en": "tripod", "vi": "kiềng ba chân", "at": [28.5, 60], "to": [14, 66]}, {"en": "Bunsen burner", "vi": "đèn Bunsen", "at": [55, 69], "to": [78, 62]}]}, caption: { en: "Apparatus for heating water", vi: "Dụng cụ đun nước" } } },
       { pts: [
         { en: "1. Measure some water accurately into a beaker.",
           vi: "1. Đong chính xác một lượng nước vào cốc." },

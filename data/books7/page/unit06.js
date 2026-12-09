@@ -567,7 +567,7 @@
             { en: "1–2. Thread the string through the holes, open ends of the cups facing away from each other; tie a knot inside each cup.",
               vi: "1–2. Luồn dây qua các lỗ, miệng hai cốc quay ra xa nhau; thắt nút bên trong mỗi cốc." }
           ], ideas: [11] },
-          { fig: { svg: figPhone, caption: { en: "A string telephone", vi: "Điện thoại dây" }, wide: true } },
+          { fig: { svg: figPhone, photo: {"src": "img/s7/p6-phone.webp", "w": 1000, "h": 468, "by": "DAIMANdald", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:HKMH_香港玩具傳奇_Legend_of_Hong_Kong_Toys_香港歷史博物館_HK_Museum_of_History_March_2017_IX1_paper_cup_telephone.jpg", "labels": [{"en": "paper cup", "vi": "cốc giấy", "at": [12, 55], "to": [12, 86]}, {"en": "paper cup", "vi": "cốc giấy", "at": [40, 50], "to": [40, 86]}, {"en": "string", "vi": "sợi dây", "at": [75, 60], "to": [80, 24]}]}, caption: { en: "A string telephone", vi: "Điện thoại dây" }, wide: true } },
           { pts: [
             { en: "3–6. Pull the string tight. The speaker holds a cup over the mouth, the listener a cup over the ear.",
               vi: "3–6. Kéo căng dây. Người nói úp cốc vào miệng, người nghe áp cốc vào tai." },
@@ -912,7 +912,7 @@
             { en: "**Lava** (liquid rock) erupts from the mantle and hardens into ==new crust with new rocks==. This makes a **volcano**.",
               vi: "**Dung nham (lava)** (đá lỏng) phun lên từ lớp manti và đông cứng thành ==vỏ mới với đá mới==. Điều này tạo nên **núi lửa (volcano)**." }
           ], ideas: [4] },
-          { fig: { svg: figApart, caption: { en: "Plates moving apart", vi: "Mảng tách xa nhau" } } },
+          { fig: { svg: figApart, photo: {"src": "img/s7/p6-rift.webp", "w": 1000, "h": 534, "by": "Olga Ernst", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Almannagjá_rift_at_Þingvellir_National_Park.jpg", "labels": [{"en": "crack: plates move apart", "vi": "vết nứt: hai mảng tách ra", "at": [50, 66], "to": [42, 90]}, {"en": "lava rock (basalt)", "vi": "đá dung nham (bazan)", "at": [20, 55], "to": [20, 38]}]}, caption: { en: "Plates moving apart", vi: "Mảng tách xa nhau" } } },
           { pts: [
             { en: "Plates sliding past: the plates are huge and heavy, so there is a lot of friction between them.",
               vi: "Mảng trượt qua nhau: các mảng rất lớn và nặng, nên giữa chúng có rất nhiều ma sát." },
@@ -921,12 +921,12 @@
             { en: "In the end the pressure causes a sudden, violent movement: an **earthquake**.",
               vi: "Cuối cùng, áp suất gây ra một chuyển động đột ngột, dữ dội: **động đất (earthquake)**." }
           ], ideas: [5] },
-          { fig: { svg: figSlide, caption: { en: "Plates sliding past, seen from above (the dark strip is a road)", vi: "Mảng trượt qua nhau, nhìn từ trên xuống (dải sẫm là một con đường)" }, wide: true } },
+          { fig: { svg: figSlide, photo: {"src": "img/s7/p6-fault.webp", "w": 829, "h": 768, "by": "John Wiley", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Aerial-SanAndreas-CarrizoPlain.jpg", "labels": [{"en": "fault (plate boundary)", "vi": "đứt gãy (ranh giới mảng)", "at": [79, 51], "to": [80, 30]}, {"en": "Pacific plate", "vi": "mảng Thái Bình Dương", "at": [30, 58], "to": [24, 44]}, {"en": "North American plate", "vi": "mảng Bắc Mỹ", "at": [90, 42], "to": [78, 10]}]}, caption: { en: "Plates sliding past, seen from above (the dark strip is a road)", vi: "Mảng trượt qua nhau, nhìn từ trên xuống (dải sẫm là một con đường)" }, wide: true } },
 
           { h: { en: "Fold mountains", vi: "Núi uốn nếp" } },
           { key: { en: "When plates push together, rock layers can crumple and fold upwards into **fold mountains**.",
                    vi: "Khi các mảng xô vào nhau, các lớp đá có thể nhăn lại và uốn nếp lên cao thành **núi uốn nếp (fold mountains)**." }, ideas: [6] },
-          { fig: { svg: figFold, caption: { en: "Rock layers pushed into folds", vi: "Các lớp đá bị đẩy uốn nếp" } } },
+          { fig: { svg: figFold, photo: {"src": "img/s7/p6-folds.webp", "w": 1000, "h": 416, "by": "Jean-Marie Hullot", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Folded_Himalayan_Rock_Layers_at_Kali_Gandaki_in_Nepal_2014.jpg", "labels": [{"en": "folded rock layers", "vi": "các lớp đá bị uốn nếp", "at": [45, 45], "to": [30, 12]}, {"en": "rock layers", "vi": "các lớp đá", "at": [88, 52], "to": [86, 24]}]}, caption: { en: "Rock layers pushed into folds", vi: "Các lớp đá bị đẩy uốn nếp" } } },
           { pts: [
             { en: "This can happen under the ocean or on land.",
               vi: "Điều này có thể xảy ra dưới đáy đại dương hoặc trên đất liền." },
@@ -949,7 +949,7 @@
             { en: "Lava and ash cool and harden into new rock, so each eruption makes the volcano bigger.",
               vi: "Dung nham và tro nguội đi, đông cứng thành đá mới, nên mỗi lần phun trào núi lửa lại to thêm." }
           ], ideas: [7] },
-          { fig: { svg: figVolcano, caption: { en: "The parts of a volcano", vi: "Các bộ phận của núi lửa" }, wide: true } },
+          { fig: { svg: figVolcano, photo: {"src": "img/s7/p6-volcano.webp", "w": 1000, "h": 666, "by": "Darkimages08", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Mayon_Volcano_Eruption_4.jpg", "labels": [{"en": "ash cloud", "vi": "đám mây tro", "at": [30, 30], "to": [16, 12]}, {"en": "red-hot lava", "vi": "dung nham nóng đỏ", "at": [54, 40], "to": [78, 28]}, {"en": "crater", "vi": "miệng núi lửa", "at": [58, 59], "to": [82, 52]}]}, caption: { en: "The parts of a volcano", vi: "Các bộ phận của núi lửa" }, wide: true } },
           { pts: [
             { en: "If the magma is very thick and has gas dissolved in it, pressure builds up and the eruption is violent.",
               vi: "Nếu magma rất đặc và có khí hoà tan, áp suất tăng lên và núi lửa phun trào dữ dội." },
@@ -1049,7 +1049,7 @@
             { en: "The shadow of the Moon falls on the Earth.",
               vi: "Bóng của Mặt Trăng in lên Trái Đất." }
           ], ideas: [3] },
-          { fig: { svg: figSolar, caption: { en: "A solar eclipse: the Moon comes between the Sun and the Earth (not to scale)", vi: "Nhật thực: Mặt Trăng nằm giữa Mặt Trời và Trái Đất (không theo tỉ lệ)" }, wide: true } },
+          { fig: { svg: figSolar, photo: {"src": "img/s7/p6-solar.webp", "w": 800, "h": 788, "by": "Luc Viatour", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Solar_eclipse_1999_4.jpg", "labels": [{"en": "Moon covers the Sun", "vi": "Mặt Trăng che Mặt Trời", "at": [50, 42], "to": [50, 60]}, {"en": "Sun's glow (corona)", "vi": "vành nhật hoa", "at": [22, 28], "to": [22, 10]}]}, caption: { en: "A solar eclipse: the Moon comes between the Sun and the Earth (not to scale)", vi: "Nhật thực: Mặt Trăng nằm giữa Mặt Trời và Trái Đất (không theo tỉ lệ)" }, wide: true } },
           { pts: [
             { en: "In the middle of the shadow all the Sun's rays are blocked: people there see a **total** solar eclipse – the whole Sun is covered.",
               vi: "Ở giữa vùng bóng, mọi tia sáng Mặt Trời bị chặn: người ở đó thấy nhật thực **toàn phần (total)** – cả Mặt Trời bị che." },
@@ -1060,7 +1060,7 @@
             { en: "From space, the dark patch on the Earth is the Moon's shadow: total in its centre, partial further away.",
               vi: "Nhìn từ vũ trụ, mảng tối trên Trái Đất là bóng Mặt Trăng: ở tâm là toàn phần, xa hơn là một phần." }
           ], ideas: [4] },
-          { fig: { svg: figPhases, caption: { en: "The Moon passing between the Sun and the Earth", vi: "Mặt Trăng đi qua giữa Mặt Trời và Trái Đất" }, wide: true } },
+          { fig: { svg: figPhases, photo: {"src": "img/s7/p6-eclipseseq.webp", "w": 588, "h": 408, "by": "Kalan", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:2008-08-01_Solar_eclipse_progression.jpg", "labels": [{"en": "partial", "vi": "một phần", "at": [33, 40], "to": [20, 60]}, {"en": "total", "vi": "toàn phần", "at": [48, 50], "to": [48, 24]}, {"en": "partial", "vi": "một phần", "at": [64, 60], "to": [80, 40]}]}, caption: { en: "The Moon passing between the Sun and the Earth", vi: "Mặt Trăng đi qua giữa Mặt Trời và Trái Đất" }, wide: true } },
           { pts: [
             { en: "==Never look straight at the Sun==, even during an eclipse: its light is so bright it can damage your eyes for ever.",
               vi: "==Không bao giờ nhìn thẳng vào Mặt Trời==, kể cả khi có nhật thực: ánh sáng của nó rất mạnh, có thể làm hỏng mắt vĩnh viễn." }
@@ -1077,7 +1077,7 @@
             { en: "A series of photos shows the Earth's shadow passing across the Moon.",
               vi: "Một loạt ảnh cho thấy bóng Trái Đất lướt qua Mặt Trăng." }
           ], ideas: [6] },
-          { fig: { svg: figLunar, caption: { en: "A lunar eclipse: the Earth comes between the Sun and the Moon (not to scale)", vi: "Nguyệt thực: Trái Đất nằm giữa Mặt Trời và Mặt Trăng (không theo tỉ lệ)" }, wide: true } },
+          { fig: { svg: figLunar, photo: {"src": "img/s7/p6-lunar.webp", "w": 768, "h": 764, "by": "Jakub Fryš", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Total_Lunar_Eclipse_2019_-_Banff.jpg", "labels": [{"en": "Moon in Earth's shadow", "vi": "Mặt Trăng ở bóng Trái Đất", "at": [62, 40], "to": [40, 10]}, {"en": "looks dark red", "vi": "trông đỏ sẫm", "at": [75, 70], "to": [70, 90]}]}, caption: { en: "A lunar eclipse: the Earth comes between the Sun and the Moon (not to scale)", vi: "Nguyệt thực: Trái Đất nằm giữa Mặt Trời và Mặt Trăng (không theo tỉ lệ)" }, wide: true } },
           { pts: [
             { en: "The Moon takes 28 days to orbit the Earth – so why is there not an eclipse every month?",
               vi: "Mặt Trăng mất 28 ngày để quay quanh Trái Đất – vậy sao không tháng nào cũng có nhật thực, nguyệt thực?" },

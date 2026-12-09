@@ -35,7 +35,7 @@
     for (let i = 1; i <= UNIT_COUNT; i++) all.push(i);
     const nn = function (i) { return i < 10 ? "0" + i : String(i); };
     const files = (m ? m.units : all).map(function (i) { return base + "unit" + nn(i) + ".js"; });
-    ["tr", "wb", "hsg", "quests", "mindmap", "visual", "page", "lab"].forEach(function (kind) {   // translations, Workbook, advanced problems, 🚀 quests, 🧠 maps, 🖼️ idea pictures, 📖 book pages
+    ["tr", "wb", "hsg", "quests", "mindmap", "visual", "page", "lab", "figs"].forEach(function (kind) {   // translations, Workbook, advanced problems, 🚀 quests, 🧠 maps, 🖼️ idea pictures, 📖 book pages
       (m ? m[kind] || [] : all).forEach(function (i) { files.push(base + kind + "/unit" + nn(i) + ".js"); });
     });
     if (!m || m.photos) files.push(base + "photos.js");     // real photos beside figures (MQ.photos)
@@ -61,7 +61,9 @@
       MQ.ui.startTimer();
       document.body.setAttribute("data-book", MQ.book);
       document.documentElement.lang = MQ.i18n.uiLang();
+      const to = MQ.compass ? MQ.compass.pending() : null;    // 🧭 a jump into this part from another one
       if (!MQ.state.get().profile) MQ.ui.go("welcome");
+      else if (to && MQ.bookChosen) MQ.ui.go(to.route, to.params);
       else MQ.ui.go(MQ.bookChosen ? "map" : "books");
     });
   }

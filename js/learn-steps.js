@@ -239,7 +239,7 @@ MQ.learnSteps = (function () {
         it.details.length ? h("ul.learn-detail.step-detail", it.details.map(function (d) { return biRich("li", d); })) : null,
         it.visual ? MQ.visual.render(it.visual) : null,
         h("div.step-figs", it.figs.map(figure)),
-        h("div.step-sims", (it.sims || []).map(function (id) { return MQ.sims.mount(id); })),
+        h("div.step-sims", (it.bookfigs || []).map(function (f) { return MQ.bookfig.mount(f); }).concat((it.sims || []).map(function (id) { return MQ.sims.mount(id); }))),
         nav(c ? h("button.btn", { onclick: check }, t("learn.check")) : h("button.btn", { onclick: next }, t("learn.next")))
       ]));
     }

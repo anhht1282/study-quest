@@ -622,7 +622,7 @@
             { en: "Current is measured in units called **amps**; the symbol for amps is ==A==.",
               vi: "Dòng điện được đo bằng đơn vị **ampe (amps)**; kí hiệu của ampe là ==A==." }
           ], ideas: [1] },
-          { fig: { svg: figAmmeters, caption: { en: "Two types of ammeter that do the same job", vi: "Hai loại ampe kế cùng làm một việc" } } },
+          { fig: { svg: figAmmeters, photo: {"src": "img/s7/p9-ammeter.webp", "w": 900, "h": 1125, "by": "Jeremyida002 (handwriting removed)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:An_Ammeter.jpg", "labels": [{"en": "needle", "vi": "kim chỉ", "at": [31, 28.5], "to": [24, 44]}, {"en": "scale in amperes", "vi": "thang đo (ampe)", "at": [50, 13], "to": [72, 27]}, {"en": "black terminal (−)", "vi": "chốt đen (−)", "at": [20, 72], "to": [28, 61]}, {"en": "red terminal (+)", "vi": "chốt đỏ (+)", "at": [79, 72], "to": [68, 90]}]}, caption: { en: "Two types of ammeter that do the same job", vi: "Hai loại ampe kế cùng làm một việc" } } },
           { pts: [
             { en: "Some ammeters have a needle, others a digital display, but they ==all do the same job==.",
               vi: "Có ampe kế dùng kim, có cái hiện số, nhưng ==tất cả đều làm cùng một việc==." }
@@ -740,7 +740,7 @@
             { en: "==All metals are conductors==, so wires that carry current are made of metal.",
               vi: "==Mọi kim loại đều dẫn điện==, nên dây dẫn điện được làm bằng kim loại." }
           ], ideas: [2] },
-          { fig: { svg: figWire, caption: { en: "A copper wire with a plastic coating", vi: "Dây đồng có vỏ bọc nhựa" } } },
+          { fig: { svg: figWire, photo: {"src": "img/s7/p9-wire.webp", "w": 661, "h": 664, "by": "Scott Ehardt", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Stranded_lamp_wire.jpg", "labels": [{"en": "copper wire: conductor", "vi": "dây đồng: vật dẫn điện", "at": [75, 65], "to": [58, 90]}, {"en": "plastic: insulator", "vi": "vỏ nhựa: vật cách điện", "at": [20, 72], "to": [26, 46]}]}, caption: { en: "A copper wire with a plastic coating", vi: "Dây đồng có vỏ bọc nhựa" } } },
           { pts: [
             { en: "Most wires in houses and schools are copper with a plastic coating.",
               vi: "Phần lớn dây điện trong nhà và trường học là dây đồng bọc nhựa." },
@@ -782,14 +782,14 @@
             { en: "Otherwise electrical energy would be wasted into the ground, and people or animals touching the pylon ==would get electric shocks==.",
               vi: "Nếu không, năng lượng điện sẽ thoát xuống đất, và người hay động vật chạm vào cột ==sẽ bị điện giật==." }
           ], ideas: [8] },
-          { fig: { svg: figPylon, caption: { en: "Insulators between the conductors and the metal pylon", vi: "Sứ cách điện nằm giữa dây dẫn và cột điện kim loại" } } },
+          { fig: { svg: figPylon, photo: {"src": "img/s7/p9-pylon.webp", "w": 480, "h": 640, "by": "Keith Evans", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Insulators_-_geograph.org.uk_-_1159975.jpg", "labels": [{"en": "insulator", "vi": "sứ cách điện", "at": [50, 45], "to": [24, 52]}, {"en": "metal pylon", "vi": "cột điện bằng kim loại", "at": [70, 40], "to": [78, 22]}, {"en": "conductor (wire)", "vi": "dây dẫn điện", "at": [25, 79.5], "to": [26, 92]}]}, caption: { en: "Insulators between the conductors and the metal pylon", vi: "Sứ cách điện nằm giữa dây dẫn và cột điện kim loại" } } },
           { pts: [
             { en: "Silver conducts electricity even better than copper.",
               vi: "Bạc dẫn điện còn tốt hơn đồng." },
             { en: "Plugs in different countries look different, but each has a plastic body and metal pins.",
               vi: "Phích cắm ở các nước trông khác nhau, nhưng đều có thân nhựa và chốt cắm kim loại." }
           ], ideas: [9] },
-          { fig: { svg: figPlug, caption: { en: "A plug: plastic body, metal pins", vi: "Phích cắm: thân nhựa, chốt cắm kim loại" } } },
+          { fig: { svg: figPlug, photo: {"src": "img/s7/p9-plug.webp", "w": 610, "h": 906, "by": "C.Löser", "lic": "CC BY-SA 2.0 de", "page": "https://commons.wikimedia.org/wiki/File:AC_Power_Plug_BS_1363.jpg", "labels": [{"en": "metal pin (conductor)", "vi": "chốt kim loại (dẫn điện)", "at": [49, 31], "to": [72, 10]}, {"en": "plastic body (insulator)", "vi": "thân nhựa (cách điện)", "at": [82, 47], "to": [44, 57]}, {"en": "cable", "vi": "dây cáp", "at": [52, 88], "to": [78, 86]}]}, caption: { en: "A plug: plastic body, metal pins", vi: "Phích cắm: thân nhựa, chốt cắm kim loại" } } },
           { q: [
             { en: "Fill the gaps with plastic, steel, aluminium or wood: Examples of electrical conductors include … and … . Examples of electrical insulators include … and … .",
               vi: "Điền vào chỗ trống bằng nhựa, thép, nhôm hoặc gỗ: Ví dụ về vật dẫn điện là … và … . Ví dụ về vật cách điện là … và … ." },

@@ -1,0 +1,56 @@
+/* 📖 Book figures played step by step (js/bookfig.js) */
+.bookfig { margin: 0; padding: 14px 16px 12px; border: 2px solid var(--sea); background: var(--card); }
+.bf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.bf-head h4 { margin: 0; font-family: var(--font-head); font-size: 1.12rem; color: var(--ink); }
+.bf-page { margin-left: 0; white-space: nowrap; }
+.bf-sub { margin: 2px 0 0; color: var(--ink-soft); }
+.bf-body { margin-top: 10px; display: grid; gap: 14px; align-items: start; }
+@media (min-width: 761px) { .bf-body.both { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+@media (max-width: 480px) { .bf-table th, .bf-table td { padding: 5px 5px; min-width: 2em; font-size: .9rem; } .bookfig { padding: 12px 10px 10px; } }
+.bf-pic, .bf-side { min-width: 0; }
+.bf-body { grid-template-columns: minmax(0, 1fr); }
+.bf-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; background: #fff; border-radius: var(--radius-s); border: 1px solid var(--line); }
+.bf-tick { font: 600 12px var(--font-body); fill: #55607a; }
+.bf-axis { font: 700 13px var(--font-body); fill: #1f2a44; }
+.bf-lab { font: 700 13px var(--font-body); paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
+
+.bf-tablewrap { position: relative; overflow-x: auto; padding: 2px 0; }
+.bf-table { border-collapse: collapse; margin: 0 auto; font-variant-numeric: tabular-nums; }
+.bf-table th, .bf-table td { border: 1.5px solid var(--line); padding: 6px 9px; min-width: 2.3em; text-align: center; font-weight: 600; background: var(--card); }
+.bf-table th { background: var(--paper-2); font-style: italic; white-space: nowrap; }
+.bf-cell { color: transparent; transition: color .35s, background .35s; }
+.bf-cell.on { color: var(--ink); background: #fff3c4; }
+@media (prefers-color-scheme: dark) { .bf-cell.on { background: rgba(224, 165, 38, .28); } }
+.bf-big { font-size: 17px; }
+.bf-grid td.bf-cell.on { background: #fff3c4; }
+.bf-table .bf-hl { outline: 3px solid var(--bad); outline-offset: -3px; }
+.bf-side > * + * { margin-top: 10px; }
+.bf-hops { position: relative; height: 1.5em; color: var(--bad); font-weight: 700; font-size: .8rem; }
+.bf-hops[hidden] { display: none; }
+.bf-hop { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; animation: bf-in .4s both; }
+.bf-calc { margin: 10px auto 0; padding: 8px 12px; border-radius: var(--radius-s); background: var(--paper-2); font-family: var(--font-head); font-size: 1.12rem; text-align: center; color: var(--ink); }
+.bf-calc[hidden] { display: none; }
+.bf-calcline { animation: bf-in .45s both; }
+.bf-say { margin: 12px 0 8px; min-height: 2.9em; font-size: 1rem; font-weight: 600; color: var(--ink); }
+.bf-say .sub { display: block; font-weight: 400; font-size: .88rem; color: var(--ink-soft); }
+.bf-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bf-dots { margin-left: auto; letter-spacing: 2px; color: var(--sea); font-size: .8rem; }
+
+.bf-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: bf-draw .9s ease-out forwards; }
+.bf-in { animation: bf-in .45s both; }
+.bf-pop { transform-box: fill-box; transform-origin: center; animation: bf-pop .45s var(--ease) both; }
+.bf-old, .bf-old.bf-draw { animation: none; stroke-dashoffset: 0; }
+.bf-pop.bf-in { animation-name: bf-pop; }
+@keyframes bf-draw { to { stroke-dashoffset: 0; } }
+@keyframes bf-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bf-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bf-draw, .bf-in, .bf-pop, .bf-hop, .bf-calcline { animation: none; stroke-dashoffset: 0; }
+  .bf-cell { transition: none; }
+}
+
+/* the lesson's figures under the book page */
+.bf-strip { margin: 22px 0 8px; display: grid; gap: 14px; scroll-margin-top: 70px; }
+.bf-strip-title { margin: 0; font-family: var(--font-head); font-size: 1.2rem; color: var(--ink); }
+.bf-jump { margin: 8px 0 4px; }
+.step-sims .bookfig { margin: 10px 0; text-align: left; }

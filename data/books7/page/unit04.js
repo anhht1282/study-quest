@@ -204,7 +204,7 @@
             { en: "The book shows all seven in one photo: a polar bear family next to a tree.",
               vi: "Sách minh hoạ cả bảy đặc trưng trong một bức ảnh: gia đình gấu Bắc Cực bên một cái cây." }
           ], ideas: [1] },
-          { fig: { svg: figSeven, wide: true, caption: { en: "Polar bears and a tree: the seven characteristics of living things", vi: "Gấu Bắc Cực và cái cây: bảy đặc trưng của sinh vật" } } },
+          { fig: { svg: figSeven, wide: true, photo: {"src": "img/s7/p4-polarbears.webp", "w": 900, "h": 573, "by": "Alaska Region U.S. Fish & Wildlife Service", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:2007-01-24_Polar_Bear_Female_With_Cubs_Along_the_Beaufort_Sea.jpg", "labels": [{"en": "sensitivity", "vi": "cảm ứng", "at": [61, 32], "to": [80, 10]}, {"en": "reproduction: cubs", "vi": "sinh sản: gấu con", "at": [22, 45], "to": [22, 12]}, {"en": "growth", "vi": "sinh trưởng", "at": [76, 52], "to": [84, 88]}, {"en": "movement", "vi": "vận động", "at": [62, 72], "to": [45, 90]}]}, caption: { en: "Polar bears and a tree: the seven characteristics of living things", vi: "Gấu Bắc Cực và cái cây: bảy đặc trưng của sinh vật" } } },
           { pts: [
             { en: "**Nutrition**: taking in food. The tree makes its own food by photosynthesis; the bears ==eat meat==.",
               vi: "**Dinh dưỡng (nutrition)**: lấy thức ăn. Cái cây tự tạo thức ăn bằng quang hợp; gấu ==ăn thịt==." },
@@ -301,7 +301,7 @@
             { en: "Inside the coat (orange in the photo) is **RNA**: little threads holding ==coded instructions for making more viruses==.",
               vi: "Bên trong vỏ (màu cam trong ảnh) là **RNA (RNA)**: những sợi nhỏ mang ==chỉ dẫn mã hoá để làm ra thêm virus==." }
           ], ideas: [2, 3, 4] },
-          { fig: { svg: figVirus, caption: { en: "The structure of a virus", vi: "Cấu tạo của một virus" } } },
+          { fig: { svg: figVirus, photo: {"src": "img/s7/p4-virus.webp", "w": 480, "h": 448, "by": "NIAID", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Novel_Coronavirus_SARS-CoV-2_(50960620707)_(cropped).jpg", "labels": [{"en": "peg (spike)", "vi": "gai", "at": [83, 52], "to": [78, 90]}, {"en": "outer coat", "vi": "vỏ ngoài", "at": [29, 55], "to": [20, 90]}]}, caption: { en: "The structure of a virus", vi: "Cấu tạo của một virus" } } },
 
           { h: { en: "Making a model of a virus", vi: "Làm mô hình virus" } },
           { key: { en: "Build a model virus, using a different material for each of its three parts.",
@@ -441,7 +441,7 @@
             { en: "The offspring are **fertile**: they can grow up and have offspring of their own.",
               vi: "Con sinh ra **hữu thụ (fertile)**: chúng lớn lên và có thể sinh con của mình." }
           ], ideas: [4, 5] },
-          { fig: { svg: figSpecies, wide: true, caption: { en: "Within one species: parents → offspring → fertile, so they can breed too", vi: "Trong một loài: bố mẹ → con → hữu thụ, nên con cũng sinh sản được" } } },
+          { fig: { svg: figSpecies, wide: true, photo: {"src": "img/s7/p4-elephants.webp", "w": 900, "h": 681, "by": "Gozitano", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Elephant_mother_and_calf_-_chitwan.jpg", "labels": [{"en": "mother: Indian elephant", "vi": "voi mẹ: voi Ấn Độ", "at": [30, 33], "to": [30, 10]}, {"en": "calf: same species", "vi": "voi con: cùng loài", "at": [34, 66], "to": [18, 90]}]}, caption: { en: "Within one species: parents → offspring → fertile, so they can breed too", vi: "Trong một loài: bố mẹ → con → hữu thụ, nên con cũng sinh sản được" } } },
           { pts: [
             { en: "Organisms of different species ==usually cannot reproduce together==.",
               vi: "Sinh vật khác loài ==thường không sinh sản được với nhau==." },
@@ -456,7 +456,7 @@
             { en: "But ligers cannot have offspring: they are **infertile**.",
               vi: "Nhưng sư hổ không thể có con: chúng **bất thụ (infertile)**." }
           ], ideas: [7] },
-          { fig: { svg: figLiger, caption: { en: "Lion × tiger → liger: healthy but infertile", vi: "Sư tử × hổ → sư hổ: khỏe mạnh nhưng bất thụ" } } },
+          { fig: { svg: figLiger, photo: {"src": "img/s7/p4-liger.webp", "w": 800, "h": 943, "by": "Ali West", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Liger.jpg", "labels": [{"en": "liger: a healthy animal", "vi": "sư hổ: con vật khỏe mạnh", "at": [68, 35], "to": [40, 12]}, {"en": "faint tiger stripes", "vi": "sọc hổ mờ", "at": [25, 55], "to": [25, 85]}]}, caption: { en: "Lion × tiger → liger: healthy but infertile", vi: "Sư tử × hổ → sư hổ: khỏe mạnh nhưng bất thụ" } } },
           { pts: [
             { en: "So there are two tests: can they reproduce together, and ==are their offspring fertile==?",
               vi: "Vậy có hai điều kiện: chúng có sinh sản được với nhau không, và ==con của chúng có hữu thụ không==?" },

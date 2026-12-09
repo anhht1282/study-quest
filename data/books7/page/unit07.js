@@ -357,7 +357,7 @@
             { en: "The rest is threads, often under the ground or inside a dead log – too thin to see without a microscope.",
               vi: "Phần còn lại là các sợi, thường ở dưới đất hoặc trong khúc gỗ chết – quá mảnh để thấy nếu không có kính hiển vi." }
           ], ideas: [3] },
-          { fig: { svg: figMushroom, caption: { en: "A mushroom is only the small part of a fungus that you can see", vi: "Cây nấm mũ chỉ là phần nhỏ của cơ thể nấm mà em nhìn thấy" } } },
+          { fig: { svg: figMushroom, photo: {"src": "img/s7/p7-mycelium.webp", "w": 500, "h": 334, "by": "James Lindsey", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mycelium_-_Lindsey_1b.jpg", "labels": [{"en": "fungus threads", "vi": "sợi nấm", "at": [31, 55], "to": [14, 76]}, {"en": "dead leaf", "vi": "lá chết", "at": [75, 38], "to": [82, 20]}]}, caption: { en: "A mushroom is only the small part of a fungus that you can see", vi: "Cây nấm mũ chỉ là phần nhỏ của cơ thể nấm mà em nhìn thấy" } } },
           { pts: [
             { en: "Some fungi never make mushrooms: they are single cells, not threads – so they are ==definitely microorganisms==.",
               vi: "Có loài nấm không bao giờ tạo nấm mũ: chúng là các tế bào đơn lẻ, không phải sợi – nên ==chắc chắn là vi sinh vật==." },
@@ -366,7 +366,7 @@
             { en: "Under a microscope, small buds grow out of some yeast cells: this is how yeast reproduces.",
               vi: "Dưới kính hiển vi, có những chồi nhỏ mọc ra từ một số tế bào nấm men: đó là cách nấm men sinh sản." }
           ], ideas: [4] },
-          { fig: { svg: figYeast, caption: { en: "Yeast cells seen through a microscope", vi: "Tế bào nấm men nhìn qua kính hiển vi" } } },
+          { fig: { svg: figYeast, photo: {"src": "img/s7/p7-yeast.webp", "w": 960, "h": 727, "by": "Mogana Das Murtey, Patchamuthu Ramasamy", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_SEM.jpg", "labels": [{"en": "yeast cell", "vi": "tế bào nấm men", "at": [56, 47], "to": [50, 28]}, {"en": "bud: a new cell growing", "vi": "chồi: tế bào mới mọc ra", "at": [66, 72], "to": [78, 58]}]}, caption: { en: "Yeast cells seen through a microscope", vi: "Tế bào nấm men nhìn qua kính hiển vi" } } },
           { q: [
             { en: "Viruses are even smaller than bacteria. Suggest why they are not usually called microorganisms.",
               vi: "Virus còn nhỏ hơn vi khuẩn. Thử giải thích vì sao người ta thường không gọi chúng là vi sinh vật." },
@@ -391,7 +391,7 @@
             { en: "The dish and jelly must be **sterile**: ==any living things on them have been killed==.",
               vi: "Đĩa và thạch phải **vô trùng (sterile)**: ==mọi sinh vật sống trên đó đều đã bị tiêu diệt==." }
           ], ideas: [6] },
-          { fig: { svg: figPetri, caption: { en: "A Petri dish containing agar jelly", vi: "Đĩa Petri chứa thạch agar" } } },
+          { fig: { svg: figPetri, photo: {"src": "img/s7/p7-petri.webp", "w": 1000, "h": 638, "by": "Frankincense Diala", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Petri_Dish_or_Culture_Plate_containing_agar_medium_used_for_stool_culture.jpg", "labels": [{"en": "Petri dish", "vi": "đĩa Petri", "at": [85, 58], "to": [86, 86]}, {"en": "agar jelly", "vi": "thạch agar", "at": [50, 40], "to": [30, 22]}]}, caption: { en: "A Petri dish containing agar jelly", vi: "Đĩa Petri chứa thạch agar" } } },
 
           { h: { en: "Growing microorganisms from the air", vi: "Nuôi vi sinh vật từ không khí" } },
           { key: { en: "Microorganisms float unseen in the air – agar jelly lets you grow them into colonies you can see.",
@@ -444,7 +444,7 @@
             { en: "Some of them are not single-celled: their cells are joined together.",
               vi: "Một số không phải đơn bào: các tế bào của chúng nối liền với nhau." }
           ], ideas: [10] },
-          { fig: { svg: figPond, caption: { en: "Microorganisms in a drop of pond water", vi: "Vi sinh vật trong một giọt nước ao" } } },
+          { fig: { svg: figPond, photo: {"src": "img/s7/p7-spirogyra.webp", "w": 768, "h": 595, "by": "Wiedehopf20", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:The_freshwater_alga_Spirogyra.jpg", "labels": [{"en": "one cell", "vi": "một tế bào", "at": [38, 38], "to": [18, 22]}, {"en": "cell wall", "vi": "thành tế bào", "at": [61, 27], "to": [45, 9]}, {"en": "chloroplast", "vi": "lục lạp", "at": [80, 13], "to": [86, 32]}, {"en": "alga: cells in a chain", "vi": "tảo: tế bào nối thành chuỗi", "at": [50, 72], "to": [40, 91]}]}, caption: { en: "Microorganisms in a drop of pond water", vi: "Vi sinh vật trong một giọt nước ao" } } },
           { q: [
             { en: "Some microorganisms in the book's photo of pond water are not single-celled. How are their cells arranged?",
               vi: "Một số vi sinh vật trong ảnh nước ao của sách không phải đơn bào. Các tế bào của chúng sắp xếp thế nào?" },
@@ -626,7 +626,7 @@
             { en: "This kind of fungus is often called **mould**. The apple is mouldy.",
               vi: "Loại nấm này thường được gọi là **mốc (mould)**. Quả táo bị mốc." }
           ], ideas: [1] },
-          { fig: { svg: figApple, caption: { en: "A mouldy apple: the spots are colonies of fungi", vi: "Quả táo bị mốc: các đốm là khuẩn lạc nấm" } } },
+          { fig: { svg: figApple, photo: {"src": "img/s7/p7-apple.webp", "w": 640, "h": 765, "by": "Stiller Beobachter", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Mouldy_-_Flickr_-_Stiller_Beobachter.jpg", "labels": [{"en": "spot: colony of mould", "vi": "đốm: khuẩn lạc nấm mốc", "at": [35, 71], "to": [24, 91]}, {"en": "soft and rotting", "vi": "mềm và đang thối", "at": [52, 62], "to": [76, 90]}]}, caption: { en: "A mouldy apple: the spots are colonies of fungi", vi: "Quả táo bị mốc: các đốm là khuẩn lạc nấm" } } },
           { pts: [
             { en: "The microorganisms have changed the apple: they have made it **decay**.",
               vi: "Vi sinh vật đã làm quả táo thay đổi: chúng làm nó **phân huỷ (decay)**." },
@@ -705,7 +705,7 @@
             { en: "Through a microscope you can see that ==bread mould is made of tiny threads==.",
               vi: "Qua kính hiển vi, em thấy ==mốc bánh mì được tạo bởi những sợi rất nhỏ==." }
           ], ideas: [9] },
-          { fig: { svg: figMould, caption: { en: "Bread mould, with your eyes and through a microscope", vi: "Mốc bánh mì nhìn bằng mắt và qua kính hiển vi" } } },
+          { fig: { svg: figMould, photo: {"src": "img/s7/p7-bread.webp", "w": 820, "h": 615, "by": "WDKeeper", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rhizopus_stolonifer4.JPG", "labels": [{"en": "black spore case", "vi": "túi bào tử màu đen", "at": [35.3, 25.6], "to": [22, 9]}, {"en": "tiny threads", "vi": "những sợi rất nhỏ", "at": [62, 60], "to": [74, 82]}]}, caption: { en: "Bread mould, with your eyes and through a microscope", vi: "Mốc bánh mì nhìn bằng mắt và qua kính hiển vi" } } },
           { q: [
             { en: "Compare the results for the bread in the warm place and the bread in the cold place.",
               vi: "So sánh kết quả của miếng bánh ở chỗ ấm và miếng bánh ở chỗ lạnh." },
@@ -828,7 +828,7 @@
             { en: "The part of the fungus you cannot see is inside the dead log, breaking the wood down.",
               vi: "Phần nấm em không nhìn thấy nằm bên trong khúc gỗ chết, đang phân huỷ gỗ." }
           ], ideas: [7] },
-          { fig: { svg: figLog, caption: { en: "Toadstools on a dead log", vi: "Nấm độc trên khúc gỗ chết" } } },
+          { fig: { svg: figLog, photo: {"src": "img/s7/p7-log.webp", "w": 1000, "h": 508, "by": "Wilfredor", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Pycnoporus_bracket_fungi_on_a_log_in_Jardim_Zoológico_de_Curitiba.jpg", "labels": [{"en": "fungus: easy to see", "vi": "nấm: dễ nhìn thấy", "at": [58, 40], "to": [40, 9]}, {"en": "dead log", "vi": "khúc gỗ chết", "at": [40, 70], "to": [26, 88]}]}, caption: { en: "Toadstools on a dead log", vi: "Nấm độc trên khúc gỗ chết" } } },
           { q: [
             { en: "Is this fungus a decomposer? Explain your answer.", vi: "Loài nấm này có phải sinh vật phân giải không? Giải thích." },
             { en: "Is this fungus a microorganism? Explain your answer.", vi: "Loài nấm này có phải vi sinh vật không? Giải thích." },
