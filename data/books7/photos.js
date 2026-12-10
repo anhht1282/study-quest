@@ -301,6 +301,18 @@ window.GAME_PHOTOS = {
    "page": "https://commons.wikimedia.org/wiki/File:Laboratory_tripod_with_other_lab_equipments.jpg"
   }
  ],
+ "2.13": [
+  {
+   "src": "img/s7/u2-13.webp",
+   "w": 800,
+   "h": 600,
+   "cap": "Đun nóng chất rắn: hạt nhận năng lượng, dao động mạnh hơn và chiếm nhiều chỗ hơn",
+   "by": "GT1976",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2018-10-22_(835)_Bridge_expansion_joint_at_Donaubr%C3%BCcke_in_Krems_an_der_Donau,_Austria.jpg"
+  }
+ ],
  "2.14": [
   {
    "src": "img/s7/u2-14.webp",
@@ -479,6 +491,18 @@ window.GAME_PHOTOS = {
    "page": "https://commons.wikimedia.org/wiki/File:Fe-S_mixture_03.jpg"
   }
  ],
+ "2.39": [
+  {
+   "src": "img/s7/u2-39.webp",
+   "w": 800,
+   "h": 1067,
+   "cap": "Hai quy trình: trộn thành hỗn hợp, rồi đun để tạo hợp chất",
+   "by": "Asoult",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fe-S_mixture_02.jpg"
+  }
+ ],
  "2.43": [
   {
    "src": "img/s7/u2-43.webp",
@@ -501,6 +525,30 @@ window.GAME_PHOTOS = {
    "lic": "Public domain",
    "licUrl": "",
    "page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg"
+  }
+ ],
+ "3.2": [
+  {
+   "src": "img/s7/u3-2.webp",
+   "w": 800,
+   "h": 1012,
+   "cap": "Càng ra xa Trái Đất, lực hấp dẫn tác dụng lên con tàu càng nhỏ",
+   "by": "NASA",
+   "lic": "Public domain",
+   "licUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:First_Titan-Centaur_Launch_Test_-_GPN-2003-00040.jpg"
+  }
+ ],
+ "3.3": [
+  {
+   "src": "img/s7/u3-3.webp",
+   "w": 800,
+   "h": 533,
+   "cap": "Bề mặt đứng yên đỡ vật bằng lực tiếp xúc C bằng trọng lượng W; nếu C nhỏ hơn W thì vật lún xuống",
+   "by": "Charlie from United Kingdom",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:You%27re_not_a_boat!_(12568118423).jpg"
   }
  ],
  "3.5": [
@@ -551,6 +599,30 @@ window.GAME_PHOTOS = {
    "page": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg"
   }
  ],
+ "3.14": [
+  {
+   "src": "img/s7/u3-14.webp",
+   "w": 800,
+   "h": 800,
+   "cap": "Lực hấp dẫn của Mặt Trời mạnh gấp 27 lần Trái Đất và vẫn đủ giữ Sao Hải Vương ở xa gấp 30 lần",
+   "by": "NASA/SDO, AIA",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SDO%27s_Ultra-high_Definition_View_of_2012_Venus_Transit_(171_Angstrom_Full_Disc).jpg"
+  }
+ ],
+ "3.16": [
+  {
+   "src": "img/s7/u3-16.webp",
+   "w": 800,
+   "h": 800,
+   "cap": "Tốc độ trên quỹ đạo giảm dần từ Sao Thủy đến Sao Hải Vương (số liệu trong sách)",
+   "by": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington",
+   "lic": "Public domain",
+   "licUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"
+  }
+ ],
  "3.17": [
   {
    "src": "img/s7/u3-17.webp",
@@ -585,6 +657,18 @@ window.GAME_PHOTOS = {
    "lic": "CC BY 2.0",
    "licUrl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_In.jpg"
+  }
+ ],
+ "3.22": [
+  {
+   "src": "img/s7/u3-22.webp",
+   "w": 800,
+   "h": 768,
+   "cap": "Nhìn từ trên cực Bắc: nước dâng ở phía gần và phía xa Mặt Trăng (hình không theo tỉ lệ)",
+   "by": "NASA / Apollo 11",
+   "lic": "Public domain",
+   "licUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Earth,_Moon_and_Lunar_Module,_AS11-44-6643.jpg"
   }
  ],
  "3.25": [
@@ -1137,6 +1221,18 @@ window.GAME_PHOTOS = {
    "page": "https://commons.wikimedia.org/wiki/File:Drumhead_Coated_on_Snare_Drum.png"
   }
  ],
+ "6.5": [
+  {
+   "src": "img/s7/u6-5.webp",
+   "w": 800,
+   "h": 668,
+   "cap": "Hút hết không khí: vẫn thấy chuông rung nhưng không nghe tiếng",
+   "by": "Hannes Grobe",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kolbenluftpumpe_hg.jpg"
+  }
+ ],
  "6.6": [
   {
    "src": "img/s7/u6-6.webp",
@@ -1381,6 +1477,18 @@ window.GAME_PHOTOS = {
    "lic": "Public domain",
    "licUrl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Chlamydomonas_(10000x).jpg"
+  }
+ ],
+ "7.2": [
+  {
+   "src": "img/s7/u7-2.webp",
+   "w": 800,
+   "h": 600,
+   "cap": "Vi khuẩn nhỏ hơn tế bào thực vật, động vật rất nhiều: khoảng 1000 vi khuẩn nối đuôi chỉ dài 1 mm",
+   "by": "Eric Erbe, Christopher Pooley (USDA ARS)",
+   "lic": "Public domain",
+   "licUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x.jpg"
   }
  ],
  "7.3": [
