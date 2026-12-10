@@ -35,7 +35,7 @@ window.GAME_TR.push({
       "Change a decimal % to a fraction: multiply numerator and denominator by 10 (or 100 ...) to get whole numbers, then simplify. 17.5% = 17.5/100 = 175/1000 = 7/40.",
       "To change a % to a decimal always divide by 100: 17.5% = 0.175; 0.5% = 0.005; 250% = 2.5.",
       "Find a percentage from a part: giving $5 to Marcus out of $20 is 5/20 = 1/4 = 25%. The percentages of all the parts of a whole always add to 100%.",
-      "From 5% you can work out 100%: if 5% is 3.2 then 1% is 0.64 and 100% is 64."
+      "From a small percentage you can work back to 100%: divide to find 1%, then multiply by 100."
     ],
     "ex.10.2.q": "Write 17.5% as a decimal and as a fraction in its simplest form.",
     "ex.10.2.steps": [

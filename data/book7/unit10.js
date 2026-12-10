@@ -99,7 +99,7 @@
           "Đổi % thập phân sang phân số: nhân tử và mẫu với 10 (hay 100...) để có số nguyên, rồi rút gọn. 17,5% = 17,5/100 = 175/1000 = 7/40.",
           "Muốn đổi % sang số thập phân luôn chia cho 100: 17,5% = 0,175; 0,5% = 0,005; 250% = 2,5.",
           "Tìm phần trăm của một phần: cho 5 đô cho Marcus trong 20 đô là 5/20 = 1/4 = 25%. Tổng các phần trăm của cả lượng luôn là 100%.",
-          "Từ 5% có thể suy ra 100%: nếu 5% là 3,2 thì 1% là 0,64 và 100% là 64."
+          "Từ một phần trăm nhỏ có thể suy ngược ra 100%: chia để tìm 1%, rồi nhân với 100."
         ],
         example: {
           q: "Viết 17,5% dưới dạng số thập phân và phân số tối giản.",
