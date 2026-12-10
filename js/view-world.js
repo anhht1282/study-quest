@@ -311,7 +311,9 @@
       ]),
       h("div.world-tools", [
         h("button.btn.ghost", { "data-act": "world", onclick: function () { MQ.ui.go("books"); } }, "← " + t("place.books")),
-        MQ.mindmap && MQ.mindmap.all().length ? h("button.btn.ghost.world-mm", { "data-act": "mindmaps", onclick: function () { MQ.ui.go("mindmaps"); } }, "🧠 " + t("mm.title")) : null,
+        // the two places a learner goes back to most: always one tap away, never hidden inside the scene
+        MQ.mindmap && MQ.mindmap.all().length ? h("button.btn.world-quick.world-mm", { "data-act": "mindmaps", onclick: function () { MQ.ui.go("mindmaps"); } }, "🧠 " + t("dock.mm")) : null,
+        MQ.compass.offers(MQ.book).exams ? h("button.btn.world-quick.world-ex", { "data-act": "exams", onclick: function () { MQ.ui.go("exams"); } }, "📝 " + t("dock.exams")) : null,
         logBtn, toggle("list")
       ]),
       chips

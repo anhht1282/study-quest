@@ -50,6 +50,7 @@
 }
 
 /* the lesson's figures under the book page */
+.bf-ghost, .bf-ghost.bf-draw { opacity: .17 !important; animation: none !important; stroke-dashoffset: 0; }
 .bf-strip { margin: 22px 0 8px; display: grid; gap: 14px; scroll-margin-top: 70px; }
 .bf-strip-title { margin: 0; font-family: var(--font-head); font-size: 1.2rem; color: var(--ink); }
 .bf-jump { margin: 8px 0 4px; }

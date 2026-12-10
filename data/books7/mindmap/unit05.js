@@ -11,6 +11,22 @@
     "5.5:0.3", "5.5:2.2", "5.5:9",
     "5.6:0.2", "5.6:1.2", "5.6:3.3", "5.6:5.4", "5.6:7.3", "5.6:9"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    bend: { fig: "5.1:2", steps: [1, 2, null] },
+    ins: { fig: "5.1:9", steps: [3, null] },
+    circ: { fig: "5.2:4", steps: [1, 2, 3] },
+    pure: { fig: "5.3:3" },
+    why: { fig: "5.3:4", steps: [1, 2, 3, null] },
+    brass: { fig: "5.3:10", steps: [2, null, 0, 1, null] },
+    dist: { fig: "5.4:3", steps: [1, 2, 3, 4, null, null] },
+    filt: { fig: "5.4:6", steps: [0, 1, null, 2] },
+    evsalt: { fig: "5.4:6", steps: [3, 3, 4] },
+    dil: { fig: "5.5:2" },
+    rules: { fig: "5.5:6", wide: true, steps: [1, 2, 3, 4] },
+    cab: { fig: "5.6:1", steps: [2, 2, 2, null, null] },
+    ph: { fig: "5.6:7", steps: [2, 1, 3, 4] }
+  },
   root: { vi: "Tính chất vật liệu", en: "Properties of materials", icon: "🧱",
     note: { vi: "Tính chất của vật liệu quyết định công dụng, cách tách hỗn hợp và cách dùng hóa chất an toàn.",
             en: "A material's properties decide its uses, how to separate mixtures and how to handle chemicals safely." },
@@ -47,7 +63,7 @@
           { id: "ring", vi: "Chai, cốc cũng kêu", en: "Bottles and cups too", icon: "🍾", src: "5.1:6.3", lead: { en: "is shared by", vi: "cũng có ở" },
             note: { vi: "Chai, cốc cũng kêu khi gõ dù không làm bằng kim loại.", en: "Bottles and cups also ring when hit, but they are not made of metal." } }
         ] },
-        { vi: "Uốn thành hình", en: "Bent into shape", icon: "🌀", src: ["5.1:2", "5.1:2.0"], lead: { en: "can be", vi: "có thể được" },
+        { id: "bend", vi: "Uốn thành hình", en: "Bent into shape", icon: "🌀", src: ["5.1:2", "5.1:2.0"], lead: { en: "can be", vi: "có thể được" },
           note: { vi: "Kim loại uốn cong được để tạo hình: chúng **dễ dát mỏng (malleable)** và **dễ kéo sợi (ductile)**.",
                   en: "Metals can be bent to shape them: they are **malleable** and **ductile**." }, n: [
           { id: "mall", vi: "Dễ dát mỏng", en: "Malleable", icon: "🔨", src: "5.1:2.1", lead: { en: "by hammer, is", vi: "bằng búa, là" },
@@ -233,7 +249,7 @@
         { vi: "Dao thìa không gỉ", en: "Stainless cutlery", icon: "🍴", src: "5.3:2.1", lead: { en: "+ Cr, Ni →", vi: "+ Cr, Ni →" },
           note: { vi: "Thêm crom và niken: thép không gỉ, dùng làm dao, thìa, dĩa.", en: "Adding chromium and nickel: steel that does not rust, used for cutlery." } }
       ] },
-      { vi: "Đồng thau", en: "Brass", icon: "🎺", src: "5.3:10", lead: { en: "copper + zinc =", vi: "đồng + kẽm =" },
+      { id: "brass", vi: "Đồng thau", en: "Brass", icon: "🎺", src: "5.3:10", lead: { en: "copper + zinc =", vi: "đồng + kẽm =" },
         note: { vi: "Đồng thau (brass): hợp kim của đồng và kẽm.", en: "Brass is an alloy of copper and zinc." }, n: [
         { vi: "Nóng chảy trong khoảng", en: "Melts over a range", icon: "🌡️", src: ["5.3:10", "5.3:10.4"], lead: { en: "melts", vi: "nóng chảy" },
           note: { vi: "Đồng, kẽm có một nhiệt độ nóng chảy; đồng thau thì không, vì phụ thuộc tỉ lệ đồng và kẽm.",
@@ -379,7 +395,7 @@
           { vi: "Bảo vệ mắt", en: "Eye protection", icon: "🥽", src: "5.5:1.2", lead: { en: "demands", vi: "đòi hỏi" },
             note: { vi: "Luôn bảo vệ mắt khi dùng acid.", en: "Always use eye protection when using acids." } }
         ] },
-        { vi: "Loãng nhưng có hại", en: "Dilute but harmful", icon: "💧", src: ["5.5:2", "5.5:2.0"], lead: { en: "if diluted, are", vi: "nếu loãng thì" },
+        { id: "dil", vi: "Loãng nhưng có hại", en: "Dilute but harmful", icon: "💧", src: ["5.5:2", "5.5:2.0"], lead: { en: "if diluted, are", vi: "nếu loãng thì" },
           note: { vi: "Pha loãng bớt nguy hiểm nhưng vẫn **có hại (harmful)**: **gây kích ứng (irritate)** da và mắt; chai vẫn có nhãn.",
                   en: "Diluted is less dangerous but still **harmful**: it can **irritate** skin and eyes; bottles still have labels." }, n: [
           { vi: "Rửa thật nhiều nước", en: "Wash with lots of water", icon: "🚿", src: "5.5:2.1", lead: { en: "if spilt, need", vi: "nếu đổ, cần" },
@@ -411,7 +427,7 @@
         { vi: "Tính acid hay kiềm", en: "Acidity or alkalinity", icon: "🧬", src: "5.5:5.1", lead: { en: "differ by", vi: "khác nhau ở" },
           note: { vi: "Tính acid hay kiềm của một chất là một tính chất hóa học của nó.", en: "The acidity or alkalinity of a substance is one of its chemical properties." } }
       ] },
-      { vi: "Bốn việc an toàn", en: "Four safety rules", icon: "🦺", src: "5.5:6", lead: { en: "need", vi: "cần" },
+      { id: "rules", vi: "Bốn việc an toàn", en: "Four safety rules", icon: "🦺", src: "5.5:6", lead: { en: "need", vi: "cần" },
         note: { vi: "Bốn việc cần làm khi dùng hóa chất như acid và kiềm.", en: "Four things to do when you handle chemicals such as acids and alkalis." }, n: [
         { vi: "Đứng khi làm", en: "Stand up to work", icon: "🧍", src: "5.5:6.0", lead: { en: "→ first", vi: "→ một" },
           note: { vi: "Đứng làm, để nếu đổ thì hóa chất không đổ vào người.", en: "Stand up, so a spill does not go on to you." } },

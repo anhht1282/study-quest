@@ -9,6 +9,21 @@
     "8.3:2", "8.3:6", "8.3:8.1", "8.3:8.2",
     "8.4:4.3", "8.4:5.2"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    rp: { fig: "8.1:3", steps: [2, 3, 3, 2, null, null, null] },
+    burn: { fig: "8.1:6", steps: [null, null, 2, 3] },
+    collect: { fig: "8.1:10" },
+    bur: { fig: "8.2:3", steps: [0, 0, 2, 4, 3] },
+    salt: { fig: "8.2:4", steps: [1] },
+    rainbow: { fig: "8.2:6", steps: [null, 0, 1, 2, 4, 3] },
+    powder: { fig: "8.3:8", wide: true, steps: [0, 0, 0, 3] },
+    mean: { fig: "8.3:9", wide: true, steps: [3, 4, 4, 5] },
+    h2: { fig: "8.4:1" },
+    co2: { fig: "8.4:4", steps: [4, 3] },
+    o2: { fig: "8.4:5", steps: [3, 1] },
+    ppt: { fig: "8.4:10", steps: [2, 3] }
+  },
   root: { vi: "Biến đổi chất", en: "Changes to materials", icon: "⚗️",
     note: { vi: "Chất có thể biến đổi vật lí, hoặc phản ứng hoá học tạo ra chất mới.", en: "Materials can change physically, or react to make new substances." },
     n: [
@@ -118,7 +133,7 @@
             note: { vi: "Bịt ngón tay ở miệng ống đến phút cuối: hydrogen nhẹ hơn không khí nên sẽ bay mất.", en: "Keep a thumb over the tube until the last moment: hydrogen is lighter than air and escapes." } },
           { vi: "Hydrogen + oxygen → nước", en: "Hydrogen + oxygen → water", icon: "💥", src: "8.1:10.2", lead: { en: "pops as", vi: "nổ «pốp» khi" },
             note: { vi: "Tiếng «pốp» là lúc hydrogen phản ứng với oxygen trong không khí tạo thành nước.", en: "The 'pop' is hydrogen reacting with oxygen in the air to make water." } },
-          { vi: "Thu khí qua nước", en: "Collecting gas over water", icon: "🧪", src: "8.1:10.3", lead: { en: "gets more by", vi: "thu thêm bằng" },
+          { id: "collect", vi: "Thu khí qua nước", en: "Collecting gas over water", icon: "🧪", src: "8.1:10.3", lead: { en: "gets more by", vi: "thu thêm bằng" },
             note: { vi: "Acid qua phễu thistle vào bình nón chứa kim loại; khí theo ống dẫn sang ống đong úp ngược trong chậu nước.", en: "Acid goes through a thistle funnel onto the metal in a flask; gas runs along a tube into an upside-down cylinder in water." } }
         ] },
         { vi: "Dụng cụ và an toàn", en: "Equipment and safety", icon: "🧰", src: "8.1:11.0", lead: { en: "need", vi: "cần" },

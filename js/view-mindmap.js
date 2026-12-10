@@ -2,6 +2,8 @@
 // The map fills the screen: drag to move, pinch / wheel / ＋− to zoom. Boxes hold a keyword and an icon only;
 // tapping one opens its branch, lights up what it is joined to and shows a card with its explanation and links.
 // Branches start folded (+N badge); a box can be dragged (its branch follows); the arrangement is kept per unit.
+// The map is a two-wing tree (MQ.mindmap.place): level labels, bent lines with the relation word on their level part.
+// Every box the learner has read is ticked and counted (the bar at the top); ◀ ▶ on the card walk the map idea by idea.
 // Dashed arrows are the links between branches (the knowledge network). 🙈 hides the details to recall them.
 (function () {
   const h = MQ.ui.h;
@@ -13,8 +15,9 @@
 
   // per unit, for the session: selected box, revealed boxes, recall / outline mode, camera
   // which branches are open and where the learner dragged boxes are kept on this device (localStorage)
+  // (mm2: the two-wing tree; arrangements saved for the older radial map, mq.mm1.*, no longer fit and are ignored)
   const views = {};
-  const storeKey = function (m) { return "mq.mm1." + m.book + "." + m.unit; };
+  const storeKey = function (m) { return "mq.mm2." + m.book + "." + m.unit; };
   function viewOf(m) {
     if (!views[m.unit]) {
       let saved = null;
@@ -27,13 +30,14 @@
           if (o && Number.isFinite(o.dx) && Number.isFinite(o.dy)) offs[k] = { dx: o.dx, dy: o.dy };
         });
       }
-      views[m.unit] = { sel: null, shown: new Set(), recall: false, outline: false, cam: null, open: open, offs: offs };
+      const seen = new Set(saved && Array.isArray(saved.seen) ? saved.seen.filter(function (k) { return typeof k === "string"; }) : []);
+      views[m.unit] = { sel: null, shown: new Set(), recall: false, outline: false, cam: null, open: open, offs: offs, seen: seen };
     }
     return views[m.unit];
   }
   function save(md, v) {
     try {
-      localStorage.setItem(storeKey(md.m), JSON.stringify({ open: Array.from(v.open), offs: v.offs }));
+      localStorage.setItem(storeKey(md.m), JSON.stringify({ open: Array.from(v.open), offs: v.offs, seen: Array.from(v.seen) }));
     } catch (e) { /* storage full or blocked: the arrangement lasts for this session only */ }
   }
 
@@ -58,6 +62,23 @@
     M.walk(m.root, function (n, d, p) { byKey[p.join(".")] = { node: n, depth: d, key: p.join("."), branch: d ? p[1] : -1 }; });
     return { m: m, byKey: byKey, links: M.links(m) };
   }
+  /** how many boxes of the map (the root aside) the learner has opened: { seen, total } */
+  function progress(m) {
+    const v = viewOf(m);
+    let total = 0, seen = 0;
+    M.walk(m.root, function (n, d, p) { if (d) { total++; if (v.seen.has(p.join("."))) seen++; } });
+    return { seen: seen, total: total };
+  }
+  function progBar(m, cls) {
+    const p = progress(m);
+    return h("span.mm-prog" + (cls || "") + (p.seen >= p.total ? ".mm-full" : ""), { title: t("mm.seen", p) }, [
+      h("span.mm-prog-bar", [h("i", { style: { width: (p.total ? Math.round(100 * p.seen / p.total) : 0) + "%" } })]),
+      h("span.mm-prog-n", (p.seen >= p.total ? "🏆 " : "") + p.seen + "/" + p.total)
+    ]);
+  }
+  // the width a relation word needs on its line (a symbol sits in a round badge)
+  const isSym = function (w) { return /^[^A-Za-zÀ-ỹ]{1,2}$/.test(w); };
+  const leadWidth = function (n) { if (!n.lead) return 0; const w = say(n.lead.en, n.lead.vi); return isSym(w) ? 34 : Math.ceil(w.length * 6.7) + 22; };
   const parentKey = function (k) { const i = k.lastIndexOf("."); return i < 0 ? null : k.slice(0, i); };
   function secOf(md, key) {
     const parts = key.split(".");
@@ -83,7 +104,7 @@
     Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
     return el;
   }
-  function drawSvg(A) {
+  function drawSvg(A, fresh) {
     const pad = 20, x0 = A.minX - pad, y0 = A.minY - pad, w = A.width + 2 * pad, hh = A.height + 2 * pad;
     const svg = svgEl("svg", { class: "mm-svg", width: w, height: hh, viewBox: x0 + " " + y0 + " " + w + " " + hh, "aria-hidden": "true" });
     svg.style.left = x0 + "px"; svg.style.top = y0 + "px";
@@ -93,16 +114,16 @@
     defs.appendChild(mk);
     svg.appendChild(defs);
     A.edges.forEach(function (e) {
-      svg.appendChild(svgEl("path", { d: "M" + e.x1 + "," + e.y1 + " Q" + e.cx + "," + e.cy + " " + e.x2 + "," + e.y2,
-        class: "mm-edge mm-b" + (e.branch % 8) + " mm-ed" + Math.min(e.depth, 3), "data-key": e.key }));
+      const p = svgEl("path", { d: e.d, class: "mm-edge mm-b" + (e.branch % 8) + " mm-ed" + Math.min(e.depth, 4) + (fresh && fresh.has(e.key) ? " mm-grow" : ""), "data-key": e.key, pathLength: "1" });
+      svg.appendChild(p);
     });
-    // relation words ON the lines: parent —carries→ child. A word runs along the visible part of its curve (turned so
-    // it never reads upside down); a symbol (=, ≠, →, +) sits in a small round badge in the middle of the line.
-    A.edges.forEach(function (e, i) {
+    // relation words ON the lines: parent —carries→ child. The word stands level on the straight end of the line,
+    // just before its box; a symbol (=, ≠, →, +) sits there in a small round badge.
+    A.edges.forEach(function (e) {
       if (!e.lead) return;
       const word = say(e.lead.en, e.lead.vi);
-      const cls = "mm-lead mm-b" + (e.branch % 8);
-      if (/^[^A-Za-zÀ-ỹ]{1,2}$/.test(word)) {        // a symbol, not a short word
+      const cls = "mm-lead mm-b" + (e.branch % 8) + (fresh && fresh.has(e.key) ? " mm-fade" : "");
+      if (isSym(word)) {
         const g = svgEl("g", { class: cls + " mm-lsym", "data-key": e.key, transform: "translate(" + e.lx + "," + e.ly + ")" });
         g.appendChild(svgEl("circle", { r: 11 }));
         const tx = svgEl("text", { "text-anchor": "middle", "dominant-baseline": "central" });
@@ -111,15 +132,8 @@
         svg.appendChild(g);
         return;
       }
-      const flip = e.vx2 < e.vx1;   // keep the words left-to-right
-      const id = "mm-lp-" + e.key.replace(/\./g, "-");
-      const d = flip ? "M" + e.vx2 + "," + e.vy2 + " Q" + e.cx + "," + e.cy + " " + e.vx1 + "," + e.vy1
-        : "M" + e.vx1 + "," + e.vy1 + " Q" + e.cx + "," + e.cy + " " + e.vx2 + "," + e.vy2;
-      defs.appendChild(svgEl("path", { id: id, d: d }));
-      const tx = svgEl("text", { class: cls, "data-key": e.key, dy: "-4" });
-      const tp = svgEl("textPath", { href: "#" + id, startOffset: "50%", "text-anchor": "middle" });
-      tp.textContent = word;
-      tx.appendChild(tp);
+      const tx = svgEl("text", { class: cls, "data-key": e.key, x: e.lx, y: e.ly - 6, "text-anchor": "middle" });
+      tx.textContent = word;
       svg.appendChild(tx);
     });
     A.links.forEach(function (l, i) {
@@ -160,8 +174,7 @@
     function relayout(anchor) {
       const before = anchor && pos[anchor] ? { x: pos[anchor].cx, y: pos[anchor].cy } : null;
       P = M.place(md.m.root, { size: function (n) { return sizes[keyOf.get(n)]; },
-        isOpen: function (n, k) { return v.open.has(k); }, aspect: H() / Math.max(1, W()),
-        leadGap: md.m.full ? 70 : 0 });           // a full map has a word on every line: give the lines room for it
+        isOpen: function (n, k) { return v.open.has(k); }, aspect: H() / Math.max(1, W()), lead: leadWidth });
       redraw();
       if (before && pos[anchor]) {                // the box the learner touched stays where it was on screen
         cam.x -= (pos[anchor].cx - before.x) * cam.s;
@@ -171,12 +184,17 @@
     }
     function redraw() {
       A = M.arrange(P, { offset: function (k) { return v.offs[k]; }, links: md.links });
+      const was = Object.keys(pos);
+      const fresh = new Set();
       Object.keys(pos).forEach(function (k) { delete pos[k]; });
       A.nodes.forEach(function (n) { pos[n.key] = n; });
       Object.keys(els).forEach(function (k) {
         const n = pos[k], el = els[k];
         el.hidden = !n;
         if (!n) return;
+        if (was.length && was.indexOf(k) < 0) fresh.add(k);
+        el.classList.toggle("mm-left", n.side < 0);
+        el.classList.toggle("mm-seen", v.seen.has(k));
         el.style.transform = "translate(" + Math.round(n.x) + "px," + Math.round(n.y) + "px)";
         const f = el.querySelector(".mm-fold");
         if (f) {
@@ -185,7 +203,16 @@
           el.setAttribute("aria-expanded", String(n.open));
         }
       });
-      const s2 = drawSvg(A);
+      // boxes that have just appeared pop in one after the other, their lines grow out of the parent
+      let i = 0;
+      Object.keys(els).forEach(function (k) {
+        const el = els[k];
+        if (!fresh.has(k)) { el.classList.remove("mm-new"); return; }
+        el.classList.remove("mm-new"); void el.offsetWidth;
+        el.style.animationDelay = Math.min(i++, 14) * 28 + "ms";
+        el.classList.add("mm-new");
+      });
+      const s2 = drawSvg(A, fresh);
       if (svg) world.replaceChild(s2, svg); else world.insertBefore(s2, world.firstChild);
       svg = s2;
       paint();
@@ -242,7 +269,7 @@
       world.classList.toggle("mm-focus", !!key);
       const on = key ? related(key) : new Set();
       Object.keys(els).forEach(function (k) { els[k].classList.toggle("mm-on", on.has(k)); els[k].classList.toggle("mm-me", k === key); });
-      svg.querySelectorAll(".mm-edge").forEach(function (e) {
+      svg.querySelectorAll(".mm-edge, .mm-lead").forEach(function (e) {
         const k = e.getAttribute("data-key");
         e.classList.toggle("mm-on", !!key && (k === key || parentKey(k) === key));
       });
@@ -261,13 +288,34 @@
         els[key].setAttribute("aria-label", plain(info.node));
       }
       v.sel = key;
+      if (info.depth && !v.seen.has(key)) {
+        v.seen.add(key);
+        save(md, v);
+        els[key].classList.add("mm-seen");
+        const bar = stage.querySelector(".mm-bar .mm-prog");
+        if (bar) bar.replaceWith(progBar(md.m));
+        const p = progress(md.m);
+        if (p.seen === p.total && MQ.fx && MQ.fx.confetti) MQ.fx.confetti();
+      }
       paint();
       const kids = !!(info.node.n && info.node.n.length) && info.depth > 0;
       sheet(md, v, stage, key, function (k) { select(k, true); }, unselect,
         kids ? { open: v.open.has(key), toggle: function () { setOpen(key, !v.open.has(key)); select(key, false); } } : null);
       if (fly && pos[key]) {
-        const n = pos[key];
-        centerOn(n.cx, n.cy, Math.max(cam.s, W() < 760 ? 0.75 : 0.85), true, W() < 760 ? 0.3 : 0.45);
+        // the box and the ideas under it, together in the part of the screen the card leaves free
+        const phone = W() < 760;
+        // (a box with nothing open under it is shown among its brothers, so walking a branch keeps the camera still)
+        const kidsOf = function (k) { return A.nodes.filter(function (n) { return n.parent === k; }); };
+        const own = kidsOf(key), up = pos[key].parent;
+        const grp = own.length || !up || up === "0" ? [pos[key]].concat(own) : [pos[up]].concat(kidsOf(up));
+        const x0 = Math.min.apply(null, grp.map(function (n) { return n.x; })), x1 = Math.max.apply(null, grp.map(function (n) { return n.x + n.w; }));
+        const y0 = Math.min.apply(null, grp.map(function (n) { return n.y; })), y1 = Math.max.apply(null, grp.map(function (n) { return n.y + n.h; }));
+        const freeW = (phone ? W() : W() - 420) - 40, freeH = H() * (phone ? 0.42 : 0.8) - 30;
+        const s = clamp(Math.min(freeW / (x1 - x0), freeH / (y1 - y0)), phone ? 0.5 : 0.6, phone ? 1 : 1.05);
+        cam.s = s;
+        cam.x = (phone ? W() / 2 : (W() - 420) / 2 + 20) - (x0 + x1) / 2 * s;
+        cam.y = H() * (phone ? 0.25 : 0.45) - (y0 + y1) / 2 * s;
+        apply(true);
       }
     }
     function unselect() {
@@ -279,6 +327,8 @@
     // a tap on a box: a folded branch opens and the card shows. A tap on its +/− badge only folds or unfolds.
     function tap(key, onBadge) {
       const info = md.byKey[key];
+      // a map with boards: a branch opens as a board of pictures; its +N badge still unfolds it here on the map
+      if (info.depth === 1 && md.m.views && MQ.mindmapBoard && !onBadge && !v.recall) { MQ.ui.go("mindmap", { id: md.m.unit, b: info.branch }); return; }
       const kids = !!(info.node.n && info.node.n.length) && info.depth > 0;
       if (onBadge && kids) { setOpen(key, !v.open.has(key)); return; }
       if (kids && !v.open.has(key) && !isHidden(v, info)) setOpen(key, true);
@@ -444,6 +494,11 @@
     if (rels.length) box.appendChild(h("div.mm-sh-sec", [h("p.tiny.muted", "🔗 " + t("mm.links")), h("ul.mm-rels", rels)]));
     const fam = [p ? chip(p, "↑ ") : null].concat(kids.map(function (k) { return chip(k); }));
     if (fam.some(Boolean)) box.appendChild(h("div.mm-chips", fam));
+    const order = Object.keys(md.byKey), at = order.indexOf(key);
+    const step = function (j, txt, cls) {
+      return h("button.btn.small" + cls, { type: "button", disabled: !order[j], onclick: function () { if (order[j]) goTo(order[j]); } }, txt);
+    };
+    box.appendChild(h("div.mm-tour", [step(at - 1, "◀ " + t("mm.prevIdea"), ".ghost"), h("span.tiny.muted", (at + 1) + "/" + order.length), step(at + 1, t("mm.nextIdea") + " ▶", "")]));
     const acts = [];
     if (fold) acts.push(h("button.btn.ghost.small", { type: "button", onclick: fold.toggle },
       fold.open ? "➖ " + t("mm.foldOne") : "➕ " + t("mm.openOne", { n: n.n.length })));
@@ -489,6 +544,7 @@
     const m = M.find(p.id);
     const u = m && MQ.unit(m.unit);
     if (!m || !u) return h("section.mindmaps", [h("p.muted", t("mm.none"))]);
+    if (p.b != null && MQ.mindmapBoard) { const board = MQ.mindmapBoard(m, u, Number(p.b)); if (board) return board; }
     const v = viewOf(m);
     const md = model(m);
     const title = unitTitle(u);
@@ -500,6 +556,7 @@
       h("header.mm-bar", [
         h("button.btn.ghost.small.mm-back", { type: "button", "aria-label": t("mm.title"), onclick: function () { MQ.ui.go("mindmaps"); } }, "←"),
         h("div.mm-ttl", [h("span.tiny", "🧠 " + t("map.unit", { n: u.id })), h("strong", (u.emoji || "") + " " + title.main)]),
+        progBar(m),
         v.outline ? null : tool("🙈", t("mm.recall.how"), v.recall, function () { v.recall = !v.recall; v.shown = new Set(); v.sel = null; again(); }),
         MQ.visual ? MQ.visual.langButton(function () { v.cam = null; again(); }, ".btn.ghost.small.mm-lang") : null,
         tool(v.outline ? "🗺️" : "📋", v.outline ? t("mm.map") : t("mm.outline"), false, function () { v.outline = !v.outline; again(); })
@@ -515,7 +572,7 @@
         h("button.btn.small", { type: "button", "data-tree": "fold", title: t("mm.collapse"), "aria-label": t("mm.collapse") }, "⊖"),
         h("button.btn.small", { type: "button", "data-tree": "reset", title: t("mm.reset"), "aria-label": t("mm.reset") }, "↺")
       ]),
-      v.outline ? null : h("p.mm-hint", v.recall ? t("mm.recall.how") : t("mm.how")),
+      v.outline ? null : h("p.mm-hint", v.recall ? t("mm.recall.how") : m.views ? t("mm.howBoard") : t("mm.how")),
       h("div.mm-sheet", { hidden: true, role: "dialog", "aria-live": "polite" })
     ]);
     if (!v.outline) {
@@ -546,7 +603,9 @@
           h("span.mm-tile-txt", [
             h("span.tiny", t("map.unit", { n: u.id }) + " · " + MQ.strandOf(u).name),
             h("strong", title.main), title.sub ? h("span.sub", title.sub) : null,
-            h("span.tiny.muted", t("mm.nodes", { n: M.count(m.root), b: (m.root.n || []).length, l: M.links(m).length }))
+            h("span.mm-tile-dots", (m.root.n || []).map(function (b, j) { return h("i.mm-b" + (j % 8), { title: say(b.en, b.vi) }, b.icon || ""); })),
+            h("span.tiny.muted", t("mm.nodes", { n: M.count(m.root), b: (m.root.n || []).length, l: M.links(m).length })),
+            progBar(m, ".mm-prog-tile")
           ])
         ]);
       })) : h("p.muted", t("mm.none"))
@@ -563,6 +622,8 @@
     ]);
   };
   /** small button to a unit's map, or null when it has none */
+  MQ.mindmapProgress = progress;
+  MQ.mindmapKit = { model: model, viewOf: viewOf, save: save, bi: bi, say: say, rich: rich, progBar: progBar };
   MQ.mindmapButton = function (unit, cls) {
     if (!M.find(unit)) return null;
     return h("button.btn.ghost.small.mm-link" + (cls || ""), { onclick: function () { MQ.ui.go("mindmap", { id: unit }); } }, "🧠 " + t("mm.unit", { n: unit }));

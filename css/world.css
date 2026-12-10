@@ -171,7 +171,11 @@ button.world-log-row { cursor: pointer; }
 .world-card { max-height: calc(100% - 24px); overflow: auto; }
 
 /* 🧠 the mind maps must be easy to find: their own button in the top bar and a bright label on the tree */
-.world-mm { background: #1f7a6c; color: #fff; border-color: #1f7a6c; }
+.world-tools .btn.world-quick { padding: 9px 16px; font-size: .95rem; font-weight: 800; color: #fff; border: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
+.world-tools .btn.world-mm { background: linear-gradient(160deg, #2aa392, #1f7a6c); color: #fff; border-color: transparent; }
+.world-tools .btn.world-ex { background: linear-gradient(160deg, #d9713f, #b4532f); }
+@media (max-width: 760px) { .world-tools .btn.world-quick { order: -1; padding: 8px 13px; font-size: .88rem; } }
+.world-tools .btn.world-quick:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .world-label.site.mm { background: #1f7a6c; color: #fff; font-size: .95rem; padding: 4px 12px; z-index: 2; }
 
 /* 📖 Word cards of a unit (MQ.unitParts.glossaryDeck) */

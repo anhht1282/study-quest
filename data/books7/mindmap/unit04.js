@@ -11,6 +11,20 @@
     "4.4:0.1", "4.4:8.1", "4.4:8.2", "4.4:8.3",
     "4.5:0.1", "4.5:4.1", "4.5:6.2", "4.5:8.2", "4.5:8.3"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    life: { extra: [{ type: "group", icon: "7️⃣", en: "The seven characteristics, one by one", vi: "Bảy đặc trưng, từng cái một", fig: "4.1:1",
+      of: ["nut", "growth", "move", "sens", "exc", "repro", "resp"], steps: [0, 1, 1, 2, 3, 3, 4], take: ["energy", "growth", "move", "sens", "repro"] }] },
+    car: { fig: "4.1:9", steps: [0, 2, 3, 4] },
+    parts: { fig: "4.2:4", steps: [0, 2, null] },
+    rep: { fig: "4.2:8", steps: [1, 2, 3, 4, null] },
+    test: { fig: "4.3:5", steps: [0, 1] },
+    cross: { fig: "4.3:7", steps: [0, 1] },
+    tree: { fig: "4.4:4", steps: [0, 1, 4] },
+    pair: { fig: "4.4:6", wide: true, steps: [0, 0, 3, 4] },
+    learners: { fig: "4.5:4", steps: [1, 2, 3, null, null] },
+    male: { fig: "4.5:5" }
+  },
   root: { vi: "Phân loại sinh vật", en: "Grouping organisms", icon: "🔎",
     note: { vi: "Sinh vật có gì chung, virus có sống không, loài là gì, và cách dùng, viết **khóa (key)** để gọi tên sinh vật.",
             en: "What living things share, whether viruses are alive, what a species is, and how to use and write **keys**." },
@@ -414,7 +428,7 @@
                   en: "Step 2: look at just one group, e.g. the female learners, and split it in two, e.g. by hair colour." } },
         { vi: "Lặp lại đến từng bạn", en: "Repeat until each is named", icon: "🔁", src: ["4.5:4", "4.5:4.0"], lead: { en: "→ finally", vi: "→ cuối cùng" },
           note: { vi: "Bước 3: lặp lại bước 2 cho đến khi nhận biết được lần lượt từng bạn.", en: "Step 3: repeat Step 2 until you can identify each learner in turn." } },
-        { vi: "Sơ đồ: “Bạn là nam?”", en: "Diagram: 'Is it male?'", icon: "🌳", src: ["4.5:5", "4.5:5.0", "4.5:5.1"], lead: { en: "is drawn as", vi: "vẽ thành" },
+        { id: "male", vi: "Sơ đồ: “Bạn là nam?”", en: "Diagram: 'Is it male?'", icon: "🌳", src: ["4.5:5", "4.5:5.0", "4.5:5.1"], lead: { en: "is drawn as", vi: "vẽ thành" },
           note: { vi: "Hoàn thành khóa: Có → Ben và Ari, Không → Deidre và Elsa; em viết câu hỏi còn trống ở mỗi nhánh.",
                   en: "Complete the key: Yes → Ben and Ari, No → Deidre and Elsa; you write the missing question on each branch." } },
         { vi: "Cặp nhận định 1a, 1b…", en: "Statements 1a, 1b…", icon: "📋", src: ["4.5:5.2", "4.5:5.3"], lead: { en: "is rewritten as", vi: "viết lại thành" },

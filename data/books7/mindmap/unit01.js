@@ -9,6 +9,24 @@
     "1.3:0.2", "1.3:7.3", "1.3:8", "1.3:11",
     "1.4:1.1", "1.4:7.2", "1.4:9.1", "1.4:9.2"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    plant: { extra: [{ type: "group", icon: "🌿", en: "Inside a plant cell", vi: "Bên trong tế bào thực vật", fig: "1.1:5",
+      of: ["wall", "mem", "cyto", "nuc", "vac", "chl", "mito"], steps: [0, 1, 2, 2, 3, 4, 5], take: ["common", "wall", "vac", "chl"] }] },
+    micro: { fig: "1.1:7", steps: [1, 5, 2, 3, 4] },
+    onion: { fig: "1.1:8", steps: [null, 0, 1, 3, 4, null] },
+    animal: { extra: [{ type: "venn", icon: "⚖️", en: "Plant cell or animal cell?", vi: "Tế bào thực vật hay động vật?", fig: "1.2:2",
+      a: { en: "Only plant cells", vi: "Chỉ tế bào thực vật" }, both: { en: "Both", vi: "Cả hai" }, b: { en: "Only animal cells", vi: "Chỉ tế bào động vật" },
+      onlyA: "nowall", shared: "same",
+      none: { en: "Nothing extra: no cell wall, no chloroplasts, no large sap vacuole", vi: "Không có gì thêm: không thành tế bào, không lục lạp, không không bào lớn" },
+      take: ["same", "nowall"] }] },
+    cheek: { fig: "1.2:4" },
+    neu: { fig: "1.3:5" }, cil: { fig: "1.3:7" }, rh: { fig: "1.3:9" },
+    levels: { extra: [{ type: "ladder", icon: "🪜", en: "From cell to organism", vi: "Từ tế bào đến sinh vật",
+      ladder: ["cellsin", "tis", "org", "sys", "orgm"], take: ["cellsin", "tis", "org", "sys", "orgm"] }] },
+    leaf: { fig: "1.4:6" },
+    history: { fig: "1.4:11", wide: true }
+  },
   root: { vi: "Tế bào", en: "Cells", icon: "🔬",
     note: { vi: "Mọi sinh vật đều gồm **tế bào (cell)**.", en: "All living things are made of **cells**." },
     n: [
@@ -325,7 +343,7 @@
     // ───────────── 1.4 Cells, tissues and organs ─────────────
     { id: "levels", vi: "Tế bào, mô và cơ quan", en: "Cells, tissues and organs", icon: "🪜", sec: "1.4", src: "1.4:8",
       note: { vi: "Từ nhỏ đến lớn: tế bào → mô → cơ quan → hệ cơ quan → sinh vật.", en: "From small to large: cell → tissue → organ → organ system → organism." }, n: [
-      { vi: "Tế bào trong sinh vật", en: "Cells in a living thing", icon: "🧬", lead: { en: "start with", vi: "bắt đầu từ" }, n: [
+      { id: "cellsin", vi: "Tế bào trong sinh vật", en: "Cells in a living thing", icon: "🧬", lead: { en: "start with", vi: "bắt đầu từ" }, n: [
         { vi: "Nhiều loại tế bào", en: "Many kinds of cell", icon: "🔀", src: "1.4:0.0", lead: { en: "come in", vi: "gồm" },
           note: { vi: "Một động vật hay một cây có nhiều loại tế bào khác nhau.", en: "There are many different kinds of cell in an animal or a plant." } },
         { vi: "Chuyên hoá một việc", en: "Specialised for one job", icon: "🧩", src: "1.4:0.1", lead: { en: "mostly are", vi: "phần lớn được" },
@@ -395,7 +413,7 @@
       { id: "orgm", vi: "Sinh vật", en: "Organism", icon: "🧍", src: ["1.4:0", "1.4:8.3"], lead: { en: "systems form", vi: "các hệ tạo nên" },
         note: { vi: "**Sinh vật (organism)**: vật sống (động vật, thực vật); có thể gồm nhiều hệ cơ quan, cơ quan và mô.",
                 en: "**Organism**: a living thing (animal or plant); it may contain many organ systems, organs and tissues." } },
-      { vi: "200 năm khám phá", en: "200 years of discovery", icon: "📜", lead: { en: "were found over", vi: "được tìm ra qua" },
+      { id: "history", vi: "200 năm khám phá", en: "200 years of discovery", icon: "📜", lead: { en: "were found over", vi: "được tìm ra qua" },
         note: { vi: "Các nhà khoa học mất hơn 200 năm để hiểu tế bào.", en: "It took scientists over 200 years to understand cells." }, n: [
         { vi: "Khoa học tiến từng bước", en: "Science grows step by step", icon: "📈", src: ["1.4:9", "1.4:9.0"], lead: { en: "shows", vi: "cho thấy" },
           note: { vi: "Mỗi phát hiện gợi câu hỏi mới; các nhà khoa học dần tìm ra mọi vật sống đều gồm tế bào.",

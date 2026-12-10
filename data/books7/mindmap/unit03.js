@@ -13,6 +13,24 @@
     "3.6:8.1", "3.6:8.3", "3.6:9", "3.6:11.1", "3.6:11.3",
     "3.7:0.1", "3.7:7.0", "3.7:7.1", "3.7:8.3", "3.7:10.2", "3.7:10.3", "3.7:11.3"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    contact: { fig: "3.1:4", steps: [0, 2, 3] },
+    wm10: { fig: "3.1:7", steps: [0, 1, 2, 4] },
+    clues: { fig: "3.2:2", steps: [3, 4, null, null] },
+    clump: { fig: "3.2:6", steps: [1, 2, 3] },
+    orbit: { fig: "3.3:2", steps: [2, 3, 4] },
+    speed: { fig: "3.3:4", wide: true, steps: [1, 2, 4] },
+    tforce: { fig: "3.4:4", steps: [1, 2, 3, null] },
+    suntide: { fig: "3.4:5", wide: true, steps: [4] },
+    energy: { extra: [{ type: "group", icon: "🔋", en: "Energy: store or transfer?", vi: "Năng lượng: dự trữ hay truyền đi?", fig: "3.5:6",
+      of: ["kin", "chem", "elastic", "gpe", "elec", "sound", "light", "thermal"], steps: [1, 1, 2, 2, 3, 3, 3, 4], take: ["stores", "transfers"] }] },
+    bus: { fig: "3.5:7", steps: [3, 5] },
+    plant: { fig: "3.6:3", steps: [3, 4] },
+    book: { fig: "3.6:7" },
+    moto: { fig: "3.7:2", steps: [0, 1, 2] },
+    wfire: { fig: "3.7:6", steps: [3, 4] }
+  },
   root: { vi: "Lực và năng lượng", en: "Forces and energy", icon: "🚀",
     note: { vi: "Lực hấp dẫn giữ ta trên mặt đất, giữ hành tinh trên quỹ đạo và gây thủy triều; năng lượng được dự trữ, truyền đi và chuyển hóa.",
             en: "Gravity keeps us on the ground, planets in orbit and causes tides; energy is stored, transferred and changed." },
@@ -367,7 +385,7 @@
             note: { vi: "Trái Đất tự quay hết 24 giờ, nên 12 giờ sau phía gần thành phía xa – vì thế triều cao cách nhau 12 giờ.",
                     en: "The Earth spins once in 24 hours, so 12 hours later the near side is the far side – hence 12 hours between high tides." } }
         ] },
-        { vi: "Mặt Trời, yếu hơn", en: "The Sun, more weakly", icon: "☀️", src: ["3.4:5", "3.4:5.0"], lead: { en: "also comes from", vi: "còn đến từ" },
+        { id: "suntide", vi: "Mặt Trời, yếu hơn", en: "The Sun, more weakly", icon: "☀️", src: ["3.4:5", "3.4:5.0"], lead: { en: "also comes from", vi: "còn đến từ" },
           note: { vi: "Mặt Trời cũng gây lực thủy triều nhưng yếu hơn, vì Mặt Trời ở xa hơn Mặt Trăng.", en: "The Sun also makes a tidal force, but weaker, because it is further away than the Moon." }, n: [
           { vi: "Trăng tròn, trăng mới", en: "Full or new moon", icon: "🌑", src: ["3.4:5.1", "3.4:5.2"], lead: { en: "adds up at", vi: "cộng dồn khi" },
             note: { vi: "Mặt Trời, Mặt Trăng, Trái Đất thẳng hàng (trăng tròn, trăng mới) thì lực lớn hơn, biên độ lớn nhất.",
@@ -431,7 +449,7 @@
         { id: "thermal", vi: "Nhiệt năng", en: "Thermal", icon: "🔥", src: ["3.5:4", "3.5:4.0", "3.5:4.1"], lead: { en: "in hot things is", vi: "trong vật nóng" },
           note: { vi: "**Nhiệt năng (thermal)**: năng lượng nhiệt trong vật nóng, truyền sang vật lạnh hơn – vừa là dự trữ vừa là truyền.",
                   en: "**Thermal** energy: heat stored in hot objects and transferred to colder ones – a store or a transfer." } },
-        { vi: "Thế năng đàn hồi", en: "Elastic potential", icon: "🏹", src: "3.5:5.0", lead: { en: "when squeezed:", vi: "khi bị nén:" },
+        { id: "elastic", vi: "Thế năng đàn hồi", en: "Elastic potential", icon: "🏹", src: "3.5:5.0", lead: { en: "when squeezed:", vi: "khi bị nén:" },
           note: { vi: "**Thế năng đàn hồi (elastic potential)**: dự trữ khi vật bị kéo giãn hoặc nén, đổi hình dạng.",
                   en: "**Elastic potential**: stored when things are stretched or squeezed to change their shape." } },
         { id: "gpe", vi: "Thế năng hấp dẫn", en: "Gravitational potential", icon: "🏔️", src: "3.5:5.1", lead: { en: "when lifted:", vi: "khi nâng cao:" },
@@ -442,13 +460,13 @@
         note: { vi: "Điện năng, năng lượng âm và năng lượng ánh sáng là các cách năng lượng truyền đi.", en: "Electrical, sound and light energy are ways energy is transferred." }, n: [
         { id: "elec", vi: "Điện năng", en: "Electrical", icon: "🔌", src: "3.5:6.0", lead: { en: "in circuits:", vi: "trong mạch:" },
           note: { vi: "**Điện năng (electrical)**: dòng điện trong mạch truyền năng lượng.", en: "**Electrical**: the flow of current in a circuit transfers energy." } },
-        { vi: "Năng lượng âm", en: "Sound", icon: "🔊", src: "3.5:6.1", lead: { en: "from vibration:", vi: "từ dao động:" },
+        { id: "sound", vi: "Năng lượng âm", en: "Sound", icon: "🔊", src: "3.5:6.1", lead: { en: "from vibration:", vi: "từ dao động:" },
           note: { vi: "**Năng lượng âm (sound)**: truyền từ vật dao động.", en: "**Sound**: energy transferred from vibrating objects." } },
         { id: "light", vi: "Năng lượng ánh sáng", en: "Light", icon: "💡", src: "3.5:6.2", lead: { en: "seen as", vi: "nhìn thấy là" },
           note: { vi: "**Năng lượng ánh sáng (light)**: nhìn thấy được, từ vật **tự phát sáng (luminous)**.",
                   en: "**Light**: visible energy from **luminous** objects (ones that give out their own light)." } }
       ] },
-      { vi: "Xe buýt lên dốc", en: "A bus going uphill", icon: "🚌", src: "3.5:7", lead: { en: "mixes in", vi: "hòa trộn ở" },
+      { id: "bus", vi: "Xe buýt lên dốc", en: "A bus going uphill", icon: "🚌", src: "3.5:7", lead: { en: "mixes in", vi: "hòa trộn ở" },
         note: { vi: "Một vật có thể có nhiều dạng năng lượng cùng lúc.", en: "An object can have many types of energy at once." }, n: [
         { vi: "Xăng, chạy, nóng, ồn", en: "Fuel, motion, heat, noise", icon: "⛽", src: "3.5:7.0", lead: { en: "has", vi: "có" },
           note: { vi: "Hóa năng (chở nhiên liệu), động năng (đang chạy), nhiệt năng (máy nóng), âm (máy kêu).",

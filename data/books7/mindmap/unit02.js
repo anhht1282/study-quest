@@ -12,6 +12,25 @@
     "2.6:0.0", "2.6:2.3", "2.6:3.2", "2.6:4.1", "2.6:9", "2.6:10",
     "2.7:0.0", "2.7:8.2", "2.7:9.3", "2.7:11.3"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    ptheory: { fig: "2.1:7", steps: [null, 1, 3, 4, null, null] },
+    flow: { fig: "2.1:9", wide: true },
+    five: { fig: "2.2:3", steps: [1, null, 2, 3, 4] },
+    inv: { fig: "2.2:7", wide: true, steps: [null, null, null, 2, 4, null] },
+    graph: { fig: "2.2:9", wide: true },
+    heatin: { fig: "2.3:2", steps: [1, 3, null] },
+    boilx: { fig: "2.3:3", wide: true, steps: [3] },
+    condx: { fig: "2.3:4", steps: [3] },
+    stages: { fig: "2.4:1", steps: [1, 3, 4, 5] },
+    lands: { fig: "2.4:5", wide: true, steps: [1, 2, 3, null, 4] },
+    element: { fig: "2.5:4", steps: [null, null, 0, 1, 3] },
+    pt: { fig: "2.5:6", steps: [3, 4, 4, 5, null] },
+    pdiag: { fig: "2.6:6", steps: [4, 3] },
+    formula: { fig: "2.6:8", wide: true, steps: [2, 4, 2, 5] },
+    fes: { fig: "2.7:4", steps: [1, 0, 2, 1, 3] },
+    evaptest: { fig: "2.7:10", steps: [1, 3, 2, 3, 4] }
+  },
   root: { vi: "Vật liệu và cấu trúc", en: "Materials and their structure", icon: "⚛️",
     note: { vi: "Chất ở ba thể, chuyển thể, nguyên tử, nguyên tố, hợp chất và hỗn hợp.", en: "States of matter, changes of state, atoms, elements, compounds and mixtures." },
     n: [
@@ -97,7 +116,7 @@
           { id: "vacuum", vi: "Chân không", en: "Vacuum", icon: "⬛", src: "2.1:10.2", lead: { en: "are absent in", vi: "không có trong" },
             note: { vi: "**Chân không (vacuum)**: khoảng không hoàn toàn không có hạt nào – không chứa gì.", en: "A **vacuum** is a space with no particles at all – it contains nothing." } }
         ] },
-        { vi: "Chảy cần hạt di chuyển", en: "Flow needs moving particles", icon: "🔀", src: "2.1:9", lead: { en: "rules that", vi: "cho rằng" },
+        { id: "flow", vi: "Chảy cần hạt di chuyển", en: "Flow needs moving particles", icon: "🔀", src: "2.1:9", lead: { en: "rules that", vi: "cho rằng" },
           note: { vi: "Chất chỉ chảy khi hạt trượt qua nhau, chỉ đổi thể tích khi hạt lan ra hay lại gần; lực hút quyết định điều đó.",
                   en: "Matter flows only if particles can move past each other, and changes volume only if they spread out or move closer; attractive forces decide this." } },
         { vi: "Dựa trên quan sát", en: "Built on observations", icon: "👁️", src: ["2.1:11", "2.1:11.0"], lead: { en: "was", vi: "được" },
@@ -114,7 +133,7 @@
     { id: "change", vi: "Sự chuyển thể", en: "Changes of state", icon: "🔄", sec: "2.2", src: "2.2:3",
       note: { vi: "Nóng chảy, bay hơi, sôi, ngưng tụ, đông đặc đều là **sự chuyển thể (change of state)**.",
               en: "Melting, evaporating, boiling, condensing and freezing are all **changes of state** (one **change of state**)." }, n: [
-      { vi: "Năm cách chuyển thể của nước", en: "Five changes of water", icon: "🫖", src: "2.2:3.2", lead: { en: "include", vi: "gồm" },
+      { id: "five", vi: "Năm cách chuyển thể của nước", en: "Five changes of water", icon: "🫖", src: "2.2:3.2", lead: { en: "include", vi: "gồm" },
         note: { vi: "Ấm nước (hơi nóng) ⇄ cốc nước ⇄ nước đá.", en: "Kettle (steam) ⇄ glass of water ⇄ ice." }, n: [
         { id: "melt", vi: "Nóng chảy", en: "Melting", icon: "🫠", src: ["2.2:0", "2.2:0.0"], lead: { en: "solid → liquid", vi: "rắn → lỏng" },
           note: { vi: "Để nước đá ở chỗ ấm, nó **nóng chảy (melt)** thành nước lỏng.", en: "Leave ice in a warm place and it **melts** into liquid water." }, n: [
@@ -169,7 +188,7 @@
         { vi: "Đun, ghi mỗi phút", en: "Heat, record each minute", icon: "⏱️", src: ["2.2:8.2", "2.2:8.3"], lead: { en: "→ then", vi: "→ tiếp theo" },
           note: { vi: "Đun nước, đo và ghi nhiệt độ mỗi phút vào bảng (thời gian – nhiệt độ) đến khi nước sôi mạnh.",
                   en: "Heat the water, measure and record the temperature every minute in a table (time – temperature) until it boils vigorously." } },
-        { vi: "Đồ thị thời gian–nhiệt độ", en: "Time–temperature graph", icon: "📈", src: ["2.2:9", "2.2:9.1"], lead: { en: "→ finally", vi: "→ cuối cùng" },
+        { id: "graph", vi: "Đồ thị thời gian–nhiệt độ", en: "Time–temperature graph", icon: "📈", src: ["2.2:9", "2.2:9.1"], lead: { en: "→ finally", vi: "→ cuối cùng" },
           note: { vi: "Trục ngang: thời gian; trục đứng: nhiệt độ. Mô tả nhiệt độ tăng nhanh thế nào, có đều mỗi phút không.",
                   en: "Time on the horizontal axis, temperature on the vertical axis. Describe how quickly it rose and whether by the same amount each minute." } }
       ] }
@@ -236,7 +255,7 @@
       { vi: "Hệ thống không ngừng", en: "A continuous system", icon: "♾️", src: ["2.4:1.0", "2.4:1.1"], lead: { en: "=", vi: "=" },
         note: { vi: "Nước được tái chế mãi; ta vẫn dùng nước người Hy Lạp, La Mã cổ đã dùng – hơn 4 tỉ năm qua.",
                 en: "Water is recycled again and again; you use the same water as the ancient Greeks and Romans – for over four billion years." } },
-      { vi: "Các giai đoạn của vòng", en: "Stages of the cycle", icon: "🗺️", src: "2.4:1.2", lead: { en: "goes through", vi: "đi qua" },
+      { id: "stages", vi: "Các giai đoạn của vòng", en: "Stages of the cycle", icon: "🗺️", src: "2.4:1.2", lead: { en: "goes through", vi: "đi qua" },
         note: { vi: "Sơ đồ: bay hơi từ biển, thoát hơi từ cây, ngưng tụ thành mây, giáng thủy, dòng chảy, nước ngầm, đại dương.",
                 en: "Diagram: evaporation from oceans, evapotranspiration from plants, condensation into clouds, precipitation, streamflow, groundwater flow, oceans." }, n: [
         { id: "wevap", vi: "Bay hơi", en: "Evaporation", icon: "☀️", src: ["2.4:2", "2.4:2.0", "2.4:2.1", "2.4:2.2"], lead: { en: "→ first", vi: "→ đầu tiên" },
@@ -257,7 +276,7 @@
           { vi: "Tuyết, mưa đá, mưa tuyết", en: "Snow, hail or sleet", icon: "🌨️", src: "2.4:4.2", lead: { en: "can also be", vi: "cũng có thể là" },
             note: { vi: "Nếu giọt nước lạnh hơn, chúng có thể thành tuyết, mưa đá hay mưa tuyết.", en: "If the drops become colder they may form snow, hail or sleet." } }
         ] },
-        { vi: "Nước rơi xuống đâu", en: "Where the water lands", icon: "📍", src: "2.4:5", lead: { en: "→ after that", vi: "→ sau đó" },
+        { id: "lands", vi: "Nước rơi xuống đâu", en: "Where the water lands", icon: "📍", src: "2.4:5", lead: { en: "→ after that", vi: "→ sau đó" },
           note: { vi: "Giáng thủy đọng ở sông và **vùng nước mặt (open water)** như hồ lớn, đại dương; đi đâu tiếp tùy chỗ rơi.",
                   en: "Precipitation collects in rivers and **open water** such as large lakes and oceans; where it goes next depends on where it lands." }, n: [
           { vi: "Sông, hồ, biển", en: "Rivers, lakes, oceans", icon: "🌊", src: "2.4:5.0", lead: { en: "falls into", vi: "rơi vào" },
@@ -360,7 +379,7 @@
         { id: "nacl", vi: "Sodium chloride", en: "Sodium chloride", icon: "🧂", src: ["2.6:1", "2.6:2.1", "2.6:2.2"], lead: { en: "includes", vi: "ví dụ là" },
           note: { vi: "Sodium liên kết với chlorine tạo **sodium chloride** (muối ăn): ta ăn muối, nhưng không ai muốn ăn sodium hay chlorine.",
                   en: "Sodium bonds with chlorine to form **sodium chloride** (common salt): you eat salt, but would not want to eat sodium or chlorine." } },
-        { vi: "Sơ đồ hạt", en: "A particle diagram", icon: "🔵", src: ["2.6:6", "2.6:6.0"], lead: { en: "shows up in", vi: "nhận ra qua" },
+        { id: "pdiag", vi: "Sơ đồ hạt", en: "A particle diagram", icon: "🔵", src: ["2.6:6", "2.6:6.0"], lead: { en: "shows up in", vi: "nhận ra qua" },
           note: { vi: "Nhìn sơ đồ hạt dễ biết chất có là hợp chất: các loại nguyên tử khác nhau liên kết trong một hạt.", en: "A particle diagram makes it easy to decide: different kinds of atom bonded in one particle means a compound." }, n: [
           { vi: "CO₂, H₂O, CH₄: hợp chất", en: "CO₂, H₂O, CH₄: compounds", icon: "💧", src: ["2.6:6.1", "2.6:6.2"], lead: { en: "marks", vi: "cho biết" },
             note: { vi: "Carbon dioxide, nước, methane là hợp chất vì hạt chứa các loại nguyên tử khác nhau.", en: "Carbon dioxide, water and methane are compounds: their particles contain different kinds of atom." } },

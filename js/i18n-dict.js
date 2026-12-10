@@ -787,7 +787,7 @@ MQ.DICT = (function () {
     "mm.unitEntry": ["Nhìn cả chương trong một sơ đồ — xem trước khi học, ôn lại sau khi học.", "The whole unit in one map — look before the lessons, revise after them."],
     "mm.open": ["Mở sơ đồ", "Open the map"],
     "mm.nodes": ["{b} nhánh · {n} ý · {l} liên kết", "{b} branches · {n} ideas · {l} links"],
-    "mm.how": ["Chạm một nhánh để mở · kéo ô để xếp lại · chụm 2 ngón để phóng to", "Tap a branch to open it · drag a box to move it · pinch to zoom"],
+    "mm.how": ["Chạm một nhánh để mở · ▶ đi từng ý · kéo ô để xếp lại · chụm 2 ngón để phóng to", "Tap a branch to open it · ▶ goes idea by idea · drag a box to move it · pinch to zoom"],
     "mm.recall": ["Tự nhớ", "Recall"],
     "mm.recall.how": ["Tự nhớ: các ô dấu ? đang bị che — nhìn hình gợi ý, nhớ lại rồi chạm để kiểm tra", "Recall: boxes with ? are hidden — use the icon as a clue, recall, then tap to check"],
     "mm.zoomIn": ["Phóng to", "Zoom in"],
@@ -807,7 +807,17 @@ MQ.DICT = (function () {
     "mm.openOne": ["Mở {n} ý", "Open {n} ideas"],
     "mm.foldOne": ["Thu nhánh này", "Fold this branch"],
     "mm.fit": ["Xem cả sơ đồ", "Show the whole map"],
-    "mm.hiddenBox": ["Ô bị che — chạm để xem", "Hidden box — tap to see it"]
+    "mm.hiddenBox": ["Ô bị che — chạm để xem", "Hidden box — tap to see it"],
+    "mm.seen": ["Đã xem {seen}/{total} ý", "{seen}/{total} ideas read"],
+    "mm.howBoard": ["Chạm một nhánh để mở bảng hình của bài đó · chạm +N để mở nhánh ngay trên sơ đồ", "Tap a branch to open its picture board · tap +N to unfold it here on the map"],
+    "mm.picture": ["Xem hình", "See the picture"], "mm.pickPart": ["Chạm một bộ phận, hoặc chạm thẳng vào tên của nó trên hình", "Tap a part, or tap its name on the picture"],
+    "mm.sortHow": ["Chạm một ý, rồi chạm vùng của nó", "Tap an idea, then tap the area it belongs to"], "mm.sortNo": ["Chưa đúng, thử vùng khác nhé", "Not there, try another area"],
+    "mm.sortDone": ["Xếp đúng hết rồi! Chạm từng ý để đọc lại.", "All sorted! Tap an idea to read about it."], "mm.sortShow": ["Xem đáp án", "Show the answer"],
+    "mm.sortRead": ["Chạm từng ý để đọc về nó", "Tap an idea to read about it"],
+    "mm.zoomInTo": ["Nhỏ hơn", "Smaller"], "mm.zoomOutTo": ["Lớn hơn", "Larger"],
+    "mm.kind.parts": ["các bộ phận", "the parts"], "mm.kind.compare": ["so sánh", "compare"], "mm.kind.levels": ["từ nhỏ đến lớn", "from small to large"],
+    "mm.prevIdea": ["Ý trước", "Previous"], "mm.nextIdea": ["Ý tiếp", "Next idea"],
+    "dock.mm": ["Sơ đồ tư duy", "Mind maps"], "dock.exams": ["Ôn thi", "Exam practice"]
   });
 
   return D;

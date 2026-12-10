@@ -9,6 +9,18 @@
     "7.3:0.2", "7.3:5.0", "7.3:5.2", "7.3:6.0", "7.3:6.1", "7.3:9.2", "7.3:10.3", "7.3:11.3",
     "7.4:0.1", "7.4:4.3", "7.4:6.2", "7.4:7.1", "7.4:7.2", "7.4:8.3"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    colony: { fig: "7.1:5", steps: [0, 2, 3] },
+    airsteps: { fig: "7.1:8", steps: [0, 1, 2, 3] },
+    chain: { fig: "7.2:3", steps: [2, 2, 4, 3, 3] },
+    web: { fig: "7.2:9", steps: [1, 4, 3, null] },
+    dec: { fig: "7.3:4", steps: [3, 0, 2, null] },
+    breadsteps: { fig: "7.3:8", steps: [0, 1, 2, 3, 4] },
+    nutr: { fig: "7.4:3", steps: [2, 3, 4] },
+    arrows: { fig: "7.4:6", steps: [3, 2] },
+    ban: { fig: "7.4:10", steps: [1, 4] }
+  },
   root: { vi: "Vi sinh vật & môi trường", en: "Microbes in the environment", icon: "🦠",
     note: { vi: "Vi sinh vật có ở khắp nơi và có vai trò lớn trong chuỗi, lưới thức ăn và sự phân huỷ.",
             en: "Microorganisms are everywhere and play a big part in food chains, food webs and decay." },
@@ -106,7 +118,7 @@
             note: { vi: "Vi sinh vật nuôi được rất khó có hại, nhưng giữ nắp để không chạm vào hay hít phải chúng.",
                     en: "The microbes are very unlikely to be harmful, but keep the lid on so you cannot touch them or breathe them in." } }
         ] },
-        { vi: "Các bước làm", en: "Steps to follow", icon: "📋", src: "7.1:8", lead: { en: "is done in", vi: "làm theo" },
+        { id: "airsteps", vi: "Các bước làm", en: "Steps to follow", icon: "📋", src: "7.1:8", lead: { en: "is done in", vi: "làm theo" },
           note: { vi: "Mở nắp, đậy và dán nắp, lật úp đĩa, ghi tên, để vài ngày.", en: "Open the lid, put it back and tape it, turn the dish over, label it, leave it a few days." }, n: [
           { vi: "Mở nắp 5–10 phút", en: "Lid off for 5–10 minutes", icon: "🔓", src: "7.1:8.0", lead: { en: "→ first", vi: "→ đầu tiên" },
             note: { vi: "Mở nắp khoảng 5–10 phút cho vi sinh vật trong không khí rơi lên thạch.", en: "Leave the dish open for about 5–10 minutes so microbes in the air get onto the jelly." } },
@@ -280,7 +292,7 @@
         { vi: "Dụng cụ cần có", en: "Equipment needed", icon: "🧰", src: "7.3:7.1", lead: { en: "needs", vi: "cần" },
           note: { vi: "2 miếng bánh mì giống nhau, 2 đĩa giấy, 2 túi ni lông hoặc màng bọc trong suốt, 1 ống nhỏ giọt.",
                   en: "2 similar pieces of bread, 2 paper plates, 2 plastic bags or clear food wrap, a dropper pipette." } },
-        { vi: "Các bước làm", en: "Steps to follow", icon: "📋", src: "7.3:8", lead: { en: "follows", vi: "làm theo" },
+        { id: "breadsteps", vi: "Các bước làm", en: "Steps to follow", icon: "📋", src: "7.3:8", lead: { en: "follows", vi: "làm theo" },
           note: { vi: "Hai miếng bánh, nhỏ nước, để ngoài không khí, bọc lại, một chỗ ấm – một trong tủ lạnh.",
                   en: "Two pieces of bread, add water, leave in the air, cover, one warm – one in a refrigerator." }, n: [
           { vi: "Hai miếng giống nhau", en: "Two similar pieces", icon: "🍞", src: "7.3:8.0", lead: { en: "→ first", vi: "→ đầu tiên" },
@@ -441,7 +453,7 @@
             note: { vi: "DDT làm vỏ trứng chim săn mồi rất mỏng: trứng vỡ trước khi chim non nở. Ở Mỹ, số đại bàng đầu trắng giảm khi dùng DDT.",
                     en: "DDT makes the egg shells of birds of prey very thin: eggs break before hatching. US bald eagle numbers fell when DDT was used." } }
         ] },
-        { vi: "Lệnh cấm ở Mỹ, 1972", en: "US ban in 1972", icon: "🚫", src: ["7.4:10", "7.4:10.0"], lead: { en: "was hit by a", vi: "bị" },
+        { id: "ban", vi: "Lệnh cấm ở Mỹ, 1972", en: "US ban in 1972", icon: "🚫", src: ["7.4:10", "7.4:10.0"], lead: { en: "was hit by a", vi: "bị" },
           note: { vi: "DDT bị cấm ở Mỹ năm 1972; sau đó số chim non tăng trở lại.", en: "DDT was banned in the USA in 1972; after that, numbers of young birds rose again." }, n: [
           { vi: "Chim non giảm: 1,26 → 0,46", en: "Chicks fell: 1.26 → 0.46", icon: "📉", src: "7.4:10.1", lead: { en: "← before it", vi: "← trước đó" },
             note: { vi: "Đồ thị: số chim non trung bình mỗi khu sinh sản giảm từ khoảng 1,26 (1966) xuống thấp nhất khoảng 0,46 (1974).",

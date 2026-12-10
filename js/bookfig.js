@@ -139,7 +139,7 @@ MQ.bookfig = (function () {
     const calc = h("div.bf-calc");
     const caption = h("p.bf-say");
     const dots = h("span.bf-dots");
-    let step = -1, timer = 0, playing = false;
+    let step = -1, timer = 0, playing = false, onStep = null, ghost = false;
 
     function clipLine(m, c, x1, x2) {
       let a = x1 == null ? g.x[0] : x1, b = x2 == null ? g.x[1] : x2;
@@ -272,6 +272,14 @@ MQ.bookfig = (function () {
           else layer.childNodes[k].style.animationDelay = Math.min((k - before) * 0.12, 1.4) + "s";      // the newest step appears piece by piece
         }
       });
+      // ghost mode (a mind-map board pointing at ONE part): what the later steps draw stays faintly in the picture,
+      // so the part is seen in its place in the whole thing
+      if (ghost && layer) f.steps.forEach(function (s, i) {
+        if (i <= step) return;
+        const before = layer.childNodes.length, st = { calc: [], hops: null, gridOn: [], hl: [] };
+        (s.show || []).forEach(function (op) { apply(op, st, []); });
+        for (let k = before; k < layer.childNodes.length; k++) layer.childNodes[k].classList.add("bf-ghost");
+      });
       cells.forEach(function (c, i) { const on = tableOn.indexOf(i) >= 0; if (on && !c.classList.contains("on")) MQ.fx.pop(c, "jump"); c.classList.toggle("on", on); });
       gcells.forEach(function (row, r) { row.forEach(function (c, ci) {
         const key = r + "," + ci;
@@ -296,6 +304,7 @@ MQ.bookfig = (function () {
       dots.textContent = f.steps.map(function (x, i) { return i <= step ? "●" : "○"; }).join(" ");
       prev.disabled = step === 0;
       next.disabled = step === f.steps.length - 1;
+      if (onStep) onStep(step);
     }
     function placeHops(row) {
       const put = function () {
@@ -329,6 +338,9 @@ MQ.bookfig = (function () {
       h("div.bf-ctl", [prev, play, next, dots])
     ]);
     show(0);
+    card.bfShow = function (n) { stop(); show(n); };
+    card.bfOnStep = function (fn) { onStep = fn; };
+    card.bfGhost = function (on) { ghost = !!on; show(step); };       // … and follows the figure when the learner steps it   // another screen (a mind-map board) points at a step
     return card;
   }
 

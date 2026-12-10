@@ -1,4 +1,4 @@
-// 🧠 Concept maps: data access and a radial layout (pure, node-testable). Screen: js/view-mindmap.js.
+// 🧠 Concept maps: data access and a two-wing tree layout (pure, node-testable). Screen: js/view-mindmap.js.
 // Data: data/book<N>/mindmap/unitNN.js pushes { book, unit, root, links? } into window.GAME_MINDMAP (MINDMAP_GUIDE.md).
 // A node is { vi, en, icon?, id?, note?: {vi, en}, sec?, n?: [children] }; its key is its path: "0", "0.2", "0.2.1".
 // A link joins two nodes of different branches by id: { a, b, vi, en } (a short relation word, "a → b").
@@ -35,7 +35,7 @@ MQ.mindmap = (function () {
     return (m.links || []).filter(function (l) { return ids[l.a] && ids[l.b]; })
       .map(function (l) { return { a: l.a, b: l.b, ka: ids[l.a], kb: ids[l.b], vi: l.vi, en: l.en }; });
   }
-  function clampN(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  const r2 = function (x) { return Math.round(x * 10) / 10; };
 
   // Where a line from the centre of a w×h box towards (tx, ty) leaves the box (+ gap).
   function clip(cx, cy, w, h, tx, ty, gap) {
@@ -44,102 +44,86 @@ MQ.mindmap = (function () {
     return { x: cx + dx * k, y: cy + dy * k };
   }
 
-  // Pushes overlapping boxes apart (the root stays), pulling each a little back to its place on the circle at first.
-  function relax(items, margin) {
-    for (let it = 0; it < 1500; it++) {
-      let hit = false;
-      const pull = it < 120 ? 0.04 : 0;
-      for (let i = 0; i < items.length; i++) {
-        for (let j = i + 1; j < items.length; j++) {
-          const a = items[i], b = items[j];
-          const dx = b.cx - a.cx, dy = b.cy - a.cy;
-          const ox = (a.w + b.w) / 2 + margin - Math.abs(dx);
-          const oy = (a.h + b.h) / 2 + margin - Math.abs(dy);
-          if (ox <= 0 || oy <= 0) continue;
-          hit = true;
-          const share = a.depth === 0 ? [0, 1] : [0.5, 0.5];
-          if (ox / (a.w + b.w) < oy / (a.h + b.h)) {
-            const s = dx >= 0 ? 1 : -1;
-            a.cx -= s * ox * share[0]; b.cx += s * ox * share[1];
-          } else {
-            const s = dy >= 0 ? 1 : -1;
-            a.cy -= s * oy * share[0]; b.cy += s * oy * share[1];
-          }
-        }
-      }
-      if (pull) items.forEach(function (n) { if (n.depth) { n.cx += (n.tx - n.cx) * pull; n.cy += (n.ty - n.cy) * pull; } });
-      if (!hit && !pull) return;
-    }
-  }
-
   /**
-   * Radial concept-map layout of the OPEN part of the tree: the root at (0, 0), one sector per first-level branch (as
-   * wide as its number of visible leaves), deeper nodes on wider circles, then overlaps pushed apart.
+   * Tree layout of the OPEN part of the map, the way mind-map tools draw it: the root at (0, 0), the first-level
+   * branches shared between a right wing and a left wing (read clockwise: down the right, then up the left), every
+   * deeper level one column further out, brothers stacked under each other. Each branch owns a horizontal band as tall
+   * as its visible leaves, so boxes never overlap and every label stays level. A tall screen (o.aspect ≥ 1.15) gets ONE
+   * wing, to the right: it reads like an outline and needs half the width.
    * @param {object} root
-   * @param {{size(node, depth): {w, h}, isOpen?(node, key, depth): boolean, aspect?: number, leafArc?: number, margin?: number}} o
-   * @returns {{nodes: object[]}} nodes: { node, key, depth, w, h, cx, cy (centre), branch, parent, hasKids, open }
+   * @param {{size(node, depth): {w, h}, isOpen?(node, key, depth): boolean, aspect?: number,
+   *          lead?(node, depth): number, gap?: number, rowGap?: number}} o
+   *   lead: the width the relation word on the line to this node needs (0 = none); the column gap grows to hold it
+   * @returns {{nodes: object[]}} nodes: { node, key, depth, w, h, cx, cy (centre), branch, parent, hasKids, open, side }
+   *   side: 1 right wing, -1 left wing, 0 the root
    */
   function place(root, o) {
     const isOpen = o.isOpen || function () { return true; };
+    const leadW = o.lead || function () { return 0; };
+    const GAP = o.gap || 46, ROW = o.rowGap == null ? 10 : o.rowGap;
     const items = [];
     const by = {};
-    let maxDepth = 0;
     (function go(n, key, d, parent, branch) {
       const s = o.size(n, d);
       const hasKids = !!(n.n && n.n.length);
       const open = hasKids && !!isOpen(n, key, d);
-      const it = { node: n, key: key, depth: d, w: s.w, h: s.h, branch: branch, parent: parent, hasKids: hasKids, open: open, kids: [] };
+      const it = { node: n, key: key, depth: d, w: s.w, h: s.h, branch: branch, parent: parent, hasKids: hasKids, open: open, kids: [], side: 0, cx: 0, cy: 0 };
       items.push(it);
       by[key] = it;
-      maxDepth = Math.max(maxDepth, d);
       if (open) n.n.forEach(function (c, i) { it.kids.push(key + "." + i); go(c, key + "." + i, d + 1, key, d ? branch : i); });
     })(root, "0", 0, null, -1);
-    const wt = {};
-    (function w(k) { const it = by[k]; wt[k] = it.kids.length ? it.kids.reduce(function (s, c) { return s + w(c); }, 0) : 1; return wt[k]; })("0");
-    const leaves = wt["0"];
-    const TAU = Math.PI * 2, ARC = o.leafArc || 92;
-    // first-level sectors: as wide as their visible leaves, but an open branch keeps to its side of the root
-    // (≤ ~160°) and a folded one keeps a little room (≥ ~29°); left-over angle becomes even gaps between branches
+    // rows between brothers: the first-level branches breathe, the small boxes sit close
+    const rowGap = function (d) { return d === 0 ? ROW * 2.6 : d === 1 ? ROW * 1.4 : ROW; };
+    const band = {};
+    (function hgt(k) {
+      const it = by[k];
+      if (k !== "0" && it.kids.length) {
+        const g = rowGap(it.depth);
+        band[k] = Math.max(it.h, it.kids.reduce(function (s, c) { return s + hgt(c); }, 0) + g * (it.kids.length - 1));
+      } else {
+        it.kids.forEach(hgt);
+        band[k] = it.h;
+      }
+      return band[k];
+    })("0");
+    // which branches go right: the split that makes the two wings nearly as tall as each other
     const kids0 = by["0"].kids;
-    const n1 = Math.max(1, kids0.length);
-    const MIN = Math.min(TAU / n1, TAU * 0.08), MAX = Math.max(TAU / n1, Math.PI * 0.9);
-    let spans = kids0.map(function (k) { return clampN(wt[k] / leaves * TAU, MIN, MAX); });
-    const sum = spans.reduce(function (s, x) { return s + x; }, 0);
-    if (sum > TAU) spans = spans.map(function (x) { return x * TAU / sum; });
-    const gap = Math.max(0, TAU - spans.reduce(function (s, x) { return s + x; }, 0)) / n1;
-    // the outer circle grows until the leaves of the most crowded sector fit
-    const need = kids0.reduce(function (r, k, i) { return Math.max(r, wt[k] * ARC / spans[i]); }, 0);
-    const rOut = Math.max(maxDepth > 1 ? 320 : 210, leaves * ARC / TAU, need);
-    const r1 = maxDepth > 1 ? Math.max(190, rOut * 0.42) : rOut;
-    // o.leadGap: extra length for every level below the branches, so a relation word fits on each line
-    const LG = o.leadGap || 0;
-    const radius = function (d) {
-      if (d === 0) return 0;
-      return (maxDepth <= 1 ? r1 : r1 + (rOut - r1) * (d - 1) / (maxDepth - 1)) + Math.max(0, d - 1) * LG;
-    };
-    // a tall screen gets a tall map: the circles become ellipses (o.aspect = height / width of the screen)
-    const tall = clampN((o.aspect || 1) - 1, 0, 1);
-    const sx = 1 - 0.3 * tall, sy = 1 + 0.45 * tall;
-    function put(k, a0, a1) {
-      const it = by[k], a = (a0 + a1) / 2, r = radius(it.depth);
-      it.tx = it.cx = r * Math.cos(a) * sx;
-      it.ty = it.cy = r * Math.sin(a) * sy;
-      let at = a0;
-      it.kids.forEach(function (c) {
-        const span = (a1 - a0) * wt[c] / wt[k];
-        put(c, at, at + span);
-        at += span;
+    let nRight = kids0.length;
+    if ((o.aspect || 1) < 1.15 && kids0.length > 1) {
+      // by the size of the WHOLE branch, open or folded: a branch never changes wing when another one opens
+      const leaves = function (n) { return n.n && n.n.length ? n.n.reduce(function (s, c) { return s + leaves(c); }, 0) : 1; };
+      const wt = kids0.map(function (k) { return leaves(by[k].node); });
+      const total = wt.reduce(function (s, x) { return s + x; }, 0);
+      let best = Infinity, run = 0;
+      kids0.forEach(function (k, i) {
+        run += wt[i];
+        const diff = Math.abs(total - 2 * run);
+        if (i < kids0.length - 1 && diff < best) { best = diff; nRight = i + 1; }
       });
     }
-    // the root at the centre, then each branch in its own sector, the first one at the top
-    by["0"].tx = by["0"].cx = 0;
-    by["0"].ty = by["0"].cy = 0;
-    let at0 = -Math.PI / 2 - (spans[0] || 0) / 2;
-    kids0.forEach(function (k, i) { put(k, at0, at0 + spans[i]); at0 += spans[i] + gap; });
-    relax(items, o.margin == null ? 12 : o.margin);
+    function put(k, side, top) {
+      const it = by[k], p = by[it.parent];
+      const lead = Math.max.apply(null, p.kids.map(function (c) { return leadW(by[c].node, by[c].depth) || 0; }));
+      const gap = (p.depth === 0 ? GAP * 1.5 : GAP) + lead;
+      it.side = side;
+      it.cx = p.cx + side * (p.w / 2 + gap + it.w / 2);
+      it.cy = top + band[k] / 2;
+      const g = rowGap(it.depth);
+      const need = it.kids.reduce(function (s, c) { return s + band[c]; }, 0) + g * Math.max(0, it.kids.length - 1);
+      let at = top + (band[k] - need) / 2;
+      it.kids.forEach(function (c) { put(c, side, at); at += band[c] + g; });
+    }
+    function wing(keys, side) {
+      const g = rowGap(0);
+      const need = keys.reduce(function (s, k) { return s + band[k]; }, 0) + g * Math.max(0, keys.length - 1);
+      let at = -need / 2;
+      keys.forEach(function (k) { put(k, side, at); at += band[k] + g; });
+    }
+    wing(kids0.slice(0, nRight), 1);
+    wing(kids0.slice(nRight).reverse(), -1);
     return { nodes: items.map(function (n) {
       return { node: n.node, key: n.key, depth: n.depth, w: n.w, h: n.h, cx: n.cx, cy: n.cy, branch: n.branch, parent: n.parent,
-        hasKids: n.hasKids, open: n.open };
+        hasKids: n.hasKids, open: n.open, side: n.side };
     }) };
   }
 
@@ -149,7 +133,7 @@ MQ.mindmap = (function () {
    * @param {{nodes: object[]}} P from place()
    * @param {{offset?(key): ({dx, dy}|null), links?: object[]}} o
    * @returns {{nodes, edges, links, minX, minY, maxX, maxY, width, height}}
-   *   nodes add x, y (top-left); edges { key, branch, depth, x1, y1, cx, cy, x2, y2 };
+   *   nodes add x, y (top-left); edges { key, branch, depth, side, x1, y1 (parent's side), ex (end of the bend), x2, y2 (child's side), d (svg path), lx, ly };
    *   links { ka, kb, x1, y1, cx, cy, x2, y2, lx, ly, vi, en }
    */
   function arrange(P, o) {
@@ -169,16 +153,17 @@ MQ.mindmap = (function () {
     const r0 = pos["0"];
     const edges = nodes.filter(function (n) { return n.parent != null; }).map(function (n) {
       const p = pos[n.parent];
-      // the curve leaves the parent outwards (away from the root), then bends to the child: branches fan out like a tree
-      const ux = p.cx - r0.cx, uy = p.cy - r0.cy, ul = Math.hypot(ux, uy);
-      const dist = Math.hypot(n.cx - p.cx, n.cy - p.cy);
-      const c = p.depth === 0 || !ul ? { x: (p.cx + n.cx) / 2, y: (p.cy + n.cy) / 2 }
-        : { x: p.cx + ux / ul * dist * 0.5, y: p.cy + uy / ul * dist * 0.5 };
-      // the visible part of the line, box edge to box edge: the relation word ("carries", "made of", "≠") runs along it
-      const s0 = clip(p.cx, p.cy, p.w, p.h, c.x, c.y, 4), e0 = clip(n.cx, n.cy, n.w, n.h, c.x, c.y, 4);
-      return { key: n.key, branch: n.branch, depth: n.depth, x1: p.cx, y1: p.cy, cx: c.x, cy: c.y, x2: n.cx, y2: n.cy,
-        lead: n.node.lead || null, vx1: s0.x, vy1: s0.y, vx2: e0.x, vy2: e0.y,
-        lx: 0.25 * s0.x + 0.5 * c.x + 0.25 * e0.x, ly: 0.25 * s0.y + 0.5 * c.y + 0.25 * e0.y };
+      // side to side: the line leaves the parent's outer edge, bends within a short reach, then runs level into the
+      // child. The level part is where the relation word ("carries", "made of", "≠") sits, so words never pile up.
+      const side = n.side || (n.cx >= p.cx ? 1 : -1);
+      const x1 = p.cx + side * p.w / 2, y1 = p.cy, x2 = n.cx - side * n.w / 2, y2 = n.cy;
+      const span = (x2 - x1) * side;                       // > 0 unless the learner dragged the box past its parent
+      const reach = Math.max(10, Math.min(38, span * 0.55));
+      const ex = x1 + side * reach;
+      const d = "M" + r2(x1) + "," + r2(y1) + " C" + r2(x1 + side * reach * 0.6) + "," + r2(y1) + " " + r2(ex - side * reach * 0.6) + "," + r2(y2) +
+        " " + r2(ex) + "," + r2(y2) + " L" + r2(x2) + "," + r2(y2);
+      return { key: n.key, branch: n.branch, depth: n.depth, side: side, x1: x1, y1: y1, ex: ex, x2: x2, y2: y2, d: d,
+        lead: n.node.lead || null, lx: (ex + x2) / 2, ly: y2 };
     });
     const lks = (o.links || []).filter(function (l) { return pos[l.ka] && pos[l.kb]; }).map(function (l) {
       const A = pos[l.ka], B = pos[l.kb];

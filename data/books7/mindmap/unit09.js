@@ -11,6 +11,19 @@
     "9.4:0.1", "9.4:9.0", "9.4:9.3", "9.4:10", "9.4:11.0", "9.4:11.3",
     "9.5:0.1", "9.5:2.2", "9.5:6.1", "9.5:9.0", "9.5:9.1", "9.5:10", "9.5:11.0", "9.5:11.4"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    dir: { fig: "9.1:7", steps: [3, 3] },
+    free: { fig: "9.1:5", steps: [1, 3, null] },
+    diag: { fig: "9.2:1", steps: [3, 4] },
+    bell: { fig: "9.2:7", steps: [2, 3] },
+    amm: { fig: "9.3:5", steps: [0, null, 3, 4, 2, null] },
+    xyz: { fig: "9.3:9", steps: [0, null, 3, 2, null] },
+    ins: { fig: "9.4:6", steps: [2, 3, 2, 4, null] },
+    test: { fig: "9.4:11", steps: [1, 2, 3] },
+    morecells: { fig: "9.5:5", steps: [0, 4, 4, null] },
+    morelamps: { fig: "9.5:8", steps: [0, 4, 4] }
+  },
   root: { vi: "Điện", en: "Electricity", icon: "⚡",
     note: { vi: "Dòng điện là dòng electron chạy quanh một mạch kín.", en: "A current is a flow of electrons around a complete circuit." },
     n: [

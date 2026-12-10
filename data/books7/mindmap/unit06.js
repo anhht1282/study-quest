@@ -10,6 +10,20 @@
     "6.4:0.2", "6.4:11.0", "6.4:11.3",
     "6.5:0.1", "6.5:6.3", "6.5:8.0", "6.5:9.4", "6.5:10.2", "6.5:11.2"
   ],
+  // 🖼️ how each group of ideas is DRAWN on its branch board (by node id). Format: MINDMAP_GUIDE.md "Boards"
+  views: {
+    wave: { fig: "6.1:3", steps: [2, 4, null, null] },
+    vac: { fig: "6.1:9" },
+    bat: { fig: "6.2:3" },
+    calc: { fig: "6.2:8", steps: [3, 4, null] },
+    earth: { extra: [{ type: "group", icon: "🌐", en: "Inside the Earth", vi: "Bên trong Trái Đất", fig: "6.3:3",
+      of: ["crust", "mantle", "core"], steps: [1, 2, 4], take: ["crust", "mantle", "core"] }] },
+    elems: { fig: "6.3:4", steps: [4, 3] },
+    kinds: { fig: "6.4:2", steps: [1, 3, 5] },
+    vparts: { fig: "6.4:7", steps: [2, 1, 1, 3, 2, 1] },
+    solar: { fig: "6.5:3", steps: [2, 3, 5, null, null] },
+    lunar: { fig: "6.5:6", steps: [4, 3] }
+  },
   root: { vi: "Vật lí Trái Đất", en: "Earth physics", icon: "🌍",
     note: { vi: "Âm thanh, bên trong Trái Đất, núi lửa – động đất, và nhật thực – nguyệt thực.",
             en: "Sound, inside the Earth, volcanoes and earthquakes, and eclipses." },
@@ -288,7 +302,7 @@
         note: { vi: "**Vỏ Trái Đất (crust)**: lớp ngoài cùng của Trái Đất.", en: "The **crust** is the Earth's outer layer." }, n: [
         { vi: "Đá rắn", en: "Solid rock", icon: "🧱", src: "6.3:1.0", lead: { en: "is made of", vi: "làm bằng" },
           note: { vi: "Vỏ là lớp đá rắn (solid rock) bao bọc bên ngoài Trái Đất.", en: "The crust is a layer of solid rock around the outside of the Earth." } },
-        { vi: "Kim loại và phi kim", en: "Metals and non-metals", icon: "⚗️", src: ["6.3:1.1", "6.3:4"], lead: { en: "contains", vi: "chứa" },
+        { id: "elems", vi: "Kim loại và phi kim", en: "Metals and non-metals", icon: "⚗️", src: ["6.3:1.1", "6.3:4"], lead: { en: "contains", vi: "chứa" },
           note: { vi: "Đá trong vỏ chứa cả kim loại và phi kim; biểu đồ tròn cho tỉ lệ gần đúng của các nguyên tố phổ biến nhất.",
                   en: "Rocks in the crust contain metals and non-metals; a pie chart shows roughly how much of the commonest elements there is." }, n: [
           { vi: "O, Si, Al, Fe, Ca…", en: "O, Si, Al, Fe, Ca…", icon: "🥧", src: "6.3:4.0", lead: { en: "are listed as", vi: "được liệt kê" },
@@ -456,7 +470,7 @@
         { vi: "Lớn hơn sau mỗi lần phun", en: "Bigger after each eruption", icon: "📈", src: "6.4:7.2", lead: { en: "grow", vi: "lớn lên" },
           note: { vi: "Dung nham và tro nguội đi, đông cứng thành đá mới – nên mỗi lần phun, núi lửa lại lớn hơn.",
                   en: "Lava and ash cool and harden into new rock – so a volcano gets bigger with each eruption." } },
-        { vi: "Các bộ phận núi lửa", en: "Parts of a volcano", icon: "🏷️", src: "6.4:7.3", lead: { en: "have", vi: "có" },
+        { id: "vparts", vi: "Các bộ phận núi lửa", en: "Parts of a volcano", icon: "🏷️", src: "6.4:7.3", lead: { en: "have", vi: "có" },
           note: { vi: "Sơ đồ ghi sáu bộ phận của núi lửa.", en: "The diagram labels six parts of a volcano." }, n: [
           { vi: "Đám mây tro", en: "Ash cloud", icon: "☁️", src: "6.4:7.3", lead: { en: "throw up an", vi: "phun lên" },
             note: { vi: "**Đám mây tro (ash cloud)** bốc lên trên miệng núi lửa.", en: "The **ash cloud** rises above the volcano." } },
