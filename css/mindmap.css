@@ -371,3 +371,54 @@ html:has(#app[data-view="mindmap"]), body:has(#app[data-view="mindmap"]) { overf
 }
 /* a figure that opens inside a column beside another figure takes the whole column (side by side it would be unreadable) */
 .mb-figrow .mb-figrow { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- 🔎 the deeper layer of a board: explanation, example, trap, question (js/mindmap-board.js) ---------- */
+.mb-deep { display: grid; gap: 12px; margin-top: 12px; min-width: 0; }
+.mb-deeptop { display: grid; gap: 12px; align-items: start; min-width: 0; }
+.mb-deeptop.mb-two { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.mb-dcards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.mb-dcard { padding: 10px 13px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--dk, var(--b)); min-width: 0; }
+.mb-dcard p { margin: 4px 0 0; font-size: .95rem; line-height: 1.55; color: var(--ink); }
+.mb-dcard p strong { color: color-mix(in srgb, var(--dk, var(--b)) 70%, var(--ink)); }
+.mb-dk { display: block; font: 800 .74rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--dk, var(--b)) 75%, var(--ink)); }
+.mb-why { --dk: var(--b); background: color-mix(in srgb, var(--b) 7%, var(--card)); }
+.mb-why p { font-size: 1rem; }
+.mb-eg { --dk: #2f9e44; } .mb-trap { --dk: #e8590c; } .mb-askc { --dk: #7048e8; }
+.mb-askc .btn { margin-top: 8px; }
+.mb-ans { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #7048e8 10%, var(--card)); animation: mb-swap .3s var(--ease, ease) both; }
+.mb-sim > summary { padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--b) 10%, var(--card)); border: 1px dashed color-mix(in srgb, var(--b) 45%, transparent); list-style: none; }
+.mb-sim > summary::-webkit-details-marker { display: none; }
+.mb-sim[open] > summary { margin-bottom: 10px; }
+.mb-autofig { max-width: 640px; }
+.mb-far { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mb-far li { padding: 9px 12px; border-radius: 12px; background: var(--tint); font-size: .95rem; line-height: 1.5; }
+.mb-far li::before { content: "🔭 "; }
+.mb-intro { border-top-style: dashed; }
+
+/* ---------- 🎬 moving pictures (js/mm-anim.js) ---------- */
+.ma { margin: 0; min-width: 0; }
+.ma-stage { position: relative; border-radius: 16px; background: var(--card); border: 1px solid var(--line); overflow: hidden; color: var(--ink); }
+.ma-svg { display: block; width: 100%; height: auto; }
+.ma-pause { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: .78rem; cursor: pointer; }
+.ma-cap { margin-top: 6px; display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: .86rem; line-height: 1.4; color: var(--ink-soft); }
+.ma-t { fill: currentColor; font-family: var(--font-body); } .ma-strong { font-weight: 700; } .ma-soft { opacity: .66; }
+.ma-e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.ma-box, .ma-bin, .ma-lens { fill: color-mix(in srgb, var(--b, #2b7bd6) 7%, transparent); stroke: currentColor; stroke-opacity: .4; stroke-width: 1.5; }
+.ma-bin1 { fill: color-mix(in srgb, #f08c00 9%, transparent); } .ma-bin2 { fill: color-mix(in srgb, #2f9e44 9%, transparent); }
+.ma-lid { fill: currentColor; opacity: .6; }
+.ma-p1 { fill: var(--b, #2b7bd6); } .ma-p2 { fill: #f08c00; } .ma-p3 { fill: #2f9e44; }
+.ma-node { fill: color-mix(in srgb, var(--b, #2b7bd6) 12%, var(--card)); stroke: var(--b, #2b7bd6); stroke-width: 2; stroke-opacity: .45; }
+.on > .ma-node { stroke-opacity: 1; }
+.ma-line, .ma-axis, .ma-tick { stroke: currentColor; stroke-opacity: .5; stroke-width: 2; fill: none; } .ma-axis { stroke-width: 1; stroke-dasharray: 3 4; } .ma-tick { stroke-width: 1.5; }
+.ma-head, .ma-ptr, .ma-dot { fill: currentColor; } .ma-head { opacity: .55; }
+.ma-orbit { fill: none; stroke: currentColor; stroke-opacity: .28; stroke-dasharray: 3 5; }
+.ma-pull { stroke: #e03131; stroke-width: 2.5; stroke-linecap: round; }
+.ma-wave { fill: none; stroke: var(--b, #2b7bd6); stroke-width: 2.5; stroke-linejoin: round; }
+.ma-scale { fill: none; stroke: currentColor; stroke-opacity: .5; }
+.ma-flash { fill: #ffd43b; }
+.ma-crumb { opacity: .45; } .ma-crumb.on { opacity: 1; font-weight: 700; }
+.ma-wire { fill: none; stroke: currentColor; stroke-width: 2; } .ma-wireseg, .ma-cellp { stroke: currentColor; stroke-width: 2; } .ma-celln { stroke: currentColor; stroke-width: 5; }
+.ma-mask { fill: var(--card); } .ma-lamp { fill: var(--card); stroke: currentColor; stroke-width: 2; } .ma-gap { fill: var(--card); stroke: currentColor; stroke-width: 2; stroke-dasharray: 4 3; }
+.ma-glow { fill: #ffd43b; opacity: 0; } .ma-el { fill: #1c7ed6; } .ma-off .ma-el { opacity: .35; }
+.ma-bar { fill: var(--b, #2b7bd6); } .ma-bar1 { fill: #f08c00; } .ma-bar2 { fill: #2f9e44; } .ma-bar3 { fill: #ae3ec9; }
+@media (max-width: 640px) { .mb-deeptop.mb-two { grid-template-columns: 1fr; } }

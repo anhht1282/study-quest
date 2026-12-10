@@ -540,11 +540,23 @@
     ]);
   }
 
+  const deepAsked = {};
   MQ.ui.route("mindmap", function (p) {
     const m = M.find(p.id);
     const u = m && MQ.unit(m.unit);
     if (!m || !u) return h("section.mindmaps", [h("p.muted", t("mm.none"))]);
-    if (p.b != null && MQ.mindmapBoard) { const board = MQ.mindmapBoard(m, u, Number(p.b)); if (board) return board; }
+    if (p.b != null && MQ.mindmapBoard) {
+      // 🔎 the unit's deeper layer (data/book<N>/deep/unitNN.js, ~100 KB) is fetched the first time one of its boards opens
+      const man = window.GAME_MANIFEST, key = MQ.book + ":" + m.unit;
+      if (man && (man.deep || []).indexOf(m.unit) >= 0 && !deepAsked[key] && MQ.loadScript) {
+        deepAsked[key] = true;
+        MQ.loadScript("data/book" + MQ.book + "/deep/unit" + (m.unit < 10 ? "0" : "") + m.unit + ".js").then(function () {
+          if (document.querySelector(".mb-board")) MQ.ui.go("mindmap", p);
+        });
+      }
+      const board = MQ.mindmapBoard(m, u, Number(p.b));
+      if (board) return board;
+    }
     const v = viewOf(m);
     const md = model(m);
     const title = unitTitle(u);

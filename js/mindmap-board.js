@@ -30,7 +30,79 @@
     const name = function (k, sel) { return h(sel || "span.mb-name", [icon(k), label(k)]); };
     const note = function (k, sel) { return node(k).note ? K.bi(sel || "p.mb-note", node(k).note.en, node(k).note.vi) : null; };
     const again = function () { MQ.ui.go("mindmap", { id: m.unit, b: bi }); };
-    const deep = function (k) { return kids(k).length > 0 || !!specOf(k).fig; };
+    const deep = function (k) { return kids(k).length > 0 || !!specOf(k).fig || !!more[k]; };
+
+    // ---- 🔎 going deeper: what the lesson has for an idea beyond its one line ----
+    // data/book<N>/deep/unitNN.js gives, by idea ("2.1:3"), an explanation, an everyday example, a trap, a question and
+    // a moving picture; the lesson's own figures and simulations that no board shows yet join the idea they belong to.
+    const more = {};
+    const sec = node(bkey).sec, lesson = sec && (u.sections || []).find(function (s) { return s.id === sec; });
+    const gallery = { figs: [], sims: [] };
+    (function () {
+      const pack = (window.GAME_MMDEEP || []).find(function (d) { return d.book === m.book && d.unit === m.unit; });
+      const ideas = (pack && pack.ideas) || {};
+      const owner = {};                                    // idea → the shallowest box that tells it
+      Object.keys(md.byKey).sort(function (a, b) { return md.byKey[a].depth - md.byKey[b].depth; }).forEach(function (k) {
+        [].concat(node(k).src || []).forEach(function (r) { if (owner[r] == null) owner[r] = k; });
+      });
+      const mine = function (k) { return k != null && (k === bkey || k.indexOf(bkey + ".") === 0); };
+      const slot = function (k) { return more[k] || (more[k] = { deep: [], figs: [], sims: [] }); };
+      Object.keys(ideas).forEach(function (r) { if (mine(owner[r])) slot(owner[r]).deep.push(ideas[r]); });
+      if (!lesson) return;
+      const used = {};
+      const use = function (ref) { if (ref) { const p = String(ref).split(":"); used[p[0] + ":" + p[1] + ":" + (p[2] || 0)] = true; } };
+      Object.keys(V).forEach(function (id) { use(V[id].fig); (V[id].extra || []).forEach(function (x) { use(x.fig); }); });
+      const given = {};
+      Object.keys(ideas).forEach(function (r) { if (ideas[r].sim) given[ideas[r].sim] = true; });
+      (lesson.learn || []).forEach(function (_, i) {
+        const k = owner[sec + ":" + i], home = mine(k) ? slot(k) : gallery;
+        if (MQ.bookfig && MQ.bookfig.of) MQ.bookfig.of(m.unit, sec, i).forEach(function (f, j) {
+          const ref = sec + ":" + i + ":" + j;
+          if (!used[ref]) home.figs.push(ref);
+        });
+        (lesson.sims || []).forEach(function (x) { if (x.at === i && !given[x.id]) home.sims.push(x.id); });
+      });
+      Object.keys(more).forEach(function (k) { const x = more[k]; if (!x.deep.length && !x.figs.length && !x.sims.length) delete more[k]; });
+    })();
+    function simBox(id) {
+      const box = h("details.mb-more.mb-sim", [h("summary", "🧪 " + t("mm.trySim"))]);
+      box.addEventListener("toggle", function () {
+        if (!box.open || box.mbDone) return;
+        box.mbDone = true;
+        const card = MQ.sims && MQ.sims.mount && MQ.sims.mount(id);
+        if (card) box.appendChild(card);
+      });
+      return box;
+    }
+    function askCard(a) {
+      const ans = K.bi("p.mb-ans", a.a.en, a.a.vi);
+      ans.hidden = true;
+      const btn = h("button.btn.ghost.small", { type: "button", "data-act": "mb-ans", onclick: function () { ans.hidden = false; btn.hidden = true; } }, "👀 " + t("mm.showAns"));
+      return h("div.mb-dcard.mb-askc", [h("span.mb-dk", "❓ " + t("mm.ask")), K.bi("p", a.q.en, a.q.vi), btn, ans]);
+    }
+    const dcard = function (cls, ico, key, o) { return h("div.mb-dcard." + cls, [h("span.mb-dk", ico + " " + t(key)), K.bi("p", o.en, o.vi)]); };
+    // { top: the moving picture and the explanation, bottom: example, trap, question, more figures, a simulation }
+    function extras(k) {
+      const x = more[k], top = [], bottom = [];
+      if (!x) return { top: null, bottom: null };
+      x.deep.forEach(function (d) {
+        const a = d.anim && MQ.mmAnim ? MQ.mmAnim.mount(d.anim, K) : null;
+        const why = d.why ? dcard("mb-why", "💡", "mm.why", d.why) : null;
+        if (a || why) top.push(h("div.mb-deeptop" + (a && why ? ".mb-two" : ""), [a, why]));
+        const cards = [d.eg ? dcard("mb-eg", "🏠", "mm.eg", d.eg) : null, d.trap ? dcard("mb-trap", "⚠️", "mm.trap", d.trap) : null, d.ask ? askCard(d.ask) : null].filter(Boolean);
+        if (cards.length) bottom.push(h("div.mb-dcards", cards));
+        if (d.sim) bottom.push(simBox(d.sim));
+      });
+      x.figs.forEach(function (ref) { const c = figure(ref); if (c) bottom.push(h("div.mb-fig.mb-autofig", [c])); });
+      x.sims.forEach(function (id) { bottom.push(simBox(id)); });
+      return { top: top.length ? h("div.mb-deep", top) : null, bottom: bottom.length ? h("div.mb-deep", bottom) : null };
+    }
+    // everything a box shows once it is chosen: its line, the deeper layer, and what hangs under it
+    function fill(el, k) {
+      const x = extras(k), nt = note(k), b = block(k);
+      [nt, x.top, b, x.bottom].forEach(function (c) { if (c) el.appendChild(c); });
+      return el;
+    }
 
     // ---- ✓ read ----
     const progSlot = h("span.mb-progslot", [K.progBar(m)]);
@@ -94,8 +166,7 @@
         pills.forEach(function (p, j) { p.classList.toggle("on", j === i); p.classList.toggle("done", j < i && !!o.numbered); });
         panel.textContent = "";
         panel.appendChild(h("div.mb-phead", [icon(k, "span.mb-pbig"), h("div", [lead(k), label(k, "strong.mb-ptitle")])]));
-        const nt = note(k); if (nt) panel.appendChild(nt);
-        const b = block(k); if (b) panel.appendChild(b);
+        fill(panel, k);
         panel.classList.remove("mb-swap"); void panel.offsetWidth; panel.classList.add("mb-swap");
         count.textContent = (i + 1) + "/" + keys.length;
         prev.disabled = i === 0; next.disabled = i === keys.length - 1;
@@ -136,7 +207,7 @@
         const has = deep(k);
         const tile = h("button.mb-tile" + (has ? ".mb-deep" : ""), { type: "button", "data-key": k, "aria-pressed": "false" }, [
           h("span.mb-face.mb-front", [lead(k), icon(k, "span.mb-big"), label(k, "span.mb-tname"),
-            has ? h("span.mb-plus", "＋" + (kids(k).length || "🖼️")) : node(k).note ? h("span.mb-turn", { "aria-hidden": "true" }, "↻") : null]),
+            has ? h("span.mb-plus", "＋" + (kids(k).length || (specOf(k).fig ? "🖼️" : "🔎"))) : node(k).note ? h("span.mb-turn", { "aria-hidden": "true" }, "↻") : null]),
           has ? null : h("span.mb-face.mb-back", [label(k, "strong.mb-bname"), note(k, "span.mb-bnote")])
         ]);
         tile.addEventListener("click", function () {
@@ -148,8 +219,7 @@
           tile.classList.add("on");
           drawer.textContent = ""; drawer.hidden = false;
           drawer.appendChild(h("div.mb-phead", [icon(k, "span.mb-pbig"), h("div", [lead(k), label(k, "strong.mb-ptitle")])]));
-          const nt = note(k); if (nt) drawer.appendChild(nt);
-          const b = block(k); if (b) drawer.appendChild(b);
+          fill(drawer, k);
         });
         return tile;
       }));
@@ -180,7 +250,7 @@
       return h("header.mb-head", [ico ? h("span.mb-hico", { "aria-hidden": "true" }, ico) : null, h("div", [kicker || null, titleEl])]);
     };
     function section(k) {
-      return mark(h("section.mb-sec", [head(node(k).icon, K.bi("h2", node(k).en, node(k).vi), lead(k)), note(k), block(k)]), under(k));
+      return mark(fill(h("section.mb-sec", [head(node(k).icon, K.bi("h2", node(k).en, node(k).vi), lead(k))]), k), under(k));
     }
     function group(sp) {
       const keys = sp.of.map(function (id) { return ids[id]; }).filter(Boolean);
@@ -283,8 +353,7 @@
         boxes.forEach(function (b, j) { b.classList.toggle("on", j === i); b.classList.toggle("mb-within", j < i); });
         panel.textContent = "";
         panel.appendChild(h("div.mb-phead", [icon(k, "span.mb-pbig"), h("div", [lead(k), label(k, "strong.mb-ptitle")])]));
-        const nt = note(k); if (nt) panel.appendChild(nt);
-        const b = block(k); if (b) panel.appendChild(b);
+        fill(panel, k);
         panel.classList.remove("mb-swap"); void panel.offsetWidth; panel.classList.add("mb-swap");
         smaller.disabled = i === 0; bigger.disabled = i === keys.length - 1;
         seen([k]);
@@ -321,6 +390,17 @@
       sections.push(mark(SPECIAL[sp.type](sp), keys));
     });
     flush();
+    (function () {
+      const x = extras(bkey);                              // the lesson's opening idea sits on the branch itself
+      if (x.top || x.bottom) sections.unshift(mark(h("section.mb-sec.mb-intro", [x.top, x.bottom]), []));
+      const extra = gallery.figs.map(function (ref) { const c = figure(ref); return c ? h("div.mb-fig.mb-autofig", [c]) : null; }).filter(Boolean)
+        .concat(gallery.sims.map(simBox));
+      if (extra.length) sections.push(mark(h("section.mb-sec.mb-gallery", [head("🖼️", h("h2", t("mm.moreFigs"))), h("div.mb-deep", extra)]), []));
+      const lang = MQ.visual ? MQ.visual.lang() : "en";
+      const far = lesson && lesson.extend && lesson.extend.length ? MQ.i18n.inLang(u, "s." + sec + ".extend", lesson.extend, lang) : [];
+      if (far.length) sections.push(mark(h("section.mb-sec.mb-further", [head("🔭", h("h2", t("mm.further"))),
+        h("ul.mb-far", far.map(function (s) { return h("li", { lang: lang }, K.rich(s)); }))]), []));
+    })();
 
     // links that leave this branch: a door to the other branch's board
     const B = md.byKey[bkey];

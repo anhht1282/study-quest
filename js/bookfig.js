@@ -315,6 +315,7 @@ MQ.bookfig = (function () {
     }
     function stop() { playing = false; clearInterval(timer); play.textContent = "▶ " + t("bookfig.play"); }
     function start() {
+      card.classList.add("bf-asked");                     // the learner asked to watch it being drawn: it moves even with "reduce motion"
       if (step >= f.steps.length - 1) show(0); else show(step + 1);
       playing = true;
       play.textContent = "⏸ " + t("bookfig.pause");
