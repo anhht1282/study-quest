@@ -95,7 +95,7 @@
   // ================= Names and links that come from the books =================
   // The map shows what the Learner's Books call things: the real name of each part, unit and lesson, the pages,
   // and the paper questions that test them (data/exam-links.js). Story names are not used on the map.
-  const BOOK_COLOR = { "7": 0xe2674f, "8": 0x7a5cc7, "s7": 0x3f9142, "e8": 0x2a8a8a };
+  const BOOK_COLOR = { "7": 0xe2674f, "8": 0x7a5cc7, "s7": 0x3f9142, "s8": 0x3a5fc4, "e8": 0x2a8a8a };
   const bookName = function (b) { return t("book." + b + ".real"); };
   const titleOf = function (u) { return I.pick(u.title, u.titleVi); };
   const pagesOf = function (u) { return (u.pages || []).length ? t("unit.pages", { p: u.pages.join("–") }) : ""; };

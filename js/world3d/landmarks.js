@@ -403,6 +403,14 @@ const LAND = {
     for (let i = 0; i < 8; i++) g.add(bob(ball(0.16, [0x9effc9, 0x9fe8ff, 0xfff2a8][i % 3], Math.cos(i * 0.8) * 3.6, 1.6 + (i % 3) * 0.6, Math.sin(i * 0.8) * 3.6, { glow: true }), 0.3, 1.4, i));
     return g;
   },
+  // Science 8 · Shooting Star Observatory: a big telescope dome, a workshop, falling stars around it
+  "s8": function () {
+    const g = group(island(5.4, 0x6f8fd0, 0x3a4466, 97));
+    g.add(mini("observatory", 0x3a5fc4, 0, -1.2, 1.1), mini("workshop", 0x8a4fb8, 2.4, 1.8, 0.7), mini("volcano", 0, -2.6, 2.2, 0.6));
+    g.add(trees(scatter(22, 5, 13, [[0, -1.2, 2.4], [2.4, 1.8, 2], [-2.6, 2.2, 1.8]]), 0x3f7fa8));
+    for (let i = 0; i < 10; i++) g.add(bob(ball(0.15, [0xfff2a8, 0x9fe8ff, 0xffffff][i % 3], Math.cos(i * 0.63) * 3.8, 2 + (i % 4) * 0.5, Math.sin(i * 0.63) * 3.8, { glow: true }), 0.35, 1.2, i));
+    return g;
+  },
   // English 8 · Library of a Thousand Stories: a tower of giant books, pages flying around it
   "e8": function () {
     const g = group(island(5, 0xe6d6b8, 0x6a4a7a, 101));

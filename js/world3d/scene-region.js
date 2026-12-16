@@ -13,6 +13,7 @@ const THEME = {
   "7": { top: 0x8fd694, side: 0x8a6b4a, leaf: 0x3e9a57, sea: 0x58bde0, rim: "water" },
   "8": { top: 0xdcb083, side: 0x7a4a2f, leaf: 0x7f9a57, sea: 0xf2e5d0, rim: "peaks" },
   "s7": { top: 0x4fa868, side: 0x3f4f3a, leaf: 0x2f8f4e, sea: 0x4aa8a0, rim: "glow" },
+  "s8": { top: 0x6f8fd0, side: 0x3a4466, leaf: 0x3f7fa8, sea: 0x4a6fc0, rim: "glow" },
   "e8": { top: 0xe9dcc0, side: 0x6a4a7a, leaf: 0xc58bd0, sea: 0xcab8e8, rim: "books" }
 };
 

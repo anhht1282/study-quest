@@ -5,7 +5,7 @@ import { createEngine, THREE } from "./engine.js";
 import { mat, clouds, fireflies, beam, svgSprite, sky, ambienceFx, fogPuff, resetKit } from "./kit.js";
 import { land } from "./landmarks.js";
 
-const SPOT = { "7": [-11, 0, 3], "8": [11, 1.5, -4], "s7": [-3, 0.8, -13], "e8": [4, -0.5, 13] };
+const SPOT = { "7": [-11, 0, 3], "8": [11, 1.5, -4], "s7": [-3, 0.8, -13], "s8": [14, 0.6, 8], "e8": [4, -0.5, 13] };
 
 export function mount(canvas, labelsEl, desc) {
   resetKit();

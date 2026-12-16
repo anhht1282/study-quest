@@ -7,6 +7,7 @@ MQ.BOOKS = {
   "7": { subject: "math", stage: "Stage 7", emoji: "🏝️", book: "Learner's Book 7", short: "Book 7", title: "Math Quest 7" },
   "8": { subject: "math", stage: "Stage 8", emoji: "🏔️", book: "Learner's Book 8", short: "Book 8", title: "Math Quest 8" },
   "s7": { subject: "sci", stage: "Stage 7", emoji: "🔬", book: "Science Learner's Book 7", short: "Science 7", title: "Science Quest 7" },
+  "s8": { subject: "sci", stage: "Stage 8", emoji: "🔭", book: "Science Learner's Book 8", short: "Science 8", title: "Science Quest 8" },
   "e8": { subject: "eng", stage: "Stage 8", emoji: "📚", book: "English Learner's Book 8", short: "English 8", title: "English Quest 8" }
 };
 

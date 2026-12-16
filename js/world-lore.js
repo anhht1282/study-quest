@@ -16,6 +16,10 @@ MQ.worldLore = {
       vi: "Một phòng thí nghiệm khổng lồ ẩn giữa rừng già, nơi cây cối, dòng suối và tia chớp đều là dụng cụ thí nghiệm. Hãy quan sát, đặt câu hỏi và thử nghiệm để hiểu thế giới vận hành ra sao.",
       en: "A giant laboratory hidden in an old forest, where trees, streams and lightning are all science equipment. Observe, ask questions and experiment to find out how the world works."
     } },
+    "s8": { desc: {
+      vi: "Một ngọn đồi cao chạm mây với đài thiên văn mái vòm, nơi những ngôi sao băng rơi xuống mỗi đêm. Từ hơi thở của em đến các thiên hà xa xôi, mọi bí ẩn ở đây đều chờ được đo đạc, thử nghiệm và giải thích.",
+      en: "A hill that touches the clouds, crowned by a domed observatory where shooting stars fall every night. From your own breath to faraway galaxies, every mystery here is waiting to be measured, tested and explained."
+    } },
     "e8": { desc: {
       vi: "Một thư viện kỳ diệu với những kệ sách cao tới mây, nơi mỗi cuốn sách mở ra một cánh cửa đến vùng đất khác. Bạn sẽ gặp các nhà thơ, người hùng, quái vật và cả những cái kết bất ngờ.",
       en: "A magical library with shelves that reach the clouds, where every book opens a door to another place. You will meet poets, heroes, monsters and some surprising endings."
@@ -350,6 +354,36 @@ MQ.worldLore = {
       }
     },
 
+    "s8": {
+      1: { title: { vi: "Không khí cháy được", en: "The Air That Feeds a Flame" },
+        text: { vi: "Năm 1774, Joseph Priestley đun nóng một chất màu đỏ và thu được một loại khí làm ngọn nến cháy sáng rực, còn chuột trong bình khí ấy sống lâu hơn. Ông đã tìm ra oxygen, chất khí mà mọi tế bào của em cần cho hô hấp.",
+          en: "In 1774 Joseph Priestley heated a red powder and collected a gas that made a candle burn brightly, and a mouse in it lived longer. He had found oxygen, the gas every cell in your body needs for respiration." } },
+      2: { title: { vi: "Cầu vồng trên giấy lọc", en: "A Rainbow on Filter Paper" },
+        text: { vi: "Năm 1900, nhà thực vật học Mikhail Tsvet cho dịch lá cây chảy qua một ống bột phấn và thấy các dải màu tách ra. Ông đặt tên phương pháp là sắc ký, nghĩa là \"viết bằng màu\". Ngày nay cảnh sát vẫn dùng nó để kiểm tra mực.",
+          en: "In 1900 the botanist Mikhail Tsvet let a leaf extract run through a tube of chalk powder and saw coloured bands separate. He named the method chromatography, 'colour writing'. Today police still use it to test inks." } },
+      3: { title: { vi: "Hãy cho tôi một điểm tựa", en: "Give Me a Place to Stand" },
+        text: { vi: "Nhà khoa học Hy Lạp cổ Archimedes hiểu rõ đòn bẩy đến mức ông tuyên bố: \"Hãy cho tôi một điểm tựa, tôi sẽ nâng cả Trái Đất\". Lực nhỏ đặt xa điểm tựa có thể cân bằng một vật rất nặng đặt gần.",
+          en: "The ancient Greek scientist Archimedes understood levers so well that he said: 'Give me a place to stand and I will move the Earth.' A small force far from the pivot can balance a heavy load close to it." } },
+      4: { title: { vi: "Mùa xuân im lặng", en: "The Silent Spring" },
+        text: { vi: "Năm 1962, nhà sinh học Rachel Carson viết cuốn \"Mùa xuân im lặng\", kể rằng thuốc trừ sâu DDT tích tụ dần qua chuỗi thức ăn và làm vỏ trứng đại bàng mỏng đi. Cuốn sách khiến nhiều nước cấm DDT.",
+          en: "In 1962 the biologist Rachel Carson wrote 'Silent Spring'. She showed that the pesticide DDT built up along food chains and made eagles' eggshells thin. Her book led many countries to ban DDT." } },
+      5: { title: { vi: "Lá vàng mỏng và hạt nhân", en: "Thin Gold and the Nucleus" },
+        text: { vi: "Năm 1909, các học trò của Ernest Rutherford bắn hạt nhỏ vào một lá vàng mỏng. Hầu hết hạt đi xuyên qua, nhưng vài hạt bật ngược lại! Rutherford kết luận nguyên tử có một hạt nhân rất nhỏ, đặc ở giữa.",
+          en: "In 1909 Ernest Rutherford's students fired tiny particles at a thin sheet of gold. Most went straight through, but a few bounced back! Rutherford concluded that an atom has a tiny, dense nucleus in its centre." } },
+      6: { title: { vi: "Lăng kính của Newton", en: "Newton's Prism" },
+        text: { vi: "Năm 1666, Isaac Newton cho một tia nắng đi qua lăng kính thủy tinh trong căn phòng tối và thấy một dải bảy màu. Rồi ông dùng lăng kính thứ hai gộp các màu lại thành ánh sáng trắng: ánh sáng trắng là hỗn hợp nhiều màu.",
+          en: "In 1666 Isaac Newton passed a sunbeam through a glass prism in a dark room and saw a band of colours. With a second prism he joined the colours back into white light: white light is a mixture of colours." } },
+      7: { title: { vi: "Những quả chanh của thủy thủ", en: "The Sailors' Lemons" },
+        text: { vi: "Năm 1747, bác sĩ James Lind cho các thủy thủ bị bệnh scorbut ăn những thứ khác nhau. Chỉ những người được ăn cam và chanh mới khỏi bệnh. Đó là một trong những thí nghiệm công bằng đầu tiên, và sau này ta biết bí mật nằm ở vitamin C.",
+          en: "In 1747 the doctor James Lind gave sailors with scurvy different foods. Only those who ate oranges and lemons got better. It was one of the first fair tests, and later we learned the secret was vitamin C." } },
+      8: { title: { vi: "Túi chườm nóng tự sôi", en: "The Self-Heating Can" },
+        text: { vi: "Trong chiến tranh, binh lính có những hộp súp tự nóng: ấn một nút, nước gặp vôi sống ở đáy hộp và phản ứng tỏa nhiệt đun nóng súp. Ngược lại, túi chườm lạnh dùng phản ứng thu nhiệt để lấy nhiệt khỏi vết thương.",
+          en: "Soldiers once carried self-heating soup cans: press a button and water meets quicklime in the base, and the exothermic reaction heats the soup. Cold packs do the opposite, using an endothermic change to take heat away from an injury." } },
+      9: { title: { vi: "Kim la bàn giật mình", en: "The Twitching Compass" },
+        text: { vi: "Năm 1820, khi đang giảng bài, Hans Christian Ørsted nhận thấy kim la bàn lệch đi mỗi lần ông bật dòng điện chạy qua một dây dẫn gần đó. Lần đầu tiên người ta thấy dòng điện tạo ra từ trường, mở đường cho nam châm điện.",
+          en: "In 1820, during a lecture, Hans Christian Ørsted saw a compass needle twitch each time he switched on a current in a nearby wire. For the first time people saw that an electric current makes a magnetic field, the start of electromagnets." } }
+    },
+
     "e8": {
       1: {
         title: { vi: "Sóng ở bến cảng", en: "The Harbour Wave" },
@@ -569,6 +603,29 @@ MQ.worldLore = {
           en: "A solar eclipse. The Moon blocks the Sun's light and its shadow falls on the Earth."
         }
       }
+    },
+
+    "s8": {
+      "Biology": { name: { vi: "Phượng Hoàng Phế Nang", en: "The Alveoli Phoenix" }, emoji: "🐦",
+        riddle: { vi: "Ta là hàng triệu túi khí tí hon ở cuối cây phế quản. Thành của ta chỉ dày một lớp tế bào và được lưới mao mạch ôm chặt, để oxygen đi vào máu và carbon dioxide đi ra. Ta là gì?",
+          en: "I am millions of tiny air sacs at the end of the bronchial tree. My walls are one cell thick and wrapped in capillaries, so oxygen goes into the blood and carbon dioxide comes out. What am I?" },
+        answer: { vi: "Phế nang. Diện tích bề mặt rất lớn, thành mỏng và nhiều mạch máu giúp trao đổi khí nhanh.",
+          en: "The alveoli. A huge surface area, thin walls and a rich blood supply make gas exchange fast." } },
+      "Chemistry": { name: { vi: "Kỳ Lân Hòa Tan", en: "The Dissolving Unicorn" }, emoji: "🦄",
+        riddle: { vi: "Ta bỏ vào nước thì biến mất, nhưng nước vẫn nặng thêm đúng bằng khối lượng của ta. Ta là chất tan, còn nước là dung môi. Khi cả hai hòa vào nhau thì tạo thành gì?",
+          en: "Put me in water and I seem to vanish, yet the water gets heavier by exactly my mass. I am the solute and the water is the solvent. What do we make together?" },
+        answer: { vi: "Một dung dịch. Khối lượng được bảo toàn: khối lượng dung dịch = khối lượng chất tan + khối lượng dung môi.",
+          en: "A solution. Mass is conserved: mass of solution = mass of solute + mass of solvent." } },
+      "Physics": { name: { vi: "Rồng Từ Trường", en: "The Magnetic Field Dragon" }, emoji: "🐉",
+        riddle: { vi: "Ta chỉ là một cuộn dây quấn quanh lõi sắt. Không có dòng điện thì ta ngủ yên, nhưng khi dòng điện chạy qua, ta nhấc bổng cả chiếc ô tô cũ. Quấn thêm vòng dây hay tăng dòng điện thì ta càng mạnh. Ta là gì?",
+          en: "I am only a coil of wire around an iron core. With no current I sleep, but when current flows I can lift an old car. More turns or more current make me stronger. What am I?" },
+        answer: { vi: "Nam châm điện. Có thể bật, tắt và điều chỉnh độ mạnh của nó.",
+          en: "An electromagnet. It can be switched on and off, and its strength can be changed." } },
+      "Earth and space": { name: { vi: "Rùa Băng Hà", en: "The Ice Age Tortoise" }, emoji: "🐢",
+        riddle: { vi: "Ta đã sống qua những thời kỳ băng hà khi băng phủ kín nửa địa cầu. Các nhà khoa học đọc lịch sử khí hậu của ta trong những bọt khí bị nhốt trong lõi băng. Loại khí nào trong các bọt đó cho biết Trái Đất từng nóng hay lạnh?",
+          en: "I lived through the ice ages, when ice covered half the world. Scientists read my climate history in air bubbles trapped in ice cores. Which gas in those bubbles tells them whether the Earth was warm or cold?" },
+        answer: { vi: "Carbon dioxide. Khi lượng carbon dioxide trong khí quyển cao thì khí hậu thường ấm hơn.",
+          en: "Carbon dioxide. When there was more carbon dioxide in the atmosphere, the climate was usually warmer." } }
     },
 
     "e8": {

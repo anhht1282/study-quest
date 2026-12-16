@@ -26,8 +26,9 @@ MQ.world = (function () {
   function kindOf(unit) {
     const u = unit || {};
     if (u.emoji === "🌋") return "volcano";
-    const realm = plain(u.realm);
-    const hit = WORDS.find(function (w) { return realm.indexOf(w[0]) !== -1; });
+    const realm = plain(u.realm), place = plain(String(u.realm || "").split("–").slice(1).join(" "));
+    const find = function (s) { return WORDS.find(function (w) { return s.indexOf(w[0]) !== -1; }); };
+    const hit = (place.trim() && find(place)) || find(realm);    // the unit's own place first, then the land's name
     if (hit) return hit[1];
     return EMOJI[u.emoji] || "hill";
   }

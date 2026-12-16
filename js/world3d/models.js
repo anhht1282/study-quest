@@ -2,7 +2,7 @@
 // Each group is loaded only when one of its models is shown. Writing models: WORLD_GUIDE.md
 import { THREE } from "./engine.js";
 
-const FILES = { ma: "models-math-a.js", mb: "models-math-b.js", sc: "models-sci.js", en: "models-eng.js" };
+const FILES = { ma: "models-math-a.js", mb: "models-math-b.js", sc: "models-sci.js", s8: "models-sci8.js", en: "models-eng.js" };
 
 /** resolves to the model's THREE.Group, or null when it does not exist or cannot be built */
 export function loadModel(id) {
