@@ -91,7 +91,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "1.2",
+        id: "1.2", sims: [{ id: "lab-breathe", at: 11 }],
         keywords: [{"en":"alveoli","vi":"phế nang"},{"en":"capillaries","vi":"mao mạch"},{"en":"gas exchange","vi":"trao đổi khí"},{"en":"diffusion","vi":"sự khuếch tán"},{"en":"haemoglobin","vi":"hemoglobin (huyết sắc tố)"},{"en":"analogy","vi":"phép tương tự"},{"en":"limewater","vi":"nước vôi trong"},{"en":"expired air","vi":"khí thở ra"},{"en":"inspired air","vi":"khí hít vào"}],
         learn: ["Nhìn qua kính hiển vi, phổi gần như toàn là lỗ: đó là các túi khí, còn gọi là **phế nang (alveoli)**.","Quấn quanh các túi khí là rất nhiều mạch máu nhỏ li ti gọi là **mao mạch (capillaries)**.","Thành túi khí chỉ gồm một lớp tế bào rất mỏng; mao mạch ép sát vào túi khí và thành của nó cũng chỉ một lớp tế bào mỏng.","Trong túi khí, oxygen từ không khí đi vào máu, còn carbon dioxide từ máu đi ra không khí: đó là **trao đổi khí (gas exchange)**.","Máu đến túi khí có ít oxygen, nhiều carbon dioxide; không khí trong túi khí có nhiều oxygen, ít carbon dioxide.","Các hạt oxygen đi từ nơi có nhiều hạt (không khí) sang nơi có ít hạt (máu) qua các tế bào mỏng: đó là **sự khuếch tán (diffusion)**.","Vào máu, oxygen hòa tan rồi đi vào hồng cầu và kết hợp với **hemoglobin (haemoglobin)**.","Carbon dioxide khuếch tán theo chiều ngược lại: từ máu (nhiều) vào không khí trong túi khí (ít).","Thí nghiệm với thạch agar giúp em suy nghĩ vì sao túi khí phải rất nhỏ.","Lỗ trong thạch là một **phép tương tự (analogy)** cho túi khí; thuốc nhuộm là phép tương tự cho oxygen.","Dùng **nước vôi trong (limewater)** để so sánh lượng carbon dioxide trong **khí hít vào (inspired air)** và **khí thở ra (expired air)**.","Thí nghiệm nước vôi trong: hít vào và thở ra nhẹ nhàng qua ống, đến khi nước vôi ở một ống nghiệm hóa đục."],
         learnPages: [13,13,13,14,14,14,14,14,15,15,16,16],
@@ -156,7 +156,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "1.3",
+        id: "1.3", sims: [{ id: "lab-syringe", at: 10 }],
         keywords: [{"en":"breathing","vi":"sự thở"},{"en":"contract","vi":"co"},{"en":"relax","vi":"giãn"}],
         learn: ["Em có thể đo thể tích không khí đẩy ra khỏi phổi trong một hơi thở bằng những dụng cụ rất đơn giản.","Dùng ống đong để vạch thang đo thể tích lên chai nhựa, rồi úp ngược chai đầy nước vào chậu nước.","Hít sâu, rồi thở ra hết sức qua ống mềm vào chai: khí thở ra đẩy nước ra, em đọc thể tích trên thang đo.","Sách hỏi: thể tích khí thở ra có liên quan đến kích thước cơ thể, hay việc chơi nhạc cụ hơi không? Hãy lập kế hoạch kiểm tra một giả thuyết.","Hoạt động: ngồi yên, nhắm mắt và chú ý đến **sự thở (breathing)** của mình.","Sự thở dùng xương sườn, cơ liên sườn giữa các xương sườn và cơ hoành; với chất khí, thể tích bình chứa giảm thì áp suất tăng.","Khi hít vào, cơ liên sườn **co (contract)** – ngắn lại – kéo xương sườn lên trên và ra ngoài; cơ ở cơ hoành co, kéo cơ hoành xuống.","Hai chuyển động đó làm tăng thể tích lồng ngực; áp suất trong lồng ngực và phổi giảm nên không khí đi qua khí quản vào phổi.","Khi thở ra, cơ liên sườn **giãn (relax)** – trở lại độ dài bình thường – xương sườn hạ xuống; cơ hoành giãn và trở lại hình vòm.","Hai chuyển động đó làm giảm thể tích lồng ngực; áp suất tăng nên không khí bị ép ra khỏi phổi.","Mô hình ống tiêm và bóng bay giúp mô phỏng các chuyển động thở."],
         learnPages: [20,20,20,21,21,22,22,22,22,22,23],
@@ -220,7 +220,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "1.4",
+        id: "1.4", sims: [{ id: "lab-peas", at: 9 }],
         keywords: [{"en":"glucose","vi":"glucose"},{"en":"mitochondria","vi":"ti thể"}],
         learn: ["Cơ thể cần năng lượng để di chuyển, để gửi xung điện dọc các nơ-ron và để giữ ấm khi trời lạnh.","Mọi năng lượng của ta đến từ thức ăn; carbohydrate đặc biệt tốt để cung cấp năng lượng.","Hệ tiêu hóa phân giải carbohydrate thành một loại đường gọi là **glucose**; máu đưa glucose đến mọi tế bào.","Năng lượng phải được chuyển hóa hoặc truyền đi thì mới làm được việc; glucose là một kho dự trữ năng lượng.","**Ti thể (mitochondria)** là những cấu trúc rất nhỏ trong tế bào, giải phóng năng lượng từ glucose để tế bào sử dụng.","Ti thể thực hiện hô hấp hiếu khí: glucose + oxygen → carbon dioxide + water.","Năng lượng được giải phóng một cách có kiểm soát: mỗi lần chỉ một ít, vừa đủ cho nhu cầu của tế bào.","Mỗi khi năng lượng được truyền hay chuyển hóa, một phần biến thành nhiệt; vì vậy tế bào đang hô hấp ấm hơn môi trường một chút.","Mọi sinh vật đều cần năng lượng nên đều hô hấp – kể cả hạt; hạt đang nảy mầm hô hấp đặc biệt nhanh.","Thí nghiệm: hai bộ dụng cụ giống hệt nhau, chỉ khác một bình chứa đậu chết, một bình chứa đậu sống đang nảy mầm; đo nhiệt độ đều đặn.","Ảnh nhiệt (thermogram) dùng màu sắc để cho biết nhiệt độ của các vật.","Hô hấp tế bào và sự thở không phải là một; hãy tìm cách giải thích sự khác nhau cho người khác."],
         learnPages: [26,26,26,26,26,26,26,27,27,28,29,29],

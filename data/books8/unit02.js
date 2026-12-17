@@ -34,7 +34,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
     ],
     sections: [
       {
-        id: "2.1",
+        id: "2.1", sims: [{ id: "lab-dissolve", at: 7 }],
         title: "Dissolving",
         titleVi: "Sự hòa tan",
         keywords: [{"en":"conserved","vi":"được bảo toàn"},{"en":"dissolving","vi":"sự hòa tan"},{"en":"opaque","vi":"đục (không nhìn xuyên qua được)"},{"en":"solute","vi":"chất tan"},{"en":"solution","vi":"dung dịch"},{"en":"solvent","vi":"dung môi"},{"en":"transparent","vi":"trong suốt"}],
@@ -156,7 +156,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "2.4",
+        id: "2.4", sims: [{ id: "lab-chroma", at: 4 }],
         title: "Paper chromatography",
         titleVi: "Sắc ký giấy",
         keywords: [{"en":"chromatogram","vi":"sắc ký đồ"},{"en":"paper chromatography","vi":"sắc ký giấy"},{"en":"permanent","vi":"(mực) không tan trong nước, khó tẩy"},{"en":"solvent front","vi":"tuyến dung môi"}],

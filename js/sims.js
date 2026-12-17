@@ -8,7 +8,8 @@ MQ.sims = (function () {
   const IDS = ["circuit", "weight", "eclipse", "sound", "ph", "particles", "numberline", "counters", "matchsticks",
     "balance", "machine", "linegraph", "roundzoom", "placevalue", "percentgrid", "fractionbars", "paintmix", "protractor", "reflectgrid", "transform", "cuboid", "spinner", "datastats",
     "microscope", "keybuilder", "foodweb", "watercycle", "tides", "plates", "echo", "heating", "separate", "titration", "sankey", "ammeter", "conductors",
-    "lab-mg", "lab-h2", "lab-co2", "lab-o2", "lab-fes", "lab-cabbage", "lab-soil", "lab-cheek", "lab-agar", "lab-candle", "lab-tea"];
+    "lab-mg", "lab-h2", "lab-co2", "lab-o2", "lab-fes", "lab-cabbage", "lab-soil", "lab-cheek", "lab-agar", "lab-candle", "lab-tea",
+    "lab-breathe", "lab-syringe", "lab-peas", "lab-dissolve", "lab-chroma", "lab-diffuse", "lab-prism", "lab-starch", "lab-endo", "lab-metalacid", "lab-emag"];
   const defs = {};
   function define(id, def) { defs[id] = def; }
   // outside a browser (unit tests) the definitions can be read back to test their task rules

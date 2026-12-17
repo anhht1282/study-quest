@@ -166,7 +166,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "9.4",
+        id: "9.4", sims: [{ id: "lab-emag", at: 8 }],
         keywords: [{"en":"factors","vi":"các yếu tố"},{"en":"soft iron","vi":"sắt non"},{"en":"demagnetised","vi":"bị khử từ (mất từ tính)"}],
         learn: ["Muốn có nam châm điện cần ba thứ: cuộn dây, lõi có từ tính bên trong cuộn dây và dòng điện chạy trong cuộn dây.","Ba thứ đó cho ta ba **yếu tố (factors)** ảnh hưởng tới độ mạnh của nam châm điện.","Càng nhiều vòng dây trong cuộn, nam châm điện càng mạnh.","Dòng điện trong cuộn dây càng lớn, nam châm điện càng mạnh.","Vật liệu làm lõi: sắt và một số loại thép cho nam châm điện mạnh nhất.","**Sắt non (soft iron)** là sắt dễ nhiễm từ và cũng dễ bị **khử từ (demagnetised)**.","Năm 2019, các nhà khoa học lập kỉ lục nam châm điện mạnh nhất thế giới.","Độ mạnh của nam châm điện đo bằng lực nó tác dụng lên vật liệu có từ tính – dễ nhất là đếm số vật nó nhấc và giữ được.","Thí nghiệm phần 1: thay đổi số vòng dây và đếm số ghim nam châm điện giữ được.","Thí nghiệm phần 2: thay đổi vật liệu làm lõi.","Thí nghiệm phần 3: tự lập kế hoạch tìm hiểu ảnh hưởng của dòng điện.","Dự án: tìm hiểu về từ học rồi kể lại thành một câu chuyện."],
         learnPages: [312,312,312,312,312,313,313,313,314,315,315,317],

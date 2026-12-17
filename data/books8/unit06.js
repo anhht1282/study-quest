@@ -107,7 +107,7 @@ window.GAME_DATA.units.push({
       ]
     },
     {
-      id: "6.3",
+      id: "6.3", sims: [{ id: "lab-prism", at: 7 }],
         keywords: [{"en":"spectrum","vi":"quang phổ"},{"en":"dispersion","vi":"sự tán sắc ánh sáng"},{"en":"triangular","vi":"hình tam giác"},{"en":"prism","vi":"lăng kính"}],
         learn: ["Năm 1666, Newton cho ánh sáng Mặt Trời qua một lỗ nhỏ chiếu vào khối thuỷ tinh hình tam giác và tách ánh sáng trắng thành nhiều màu trên màn.","Dải màu thấy được trong ánh sáng trắng gọi là **quang phổ (spectrum)**; các màu không tách rời mà chuyển dần sang nhau.","Ngày nay đa số đồng ý quang phổ có bảy màu theo thứ tự: đỏ, cam, vàng, lục, lam, chàm, tím – nhớ bằng tên tưởng tượng «ROY G BIV».","**Sự tán sắc (dispersion)** là sự tách ánh sáng thành các màu; nó xảy ra vì mỗi màu bị khúc xạ qua một góc hơi khác nhau.","Dùng **lăng kính (prism)** **hình tam giác (triangular)** để tán sắc ánh sáng trắng: tím bị khúc xạ qua góc lớn nhất, đỏ qua góc nhỏ nhất.","Cầu vồng hình thành khi các giọt nước trong không khí tán sắc ánh sáng Mặt Trời; ánh sáng còn phản xạ bên trong giọt nước.","Sách cho các bài luyện về tán sắc, lăng kính, quang phổ và cầu vồng.","Thí nghiệm «Tạo cầu vồng» phần 1: chiếu tia sáng qua lăng kính lên màn và dịch màn lại gần, ra xa.","Phần 2: bỏ màn, nhìn trực tiếp vào các tia khúc xạ bằng một mắt từ khoảng 1 m rồi 2 m."],
         learnPages: [205,205,205,205,205,206,206,207,208],

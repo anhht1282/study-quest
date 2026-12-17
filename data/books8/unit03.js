@@ -260,7 +260,7 @@ window.GAME_DATA.units.push({
       ]
     },
     {
-      id: "3.7",
+      id: "3.7", sims: [{ id: "lab-diffuse", at: 8 }],
       title: "Particles on the move",
       titleVi: "Các hạt chuyển động",
       keywords: [{"en":"concentration","vi":"nồng độ"}],

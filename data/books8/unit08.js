@@ -75,7 +75,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "8.2",
+        id: "8.2", sims: [{ id: "lab-endo", at: 2 }],
         keywords: [{"en":"endothermic process","vi":"quá trình thu nhiệt"},{"en":"endothermic reaction","vi":"phản ứng thu nhiệt"}],
         learn: ["Mở đầu: khi đo đạc khoa học, em được yêu cầu đo chính xác (accurate) và đo chụm (precise) – sách cho em suy nghĩ hai từ này nghĩa là gì.","Một số phản ứng lấy nhiệt năng từ môi trường và dự trữ thành năng lượng hóa học trong liên kết: đó là **phản ứng thu nhiệt (endothermic reaction)**.","Thí nghiệm: cho sodium hydrogencarbonate vào nước chanh hoặc citric acid, đo nhiệt độ trước và sau.","sodium hydrogencarbonate + citric acid → sodium citrate + water + carbon dioxide; ống nghiệm sờ thấy mát hơn.","Kẹo sherbet: phản ứng này xảy ra ngay trong miệng, cho cảm giác mát và sủi bọt.","Hòa tan potassium chloride vào nước làm cốc lạnh đi nhưng không tạo chất mới: đó là **quá trình thu nhiệt (endothermic process)**.","Nước đá tan cũng là quá trình thu nhiệt: các hạt nhận năng lượng, dao động mạnh hơn rồi thoát khỏi vị trí cố định.","Phản ứng và quá trình tỏa nhiệt giải phóng nhiệt năng; phản ứng và quá trình thu nhiệt lấy nhiệt năng vào.","Thí nghiệm ‘Thu nhiệt hay tỏa nhiệt?’: thử nhiều phản ứng và quá trình, đo nhiệt độ trước và sau.","Ứng dụng phản ứng tỏa nhiệt: lon tự làm nóng dùng phản ứng giữa calcium oxide và nước.","Ứng dụng quá trình thu nhiệt: túi chườm lạnh làm mát chỗ bị thương."],
         learnPages: [269,270,270,270,271,271,272,272,273,274,275],
@@ -198,7 +198,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
         ]
       },
       {
-        id: "8.5",
+        id: "8.5", sims: [{ id: "lab-metalacid", at: 5 }],
         keywords: [{"en":"reagents","vi":"thuốc thử (hóa chất dùng để phản ứng)"},{"en":"salt","vi":"muối"}],
         learn: ["Mở đầu: trong 2 phút, hoàn thành càng nhiều phương trình chữ càng tốt cho kim loại với oxygen, nước và hơi nước.","Magnesium phản ứng với hydrochloric acid loãng tạo magnesium chloride và hydrogen; magnesium chloride là một **muối (salt)**.","Kim loại phản ứng với acid tạo ra muối và hydrogen: metal + acid → salt + hydrogen.","Sofia và Marcus điều tra khả năng phản ứng của kim loại với acid: phải chọn đúng dụng cụ và **thuốc thử (reagents)**.","Phần 1 – lập kế hoạch: thay đổi gì, giữ nguyên gì, đo khả năng phản ứng bằng cách nào và giữ an toàn ra sao.","Phần 2 – tiến hành: tìm thứ tự khả năng phản ứng của các kim loại được phát, làm có phương pháp và ghi chép chính xác.","Hoạt động 8.5.1: xếp các kim loại theo thứ tự khả năng phản ứng, kim loại mạnh nhất ở trên cùng.","Dự án ‘Làm việc an toàn với hóa chất’: tìm những việc làm nguy hiểm trong phòng thí nghiệm và hướng dẫn các bạn mới."],
         learnPages: [286,287,287,287,288,288,289,290],
