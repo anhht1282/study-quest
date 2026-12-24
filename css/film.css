@@ -23,3 +23,11 @@
 .film-msg { padding: 40px 10px; text-align: center; }
 @media (max-height: 480px) { .film-in { width: min(100%, calc((100dvh - 70px) * 16 / 9)); } }
 .film-open { margin-top: 8px; }
+.film-lesson { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.film-gallery .film-in { width: min(100%, 1000px); } .film-gallery h2 { margin: 0; color: #fff; font-size: 1.3rem; } .film-gallery h3 { margin: 18px 0 8px; color: #ffd43b; }
+.film-top { position: sticky; top: 0; background: #0b1b2c; z-index: 1; }
+.film-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.film-card { display: flex; gap: 10px; align-items: center; min-height: 52px; padding: 8px 12px; border: 1px solid #2f5a85; border-radius: 12px; background: #17324d; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.film-card:hover { background: #24507a; } .film-card:focus-visible { outline: 3px solid #ffd43b; } .film-card[disabled] { opacity: .5; }
+.film-sec { flex: none; min-width: 42px; font-weight: 700; color: #ffd43b; }
+.new-version { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9999; display: flex; gap: 12px; align-items: center; width: max-content; max-width: 94vw; padding: 10px 14px; border-radius: 14px; background: #0b1b2c; color: #fff; box-shadow: 0 6px 24px #0006; font-weight: 600; }

@@ -115,6 +115,7 @@ MQ.ui = (function () {
     ]));
     hud.appendChild(h("nav.hud-nav", [
       langSwitch(),
+      MQ.film ? h("button.btn.hud-film", { onclick: function () { MQ.film.gallery(); } }, "🎬 " + t("film.hud")) : null,
       h("button.btn.ghost.hud-compass", { "data-act": "compass", onclick: function () { if (MQ.compass) MQ.compass.open(); }, title: t("compass.title") }, "🧭 " + t("compass.short")),
       h("button.btn.ghost.book-switch", { onclick: function () { go("books"); }, title: t("hud.books.title") },
         MQ.BOOKS[MQ.book].emoji + " " + t("book." + MQ.book + ".part") + " · " + MQ.BOOKS[MQ.book].short),

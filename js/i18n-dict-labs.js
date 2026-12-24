@@ -7,6 +7,13 @@ window.MQ = window.MQ || {};
   function add(map) { Object.keys(map).forEach(function (k) { D[k] = { vi: map[k][0], en: map[k][1] }; }); }
 
   add({
+    "film.hud": ["Phim 3D", "3D films"],
+    "film.one": ["Phim 3D", "3D film"],
+    "film.all": ["Tất cả phim 3D", "All 3D films"],
+    "film.disk": ["Phim 3D cần mở game bằng start.bat hoặc trên trang web.", "The 3D films need the game opened with start.bat or on the website."],
+    "offline.getting": ["Đang tải bản mới của game…", "Getting the new version of the game…"],
+    "offline.new": ["Đã có bản mới", "A new version is ready"],
+    "offline.go": ["Cập nhật ngay", "Update now"],
     "film.open": ["Xem phim 3D", "Watch the 3D film"],
     "film.loading": ["Đang dựng cảnh 3D…", "Building the 3D scene…"],
     "film.fail": ["Máy này chưa mở được phim 3D. Em hãy dùng hình minh hoạ trong bài nhé.", "The 3D film cannot run on this device. Please use the picture in the lesson."],

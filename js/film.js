@@ -17,6 +17,32 @@ MQ.film = (function () {
     return MQ.ui.h("button.btn.film-open", { "data-film": id, onclick: function () { open(id); } }, "🎬 " + MQ.t("film.open"));
   }
 
+  const http = function () { return /^http/.test(location.protocol); };
+  const name = function (f) { return MQ.i18n.uiLang() === "vi" ? f.vi : f.en; };
+
+  /** the films of one lesson, as buttons at the top of the lesson (every reading mode shows them) */
+  function lesson(book, sec) {
+    const L = http() ? (MQ.FILM_LIST || []).filter(function (f) { return f.b === book && f.s === String(sec); }) : [];
+    return L.length ? MQ.ui.h("div.film-lesson", L.map(function (f) {
+      return MQ.ui.h("button.btn", { "data-film": f.id, onclick: function () { open(f.id); } }, "🎬 " + MQ.t("film.one") + ": " + name(f));
+    })) : null;
+  }
+
+  /** all films, book by book; the book in use comes first */
+  function gallery() {
+    const h = MQ.ui.h, t = MQ.t, all = MQ.FILM_LIST || [], from = document.activeElement;
+    const books = all.map(function (f) { return f.b; }).filter(function (b, i, a) { return a.indexOf(b) === i; }).sort(function (a, b) { return (b === MQ.book) - (a === MQ.book); });
+    const x = h("button.film-x", { "aria-label": t("ui.close"), onclick: function () { win.close(); } }, "✕");
+    const win = h("dialog.film-win.film-gallery", [h("div.film-in", [h("div.film-top", [h("h2", "🎬 " + t("film.all")), x]), http() ? null : h("p.film-msg", t("film.disk"))].concat(books.map(function (b) {
+      return h("section", [h("h3", t("book." + b + ".real")), h("div.film-grid", all.filter(function (f) { return f.b === b; }).map(function (f) {
+        return h("button.film-card", { "data-film": f.id, disabled: !http(), onclick: function () { open(f.id); } }, [h("span.film-sec", f.s), h("span", name(f))]);
+      }))]);
+    })))]);
+    win.addEventListener("close", function () { win.remove(); if (from && from.isConnected) from.focus({ preventScroll: true }); });
+    document.body.appendChild(win);
+    win.showModal();
+  }
+
   function open(id) {
     const h = MQ.ui.h, t = MQ.t, from = document.activeElement;
     let P = null, alive = true;
@@ -43,6 +69,6 @@ MQ.film = (function () {
       }).then(function (p) { if (alive) P = p; else p.dispose(); });
     }).catch(function (e) { console.error(e); if (alive) fail(); });
   }
-  return { IDS: IDS, has: has, button: button, open: open };
+  return { IDS: IDS, has: has, button: button, lesson: lesson, gallery: gallery, open: open };
 })();
 if (typeof module !== "undefined") module.exports = MQ.film;

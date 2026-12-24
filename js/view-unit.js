@@ -262,6 +262,7 @@
       MQ.modelButton ? MQ.modelButton(u.id) : null,              // 🧊 the unit's 3D model (js/view-place.js)
       h("h1", title.main),
       title.sub ? h("p.en", title.sub) : null,
+      MQ.film ? MQ.film.lesson(MQ.book, sec.id) : null,
       h("div.card.learn-card", [
         h("h3", "💡 " + t("learn.key")),
         sec.learnPages ? h("p.tiny.learn-note", t("learn.fromBook")) : null,

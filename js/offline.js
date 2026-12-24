@@ -12,7 +12,20 @@ MQ.offline = (function () {
 
   function register() {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator) || !shouldRegister(window.location)) return;
-    navigator.serviceWorker.register("sw.js").catch(function (err) {
+    const sw = navigator.serviceWorker, had = !!sw.controller, say = function (k, d) { return MQ.t ? MQ.t(k) : d; };
+    // a new version arrived while the old one is on screen: offer it (never reload by itself, the learner may be typing)
+    sw.addEventListener("controllerchange", function () {
+      if (!had || document.querySelector(".new-version")) return;
+      const bar = document.createElement("div"), b = document.createElement("button");
+      bar.className = "new-version"; bar.setAttribute("role", "status"); bar.textContent = "✨ " + say("offline.new", "Đã có bản mới") + " ";
+      b.type = "button"; b.className = "btn"; b.textContent = say("offline.go", "Cập nhật ngay"); b.onclick = function () { window.location.reload(); };
+      bar.appendChild(b); document.body.appendChild(bar);
+    });
+    sw.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+      const seen = function () { if (had && reg.installing && MQ.ui && MQ.ui.toast) MQ.ui.toast("⬇ " + say("offline.getting", "Đang tải bản mới…")); };
+      seen(); reg.addEventListener("updatefound", seen);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });
+    }).catch(function (err) {
       if (window.console) console.warn("MathQuest: offline cache unavailable", err);
     });
   }
