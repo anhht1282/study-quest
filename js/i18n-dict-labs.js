@@ -7,6 +7,14 @@ window.MQ = window.MQ || {};
   function add(map) { Object.keys(map).forEach(function (k) { D[k] = { vi: map[k][0], en: map[k][1] }; }); }
 
   add({
+    "film.open": ["Xem phim 3D", "Watch the 3D film"],
+    "film.loading": ["Đang dựng cảnh 3D…", "Building the 3D scene…"],
+    "film.fail": ["Máy này chưa mở được phim 3D. Em hãy dùng hình minh hoạ trong bài nhé.", "The 3D film cannot run on this device. Please use the picture in the lesson."],
+    "film.play": ["Phát", "Play"],
+    "film.pause": ["Tạm dừng", "Pause"],
+    "film.prev": ["Cảnh trước", "Previous scene"],
+    "film.next": ["Cảnh sau", "Next scene"],
+    "film.seek": ["Vị trí trong phim", "Position in the film"],
     "exp.watch": ["Đang làm… hãy quan sát", "Working… watch closely"],
     "exp.again": ["Làm lại từ đầu", "Do it again"],
     "exp.guess": ["Em đoán: {a}. Giờ hãy làm bước này để kiểm tra.", "Your guess: {a}. Now do the step to check."],

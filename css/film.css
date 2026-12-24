@@ -1,0 +1,25 @@
+/* 3D films (js/film3d/): stage, words on the picture, controls, and the window that opens over a lesson */
+.film-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; background: #0f2740; border-radius: 12px; }
+.film-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.film-caps { position: absolute; left: 50%; bottom: 3.2cqw; transform: translateX(-50%); width: max-content; max-width: 96cqw; font: 600 3cqw/1.3 "Segoe UI", system-ui, -apple-system, sans-serif; color: #fff; text-align: center; white-space: nowrap; pointer-events: none; }
+.film-caps .ln { display: inline-block; padding: .55cqw 1.15cqw; border-radius: 1.2cqw; background: rgba(8, 24, 42, .85); }
+.film-caps.stack .ln { display: block; width: max-content; margin: .5cqw auto 0; }
+.film-caps b { color: #ffd43b; font-weight: 800; } .film-caps b.lo { color: #6cc0ff; } .film-caps b.hi { color: #ff9d4d; } .film-caps b.big { font-size: 1.6em; }
+.film-caps i { font-style: normal; opacity: .8; }
+.film-fade { position: absolute; inset: 0; background: #0b1b2c; opacity: 0; pointer-events: none; }
+.film-ring { position: absolute; right: 4cqw; top: 4cqw; width: 7cqw; opacity: 0; transform: rotate(-90deg); pointer-events: none; }
+.film-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border: 0; border-radius: 50%; font-size: 30px; background: #ffd43b; color: #14283c; cursor: pointer; }
+.film-warm .film-stage::after { content: "⏳"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: #0f2740; }
+.film-start[hidden] { display: none; }
+.film-bar { display: flex; gap: 8px; align-items: center; padding: 8px 0 0; }
+.film-bar button, .film-x { min-width: 46px; min-height: 44px; border: 0; border-radius: 10px; background: #24507a; color: #fff; font-size: 17px; cursor: pointer; }
+.film-bar input { flex: 1; min-width: 60px; height: 44px; accent-color: #ffd43b; }
+.film-bar button:focus-visible, .film-bar input:focus-visible, .film-x:focus-visible, .film-start:focus-visible { outline: 3px solid #ffd43b; outline-offset: 2px; }
+.film-vi { min-height: 3em; margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: #dbe8f3; }
+.film-credit { margin: 2px 0 0; font-size: .72rem; color: #9fb4c6; }
+.film-win { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); border: 0; background: #0b1b2c; color: #fff; overflow: auto; }
+.film-in { width: min(100%, calc((100dvh - 210px) * 16 / 9)); min-width: min(100%, 420px); margin: 0 auto; }
+.film-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding-bottom: 8px; } .film-top h3 { margin: 0; font-size: 1.05rem; color: #fff; }
+.film-msg { padding: 40px 10px; text-align: center; }
+@media (max-height: 480px) { .film-in { width: min(100%, calc((100dvh - 70px) * 16 / 9)); } }
+.film-open { margin-top: 8px; }

@@ -1,0 +1,77 @@
+// Film "How do you translate a shape?" - Mathematics 7, topic 14.3 Translating 2D shapes (transform).
+import { THREE, V, seg, lerp, rng, real, LOOKS, mesh, sphere, cyl, std, bench, backdrop, radial, arrow, showArrow } from "./core.js";
+
+LOOKS.transformGrain = `float g = fbm(vec3(q.x * 7., q.y * .9, q.z * 7.)), l = vn(vec3(q.x * 40., q.y * 3., q.z * 40.)); float ring = .5 + .5 * sin(g * 26.); hgt = .002 * l; tint = mix(vec3(.74, .66, .58), vec3(1.1, 1.06, 1.), .45 * ring + .55 * l);`;
+const F = "'Segoe UI', system-ui, sans-serif", U = 0.62, X = (x) => (x - 5) * U, Z = (y) => (3 - y) * U;
+function tex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const text = (g, s, x, y, px, col, w = 700) => { g.fillStyle = col; g.font = w + " " + px + "px " + F; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, x, y); };
+function decal(s, size, col, plate) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: tex(256, 256, (g) => { if (plate) { g.fillStyle = plate; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.fill(); } text(g, s, 128, 136, s.length > 1 ? 150 : 170, col, 800); }) })); m.rotation.x = -Math.PI / 2; m.renderOrder = 5; return m; }
+const pop = (o, p) => { o.visible = p > 0.01; o.scale.setScalar(Math.max(0.01, p)); };
+
+/** triangle with its right angle at the origin: 3 units right, 2 units up, lying on the paper */
+function triangle(mat, d) { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(3 * U, 0); s.lineTo(0, 2 * U); s.closePath(); const b = 0.012, G = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelOffset: -b, bevelThickness: b, bevelSegments: 3 }); G.translate(0, 0, b); G.rotateX(-Math.PI / 2); return mesh(G, mat, null); }
+const L = (a) => a.map((p) => new THREE.Vector2(...p)), smoothP = (a) => new THREE.SplineCurve(L(a)).getPoints(60).map((p) => new THREE.Vector2(Math.max(0.0001, p.x), p.y));
+const FOOT = [[0.0001, 0], [0.23, 0], [0.235, 0.05], [0.215, 0.09], [0.2, 0.1], [0.205, 0.13], [0.16, 0.17]];
+const PROFILE = {
+  pawn: [...L(FOOT), ...smoothP([[0.15, 0.18], [0.1, 0.26], [0.08, 0.38], [0.08, 0.42]]), ...L([[0.135, 0.44], [0.14, 0.46], [0.08, 0.485]]), ...smoothP([[0.08, 0.485], [0.125, 0.55], [0.12, 0.64], [0.06, 0.7], [0.0001, 0.715]])],
+  rook: [...L(FOOT), ...smoothP([[0.16, 0.18], [0.12, 0.3], [0.115, 0.5]]), ...L([[0.165, 0.54], [0.17, 0.57], [0.17, 0.72], [0.11, 0.72], [0.11, 0.66], [0.0001, 0.66]])],
+  bishop: [...L(FOOT), ...smoothP([[0.155, 0.18], [0.1, 0.3], [0.075, 0.55], [0.08, 0.6]]), ...L([[0.15, 0.62], [0.155, 0.645], [0.085, 0.67]]), ...smoothP([[0.085, 0.67], [0.135, 0.75], [0.125, 0.85], [0.07, 0.95], [0.03, 0.985]]), ...smoothP([[0.03, 0.985], [0.048, 1.02], [0.03, 1.055], [0.0001, 1.065]])],
+  queen: [...L(FOOT), ...smoothP([[0.16, 0.18], [0.1, 0.34], [0.08, 0.68], [0.085, 0.72]]), ...L([[0.16, 0.74], [0.165, 0.765], [0.09, 0.79]]), ...smoothP([[0.09, 0.79], [0.11, 0.9], [0.165, 1.04]]), ...L([[0.13, 1.04], [0.09, 1.07], [0.045, 1.09]]), ...smoothP([[0.045, 1.09], [0.055, 1.13], [0.0001, 1.17]])],
+  king: [...L(FOOT), ...smoothP([[0.16, 0.18], [0.11, 0.34], [0.09, 0.72], [0.095, 0.76]]), ...L([[0.165, 0.78], [0.17, 0.805], [0.1, 0.83]]), ...smoothP([[0.1, 0.83], [0.12, 0.94], [0.155, 1.06], [0.12, 1.12], [0.0001, 1.15]])]
+};
+
+export default {
+  id: "transform", title: { en: "How do you translate a shape?", vi: "Tịnh tiến một hình là làm gì?" },
+  scenes: [
+    { name: "Question", dur: 8, vi: "Làm sao đưa miếng gỗ tam giác đến chỗ mới mà không xoay, không lật?", caps: [[0.8, 8, "How do you <b>translate</b> a shape?"]],
+      cam: [[0, [-3.4, 5.0, 6.6], [-0.2, 0, 0.3]], [8, [0.4, 8.2, 5.4], [0, 0, 0.32]]] },
+    { name: "Slide it", dur: 12, vi: "Tịnh tiến là trượt hình: 5 ô sang phải rồi 2 ô xuống dưới.", caps: [[0.8, 12, "<b>Slide</b> it:"], [1.4, 12, "<b class='lo'>5 squares right</b>,"], [5.6, 12, "<b class='hi'>2 squares down</b>"]],
+      cam: [[0, [0.4, 8.2, 5.4], [0, 0, 0.32]], [12, [0.7, 8.4, 5.0], [0, 0, 0.32]]] },
+    { name: "Coordinates", dur: 13, vi: "Cộng 5 vào hoành độ x, bớt 2 ở tung độ y. A′ là ảnh của A.", caps: [[0.8, 13, "<b class='lo'>x + 5</b>, <b class='hi'>y − 2</b>:"], [3.4, 13, "A (1, 3) <i>→</i> <b>A′ (6, 1)</b>"]],
+      cam: [[0, [-0.8, 8.2, 5.0], [0, 0, 0.32]], [13, [0.6, 8.6, 4.5], [0, 0, 0.32]]] },
+    { name: "Not a translation", dur: 13, vi: "Xoay là phép quay, lật là phép đối xứng. Chỉ trượt mới là tịnh tiến.", caps: [[0.8, 4.5, "Turning is a <b class='hi'>rotation</b>."], [4.7, 8.6, "Flipping is a <b class='hi'>reflection</b>."], [8.8, 13, "Sliding is a <b>translation</b>."]],
+      cam: [[0, [0.6, 7.0, 6.8], [0, 0.35, 0.1]], [13, [-0.4, 7.4, 6.4], [0, 0.35, 0.1]]] },
+    { name: "Chess", dur: 11, vi: "Quân tượng đi chéo: 4 ô sang phải và 4 ô lên. Mọi điểm của nó đi cùng một quãng.", caps: [[0.8, 11, "Bishop: <b class='lo'>4 right</b>, <b class='hi'>4 up</b>."], [6.4, 11, "Every part moves the same."]],
+      cam: [[0, [-2.6, 5.0, 7.0], [0, 0.2, 0.2]], [11, [1.6, 6.8, 6.2], [0.1, 0.2, 0.15]]] },
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Điểm P (7, 1) đi 3 ô sang trái và 4 ô lên. Toạ độ mới là gì?", caps: [[0.6, 10, "P (7, 1): 3 left, 4 up."], [2.4, 10, "Where is <b>P′</b>?"], [10.5, 14, "(7 − 3, 1 + 4) = <b class='big'>(4, 5)</b>"]],
+      cam: [[0, [0.8, 8.3, 5.3], [0, 0, 0.32]], [14, [-0.4, 8.5, 4.9], [0, 0, 0.32]]] }
+  ],
+  async build(S) {
+    const { scene } = S; scene.add(bench(24, 14, "#7b5438")); scene.background = backdrop((g) => radial(g, 480, 200, 640, [[0, "#6d6a62"], [0.5, "#3c3d40"], [1, "#17191d"]]));
+    const plan = new THREE.Group(); scene.add(plan); const PW = 7.7, PH = 5.1, q = 230, t0 = tex(PW * q, PH * q, (g) => {
+      g.fillStyle = "#fbf9f2"; g.fillRect(0, 0, PW * q, PH * q); const x = (n) => (PW / 2 + X(n)) * q, y = (n) => (PH / 2 + Z(n)) * q; g.strokeStyle = "#86b4d2"; g.lineWidth = 3; for (let k = 0; k <= 10; k++) { g.beginPath(); g.moveTo(x(k), y(0)); g.lineTo(x(k), y(6.2)); g.stroke(); } for (let k = 0; k <= 6; k++) { g.beginPath(); g.moveTo(x(0), y(k)); g.lineTo(x(10.2), y(k)); g.stroke(); }
+      g.strokeStyle = g.fillStyle = "#17222d"; g.lineWidth = 8; g.beginPath(); g.moveTo(x(0), y(6.45)); g.lineTo(x(0), y(0)); g.lineTo(x(10.45), y(0)); g.stroke(); g.beginPath(); g.moveTo(x(10.65), y(0)); g.lineTo(x(10.4), y(0.1)); g.lineTo(x(10.4), y(-0.1)); g.fill(); g.beginPath(); g.moveTo(x(0), y(6.65)); g.lineTo(x(0.1), y(6.4)); g.lineTo(x(-0.1), y(6.4)); g.fill();
+      for (let k = 1; k <= 10; k++) text(g, k, x(k), y(-0.3), 58, "#17222d"); for (let k = 1; k <= 6; k++) text(g, k, x(-0.3), y(k) + 4, 58, "#17222d"); text(g, "0", x(-0.25), y(-0.3), 58, "#17222d"); text(g, "x", x(10.65), y(-0.35), 74, "#1f6fb5", "italic 800"); text(g, "y", x(-0.4), y(6.5), 74, "#d1661a", "italic 800");
+    }), paper = mesh(new THREE.BoxGeometry(PW, 0.02, PH), std("#f7f4ea", { roughness: 0.95 }), plan, 0, 0.01, 0), top = mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshStandardMaterial({ map: t0, roughness: 0.95, emissive: "#ffffff", emissiveMap: t0, emissiveIntensity: 0.14 }), plan, 0, 0.022, 0); top.rotation.x = -Math.PI / 2; top.castShadow = false; paper.receiveShadow = true;
+    const TH = 0.13, tile = new THREE.Group(); plan.add(tile); const wood = triangle(real("wood", "#e08a3c", { roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.25 }), TH); tile.add(wood);
+    const ghost = triangle(new THREE.MeshBasicMaterial({ color: "#e08a3c", transparent: true, opacity: 0.42, depthWrite: false }), 0.028); ghost.castShadow = false; plan.add(ghost); const line = (pts, col) => { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: col, toneMapped: false }); plan.add(g); pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length], A = V(X(a[0]), 0.032, Z(a[1])), B = V(X(b[0]), 0.032, Z(b[1])), n = Math.round(A.distanceTo(B) / 0.13); for (let k = 0; k < n; k++) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.004, 0.022), m); o.position.lerpVectors(A, B, (k + 0.5) / n); o.rotation.y = Math.atan2(-(B.z - A.z), B.x - A.x); g.add(o); } }); return g; };
+    const target = line([[6, 1], [9, 1], [6, 3]], "#7a3f10"), mirror = line([[5, 0.0], [5, 6.2]], "#c22a1f");
+    const lab = (s, x, y, col) => { const o = decal(s, 0.5, col); o.position.set(X(x), 0.036, Z(y)); plan.add(o); return o; }, obj = [lab("A", 0.62, 3.2, "#17222d"), lab("B", 4.35, 3.42, "#17222d"), lab("C", 0.68, 5.35, "#17222d")], img = [lab("A′", 5.6, 1.25, "#b3231a"), lab("B′", 9.45, 1.3, "#b3231a"), lab("C′", 6.3, 3.4, "#b3231a")];
+    const spot = (x, y, col) => { const o = mesh(cyl(0.065, 0.065, 0.02, 24), new THREE.MeshBasicMaterial({ color: col, toneMapped: false }), plan, X(x), TH + 0.03, Z(y)); o.castShadow = false; return o; }, dA = spot(1, 3, "#17222d"), dA2 = spot(6, 1, "#b3231a"); dA.position.y = 0.045;
+    const at = (x, y, h = 0.22) => V(X(x), h, Z(y)), ar = {}, add = (n, a, b, c) => { ar[n] = arrow(a, b, c); plan.add(ar[n]); }; add("r", at(1, 5.12, 0.08), at(6, 5.12, 0.08), "#2f8fe0"); add("d", at(5.86, 5, 0.08), at(5.86, 3, 0.08), "#f08a24"); add("r3", at(1, 3, 0.08), at(6, 3, 0.08), "#2f8fe0"); add("d3", at(5.94, 3, 0.12), at(5.94, 1.1, 0.12), "#f08a24"); add("ql", at(6.68, 1, 0.08), at(4, 1, 0.08), "#2f8fe0"); add("qu", at(4, 1, 0.08), at(4, 4.6, 0.08), "#f08a24");
+    const counter = new THREE.Group(); plan.add(counter); const cp = new THREE.MeshPhysicalMaterial({ color: "#c8262e", roughness: 0.3, clearcoat: 1 }); mesh(new THREE.LatheGeometry(L([[0.0001, 0], [0.2, 0], [0.225, 0.02], [0.225, 0.07], [0.205, 0.09], [0.17, 0.09], [0.16, 0.075], [0.0001, 0.075]]), 48), cp, counter); const cl = decal("P", 0.3, "#ffffff"); cl.position.y = 0.082; counter.add(cl); const ghostP = mesh(new THREE.RingGeometry(0.19, 0.225, 48), new THREE.MeshBasicMaterial({ color: "#c8262e" }), plan, X(7), 0.034, Z(1)); ghostP.rotation.x = -Math.PI / 2; ghostP.castShadow = false;
+    const pencil = new THREE.Group(); plan.add(pencil); mesh(cyl(0.085, 0.085, 2.7, 6), new THREE.MeshPhysicalMaterial({ color: "#1f6f5c", roughness: 0.3, clearcoat: 0.8, flatShading: true }), pencil, 0, 1.6, 0); mesh(cyl(0.085, 0.022, 0.26, 6), real("wood", "#e6bd85"), pencil, 0, 0.12, 0); mesh(cyl(0.02, 0.003, 0.07, 10), std("#26282c"), pencil, 0, -0.04, 0); pencil.rotation.set(-1.55, 0, 0.18); pencil.position.set(4.3, 0.085, 1.5);
+
+    // chess: late in a game, the bishop on c1 can go to g5
+    const chess = new THREE.Group(); scene.add(chess); const Q = 0.62, cx = (f) => (f - 3.5) * Q, cz = (r) => (3.5 - r) * Q, dk = real("wood", "#7a4526", { roughness: 0.4, clearcoat: 0.35 }), lt = real("wood", "#e2bf8c", { roughness: 0.4, clearcoat: 0.35 }), sq = new THREE.BoxGeometry(Q, 0.08, Q); mesh(new THREE.BoxGeometry(8 * Q + 0.5, 0.2, 8 * Q + 0.5), real("wood", "#4f2b18", { roughness: 0.4, clearcoat: 0.4 }), chess, 0, 0.1, 0); for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) mesh(sq, (r + f) % 2 ? lt : dk, chess, cx(f), 0.175, cz(r));
+    const wh = real("transformGrain", "#efd6a6", { roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 }), bk = real("transformGrain", "#3a2118", { roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2 }), GE = {}; for (const n in PROFILE) GE[n] = new THREE.LatheGeometry(PROFILE[n], 40);
+    const piece = (n, f, r, m) => { const g = new THREE.Group(); mesh(GE[n], m, g); g.position.set(cx(f), 0.215, cz(r)); chess.add(g); if (n === "king") { mesh(new THREE.BoxGeometry(0.045, 0.2, 0.045), m, g, 0, 1.23, 0); mesh(new THREE.BoxGeometry(0.14, 0.045, 0.045), m, g, 0, 1.25, 0); } if (n === "queen") for (let k = 0; k < 8; k++) mesh(sphere(0.026, 10, 8), m, g, Math.cos(k * 0.785) * 0.145, 1.055, Math.sin(k * 0.785) * 0.145); if (n === "rook") for (let k = 0; k < 6; k++) { const o = mesh(new THREE.BoxGeometry(0.07, 0.07, 0.075), m, g, Math.cos(k * 1.047) * 0.14, 0.745, Math.sin(k * 1.047) * 0.14); o.rotation.y = -k * 1.047; } if (n === "bishop") { const o = mesh(new THREE.BoxGeometry(0.16, 0.022, 0.2), std("#1c100a"), g, 0.085, 0.87, 0); o.rotation.z = 0.9; } return g; };
+    [["pawn", 0, 1], ["pawn", 1, 1], ["pawn", 2, 1], ["pawn", 3, 3], ["pawn", 7, 1], ["king", 1, 0], ["rook", 0, 0], ["rook", 7, 0], ["queen", 4, 1]].forEach(([n, f, r]) => piece(n, f, r, wh)); [["pawn", 0, 6], ["pawn", 1, 5], ["pawn", 3, 4], ["pawn", 5, 6], ["pawn", 6, 6], ["pawn", 7, 5], ["king", 6, 7], ["rook", 0, 7], ["rook", 5, 7], ["queen", 2, 6], ["bishop", 1, 6]].forEach(([n, f, r]) => piece(n, f, r, bk)); const bis = piece("bishop", 2, 0, wh);
+    const ca = arrow(V(cx(2), 0.27, cz(0)), V(cx(6), 0.27, cz(0)), "#2f8fe0"), cb = arrow(V(cx(6), 0.27, cz(0)), V(cx(6), 0.27, cz(4)), "#f08a24"); chess.add(ca, cb); const mark = mesh(new THREE.BoxGeometry(Q * 0.96, 0.012, Q * 0.96), new THREE.MeshBasicMaterial({ color: "#ffd43b", transparent: true, opacity: 0.55 }), chess, cx(6), 0.222, cz(4)), mark0 = mesh(mark.geometry, mark.material, chess, cx(2), 0.222, cz(0)); mark.castShadow = mark0.castShadow = false;
+
+    return function frame(k, t) {
+      const c = k === 4; plan.visible = !c; chess.visible = c; S.key.intensity = 2.3; S.hemi.intensity = 0.55; S.rim.intensity = 1.0; S.fill.intensity = 0.5; scene.environmentIntensity = 0.5; Object.values(ar).concat(ca, cb).forEach((a) => showArrow(a, 0));
+      if (c) { showArrow(ca, seg(t, 1.0, 2.0)); showArrow(cb, seg(t, 2.2, 3.2)); const s = seg(t, 3.4, 6.2); bis.position.set(lerp(cx(2), cx(6), s), 0.215 + 0.0, lerp(cz(0), cz(4), s)); mark.visible = t > 3.2; mark0.visible = true; return; }
+      let px = 1, py = 3, h = 0, rz = 0, ry = 0; const n = k === 3; ghost.visible = k > 0 && k < 3; ghost.position.set(X(1), 0.024, Z(3)); target.visible = k === 0 || k === 1; mirror.visible = false; tile.visible = k < 5; counter.visible = ghostP.visible = k === 5; dA.visible = dA2.visible = false; obj.forEach((o) => pop(o, k < 3 ? 1 : 0)); img.forEach((o) => pop(o, 0)); wood.position.set(0, 0, 0);
+      if (k === 1) { px = lerp(1, 6, seg(t, 1.8, 5)); py = lerp(3, 1, seg(t, 5.8, 8.2)); showArrow(ar.r, seg(t, 1.0, 1.8)); showArrow(ar.d, seg(t, 5.2, 5.9)); img.forEach((o, i) => pop(o, seg(t, 8.6 + i * 0.3, 9.2 + i * 0.3))); }
+      else if (k === 2) { px = 6; py = 1; img.forEach((o) => pop(o, 1)); dA.visible = dA2.visible = true; pop(dA, 1 + 0.5 * Math.max(0, Math.sin(t * 3)) * (t < 4 ? 1 : 0)); showArrow(ar.r3, seg(t, 1.4, 2.6)); showArrow(ar.d3, seg(t, 2.8, 3.8)); pop(dA2, 1.2 * seg(t, 3.6, 4.2)); }
+      else if (n) {
+        if (t < 4.5) { px = 5; py = 2; h = 0.0; ry = Math.PI / 2 * seg(t, 1.0, 3.4); ghost.visible = true; ghost.position.set(X(5), 0.024, Z(2)); }
+        else if (t < 8.6) { ghost.visible = mirror.visible = true; const a = Math.PI * seg(t, 5.2, 7.6); px = 5; py = 3; wood.position.x = -4 * U; rz = -a; h = 0; if (a > 0) h = TH * seg(t, 5.2, 7.6); }
+        else { ghost.visible = true; const s = seg(t, 9.2, 12); px = lerp(1, 6, s); py = lerp(3, 1, s); }
+      }
+      tile.position.set(X(px), 0.024 + h, Z(py)); tile.rotation.set(0, ry, rz);
+      if (k === 5) { const a = seg(t, 10.7, 11.9), b = seg(t, 12.1, 13.3); showArrow(ar.ql, seg(t, 10.2, 10.8)); showArrow(ar.qu, seg(t, 11.8, 12.2)); counter.position.set(X(lerp(7, 4, a)), 0.024, Z(lerp(1, 5, b))); }
+    };
+  }
+};

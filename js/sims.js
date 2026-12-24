@@ -85,6 +85,7 @@ MQ.sims = (function () {
     const card = h("section.card.sim", { "data-sim": id }, [
       h("div.sim-head", [h("h4", "🧪 " + t(def.title)), h("span.sim-head-r", [dots, def.moving ? pause : null])]),
       h("p.tiny.sim-intro", t(def.intro)),
+      MQ.film ? MQ.film.button(id) : null,
       body,
       h("div.sim-tasks", [ask, said])
     ]);
