@@ -1,87 +1,95 @@
-// Film "Adding mixed numbers" - Mathematics 7, section 7.2 (fractionbars): chocolate bars cut into twelfths, a pizza in sixths.
-import { THREE, V, clamp, lerp, seg, rng, real, mesh, sphere, cyl, std, studio, bench, LOOKS } from "./core.js";
+// Film "Adding mixed numbers" - Mathematics 7, section 7.2 (fractionbars): chocolate bars of 12 squares. Step 1 whole numbers (estimate), step 2 fractions, step 3 both parts.
+// Every number on the cards and in the captions is worked out from the counts in A, B and QA, QB.
+import { THREE, V, clamp, lerp, seg, rng, real, mesh, sphere, studio, LOOKS } from "./core.js";
 
 LOOKS.fbChoc = `float n = fbm(q * 3.), f = vn(q * 45.); hgt = .0022 * f; tint = vec3(.86 + .3 * n);`;
 LOOKS.fbMarble = `float n = fbm(q * .55 + 1.7 * fbm(q * .9)), v = pow(1. - abs(2. * n - .95), 9.), m = fbm(q * 2.); hgt = 0.; tint = mix(vec3(1.03, 1.02, 1.), vec3(.60, .63, .68), clamp(v * .8 + .22 * m, 0., 1.));`;
 LOOKS.fbFoil = `float n = fbm(q * 7.), m = vn(q * vec3(23., 9., 31.)); hgt = .035 * n + .012 * m; tint = vec3(.8 + .35 * n);`;
-LOOKS.fbPizza = `float r = length(q.xz), n = fbm(q * 5.), s = smoothstep(.56, .70, fbm(q * 7.5 + 3.)), f = vn(q * 34.); float rim = smoothstep(1.62, 1.72, r + .06 * n); vec3 ch = mix(vec3(.98, .66, .20), vec3(.92, .44, .09), n * 1.2); ch = mix(ch, vec3(.62, .30, .10), s * .7); vec3 to = mix(ch, vec3(.80, .20, .06), smoothstep(1.50, 1.62, r + .1 * n)); vec3 cr = mix(vec3(.80, .47, .18), vec3(.40, .18, .06), smoothstep(.42, .78, fbm(q * 4. + 9.)) ); tint = mix(to, cr, rim); hgt = (1. - rim) * .035 * n + .008 * f;`;
-LOOKS.fbMeat = `vec2 c = cells(q * 15.); float e = smoothstep(.12, .3, c.x), n = vn(q * 30.); hgt = .008 * n; tint = mix(vec3(1.5, 1.9, 1.7), vec3(1.), e) * (.85 + .3 * n);`;
-const U = 0.62, HT = 0.36, DP = 1.24, X0 = -3.35, FONT = "'Segoe UI', Arial, sans-serif", x = (u) => X0 + u * U;
-const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-function plate(w, h, d, r, bev = 0.03) {
-  const s = new THREE.Shape(), a = w / 2 - bev, b = h / 2 - bev; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b);
-  const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * bev, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 5, curveSegments: 10 }); g.translate(0, 0, bev); return g;
-}
-/** a card with fractions; show(i) picks one: [["2","3"], ["8","12"]] */
-function card(list, parent) {
-  const g = new THREE.Group(), m = list.map(([n, d]) => { const t = canvasTex(300, 400, (c) => { c.fillStyle = "#fdf8ea"; c.beginPath(); c.roundRect(4, 4, 292, 392, 40); c.fill(); c.strokeStyle = "#caa35a"; c.lineWidth = 7; c.stroke(); c.fillStyle = "#23303c"; c.font = "800 158px " + FONT; c.textAlign = "center"; c.textBaseline = "middle"; if (d) { c.fillText(n, 150, 112); c.fillText(d, 150, 304); c.fillRect(54, 193, 192, 14); } else { c.font = "800 250px " + FONT; c.fillText(n, 150, 214); } }); const o = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 1.28), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.8 })); o.rotation.x = -Math.PI / 2; o.position.y = 0.03; o.receiveShadow = true; g.add(o); return o; }); parent.add(g);
-  g.show = (i) => { g.visible = i >= 0; m.forEach((o, k) => { o.visible = k === i; }); }; return g;
+LOOKS.fbBean = `float n = fbm(q * vec3(4., 14., 14.)); hgt = .02 * n; tint = vec3(.6 + .8 * n);`;
+
+// ------------------------------------------------------------------ the numbers
+const PER = 12, COLS = 6, gcd = (a, b) => b ? gcd(b, a % b) : a;                       // one bar = 6 columns of 2 squares
+const A = { w: 1, n: 5, d: 6 }, B = { w: 2, n: 7, d: 12 }, QA = { w: 1, n: 1, d: 2 }, QB = { w: 1, n: 7, d: 12 };
+const sq = (m) => m.n * PER / m.d;                                                      // squares in the fraction part
+/** the three steps of the book: whole numbers, fractions (improper -> mixed), both parts */
+function add(a, b) { const w = a.w + b.w, s = sq(a) + sq(b), one = Math.floor(s / PER), r = s % PER, g = gcd(r, PER); return { w, s, one, r, n: r / g, d: PER / g, total: w + one }; }
+const R1 = add(A, B), R2 = add(QA, QB);
+
+const F = (n, d) => `<span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.05;font-size:.9em;margin:0 .12em"><span style="display:block;border-bottom:.08em solid;padding:0 .1em">${n}</span><span style="display:block">${d}</span></span>`, M = (w, n, d) => `${w}${F(n, d)}`;
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+/** a card that faces the camera: whole number and / or fraction; h = its height */
+function card(w, n, d, h, col = "#23303c", bg = "rgba(255,252,242,.97)") {
+  const H = 256, f = (s) => "800 " + s + "px 'Segoe UI', system-ui, -apple-system, sans-serif", m = document.createElement("canvas").getContext("2d"), wide = (t, s) => { m.font = f(s); return m.measureText(t).width; }, S = n ? 150 : 176, s = 96, a = w === "" ? 0 : wide(String(w), S), b = n ? Math.max(wide(String(n), s), wide(String(d), s)) + 22 : 0, W = Math.max(200, Math.round(a + b + (a && b ? 14 : 0) + 76));
+  const t = canvasTex(W, H, (g) => { g.fillStyle = bg; g.beginPath(); g.roundRect(5, 5, W - 10, H - 10, 46); g.fill(); g.strokeStyle = "#caa35a"; g.lineWidth = 7; g.stroke(); g.fillStyle = col; g.textAlign = "center"; g.textBaseline = "middle"; let x = (W - a - b - (a && b ? 14 : 0)) / 2; if (a) { g.font = f(S); g.fillText(w, x + a / 2, H / 2 + 8); x += a + 14; } if (b) { g.font = f(s); g.fillText(n, x + b / 2, H / 2 - 54); g.fillText(d, x + b / 2, H / 2 + 62); g.fillRect(x, H / 2 - 5, b, 10); } });
+  const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); o.scale.set(h * W / H, h, 1); o.renderOrder = 30; o.userData.s = o.scale.clone(); return o;
 }
 
-function buildChoc(scene, R) {
-  const T = { g: new THREE.Group(), P: { milk: [], dark: [] }, B: {}, foil: [] }, g = T.g; scene.add(g); mesh(new THREE.BoxGeometry(26, 0.3, 16), real("fbMarble", "#eef0f0", { roughness: 0.18, clearcoat: 0.6 }), g, 0, -0.15, 0);
-  const milk = real("fbChoc", "#6a3517", { roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.35 }), dark = real("fbChoc", "#2c150c", { roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.3 }), blk = (n) => { const b = plate(n * U - 0.02, DP, HT, 0.05, 0.085); b.rotateX(-Math.PI / 2); return b; }, small = blk(1);
-  for (const [id, m] of [["milk", milk], ["dark", dark]]) for (let k = 0; k < 24; k++) T.P[id].push(mesh(small, m, g));
-  T.B.milk = [0, 1].map(() => mesh(blk(4), milk, g)); T.B.dark = [mesh(blk(3), dark, g)];
-  const fg = new THREE.PlaneGeometry(12 * U + 0.5, DP + 0.46, 90, 22); fg.rotateX(-Math.PI / 2); const p = fg.attributes.position; for (let i = 0; i < p.count; i++) { const e = Math.max(Math.abs(p.getX(i)) / (6 * U + 0.25), Math.abs(p.getZ(i)) / (DP / 2 + 0.23)); p.setY(i, 0.012 + 0.016 * R() + 0.16 * Math.pow(clamp((e - 0.86) / 0.14), 2) * (0.7 + 0.6 * R())); } fg.computeVertexNormals(); const fm = real("fbFoil", "#e9b949", { metalness: 0.75, roughness: 0.32, side: THREE.DoubleSide }); for (let k = 0; k < 3; k++) T.foil.push(mesh(fg, fm, g, x(6), 0, 0));
-  // cutter: steel bar with three blades one piece apart and a wooden handle
-  const K = T.cut = new THREE.Group(), st = std("#dfe5e8", { metalness: 0.45, roughness: 0.25 }); g.add(K); for (let k = -1; k <= 1; k++) { mesh(new THREE.BoxGeometry(0.018, 0.75, DP + 0.3), st, K, k * U, 0.375, 0); } mesh(plate(3 * U, 0.2, 0.16, 0.05, 0.03), st, K, 0, 0.8, -0.08); for (const s of [-1, 1]) { const b = plate(3 * U, 0.14, 0.1, 0.04, 0.02); mesh(b, st, K, 0, 0.74, s * (DP / 2 + 0.12) - 0.05); }
-  const sp = mesh(new THREE.BoxGeometry(0.14, 0.12, DP + 0.3), st, K, 0, 0.8, 0); sp.castShadow = true; mesh(cyl(0.05, 0.05, 0.4, 16), st, K, 0, 1.02, 0); const hd = new THREE.CapsuleGeometry(0.15, 1.1, 8, 24); hd.rotateX(Math.PI / 2); mesh(hd, real("wood", "#7a3f22", { roughness: 0.4, clearcoat: 0.4 }), K, 0, 1.3, 0);
-  T.cA = card([["2", "3"], ["8", "12"], ["11", "12"], ["1", "3"], ["4", "12"], ["7", "12"]], g); T.cB = card([["1", "4"], ["3", "12"]], g); T.w = [0, 1].map(() => card([["1", ""]], g));
-  T.reset = () => { for (const id of ["milk", "dark"]) { T.P[id].forEach((o) => { o.visible = false; }); T.B[id].forEach((o) => { o.visible = false; }); } T.foil.forEach((f) => { f.visible = false; }); K.visible = false; T.cA.show(-1); T.cB.show(-1); T.w.forEach((c) => c.show(-1)); };
-  /** n small pieces from unit u0 in the row z; list starts at piece k0 */
-  T.row = (id, k0, n, u0, z, dx = 0, y = 0.02) => { for (let k = 0; k < n; k++) { const o = T.P[id][k0 + k]; o.visible = true; o.position.set(x(u0 + k + 0.5) + dx, y, z); } };
-  T.big = (id, k, n, u0, z) => { const o = T.B[id][k]; o.visible = true; o.position.set(x(u0 + n / 2), 0.02, z); };
-  T.lay = (k, z, on = true) => { T.foil[k].visible = on; T.foil[k].position.z = z; }; return T;
+// ------------------------------------------------------------------ the chocolate
+const U = 0.6, BW = COLS * U, BD = 2 * U;
+/** one square: a flat foot of exactly U x U (feet touch in a bar) and a raised block with sloping sides */
+function squareGeo() {
+  const a = U / 2 - 0.105, r = 0.05, s = new THREE.Shape(); s.moveTo(-a + r, -a); s.lineTo(a - r, -a); s.quadraticCurveTo(a, -a, a, -a + r); s.lineTo(a, a - r); s.quadraticCurveTo(a, a, a - r, a); s.lineTo(-a + r, a); s.quadraticCurveTo(-a, a, -a, a - r); s.lineTo(-a, -a + r); s.quadraticCurveTo(-a, -a, -a + r, -a);
+  const top = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelSize: 0.085, bevelThickness: 0.13, bevelSegments: 5, curveSegments: 6 }); top.rotateX(-Math.PI / 2); top.translate(0, 0.19, 0); const foot = new THREE.BoxGeometry(U, 0.14, U).toNonIndexed(); foot.translate(0, 0.07, 0);
+  const G = new THREE.BufferGeometry(); for (const k of ["position", "normal"]) { const p = foot.attributes[k].array, q = top.attributes[k].array, u = new Float32Array(p.length + q.length); u.set(p); u.set(q, p.length); G.setAttribute(k, new THREE.BufferAttribute(u, 3)); } return G;
+}
+/** place of square i in a bar whose middle is 0: column by column, two in each; gx, gz = gaps after breaking */
+const spot = (i, gx = 0, gz = 0) => { const c = Math.floor(i / 2), r = i % 2; return [(c - (COLS - 1) / 2) * (U + gx), (r ? 1 : -1) * (U + gz) / 2]; };
+function kitchen(scene) {
+  const g = new THREE.Group(), R = rng(13); scene.add(g); mesh(new THREE.BoxGeometry(44, 0.3, 26), real("fbMarble", "#eef0f0", { roughness: 0.18, clearcoat: 0.6 }), g, 0, -0.15, 0);
+  const geo = squareGeo(), mat = { milk: real("fbChoc", "#6d3718", { roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.35 }), dark: real("fbChoc", "#2c150c", { roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.3 }) }, pool = { milk: [], dark: [] }; for (const [id, n] of [["milk", 24], ["dark", 36]]) for (let k = 0; k < n; k++) pool[id].push(mesh(geo, mat[id], g));
+  const fg = new THREE.PlaneGeometry(BW + 0.42, BD + 0.42, 60, 24); fg.rotateX(-Math.PI / 2); const p = fg.attributes.position; for (let i = 0; i < p.count; i++) { const e = Math.max(Math.abs(p.getX(i)) / (BW / 2 + 0.21), Math.abs(p.getZ(i)) / (BD / 2 + 0.21)); p.setY(i, 0.010 + 0.012 * R() + 0.13 * Math.pow(clamp((e - 0.88) / 0.12), 2) * (0.7 + 0.6 * R())); } fg.computeVertexNormals(); const fm = real("fbFoil", "#e9b949", { metalness: 0.75, roughness: 0.32, side: THREE.DoubleSide }), foil = Array.from({ length: 5 }, () => mesh(fg, fm, g));
+  const bm = real("fbBean", "#7a4526", { roughness: 0.6 }), bg = sphere(0.24, 24, 16); bg.scale(1.35, 0.55, 0.72); [[-7.7, -4.2], [-7.1, -4.6], [-8.3, -4.75], [7.9, -4.3], [8.5, -4.7], [7.3, -4.9]].forEach(([x, z], k) => { mesh(bg, bm, g, x, 0.13, z).rotation.y = k * 1.3; }); let use = {};
+  return { reset() { use = { milk: 0, dark: 0, foil: 0 }; for (const id in pool) pool[id].forEach((o) => { o.visible = false; }); foil.forEach((o) => { o.visible = false; }); },
+    foil(x, z, y = 0) { const o = foil[use.foil++]; o.visible = true; o.position.set(x, y, z); },
+    one(id, x, y, z) { const o = pool[id][use[id]++]; o.visible = true; o.position.set(x, y + 0.028, z); },
+    /** squares i0..i1 of a bar at x, z */
+    bar(id, x, z, i0 = 0, i1 = PER, y = 0, gx = 0, gz = 0) { for (let i = i0; i < i1; i++) { const s = spot(i, gx, gz); this.one(id, x + s[0], y, z + s[1]); } } };
 }
 
-// ------------------------------------------------------------------ pizza in six slices on two round boards
-function buildPizza(scene) {
-  const K = { g: new THREE.Group(), s: [] }, g = K.g, A = Math.PI / 3; scene.add(g); g.add(bench(26, 14, "#6f4a33"));
-  const prof = [[0.02, 0.1], [0.8, 0.1], [1.5, 0.11], [1.6, 0.16], [1.7, 0.27], [1.85, 0.3], [1.97, 0.22], [2.0, 0.1], [1.92, 0.01], [1.5, 0.0], [0.02, 0.0]].map((p) => new THREE.Vector2(...p)), sm = new THREE.SplineCurve(prof).getPoints(60).reverse(), gap = 0.012, top = new THREE.LatheGeometry(sm, 26, gap, A - 2 * gap), side = new THREE.ShapeGeometry(new THREE.Shape(sm)), pm = real("fbPizza", "#ffffff", { roughness: 0.55, clearcoat: 0.15, side: THREE.DoubleSide }), bread = std("#f0d49a", { side: THREE.DoubleSide, roughness: 0.9 });
-  const mg = new THREE.LatheGeometry([[0.001, 0.035], [0.17, 0.03], [0.225, 0.05], [0.235, 0.02], [0.22, 0]].reverse().map((p) => new THREE.Vector2(...p)), 30), meat = real("fbMeat", "#8e2416", { roughness: 0.42, clearcoat: 0.3 }), leaf = sphere(0.13, 16, 10), lm = std("#3f7f2b", { roughness: 0.5 });
-  for (let k = 0; k < 5; k++) { const o = new THREE.Group(); g.add(o); mesh(top, pm, o); for (const f of [gap, A - gap]) { const s = mesh(side, bread, o); s.rotation.y = f - Math.PI / 2; } [[0.72, 0.5], [1.2, 0.24], [1.24, 0.78]].forEach(([r, f], j) => { const a = f * A; const m = mesh(mg, meat, o, r * Math.sin(a), 0.105, r * Math.cos(a)); m.rotation.y = j + k; m.rotation.x = 0.05; }); const l = mesh(leaf, lm, o, 1.05 * Math.sin(0.52 * A), 0.14, 1.05 * Math.cos(0.52 * A)); l.scale.set(1, 0.16, 0.55); l.rotation.y = k * 1.3; K.s.push(o); }
-  const w = real("wood", "#c08a50", { roughness: 0.5 }), bd = new THREE.LatheGeometry([[0.001, 0], [2.2, 0], [2.26, 0.05], [2.26, 0.13], [2.2, 0.18], [0.001, 0.18]].map((p) => new THREE.Vector2(...p)), 90); K.b = [-2.45, 2.45].map((q) => { const o = mesh(bd, w, g, q, 0, 0); return o; });
-  const ln = std("#7a5230"); for (const q of [-2.45, 2.45]) for (let k = 0; k < 3; k++) { const m = mesh(new THREE.BoxGeometry(4.2, 0.012, 0.025), ln, g, q, 0.182, 0); m.rotation.y = k * A; m.castShadow = false; }
-  K.pose = (p) => { K.s.forEach((o, k) => { const mv = k > 2, q = mv ? clamp(p * 1.5 - (k - 3) * 0.5) : 0, a0 = Math.PI / 2 + k * A; o.position.set(mv ? lerp(2.45, -2.45, q) : -2.45, 0.19 + (mv ? 1.1 * Math.sin(Math.PI * q) : 0), 0); o.rotation.y = mv ? lerp(Math.PI / 2 + (k - 3) * A, a0, q) : a0; }); }; return K;
-}
-
-const fr = (s) => `<span style='font-size:1.4em;line-height:.8'>${s}</span>`, CAM = [0.2, 7.9, 6.3], LK = [-0.15, 0, 0.55], ZA = -1.0, ZB = 0.95, CX = -4.25;
+const X = [-3.4, 0.9, 5.2], Z1 = -1.3, Z2 = 0.95, FA = [-1.7, Z2], FB = [4.2, Z2], TOP = [-0.1, 12.2, 9.4], LK = [-0.1, 0, -0.15], NEAR = [0.45, 9.9, 8.3], NL = [0.45, 0, 0.0], ONE = [-2.2, 5.6, 6.2], OL = [-2.2, 0, 0.55];
 export default {
-  id: "fractionbars", title: { en: "Adding mixed numbers", vi: "Cộng hỗn số" },
+  id: "fractionbars", title: { en: "Adding mixed numbers", vi: "Cộng hỗn số" }, poster: 0,
   scenes: [
-    { name: "Question", dur: 10, stack: true, vi: "Còn 2/3 thanh sô-cô-la sữa và 1/4 thanh sô-cô-la đen. Tất cả là bao nhiêu thanh?", caps: [[0.8, 10, "How much chocolate altogether?"], [4.4, 10, `<b>${fr("²⁄₃")} + ${fr("¹⁄₄")}</b>`]],
-      cam: [[0, [-3.6, 3.6, 7.8], [-0.4, 0, 0.1]], [5.4, [-0.6, 7.6, 7.0], LK], [10, CAM, LK]] },
-    { name: "Same size pieces", dur: 14, stack: true, vi: "Mẫu số khác nhau nên chưa cộng được. Cắt thành các miếng bằng nhau: mẫu số chung là 12.", caps: [[0.8, 14, "Pieces must be the same size."], [8.0, 14, "<b>Common denominator</b>: 12"]],
-      cam: [[0, CAM, LK], [4, [-0.6, 6.6, 6.8], [-0.7, 0.1, 0.4]], [14, [0.4, 7.9, 6.6], LK]] },
-    { name: "Add", dur: 11, stack: true, vi: "Các miếng bằng nhau rồi: cộng các tử số, giữ nguyên mẫu số.", caps: [[0.8, 11, "Add the <b>numerators</b>."], [5.6, 11, `${fr("⁸⁄₁₂")} + ${fr("³⁄₁₂")} = <b>${fr("¹¹⁄₁₂")}</b>`]],
-      cam: [[0, [0.4, 7.9, 6.6], LK], [11, [-0.5, 7.7, 6.4], LK]] },
-    { name: "Mixed numbers", dur: 13, stack: true, vi: "Với hỗn số: cộng phần nguyên 1 + 1 = 2, rồi cộng phần phân số.", caps: [[0.8, 13, "Add the <b>whole numbers</b>: 1 + 1 = 2"], [7.0, 13, `${fr("1²⁄₃")} + ${fr("1¹⁄₄")} = <b>${fr("2¹¹⁄₁₂")}</b>`]],
-      cam: [[0, [-0.5, 7.9, 6.6], LK], [3.6, [-0.2, 9.0, 7.0], [-0.1, 0, 0.45]], [13, [0.5, 8.9, 7.0], [-0.1, 0, 0.45]]] },
-    { name: "Pizza", dur: 12, stack: true, vi: "Nửa chiếc và một phần ba chiếc pizza: cắt thành 6 phần bằng nhau, 3 + 2 = 5 phần.", caps: [[0.8, 12, `${fr("¹⁄₂")} + ${fr("¹⁄₃")} of a pizza`], [6.6, 12, `${fr("³⁄₆")} + ${fr("²⁄₆")} = <b>${fr("⁵⁄₆")}</b>`]],
-      cam: [[0, [-2.6, 4.6, 8.6], [0, 0, 0.1]], [4, [-0.4, 6.8, 7.8], [0, 0, 0.5]], [8, [-1.2, 6.2, 6.6], [-0.9, 0, 0.45]], [12, [-1.4, 6.0, 6.3], [-1.1, 0, 0.45]]] },
-    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Tìm mẫu số chung trước, rồi mới cộng.", caps: [[0.6, 10, `<b>${fr("¹⁄₃")} + ${fr("¹⁄₄")} = ?</b>`], [10.5, 14, `${fr("⁴⁄₁₂")} + ${fr("³⁄₁₂")} = <b class='big'>⁷⁄₁₂</b>`]],
-      cam: [[0, [-0.8, 7.9, 6.8], LK], [14, [0.5, 7.7, 6.5], LK]] }
+    { name: "Question", dur: 9, stack: true, vi: "Mỗi thanh sô-cô-la có 12 ô bằng nhau. Có hai loại; tất cả là bao nhiêu thanh? Hai số này là hỗn số (mixed numbers).", caps: [[0.7, 9, "How many <b>bars</b> altogether?"], [3.6, 9, `<b>${M(A.w, A.n, A.d)} + ${M(B.w, B.n, B.d)}</b>`]],
+      cam: [[0, [-4.6, 6.6, 9.4], [-0.6, 0, 0.1]], [5.6, TOP, LK], [9, TOP, LK]] },
+    { name: "Step 1", dur: 13, flow: true, vi: `Bước 1: cộng phần nguyên, ${A.w} + ${B.w} = ${R1.w}. ${A.n}/${A.d} gần bằng 1 nên ước lượng tổng khoảng ${R1.w + 1}.`, caps: [[0.6, 7.0, `Step 1: add the <b>whole numbers</b>. ${A.w} + ${B.w} = ${R1.w}`], [7.5, 13, `${F(A.n, A.d)} is close to 1. <b>Estimate</b>: around ${R1.w + 1}`]],
+      cam: [[0, TOP, LK], [6.8, TOP, LK], [9.4, [0.0, 11.4, 8.9], LK], [13, [0.0, 11.4, 8.9], LK]] },
+    { name: "Equivalent fractions", dur: 13, flow: true, vi: `Bước 2: cộng phần phân số. Mẫu số khác nhau, nên bẻ mỗi miếng thành hai ô: ${A.n}/${A.d} = ${sq(A)}/${PER}. Lượng sô-cô-la không đổi.`, caps: [[0.6, 5.0, "Step 2: add the <b>fractions</b>."], [5.5, 13, `<b>Equivalent fractions</b>: ${F(A.n, A.d)} = ${F(sq(A), PER)}`]],
+      cam: [[0, [0.0, 11.4, 8.9], LK], [2.6, NEAR, NL], [5.2, ONE, OL], [10, ONE, OL], [12.4, NEAR, NL], [13, NEAR, NL]] },
+    { name: "Improper fraction", dur: 14, flow: true, vi: `Cộng các tử số: ${sq(A)} + ${sq(B)} = ${R1.s}. ${R1.s}/${PER} lớn hơn 1: đủ một thanh (${PER} ô) và còn ${R1.r} ô, nên viết thành hỗn số.`, caps: [[0.6, 6.0, `${F(sq(A), PER)} + ${F(sq(B), PER)} = <b>${F(R1.s, PER)}</b>`], [6.5, 14, `<b>Improper fraction</b> to mixed number: ${F(R1.s, PER)} = <b>${M(R1.one, R1.r, PER)}</b>`]],
+      cam: [[0, NEAR, NL], [14, [0.45, 9.6, 8.0], NL]] },
+    { name: "Step 3", dur: 11, flow: true, vi: `Bước 3: cộng kết quả của bước 1 và bước 2. Kết quả gần với ước lượng ${R1.w + 1}: hợp lý.`, caps: [[0.6, 4.0, "Step 3: add <b>both parts</b>."], [4.5, 11, `${R1.w} + ${M(R1.one, R1.r, PER)} = <b class='big'>${M(R1.total, R1.n, R1.d)}</b>`]],
+      cam: [[0, [0.45, 9.6, 8.0], NL], [3.2, TOP, LK], [11, [-0.1, 11.7, 9.0], LK]] },
+    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Em ước lượng trước, rồi cộng phần nguyên và phần phân số.", caps: [[0.6, 10, `<b>${M(QA.w, QA.n, QA.d)} + ${M(QB.w, QB.n, QB.d)} = ?</b>`], [10.5, 14, `${R2.w} + ${F(R2.s, PER)} = <b class='big'>${M(R2.total, R2.n, R2.d)}</b>`]],
+      cam: [[0, [-2.0, 10.4, 8.2], [-2.0, 0, -0.1]], [10.2, [-2.0, 10.0, 7.9], [-2.0, 0, -0.1]], [12.4, [-0.1, 10.4, 8.2], [-0.1, 0, -0.1]], [14, [-0.1, 10.4, 8.2], [-0.1, 0, -0.1]]] }
   ],
   async build(S) {
-    const { scene } = S, R = rng(13), T = buildChoc(scene, R), P = buildPizza(scene), bg = studio("#6d6f76", "#3a3c44", "#17181d"); scene.background = bg;
-    const cards = (a, b) => { T.cA.show(a); T.cA.position.set(CX, 0, ZA); T.cB.show(b); T.cB.position.set(CX, 0, ZB); };
+    const { scene } = S, K = kitchen(scene); scene.background = studio("#6d6f76", "#3a3c44", "#17181d"); S.key.position.set(-5, 11, 4); S.key.intensity = 2.3; S.hemi.intensity = 0.65; S.rim.intensity = 0.8; S.fill.intensity = 0.7; const C = S.key.shadow.camera; C.left = -10; C.right = 10; C.top = 8; C.bottom = -8; C.updateProjectionMatrix();
+    const T = {}, tag = (k, ...a) => { scene.add(T[k] = card(...a)); }; tag("a", A.w, A.n, A.d, 1.5); tag("b", B.w, B.n, B.d, 1.5); tag("w", R1.w, 0, 0, 1.3, "#1766b0"); tag("fa", "", A.n, A.d, 1.35); tag("fa2", "", sq(A), PER, 1.35, "#b45309"); tag("fb", "", B.n, B.d, 1.35); tag("one", R1.one, 0, 0, 1.2, "#b45309"); tag("r", "", R1.r, PER, 1.35, "#b45309"); tag("qa", QA.w, QA.n, QA.d, 1.4); tag("qb", QB.w, QB.n, QB.d, 1.4); tag("sum", R1.total, R1.n, R1.d, 1.9, "#1c7a3a"); tag("q1", R2.total, R2.n, R2.d, 1.8, "#1c7a3a"); for (let k = 1; k <= R1.total; k++) tag("c" + k, k, 0, 0, 0.85, "#ffffff", "#1766b0");
+    const show = (k, p, x, z, y = 0.5) => { const o = T[k]; o.visible = p > 0.01; o.position.set(x, y, z); o.scale.copy(o.userData.s).multiplyScalar(Math.max(0.01, p)); }, hop = (q, h) => h * Math.sin(Math.PI * q);
     return function frame(k, t) {
-      const pz = k === 4; T.g.visible = !pz; P.g.visible = pz; S.key.position.set(pz ? -3.5 : -4, 9, pz ? 3 : 3.5); S.key.intensity = pz ? 2.9 : 2.3; S.hemi.intensity = 0.65; S.rim.intensity = 0.8; S.fill.intensity = 0.7;
-      if (pz) { P.pose(seg(t, 3.6, 7.2)); return; }
-      T.reset(); T.lay(0, ZA); if (k !== 3) T.lay(1, ZB);
-      if (k === 0) { T.big("milk", 0, 4, 0, ZA); T.big("milk", 1, 4, 4, ZA); T.big("dark", 0, 3, 0, ZB); cards(0, 0); }
-      else if (k === 1) {
-        const J = [[2.4, 2, ZA], [4.3, 6, ZA], [6.2, 2, ZB]], done = J.map(([a]) => t > a + 0.75); // three chops
-        [0, 1].forEach((i) => done[i] ? T.row("milk", i * 4, 4, i * 4, ZA) : T.big("milk", i, 4, i * 4, ZA)); done[2] ? T.row("dark", 0, 3, 0, ZB) : T.big("dark", 0, 3, 0, ZB); cards(done[1] ? 1 : 0, done[2] ? 1 : 0);
-        T.cut.visible = t > 1.0 && t < 8.8; let px = x(2), pz2 = ZA, y = 1.9; const mv = (a, b, u0, z0, u1, z1) => { const q = seg(t, a, b); px = lerp(x(u0), x(u1), q); pz2 = lerp(z0, z1, q); };
-        if (t < 2.4) { const q = seg(t, 1.0, 2.3); px = lerp(8, x(2), q); y = lerp(4, 1.9, q); } else if (t < 4.3) mv(3.6, 4.3, 2, ZA, 6, ZA); else if (t < 6.2) mv(5.5, 6.2, 6, ZA, 2, ZB); else { const q = seg(t, 7.4, 8.7); px = lerp(x(2), 9, q); pz2 = ZB; y = lerp(1.9, 4, q); }
-        J.forEach(([a]) => { const d = seg(t, a, a + 0.6) * (1 - seg(t, a + 0.75, a + 1.2)); if (d > 0) y = lerp(1.9, 0.03, d); }); T.cut.position.set(px, y, pz2);
-      } else if (k === 2) { T.row("milk", 0, 8, 0, ZA); for (let i = 0; i < 3; i++) { const q = seg(t, 1.8 + i * 0.7, 3.8 + i * 0.7); T.row("dark", i, 1, lerp(i, 8 + i, q), lerp(ZB, ZA, q), 0, 0.02 + 1.0 * Math.sin(Math.PI * q)); } T.cA.show(t > 5.4 ? 2 : 1); T.cA.position.set(CX, 0, ZA); T.cB.show(t > 5.4 ? -1 : 1); T.cB.position.set(CX, 0, ZB); }
-      else if (k === 3) { const q = seg(t, 0.4, 1.6), z3 = lerp(ZA, 1.75, q), a = seg(t, 1.4, 3.4), b = seg(t, 2.6, 4.6); T.lay(0, z3); T.row("milk", 0, 8, 0, z3); T.row("dark", 0, 3, 8, z3); T.cA.show(2); T.cA.position.set(CX, 0, z3);
-        T.lay(1, -2.05, a > 0.001); T.foil[1].position.x = x(6) - 12 * (1 - a); T.row("milk", 8, 12, 0, -2.05, -12 * (1 - a)); T.lay(2, -0.15, b > 0.001); T.foil[2].position.x = x(6) + 12 * (1 - b); T.row("dark", 3, 12, 0, -0.15, 12 * (1 - b)); T.w.forEach((c, i) => { c.show((i ? t > 4.4 : t > 3.2) ? 0 : -1); c.position.set(CX, 0, i ? -0.15 : -2.05); }); if (a <= 0.001) T.P.milk.slice(8, 20).forEach((o) => { o.visible = false; }); }
-      else { const q = (i) => seg(t, 10.7 + i * 0.35, 12.0 + i * 0.35), cut = t > 10.35; if (!cut) { T.big("milk", 0, 4, 0, ZA); T.big("dark", 0, 3, 0, ZB); } else { T.row("milk", 0, 4, 0, ZA); for (let i = 0; i < 3; i++) T.row("dark", i, 1, lerp(i, 4 + i, q(i)), lerp(ZB, ZA, q(i)), 0, 0.02 + 0.8 * Math.sin(Math.PI * q(i))); } cards(t > 12.9 ? 5 : cut ? 4 : 3, t > 12.9 ? -1 : cut ? 1 : 0); }
-      if (k !== 3) T.foil.forEach((f) => { f.position.x = x(6); });
+      K.reset(); for (const n in T) T[n].visible = false; const nA = sq(A), nB = sq(B), CG = 0.05;
+      if (k <= 1) { // both amounts; then the whole bars go together
+        const m = k ? seg(t, 1.4, 4.2) : 0, m2 = k ? seg(t, 1.9, 4.7) : 0, fx = lerp(X[1], FA[0], m2), fz = lerp(Z1, FA[1], m2), gx = lerp(X[2], FB[0], m2);
+        K.foil(X[0], Z1); K.bar("milk", X[0], Z1); // whole milk bar stays
+        [[X[0], X[1], m2], [X[1], X[2], m]].forEach(([a, b, q]) => { const x = lerp(a, b, q), z = lerp(Z2, Z1, q), y = hop(q, 1.5); K.foil(x, z, y); K.bar("dark", x, z, 0, PER, y); });
+        K.foil(fx, fz); for (let c = 0; c < A.n; c++) K.bar("milk", fx, fz, c * 2, c * 2 + 2, 0, CG, 0); K.foil(gx, Z2); K.bar("dark", gx, Z2, 0, nB, 0, CG, CG);
+        const o = k ? 1 - seg(t, 0.8, 1.5) : 1; show("a", o * (k ? 1 : seg(t, 1.2, 1.9)), -6.55, Z1); show("b", o * (k ? 1 : seg(t, 2.0, 2.7)), -6.55, Z2); if (k) { show("w", seg(t, 4.9, 5.5), -6.3, Z1); show("fa", seg(t, 5.2, 5.8), FA[0] - 2.75, Z2); show("fb", seg(t, 5.4, 6.0), FB[0] - 2.8, Z2); }
+        return;
+      }
+      if (k === 5) { // quiz: half a bar and 7 squares; six dark squares fill the half
+        const a = sq(QA), b = sq(QB), need = PER - a; K.foil(X[0], Z1); K.bar("milk", X[0], Z1); K.foil(X[0], Z2); K.bar("dark", X[0], Z2); K.foil(X[1], Z1); K.bar("milk", X[1], Z1, 0, a); K.foil(X[1], Z2); K.bar("dark", X[1], Z2, 0, b - need);
+        for (let i = 0; i < need; i++) { const q = seg(t, 10.7 + i * 0.14, 11.7 + i * 0.14), f = spot(b - need + i), g = spot(a + i); K.one("dark", X[1] + lerp(f[0], g[0], q), hop(q, 0.9), lerp(Z2 + f[1], Z1 + g[1], q)); }
+        const o = 1 - seg(t, 10.2, 10.6); show("qa", o, -6.4, Z1); show("qb", o, -6.4, Z2); show("q1", seg(t, 12.6, 13.2), 4.5, 0.1); return;
+      }
+      // steps 2 and 3: three whole bars behind, the two fractions in front
+      X.forEach((x, i) => { K.foil(x, Z1); K.bar(i ? "dark" : "milk", x, Z1); }); const last = k === 4, need = PER - nA, j = last ? seg(t, 1.0, 3.0) : 0, ax = lerp(FA[0], X[0], j), bx = lerp(FB[0], X[1], j);
+      K.foil(ax, Z2); K.foil(bx, Z2); const close = k === 3 ? seg(t, 4.6, 5.4) : last ? 1 : 0, g = CG * (1 - close);
+      for (let c = 0; c < A.n; c++) { const s = k === 2 ? seg(t, 5.8 + c * 0.42, 6.15 + c * 0.42) : 1, up = k === 2 ? hop(seg(t, 5.7 + c * 0.42, 6.3 + c * 0.42), 0.32) : 0; K.bar("milk", ax, Z2, c * 2, c * 2 + 2, up, g, CG * s * (1 - close)); }
+      K.bar("dark", bx, Z2, 0, nB - need, 0, last ? 0 : CG * (1 - close), last ? 0 : CG * (1 - close)); for (let i = 0; i < need; i++) { const q = last ? 1 : k === 3 ? seg(t, 2.0 + i * 0.7, 3.9 + i * 0.7) : 0, f = spot(nB - need + i, CG, CG), e = spot(nA + i, g, g); K.one("dark", lerp(bx + f[0], ax + e[0], q), hop(q, 1.1), Z2 + lerp(f[1], e[1], q)); }
+      const la = FA[0] - 2.75, lb = FB[0] - 2.8; if (k === 2) { const s = seg(t, 8.2, 8.8), i = seg(t, 0, 0.01); show("w", i * (1 - seg(t, 1.2, 1.8)), -6.3, Z1); show("fa", 1 - s, la, Z2); show("fa2", s, la, Z2); show("fb", 1 - seg(t, 3.6, 4.4) * (1 - seg(t, 10.4, 11.2)), lb, Z2); }
+      else if (k === 3) { const s = seg(t, 1.6, 2.2), u = seg(t, 6.8, 7.4); show("fa2", 1 - s, la, Z2); show("fb", 1 - s, lb, Z2); show("one", u, la, Z2); show("r", u, lb, Z2); }
+      else { const o = 1 - seg(t, 0.4, 1.0); show("one", o, la, Z2); show("r", o, lb, Z2); for (let n = 1; n <= R1.total; n++) { const q = seg(t, 3.4 + n * 0.45, 3.8 + n * 0.45), w = n <= R1.w; show("c" + n, q, w ? X[n - 1] : X[0], w ? Z1 : Z2, 0.6); } show("sum", seg(t, 6.0, 6.7), X[2] - 0.1, Z2 + 0.45); }
     };
   }
 };

@@ -90,7 +90,8 @@
           "Dây cung là đoạn nối hai điểm trên đường tròn; đường kính là dây cung dài nhất.",
           "Tiếp tuyến chạm đường tròn tại đúng một điểm và vuông góc với bán kính tại điểm đó.",
           "Nếu một cạnh của tam giác là đường kính và đỉnh còn lại nằm trên đường tròn thì tam giác vuông tại đỉnh đó.",
-          "Đường tròn có vô số trục đối xứng và đối xứng quay vô hạn bậc."
+          "Đường tròn có vô số trục đối xứng và đối xứng quay vô hạn bậc.",
+          "Đa giác đều (regular polygon) có mọi cạnh bằng nhau và mọi góc bằng nhau. Ngũ giác đều có 5 trục đối xứng và đối xứng quay bậc 5; bát giác đều có 8 trục và bậc 8."
         ],
         example: { q: "Đường tròn có bán kính 6,5 cm. Dây cung dài nhất có độ dài bao nhiêu?",
           steps: ["Dây cung dài nhất là đường kính", "Đường kính = 2 × bán kính = 2 × 6,5 = 13 cm"],

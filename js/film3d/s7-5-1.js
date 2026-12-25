@@ -3,6 +3,8 @@
 import { THREE, V, clamp, lerp, seg, lin, rng, real, LOOKS, mesh, cyl, std, backdrop, radial, bench } from "./core.js";
 import { lathe, tube, steel, smoke } from "./lab-metalacid.js";
 import { rbox } from "./lab-dissolve.js";
+import { hob } from "./s7-2-6.js";
+import { horseshoe } from "./lab-fes.js";
 
 LOOKS.s751Iron = "float n = fbm(q * 6.); hgt = .014 * n; tint = mix(vec3(.62, .58, .56), vec3(1.1, 1.06, 1.02), smoothstep(.25, .7, n));";
 LOOKS.s751Face = "float n = vn(vec3(q.x * 3., 1., q.z * 60.)), m = vn(q * 7.); hgt = .0014 * n; tint = vec3(.72 + .22 * n + .16 * m);";
@@ -10,7 +12,7 @@ LOOKS.s751Bark = "float a = atan(q.z, q.x), n = vn(vec3(a * 11., q.y * 1.1, 2.))
 LOOKS.s751Sulfur = "float n = fbm(q * 7. + 2.), g = vn(q * 48.); hgt = .022 * n + .007 * g; tint = mix(vec3(.80, .66, .28), vec3(1.06, 1.04, .92), smoothstep(.22, .66, n)) * (.88 + .2 * g);";
 LOOKS.s751Char = "float g = vn(vec3(q.x * 3., q.y * 34., q.z * 34.)), n = vn(q * 11.); hgt = .02 * g + .012 * n; tint = vec3(.5 + .8 * g * n + .25 * g);";
 LOOKS.s751Gong = "vec2 c = cells(vec3(q.x * 6.5, 1., q.z * 6.5)); float n = vn(q * 5.); hgt = .03 * c.x * c.x * smoothstep(.36, .5, length(q.xz)); tint = vec3(.78 + .22 * n + .15 * c.x);";
-const M4 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), A = new THREE.Vector3(), B = new THREE.Vector3(), AX = new THREE.Vector3();
+const M4 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), A = new THREE.Vector3(), B = new THREE.Vector3(), AX = new THREE.Vector3();
 
 // ------------------------------------------------------------------ the forge corner: anvil on a stump, hammer
 /** solid with rounded-square sections [y, half width x, half width z, middle x] from bottom to top */
@@ -123,28 +125,49 @@ function gong(scene) {
   } };
 }
 
+// ------------------------------------------------------------------ saucepan on a gas hob: the metal carries the heat, the handle does not
+function saucepan(scene) {
+  const g = new THREE.Group(); scene.add(g); const h = hob(g), Y = 0.945, u = { uUp: { value: 0 } }, st = new THREE.MeshPhysicalMaterial({ color: "#cfd4d8", metalness: 0.9, roughness: 0.24, emissive: "#ff5a12", emissiveIntensity: 1, side: THREE.DoubleSide });
+  st.onBeforeCompile = (s) => { s.uniforms.uUp = u.uUp; s.vertexShader = "varying vec3 vP;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vP = (modelMatrix * vec4(position, 1.)).xyz;"); s.fragmentShader = "varying vec3 vP; uniform float uUp;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>", "float way = (vP.y - 0.94) + max(0., length(vP.xz) - 1.3) * .9, hot = smoothstep(uUp + .12, uUp - .5, way); totalEmissiveRadiance *= .5 * hot; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .42, .2), .8 * hot);"); }; st.customProgramCacheKey = () => "s751-pan";
+  const pan = lathe([[0.0001, 0.0], [1.16, 0.0], [1.25, 0.04], [1.28, 0.12], [1.28, 1.0], [1.34, 1.03], [1.34, 1.06], [1.25, 1.05], [1.24, 0.12], [1.2, 0.07], [0.0001, 0.06]], st, g, 96); pan.position.y = Y;
+  const soup = mesh(new THREE.CircleGeometry(1.24, 64), new THREE.MeshPhysicalMaterial({ color: "#8fc3d4", roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.75 }), g, 0, Y + 0.74, 0); soup.rotation.x = -Math.PI / 2;
+  const arm = mesh(rbox(0.62, 0.1, 0.26, 0.04), st, g, 1.5, Y + 0.84, 0); arm.rotation.z = 0.12; const wd = real("wood", "#a8683a", { roughness: 0.5, clearcoat: 0.35 }), hd = mesh(new THREE.CapsuleGeometry(0.155, 1.9, 12, 32), wd, g, 2.72, Y + 0.99, 0); hd.rotation.z = -Math.PI / 2 + 0.12; hd.scale.z = 1.25; const ring = mesh(new THREE.TorusGeometry(0.1, 0.028, 12, 32), steel(), g, 3.83, Y + 1.13, 0); ring.rotation.x = 0.5;
+  const mist = smoke(g, 16, "#eef4f6"), P = V(0, 0, 0); return { g, set(t) { h.set(t); u.uUp.value = lerp(-0.6, 1.75, seg(t, 0.8, 5.6)); mist.set(t, P.set(0, Y + 0.85, 0), 0.7 * seg(t, 4, 6.5), 1.1, 0.55, 0.7); } };
+}
+// ------------------------------------------------------------------ a magnet over steel nails and copper coins
+function magnetTest(scene, S) {
+  const g = new THREE.Group(); scene.add(g); g.add(bench(22, 8, "#7a5236")); const mag = horseshoe(g), R = rng(9), N = 26, G = new THREE.LatheGeometry([[0.0001, -0.27], [0.012, -0.2], [0.024, -0.16], [0.024, 0.25], [0.066, 0.255], [0.066, 0.275], [0.0001, 0.28]].map((p) => new THREE.Vector2(...p)), 14), I = new THREE.InstancedMesh(G, steel("#b4bcc2", 0.3), N); I.castShadow = I.receiveShadow = true; I.frustumCulled = false; g.add(I); mag.scale.setScalar(1.15);
+  const L = []; for (let k = 0; k < N; k++) { const a = k * 2.4, r = 0.18 + 0.72 * Math.sqrt((k + 0.5) / N), s = k % 2 ? 1 : -1, th = R() * 6.283, el = 0.25 + 1.0 * Math.sqrt(R()), d = V(Math.sin(el) * Math.cos(th) + s * 0.1, -Math.cos(el), Math.sin(el) * Math.sin(th)).normalize(); L.push({ p: V(Math.cos(a) * r * 1.15, 0.05 + 0.05 * (k % 3), Math.sin(a) * r * 0.75), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2 + 0.12 * (R() - 0.5), 0, R() * 6.283)), d, s, o: R() }); }
+  const cu = new THREE.MeshPhysicalMaterial({ color: "#f0a273", metalness: 0.62, roughness: 0.32, emissive: "#7a3a1c", emissiveIntensity: 0.2 }); [[-1.55, 0.35, 0], [-1.2, 0.85, 0], [1.35, 0.7, 0], [1.6, 0.15, 0], [-0.15, 1.0, 0], [0.55, 1.05, 0], [1.42, 0.45, 1], [-1.4, 0.62, 1]].forEach(([x, z, up]) => { lathe([[0.0001, 0], [0.24, 0], [0.255, 0.012], [0.255, 0.048], [0.24, 0.058], [0.22, 0.045], [0.0001, 0.045]], cu, g, 56).position.set(x, up ? 0.055 : 0, z); });
+  const up = V(0, 1, 0), D = V(0, 0, 0); return { g, set(t) { const y = lerp(lerp(2.6, 0.42, seg(t, 0.3, 1.9)), 0.98, seg(t, 3.0, 5.0)); mag.position.set(0, y, 0);
+    L.forEach((n, k) => { const f = seg(t, 1.5 + 0.6 * n.o, 2.1 + 0.6 * n.o); D.copy(n.d).negate(); Q1.setFromUnitVectors(up, D); A.set(n.s * 0.385, y, 0).addScaledVector(n.d, 0.27); A.x += n.d.x * 0.1; A.z += n.d.z * 0.1; B.copy(n.p).lerp(A, f); B.y = Math.max(B.y, 0.04) + 0.12 * Math.sin(3.1416 * f) * (1 - f); AX.setScalar(1); M4.compose(B, Q2.copy(n.q).slerp(Q1, f), AX); I.setMatrixAt(k, M4); }); I.instanceMatrix.needsUpdate = true; } };
+}
+
 const HITS = [2.8, 4.1, 5.4, 6.7, 8.0], BREAK = 4.4;
+// two older scenes share one now: their time runs a little faster
+const DUCT = 10.2, F1 = 1.28, F2 = 1.4, squeeze = (cam, k, at) => cam.map(([t, a, b]) => [at + t / k, a, b]), MAGNET = 9.6;
 export default {
   id: "s7-5-1", book: "s7", sec: "5.1", poster: 3, title: { en: "Hit it hard: what happens?", vi: "Đập thật mạnh thì chuyện gì xảy ra?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Bên trái là đồng, một kim loại. Bên phải là lưu huỳnh, một phi kim. Nếu dùng búa đập thì sao?", caps: [[0.8, 8, "<b class='hi'>Copper</b> and <b class='lo'>sulfur</b>."], [3.0, 8, "Hit them: what happens?"]],
-      cam: [[0, [-3.4, 2.8, 7.6], [0.1, 0.35, 0]], [8, [0.4, 2.4, 6.6], [0.2, 0.4, 0]]] },
-    { name: "Malleable", dur: 14, flow: true, vi: "Búa đập làm đồng dẹt ra và rộng ra, nhưng không nứt. Tính chất đó gọi là dễ dát mỏng.", caps: [[0.8, 5.0, "Copper is a <b>metal</b>."], [5.6, 9.4, "Hammer it: flatter and flatter."], [10.0, 14, "It does not crack: <b class='big'>malleable</b>"]],
-      cam: [[0, [-2.4, 2.4, 6.4], [0.1, 0.1, 0]], [8.6, [-1.5, 2.5, 5.8], [0.1, 0, 0]], [12, [-1.7, 3.0, 4.3], [0.05, -0.05, 0]], [14, [-1.5, 3.0, 4.2], [0.05, -0.05, 0]]] },
-    { name: "Ductile", dur: 14, flow: true, vi: "Thanh nhôm to được kéo qua một lỗ nhỏ trong tấm thép, thành sợi dây nhỏ và dài mà không đứt. Tính chất đó gọi là dễ kéo sợi. Tấm thép được cắt đôi để nhìn bên trong.", caps: [[0.8, 4.6, "Pull <b>aluminium</b> through a small hole."], [5.2, 9.2, "It gets thinner and longer."], [9.8, 14, "Metals make wires: <b class='big'>ductile</b>"]],
-      cam: [[0, [-3.4, 2.7, 6.4], [-0.5, 1.1, 0]], [4.6, [-1.2, 2.5, 6.0], [-0.1, 1.1, 0]], [7.6, [0.5, 2.6, 7.4], [0.7, 1.1, 0]], [14, [1.4, 2.8, 8.4], [1.1, 1.1, 0]]] },
-    { name: "Brittle", dur: 13, flow: true, vi: "Lưu huỳnh là phi kim ở thể rắn: màu xỉn, giòn, đập vào là vỡ vụn.", caps: [[0.8, 3.9, "Sulfur is a <b>non-metal</b>."], [5.6, 8.6, "It <b>shatters</b>."], [9.0, 13, "It does not bend: <b class='big'>brittle</b>"]],
-      cam: [[0, [-1.6, 2.2, 5.8], [0.1, 0.25, 0]], [4.0, [-1.0, 2.1, 5.2], [0.1, 0.25, 0]], [8, [-1.9, 2.8, 5.0], [0.1, 0.0, 0]], [13, [-1.2, 2.8, 4.6], [0.1, 0.0, 0]]] },
-    { name: "Gong", dur: 12, flow: true, vi: "Chiêng đồng được đập thành hình bằng búa. Đánh vào, nó không vỡ mà ngân vang như chuông. Các vòng sáng là mô hình của âm thanh.", caps: [[0.8, 4.4, "Hammers shaped this metal gong."], [5.0, 12, "Hit it: it rings. Metals are <b class='big'>sonorous</b>"]],
-      cam: [[0, [-3.2, 2.9, 8.4], [0, 2.0, 0]], [5, [-2.2, 2.7, 8.0], [0.1, 1.95, 0]], [12, [-3.6, 2.7, 8.8], [0, 1.95, 0]]] },
+    { name: "Question", dur: 7, vi: "Bên trái là đồng, một kim loại. Bên phải là lưu huỳnh, một phi kim. Nếu dùng búa đập thì sao?", caps: [[0.8, 7, "<b class='hi'>Copper</b> and <b class='lo'>sulfur</b>."], [2.6, 7, "Hit them: what happens?"]],
+      cam: [[0, [-3.4, 2.8, 7.6], [0.1, 0.35, 0]], [7, [0.4, 2.4, 6.6], [0.2, 0.4, 0]]] },
+    { name: "New shapes", dur: 20.2, flow: true, vi: "Búa đập làm đồng dẹt ra mà không nứt: dễ dát mỏng. Thanh nhôm kéo qua một lỗ nhỏ thì thành dây dài: dễ kéo sợi (tấm thép được cắt đôi để nhìn bên trong).", caps: [[0.8, 4.2, "Copper is a <b>metal</b>. Hammer it."], [6.6, 10, "It does not crack: <b class='big'>malleable</b>"], [10.8, 14.6, "Pull <b>aluminium</b> through a small hole."], [16, 20.2, "Metals make wires: <b class='big'>ductile</b>"]],
+      cam: [...squeeze([[0, [-2.4, 2.4, 6.4], [0.1, 0.1, 0]], [8.6, [-1.5, 2.5, 5.8], [0.1, 0, 0]], [12, [-1.7, 3.0, 4.3], [0.05, -0.05, 0]], [13.04, [-1.6, 3.0, 4.2], [0.05, -0.05, 0]]], F1, 0), ...squeeze([[0, [-3.4, 2.7, 6.4], [-0.5, 1.1, 0]], [4.6, [-1.2, 2.5, 6.0], [-0.1, 1.1, 0]], [7.6, [0.5, 2.6, 7.4], [0.7, 1.1, 0]], [14, [1.4, 2.8, 8.4], [1.1, 1.1, 0]]], F2, DUCT)] },
+    { name: "Conductor", dur: 16.6, flow: true, vi: "Kim loại dẫn nhiệt và dẫn điện tốt (màu cam cho thấy nhiệt đi lên). Tay cầm là chất cách nhiệt. Sắt, thép, nickel, cobalt có từ tính; đồng thì không.", caps: [[0.8, 4.8, "Metals <b class='hi'>conduct</b> heat and electricity."], [5.4, 9.4, "The handle does not: an <b class='lo'>insulator</b>."], [10.4, 13, "Some metals are <b>magnetic</b>."], [13.4, 16.6, "<b>Steel</b> is. Copper is not."]],
+      cam: [[0, [-1.6, 3.0, 7.6], [0.7, 1.15, 0]], [5, [0.2, 2.9, 7.2], [0.9, 1.25, 0]], [8.6, [1.9, 2.8, 6.4], [1.35, 1.35, 0]], [9.59, [2.0, 2.8, 6.3], [1.35, 1.35, 0]], [MAGNET, [-0.9, 2.5, 5.9], [0, 0.85, 0.1]], [16.6, [0.8, 2.4, 5.8], [0, 0.95, 0.1]]] },
+    { name: "Brittle", dur: 11, flow: true, vi: "Lưu huỳnh là phi kim ở thể rắn: màu xỉn, giòn, đập vào là vỡ vụn.", caps: [[0.8, 3.9, "Sulfur is a <b>non-metal</b>."], [5.2, 7.6, "It <b>shatters</b>."], [8.0, 11, "It does not bend: <b class='big'>brittle</b>"]],
+      cam: [[0, [-1.6, 2.2, 5.8], [0.1, 0.25, 0]], [4.0, [-1.0, 2.1, 5.2], [0.1, 0.25, 0]], [8, [-1.9, 2.8, 5.0], [0.1, 0.0, 0]], [11, [-1.2, 2.8, 4.6], [0.1, 0.0, 0]]] },
+    { name: "Gong", dur: 10.4, flow: true, vi: "Chiêng đồng được đập thành hình bằng búa. Đánh vào, nó không vỡ mà ngân vang như chuông. Các vòng sáng là mô hình của âm thanh.", caps: [[0.8, 4.4, "Hammers shaped this metal gong."], [5.0, 10.4, "Hit it: it rings. Metals are <b class='big'>sonorous</b>"]],
+      cam: [[0, [-3.2, 2.9, 8.4], [0, 2.0, 0]], [5, [-2.2, 2.7, 8.0], [0.1, 1.95, 0]], [10.4, [-3.6, 2.7, 8.8], [0, 1.95, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Than củi là carbon, một phi kim. Búa đập vào thì than sẽ thế nào?", caps: [[0.6, 10, "Charcoal: a <b>non-metal</b>."], [2.4, 10, "Hit it: <b>flatten</b> or <b>shatter</b>?"], [10.7, 14, "It <b class='big'>shatters!</b> It is brittle."]],
       cam: [[0, [-2.2, 2.3, 5.8], [0.1, 0.2, 0]], [9.6, [-1.0, 2.2, 5.2], [0.1, 0.2, 0]], [14, [-1.0, 2.5, 4.9], [0.1, 0.05, 0]]] }
   ],
   build(S) {
-    const { scene } = S, F = forge(scene), H = hammer(scene), cu = copper(scene), su = sulfur(scene), ch = charcoal(scene), D = drawing(scene), G = gong(scene), dust = smoke(scene, 22, "#e8d470"), soot = smoke(scene, 16, "#4a4a4c");
+    const { scene } = S, F = forge(scene), H = hammer(scene), cu = copper(scene), su = sulfur(scene), ch = charcoal(scene), D = drawing(scene), G = gong(scene), sp = saucepan(scene), mt = magnetTest(scene, S), dust = smoke(scene, 22, "#e8d470"), soot = smoke(scene, 16, "#4a4a4c");
     const shed = backdrop((g) => { radial(g, 520, 240, 640, [[0, "#6a5647"], [0.45, "#3a2f2a"], [1, "#14100e"]]); g.filter = "blur(14px)"; const l = g.createRadialGradient(150, 250, 10, 150, 250, 190); l.addColorStop(0, "rgba(255,150,60,.75)"); l.addColorStop(1, "rgba(255,90,20,0)"); g.fillStyle = l; g.fillRect(0, 0, 420, 540); g.fillStyle = "rgba(20,14,12,.5)"; for (let k = 0; k < 9; k++) g.fillRect(560 + k * 44, 60 + (k % 3) * 14, 10, 130 + (k * 37) % 70); g.fillStyle = "rgba(24,17,14,.7)"; g.fillRect(530, 50, 430, 12); });
     const hall = backdrop((g) => { radial(g, 480, 210, 640, [[0, "#5f6a5a"], [0.5, "#33402f"], [1, "#11170f"]]); g.filter = "blur(16px)"; const q = rng(5); for (let k = 0; k < 26; k++) { g.fillStyle = ["rgba(255,214,140,.14)", "rgba(150,190,130,.16)"][k % 2]; g.beginPath(); g.arc(q() * 960, q() * 360, 14 + q() * 40, 0, 7); g.fill(); } }), P = V(0, 0, 0);
-    return function frame(k, t) {
+    return function frame(K, T0) {
+      const con = K === 2, mg = con && T0 >= MAGNET, k = con ? 9 : K === 1 ? (T0 < DUCT ? 1 : 2) : K, t = K === 1 ? (k === 1 ? T0 * F1 : (T0 - DUCT) * F2) : T0; sp.g.visible = con && !mg; mt.g.visible = mg; if (mg) mt.set(T0 - MAGNET); else if (con) sp.set(T0); // k, t: the older scenes keep their numbers and times
       const f = k === 0 || k === 1 || k === 3 || k === 5; F.visible = f; D.g.visible = k === 2; G.g.visible = k === 4; cu.o.visible = k < 2; su.g.visible = k === 0 || k === 3; ch.g.visible = k === 5; scene.background = k === 4 ? hall : shed; scene.environmentIntensity = k === 1 ? 1.25 : k === 2 || k === 4 ? 1.15 : 0.9; S.rim.intensity = 1.8; S.rim.color.set("#ffc08a"); S.key.intensity = k === 5 ? 3.4 : 2.7; S.hemi.intensity = k === 5 ? 0.8 : 0.5;
       cu.o.position.set(0, 0, 0); su.g.position.set(0, 0, 0); H.set(0, 0, 0, 0, false); dust.set(t, P, 0); soot.set(t, P, 0);
       if (k === 0) { cu.set(0); su.set(-1); cu.o.position.x = -0.62; su.g.position.x = 0.85; H.set(0.1, 0.75, 0, 0.05 + 0.02 * Math.sin(t * 1.5)); }

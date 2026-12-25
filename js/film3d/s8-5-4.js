@@ -1,5 +1,5 @@
 // Film "How did this boulder get here?" - Science 8, topic 5.4 Climate and ice ages (s8-5-4).
-import { THREE, V, clamp, lerp, seg, lin, smooth, rng, mesh, sphere, cyl, std, real, LOOKS, bench, studio, dots } from "./core.js";
+import { THREE, V, clamp, lerp, seg, lin, smooth, rng, mesh, sphere, cyl, std, real, LOOKS, bench, studio, dots, label } from "./core.js";
 import { SKYNOISE, makeEarth, makeStars } from "./eclipse.js";
 import { conifer } from "./watercycle.js";
 
@@ -61,19 +61,49 @@ function kitchen(scene) {
   } };
 }
 
+// ------------------------------------------------------------------ a core from a peat bog, lying on the bog
+LOOKS.s854_bog = "float n = fbm(q * 1.5), f = vn(q * 26.), g = vn(q * vec3(60., 9., 18.)); hgt = .05 * n + .02 * f + .012 * g; tint = mix(vec3(.62, .55, .50), vec3(1.5, 1.32, .92), smoothstep(.40, .62, n + .12 * g)) * (.72 + .5 * f);";
+LOOKS.s854_core = `float n = fbm(q * vec3(2.4, 5., 5.)), f = vn(q * vec3(70., 16., 16.)), g = vn(q * vec3(16., 70., 40.)), x = q.x + .16 * (n - .47);
+  vec3 a = vec3(.19, .115, .05), b = vec3(.040, .020, .011), c = vec3(.105, .040, .017), d = vec3(.018, .011, .008), e = vec3(.34, .28, .20), k = a;
+  k = mix(k, b, smoothstep(-1.52, -1.46, x)); k = mix(k, c, smoothstep(-.80, -.70, x)); k = mix(k, d, smoothstep(.12, .17, x)); k = mix(k, c * 1.15, smoothstep(.60, .70, x)); k = mix(k, e, smoothstep(1.32, 1.38, x));
+  float soft = 1. - smoothstep(1.32, 1.38, x); hgt = .02 * n + soft * (.012 * f + .014 * g); tint = k * (.62 + .5 * n + soft * .55 * g * f + .12 * f);`;
+LOOKS.s854_pol = "float n = vn(q * 34.), f = vn(q * 15.); hgt = .012 * n + .012 * f; tint = vec3(.78 + .3 * n + .12 * f);";
+function bog(S, scene) {
+  const g = new THREE.Group(), q = rng(23), hq = S.hq; scene.add(g);
+  const gy = (x, z) => 0.16 * (fbm(x * 1.1 + 20, z * 1.1 + 20) - 0.47) * smooth(0.25, 1.1, Math.abs(z - 0.05 * x)), pg = new THREE.PlaneGeometry(16, 14, 160, 140).rotateX(-Math.PI / 2).translate(0, 0, -2), pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setY(i, gy(pp.getX(i), pp.getZ(i))); pg.computeVertexNormals(); mesh(pg, real("s854_bog", "#4d3b26", { roughness: 0.95 }), g).castShadow = false;
+  const bl = new THREE.PlaneGeometry(0.02, 1, 1, 5).translate(0, 0.5, 0), bp = bl.attributes.position; for (let i = 0; i < bp.count; i++) { const y = bp.getY(i); bp.setXYZ(i, bp.getX(i) * (1 - 0.9 * y), y * (1 - 0.25 * y), 0.55 * y * y); } bl.computeVertexNormals();
+  const N = hq ? 5200 : 2400, gr = new THREE.InstancedMesh(bl, std("#ffffff", { roughness: 0.8, side: THREE.DoubleSide }), N), col = ["#b79a5c", "#8f7a3f", "#6f7d38", "#c9b077", "#7a5c33"].map((c) => new THREE.Color(c)); let n = 0;
+  while (n < N) { const x = -5.5 + 11 * q(), z = -5 + 8.5 * q(); if (Math.abs(z) < 0.42 && Math.abs(x) < 2.5) { q(); continue; } if (noise(x * 1.7 + 9, z * 1.7 + 30) < 0.40 + 0.25 * q()) continue; const h = 0.16 + 0.34 * q(); QQ.setFromEuler(EE.set(0.2 + 0.7 * q(), q() * 6.28, 0, "YXZ")); M4.compose(V(x, gy(x, z) - 0.01, z), QQ, V(1, h, h)); gr.setMatrixAt(n, M4); gr.setColorAt(n, col[Math.floor(q() * 5)]); n++; }
+  gr.castShadow = gr.receiveShadow = true; gr.frustumCulled = false; g.add(gr);
+  const co = new THREE.Group(); g.add(co); co.position.y = 0.26; co.rotation.y = 0.05; const L = 4.4, tube = new THREE.CylinderGeometry(0.262, 0.262, L + 0.24, 56, 1, true, Math.PI, Math.PI).rotateZ(Math.PI / 2), ins = new THREE.CylinderGeometry(0.245, 0.245, L + 0.24, 56, 1, true, Math.PI, Math.PI).rotateZ(Math.PI / 2), tm = new THREE.MeshPhysicalMaterial({ color: "#b9bfc2", metalness: 0.75, roughness: 0.34, side: THREE.DoubleSide });
+  mesh(tube, tm, co); mesh(ins, tm, co); for (const z of [-1, 1]) mesh(new THREE.BoxGeometry(L + 0.24, 0.012, 0.02), tm, co, 0, 0, z * 0.2535);
+  const cg = new THREE.CylinderGeometry(0.236, 0.236, L, 72, 150).rotateZ(Math.PI / 2), cp = cg.attributes.position; for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), y = cp.getY(i), z = cp.getZ(i), a = Math.atan2(y, z), s = 1 - 0.07 * noise(x * 7 + 40, a * 2.2 + 9) - 0.03 * noise(x * 26 + 40, a * 7 + 9); cp.setXYZ(i, x, y * s, z * s); } cg.computeVertexNormals(); mesh(cg, real("s854_core", "#ffffff", { roughness: 0.72, clearcoat: 0.25, clearcoatRoughness: 0.5 }), co);
+  const lab = (t, x) => { const o = label(t, { w: 0.8, h: 0.27, bg: "#fffdf5", color: "#2a2018" }); o.position.set(x, 0.62, -0.42); g.add(o); return o; }, la = lab("top", -1.95), lb = lab("deep", 1.95);
+  // pollen, greatly magnified, in a round window
+  const w = new THREE.Group(); g.add(w); const disc = mesh(new THREE.CircleGeometry(0.82, 72), new THREE.MeshBasicMaterial({ color: "#efe3bd" }), w), ring = mesh(new THREE.TorusGeometry(0.83, 0.03, 16, 96), std("#2b2f33", { roughness: 0.35, metalness: 0.5 }), w); disc.castShadow = disc.receiveShadow = ring.castShadow = false;
+  const pm = (c) => real("s854_pol", c, { roughness: 0.55, clearcoat: 0.25 }), gn = [], pol = (x, y, s) => { const o = new THREE.Group(); w.add(o); o.position.set(x, y, 0.22); o.scale.setScalar(s); gn.push(o); return o; };
+  for (const [x, y, s] of [[-0.36, 0.24, 1], [0.12, -0.44, 0.86]]) { const o = pol(x, y, s), m = pm("#d9a63c"), b = mesh(sphere(0.17, 40, 28), m, o); b.scale.set(1.15, 0.85, 1); for (const e of [-1, 1]) { const a = mesh(sphere(0.125, 36, 24), pm("#e8c978"), o, e * 0.18, 0.08, 0.02); a.scale.set(1, 0.95, 1.1); } }
+  { const o = pol(0.34, 0.22, 1), m = pm("#e0b12f"); mesh(sphere(0.19, 40, 28), m, o); const sp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.022, 0.075, 10).translate(0, 0.0375, 0), m, 90), up = V(0, 1, 0); for (let i = 0; i < 90; i++) { const y = 1 - 2 * (i + 0.5) / 90, r = Math.sqrt(1 - y * y), a = i * 2.39996, d = V(r * Math.cos(a), y, r * Math.sin(a)); QQ.setFromUnitVectors(up, d); M4.compose(d.multiplyScalar(0.185), QQ, V(1, 1, 1)); sp.setMatrixAt(i, M4); } o.add(sp); }
+  for (const [x, y, s] of [[-0.42, -0.30, 1], [0.56, -0.22, 0.8]]) { const o = pol(x, y, s); mesh(sphere(0.15, 40, 28), pm("#cfc06a"), o); const po = mesh(new THREE.TorusGeometry(0.032, 0.012, 10, 24), pm("#a08a3a"), o, 0.05, 0.05, 0.135); po.rotation.set(-0.35, 0.35, 0); }
+  const spot = mesh(new THREE.TorusGeometry(0.12, 0.012, 10, 48), new THREE.MeshBasicMaterial({ color: "#fffdf5" }), g, 0.95, 0.52, 0.02); spot.rotation.x = -Math.PI / 2 + 0.55; spot.castShadow = false; const ln = mesh(cyl(0.008, 0.008, 1, 8), spot.material, g); ln.castShadow = false;
+  const P0 = V(0.35, 1.12, -0.8), up = V(0, 1, 0);
+  return { g, set(t, cam) { const p = seg(t, 3.7, 4.7); la.quaternion.copy(cam.quaternion); lb.quaternion.copy(cam.quaternion); w.visible = spot.visible = ln.visible = p > 0.01; if (!w.visible) return; w.quaternion.copy(cam.quaternion); w.position.lerpVectors(spot.position, P0, p); w.scale.setScalar(Math.max(0.05, 0.84 * p)); gn.forEach((o, i) => o.rotation.set(0.25 * Math.sin(t * 0.5 + i), 0.35 * Math.sin(t * 0.4 + i * 2), 0.5 * i + 0.1 * t));
+    const a = spot.position, d = w.position.clone().sub(a), l = Math.max(0.01, d.length() - 0.84 * w.scale.x); d.normalize(); ln.position.copy(a).addScaledVector(d, l / 2); ln.scale.set(1, l, 1); ln.quaternion.setFromUnitVectors(up, d); } };
+}
+
 export default {
   id: "s8-5-4", book: "s8", sec: "5.4", title: { en: "How did this boulder get here?", vi: "Tảng đá này đến đây bằng cách nào?" },
   scenes: [
     { name: "Question", dur: 9, vi: "Một tảng đá khổng lồ nằm trơ trọi giữa thung lũng, khác hẳn đá xung quanh. Ai đã mang nó tới?", caps: [[0.8, 9, "How did this huge <b>boulder</b> get here?"]],
       cam: [[0, [2.6, 2.6, 11.4], [0.2, 1.35, 0]], [9, [1.5, 1.7, 8.0], [0.25, 0.95, 0.8]]] },
-    { name: "Glacial period", dur: 12, stack: true, vi: "Trong thời kì băng hà, Trái Đất lạnh hơn nhiều và băng lan từ hai cực ra rất xa. (Vùng băng được vẽ đơn giản.)", caps: [[0.8, 12, "Once, Earth was much colder."], [4.6, 12, "Ice spread: a <b class='lo'>glacial period</b>."]],
-      cam: [[0, [0.6, 3.6, 7.6], [0, -0.15, 0]], [12, [-0.3, 4.2, 6.6], [0, -0.15, 0]]] },
+    { name: "Glacial period", dur: 14.5, stack: true, flow: true, vi: "Trong thời kì băng hà, Trái Đất lạnh hơn nhiều và băng lan ra rất xa. Một kỉ băng hà gồm nhiều lần như vậy, xen giữa là các thời kì gian băng ấm hơn. (Vùng băng được vẽ đơn giản.)", caps: [[0.8, 8.6, "Once, Earth was much colder."], [3.6, 8.6, "Ice spread: a <b class='lo'>glacial period</b>."], [8.9, 14.5, "An <b>ice age</b>: glacial and interglacial periods in turn."]],
+      cam: [[0, [0.6, 3.6, 7.6], [0, -0.15, 0]], [14.5, [-0.3, 4.2, 6.6], [0, -0.15, 0]]] },
     { name: "River of ice", dur: 13, stack: true, vi: "Sông băng là dòng sông bằng băng, trôi rất chậm xuống dốc và mang đá theo. Trong phim nó được tua nhanh rất nhiều.", caps: [[0.8, 13, "A <b>glacier</b>: a river of ice."], [5.4, 13, "It carries rocks downhill."]],
       cam: [[0, [2.6, 5.0, 11.0], [0.2, 1.9, -4]], [6, [1.8, 4.3, 9.4], [0.2, 1.9, -2]], [13, [1.7, 3.9, 9.0], [0.3, 1.45, 0]]] },
-    { name: "The ice melts", dur: 13, stack: true, vi: "Khí hậu ấm lên, băng tan và lùi dần. Đó là thời kì gian băng. Tảng đá nằm lại.", caps: [[0.8, 13, "It gets warmer: an <b class='hi'>interglacial period</b>."], [6.4, 13, "The boulder stays."]],
-      cam: [[0, [1.7, 3.9, 9.0], [0.3, 1.45, 0]], [4.5, [1.9, 3.3, 9.9], [0.2, 0.7, 0]], [13, [1.4, 2.1, 8.8], [0.25, 0.4, 0.8]]] },
-    { name: "Try it", dur: 11, vi: "Em thử ở nhà: làm đông vài viên sỏi trong nước. Khi đá tan, sỏi nằm lại, giống tảng đá kia.", caps: [[0.8, 5.2, "Freeze some stones in <b>ice</b>."], [5.6, 11, "The ice melts. The stones <b>stay</b>."]], flow: true,
-      cam: [[0, [1.8, 2.3, 5.4], [0, 0.5, 0]], [11, [0.5, 2.3, 4.6], [0, 0.36, 0]]] },
+    { name: "The ice melts", dur: 19.5, stack: true, flow: true, vi: "Khí hậu ấm lên, băng tan: thời kì gian băng, và tảng đá nằm lại. Lõi than bùn cũng là bằng chứng: phấn hoa trong từng lớp (phóng to rất nhiều lần) cho biết ngày xưa cây gì mọc và khí hậu ra sao.", caps: [[0.8, 11, "It gets warmer: an <b class='hi'>interglacial period</b>."], [5.6, 11, "The boulder stays."], [11.4, 15.0, "<b>Peat bog</b> core: deeper peat is older."], [15.2, 19.5, "Its <b>pollen</b> shows what the climate was like."]],
+      cam: [[0, [1.7, 3.9, 9.0], [0.3, 1.45, 0]], [4.5, [1.9, 3.3, 9.9], [0.2, 0.7, 0]], [11.2, [1.4, 2.1, 8.8], [0.25, 0.4, 0.8]], [11.21, [-0.6, 3.0, 4.5], [0, 0.15, 0.1]], [14.6, [0.1, 3.0, 4.7], [0.05, 0.35, 0.05]], [15.8, [0.2, 3.7, 4.7], [0.1, 0.72, 0]], [19.5, [0.4, 3.65, 4.7], [0.1, 0.74, 0]]] },
+    { name: "Try it", dur: 10, vi: "Em thử ở nhà: làm đông vài viên sỏi trong nước. Khi đá tan, sỏi nằm lại, giống tảng đá kia.", caps: [[0.8, 5.2, "Freeze some stones in <b>ice</b>."], [5.6, 10, "The ice melts. The stones <b>stay</b>."]], flow: true,
+      cam: [[0, [1.8, 2.3, 5.4], [0, 0.5, 0]], [10, [0.5, 2.3, 4.6], [0, 0.36, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Trên quả cầu này, băng chỉ có ở gần hai cực. Đây là thời kì băng hà hay gian băng?", caps: [[0.6, 10, "Ice only near the poles."], [2.4, 10, "<b>Glacial</b> or <b>interglacial</b> period?"], [10.5, 14, "<b class='big'>Interglacial!</b>"]],
       cam: [[0, [-0.4, 3.7, 7.4], [0, -0.18, 0]], [14, [0.5, 3.6, 6.9], [0, -0.18, 0]]] }
   ],
@@ -83,16 +113,17 @@ export default {
     const sp = new THREE.Group(); scene.add(sp); sp.add(makeStars(S.hq ? 1000 : 500)); const E = makeEarth(1.6); sp.add(E.g); const u = E.u, m = E.ball.material; u.uIce = { value: 0 }; u.uSun.value.set(14, 15, 24); u.uSpec.value = 0.12; E.g.rotation.x = 0.12;
     m.fragmentShader = "uniform float uIce;\n" + m.fragmentShader.replace("float cl = cloud(ca, o)", `float la = asin(o.y) * 57.2958, lo2 = atan(-o.z, o.x) * 57.2958, am = smoothstep(62., 34., abs(lo2 + 92.)), eu = smoothstep(46., 22., abs(lo2 - 22.)); float lim = 74. - 33. * am - 21. * eu + 9. * (n - .48) + 5. * (n2 - .48); float ic = smoothstep(-1., 1., la - mix(90., lim, uIce)) * step(.01, uIce), so = smoothstep(-1., 1., -la - mix(80., 59., uIce) - 8. * (n - .48)) * step(.01, uIce);
       col = mix(col, white * (.86 + .22 * smoothstep(0., 9., la - mix(90., lim, uIce))), max(ic, so)); float cl = cloud(ca, o)`);
-    const W = valley(S, scene), K = kitchen(scene), kb = studio("#6d7f86", "#3a4a52", "#182228");
+    const W = valley(S, scene), K = kitchen(scene), B = bog(S, scene), kb = studio("#6d7f86", "#3a4a52", "#182228");
     const sky = mesh(sphere(70, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, vertexShader: "varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec3 vP;" + SKYNOISE + `void main() { vec3 d = normalize(vP); float h = max(0., d.y); vec3 s = mix(vec3(.60, .76, .90), vec3(.06, .22, .60), pow(h, .5)); vec2 p = d.xz / (h + .2); float c = smoothstep(.48, .78, fbm(vec3(p * .8 + 2., 3.))) * smoothstep(.02, .2, h); gl_FragColor = vec4(mix(s, vec3(.95), c * .75), 1.);` + END + "}" }), W.g); sky.castShadow = sky.receiveShadow = false; sky.renderOrder = -4;
     const q = rng(31), nS = S.hq ? 420 : 220, sn = dots(nS, 0.014, new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.9 })), fl = Array.from({ length: nS }, () => [(q() - 0.5) * 11, q(), -4 + 11 * q(), q() * 6.28, 0.6 + q()]); W.g.add(sn.mesh); sn.mesh.castShadow = false;
     const key0 = S.key.position.clone(), BL = new THREE.Color("#010207");
     return function frame(k, t, time) {
-      const space = k === 1 || k === 5, kit = k === 4, val = !space && !kit; sp.visible = space; K.g.visible = kit; W.g.visible = val; scene.background = kit ? kb : BL; S.key.position.copy(key0); S.key.intensity = 2.6; S.hemi.intensity = 0.45; S.rim.intensity = kit ? 2.2 : 0.6; S.fill.intensity = 0.6; scene.environmentIntensity = kit ? 0.7 : 0.45; S.key.color.set("#fff3e2");
-      if (space) { E.lon(90 - 50 + (k === 5 ? -0.5 : 1.2) * t); u.uCloud.value = k === 5 ? 0.22 : 0.5; u.uT.value = time; u.uIce.value = k === 1 ? 0.999 * seg(t, 3.4, 9.0) : 0; return; }
-      if (kit) { K.set(seg(t, 2.2, 9.4)); return; }
-      const cold = k === 2 ? 1 : k === 3 ? 1 - seg(t, 1.2, 8.0) : 0; W.cold.value = cold; S.key.position.set(-6, 8.5, 6); S.key.intensity = 3.1; S.hemi.intensity = 0.65; const end = k === 2 ? 5.2 : k === 3 ? lerp(5.2, -27, Math.pow(seg(t, 1.0, 10.5), 1.25)) : -30, mv = k === 2 ? 0.62 * t : 8.06, back = k === 2 ? 8.06 - mv : 0;
-      const th = k === 3 ? lerp(1.7, 1.2, seg(t, 1, 6)) : 1.7; W.setIce(end, mv, th); W.setRocks(back, end, th); W.setTrees(k === 0 ? 1 : k === 3 ? seg(t, 6.0, 11.5) : 0);
+      const space = k === 1 || k === 5, kit = k === 4, pt = k === 3 && t >= 11.205, val = !space && !kit && !pt; B.g.visible = pt; sp.visible = space; K.g.visible = kit; W.g.visible = val; scene.background = kit ? kb : BL; S.key.position.copy(key0); S.key.intensity = 2.6; S.hemi.intensity = 0.45; S.rim.intensity = kit ? 2.2 : 0.6; S.fill.intensity = 0.6; scene.environmentIntensity = kit ? 0.7 : 0.45; S.key.color.set("#fff3e2");
+      if (space) { E.lon(90 - 50 + (k === 5 ? -0.5 : 1.2) * t); u.uCloud.value = k === 5 ? 0.22 : 0.5; u.uT.value = time; u.uIce.value = k === 1 ? 0.999 * (seg(t, 2.8, 6.8) - 0.95 * seg(t, 8.8, 11.0) + 0.95 * seg(t, 11.6, 13.8)) : 0; return; }
+      if (kit) { K.set(seg(t, 2.0, 8.6)); return; }
+      if (pt) { S.key.position.set(-5, 8, 5); S.key.intensity = 3.0; S.hemi.intensity = 0.6; B.set(t - 11.2, S.camera); return; }
+      const cold = k === 2 ? 1 : k === 3 ? 1 - seg(t, 1.0, 6.8) : 0; W.cold.value = cold; S.key.position.set(-6, 8.5, 6); S.key.intensity = 3.1; S.hemi.intensity = 0.65; const end = k === 2 ? 5.2 : k === 3 ? lerp(5.2, -27, Math.pow(seg(t, 0.8, 9.0), 1.25)) : -30, mv = k === 2 ? 0.62 * t : 8.06, back = k === 2 ? 8.06 - mv : 0;
+      const th = k === 3 ? lerp(1.7, 1.2, seg(t, 1, 6)) : 1.7; W.setIce(end, mv, th); W.setRocks(back, end, th); W.setTrees(k === 0 ? 1 : k === 3 ? seg(t, 5.0, 9.8) : 0);
       const sw = k === 2 ? 1 : k === 3 ? 1 - seg(t, 0, 2) : 0; sn.mesh.visible = sw > 0.01; if (sw > 0.01) { fl.forEach((f, i) => { const y = 1 - ((f[1] + time * 0.10 * f[4]) % 1); sn.set(i, V(f[0] + 0.3 * Math.sin(time * 0.8 + f[3]) - y, y * 7, f[2]), sw * f[4]); }); sn.done(); }
     };
   }

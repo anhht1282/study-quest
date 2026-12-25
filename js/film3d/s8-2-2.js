@@ -37,28 +37,38 @@ function lens(scene, x, y, solute, seed) {
 /** small white heap of salt on a watch glass */
 function saltDish(scene, x, z) { const g = new THREE.Group(); scene.add(g); g.position.set(x, 0, z); const d = mesh(new THREE.LatheGeometry([[0.001, 0.02], [0.3, 0.035], [0.52, 0.12], [0.54, 0.13], [0.52, 0.145], [0.3, 0.06], [0.001, 0.045]].map((p) => new THREE.Vector2(...p)), 56), new THREE.MeshPhysicalMaterial({ color: "#8fa9b8", roughness: 0.25, clearcoat: 0.8, side: THREE.DoubleSide }), g); d.renderOrder = 1; mesh(new THREE.LatheGeometry([[0.36, 0.06], [0.27, 0.15], [0.16, 0.24], [0.06, 0.31], [0.001, 0.325]].map((p) => new THREE.Vector2(...p)), 40), real("disSugar", "#ffffff", { roughness: 0.6 }), g); return g; }
 
+/** heap of grains on a round dish; volume in cm3 on the scale of the beakers (100 cm3 of water = 1.35 units3) */
+function pileDish(scene, x, z, cm3, look, color, seed) {
+  const g = new THREE.Group(), R = Math.cbrt(cm3 * 0.0135 / 0.60); scene.add(g); g.position.set(x, 0, z); const D = R + 0.16;
+  mesh(new THREE.LatheGeometry([[0.001, 0.02], [D * 0.7, 0.03], [D, 0.11], [D + 0.03, 0.125], [D, 0.14], [D * 0.7, 0.055], [0.001, 0.045]].map((p) => new THREE.Vector2(...p)), 80), new THREE.MeshPhysicalMaterial({ color: "#6f8a9a", roughness: 0.25, clearcoat: 0.8, side: THREE.DoubleSide }), g);
+  const P = []; for (let i = 0; i <= 40; i++) { const u = i / 40; P.push(new THREE.Vector2(Math.max(0.001, R * (1 - u)), 0.05 + 0.62 * R * (u - 0.10 * Math.pow(u, 8)) + 0.03 * R * Math.sin(u * 3.14))); }
+  const G = new THREE.LatheGeometry(P, 120), a = G.attributes.position, q = rng(seed), w = Array.from({ length: 6 }, () => [2 + Math.floor(q() * 7), q() * 6.28, 0.008 + 0.010 * q()]); for (let i = 0; i < a.count; i++) { const X = a.getX(i), Y = a.getY(i), Z = a.getZ(i), an = Math.atan2(Z, X); let s = 1; for (const [n, f, k] of w) s += k * Math.sin(n * an + f + Y * 4 / R); a.setXYZ(i, X * s, Y, Z * s); } G.computeVertexNormals(); mesh(G, real(look, color, { roughness: 0.6 }), g); g.R = R; return g;
+}
+
 const O = V(0, LIFT, 0), HOT = 1.36;
 export default {
   id: "s8-2-2", book: "s8", sec: "2.2", title: { en: "Can water dissolve more and more?", vi: "Nước có hòa tan được mãi không?" },
   scenes: [
     { name: "Question", dur: 9, vi: "Cho tinh thể copper sulfate (màu xanh) vào nước, rồi thêm mãi. Có tan mãi được không?", caps: [[0.8, 9, "Add blue crystals."], [4.0, 9, "Can they dissolve <b>forever</b>?"]],
       cam: [[0, [1.0, 2.9, 7.2], [0.15, 1.3, 0]], [4.5, [0.4, 2.2, 6.2], [0.1, 1.2, 0]], [9, [-0.3, 1.9, 5.6], [0, 1.05, 0]]] },
-    { name: "Concentration", dur: 13, stack: true, vi: "Dung dịch loãng có ít hạt chất tan, dung dịch đậm đặc có nhiều hạt chất tan. Quả cầu là hình phóng to, chỉ là mô hình.", caps: [[0.8, 13, "<b class='lo'>Dilute</b>: few solute particles."], [6.0, 13, "<b class='hi'>Concentrated</b>: many solute particles."]],
-      cam: [[0, [0.4, 2.4, 9.8], [0, 1.42, 0]], [5.6, [-0.3, 2.3, 9.0], [0, 1.42, 0]], [13, [0.3, 2.3, 8.8], [0, 1.42, 0]]] },
-    { name: "Saturated", dur: 15, vi: "Thêm tiếp và khuấy: đến một lúc tinh thể nằm lại dưới đáy, không tan thêm nữa. Đó là dung dịch bão hòa.", flow: true, caps: [[0.8, 7.6, "Add more. Stir. Add more."], [9.0, 11.6, "Now some crystals stay."], [11.8, 15, "No more dissolves: a <b>saturated</b> solution."]],
-      cam: [[0, [0.6, 2.5, 6.8], [0.1, 1.2, 0]], [8.0, [0.2, 1.9, 6.0], [0.05, 1.05, 0]], [11.8, [-0.3, 1.7, 5.7], [0, 0.92, 0]], [15, [-0.5, 1.7, 5.5], [0, 0.92, 0]]] },
+    { name: "Concentration", dur: 11.5, stack: true, vi: "Dung dịch loãng có ít hạt chất tan, dung dịch đậm đặc có nhiều hạt chất tan. Quả cầu là hình phóng to, chỉ là mô hình.", caps: [[0.8, 11.5, "<b class='lo'>Dilute</b>: few solute particles."], [5.6, 11.5, "<b class='hi'>Concentrated</b>: many solute particles."]],
+      cam: [[0, [0.4, 2.4, 9.8], [0, 1.42, 0]], [5.6, [-0.3, 2.3, 9.0], [0, 1.42, 0]], [11.5, [0.3, 2.3, 8.8], [0, 1.42, 0]]] },
+    { name: "Saturated", dur: 23, vi: "Khi tinh thể không tan thêm nữa, ta có dung dịch bão hòa. Để so sánh độ tan, dùng cùng lượng nước và cùng nhiệt độ: 100 g nước ở 20 °C hòa tan được 36 g muối ăn, nhưng tới 204 g đường.", flow: true, caps: [[0.8, 7.6, "Add more. Stir. Add more."], [9.0, 11.6, "Now some crystals stay."], [11.8, 14.9, "No more dissolves: a <b>saturated</b> solution."], [15.3, 18.6, "How much dissolves in 100 g of water?"], [18.8, 23, "Sugar: greater <b>solubility</b>."]],
+      cam: [[0, [0.6, 2.5, 6.8], [0.1, 1.2, 0]], [8.0, [0.2, 1.9, 6.0], [0.05, 1.05, 0]], [11.8, [-0.3, 1.7, 5.7], [0, 0.92, 0]], [15, [-0.5, 1.7, 5.5], [0, 0.92, 0]], [15.01, [-0.9, 4.0, 9.6], [0.1, 0.55, 0.2]], [23, [0.6, 3.7, 8.8], [0.15, 0.55, 0.2]]] },
     { name: "Heat", dur: 14, vi: "Đun nóng dung dịch từ 20 °C lên 60 °C: các tinh thể tan tiếp. Với hầu hết chất tan, nhiệt độ càng cao thì độ tan càng lớn.", flow: true, caps: [[0.8, 4.6, "Heat the saturated solution."], [4.8, 9.8, "The last crystals <b>dissolve</b>."], [10.0, 14, "Hotter water: higher <b class='hi'>solubility</b>."]],
       cam: [[0, [1.6, 3.2, 10.0], [0.1, 1.95, 0]], [4.6, [0.7, 3.1, 8.8], [0.1, 2.3, 0]], [10.0, [-0.2, 3.1, 8.2], [0.1, 2.5, 0]], [14, [-0.8, 3.2, 8.8], [0.1, 2.35, 0]]] },
-    { name: "Tea", dur: 10, stack: true, vi: "Cùng một lượng đường: trà đá không hòa tan hết, trà nóng thì tan hết.", caps: [[0.8, 10, "<b class='lo'>Iced tea</b>: some sugar stays."], [4.8, 10, "<b class='hi'>Hot tea</b>: all dissolves."]],
-      cam: [[0, [-1.6, 2.2, 6.6], [-0.7, 1.0, 0]], [4.2, [-0.9, 2.0, 6.2], [-0.45, 1.0, 0]], [7.0, [0.8, 2.1, 6.7], [0.2, 1.05, 0]], [10, [0.5, 2.1, 6.8], [0.1, 1.05, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Ở 20 °C, 100 g nước hòa tan được nhiều nhất 32 g potassium nitrate. Với 300 g nước thì sao?", caps: [[0.8, 10, "How much salt will <b class='lo'>300 g</b> water dissolve?"], [10.5, 14, "<b class='big'>3 × 32 g = 96 g</b>"]],
-      cam: [[0, [0.3, 3.5, 9.4], [0.1, 0.7, 0.2]], [10, [-0.3, 3.3, 9.0], [0.1, 0.7, 0.2]], [14, [0.1, 3.3, 8.8], [0.1, 0.7, 0.2]]] }
+    { name: "Tea", dur: 9, stack: true, vi: "Cùng một lượng đường: trà đá không hòa tan hết, trà nóng thì tan hết.", caps: [[0.8, 9, "<b class='lo'>Iced tea</b>: some sugar stays."], [4.6, 9, "<b class='hi'>Hot tea</b>: all dissolves."]],
+      cam: [[0, [-1.6, 2.2, 6.6], [-0.7, 1.0, 0]], [4.2, [-0.9, 2.0, 6.2], [-0.45, 1.0, 0]], [7.0, [0.8, 2.1, 6.7], [0.2, 1.05, 0]], [9, [0.5, 2.1, 6.8], [0.1, 1.05, 0]]] },
+    { name: "Quiz", dur: 13.5, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Ở 20 °C, 100 g nước hòa tan được nhiều nhất 32 g potassium nitrate. Với 300 g nước thì sao?", caps: [[0.8, 10, "How much <b>potassium nitrate</b> dissolves in <b class='lo'>300 g</b> water?"], [10.5, 13.5, "<b class='big'>3 × 32 g = 96 g</b>"]],
+      cam: [[0, [0.3, 3.5, 9.4], [0.1, 0.7, 0.2]], [10, [-0.3, 3.3, 9.0], [0.1, 0.7, 0.2]], [13.5, [0.1, 3.3, 8.8], [0.1, 0.7, 0.2]]] }
   ],
   async build(S) {
     const { scene } = S, bgC = room(), bgW = room(true, 12), table = bench(16, 7, "#8f6240"); scene.add(table);
     const main = labBeaker(BR, BH, [["50", 0.62], ["100", 1.12], ["150", 1.6]], { spout: Math.PI * 0.86 }), left = labBeaker(0.72, 1.35, [["50", 0.5], ["100", 0.88]]), right = labBeaker(0.72, 1.35, [["50", 0.5], ["100", 0.88]]); scene.add(main.g, left.g, right.g); floor(main, 0.755); floor(left, 0.68); floor(right, 0.68);
     const sp = [spoonful(scene, 5), spoonful(scene, 19), spoonful(scene, 43)], spn = new THREE.Group(), tip = spoon(5.0, 0.25); spn.add(tip); scene.add(spn); const stirrer = rod(scene, 4.4, 0.05), M = new THREE.Matrix4();
     const pile = spoonful(scene, 71), lA = lens(scene, -1.55, 2.62, 4, 3), lB = lens(scene, 1.55, 2.62, 22, 8);
+    // comparing two solutes: the heaps are to scale with the water (36 g salt = 30 cm3, 204 g sugar = 240 cm3)
+    const cmp = new THREE.Group(); scene.add(cmp); const hs = [pileDish(cmp, -2.15, 1.25, 30, "disSugar", "#ffffff", 4), pileDish(cmp, 1.75, 0.75, 240, "disSugar", "#f6ead2", 8)], ht = [["salt 36 g", -2.15, 0.2], ["sugar 204 g", 1.75, 0.5]].map(([s, x, y], i) => { const l = label(s, { w: i ? 1.5 : 1.25, h: 0.36, bg: "#ffe9d2", color: "#7a3a05", size: 0.68 }); l.position.set(x, y, i ? 2.35 : 2.4); cmp.add(l); return l; });
     // heating
     const heat = new THREE.Group(), KH = 1.45, TY = TOP * KH; scene.add(heat); const tri = tripod(), bn = burner(); tri.scale.setScalar(KH); bn.g.scale.setScalar(KH); heat.add(tri, bn.g); const thG = new THREE.Group(); heat.add(thG); const th = thermometer(thG, { len: 3.5, max: 100, step: 20, minor: 10, y0: 0.62, r: 0.13 }); const st = steam(22, 0.4, 1.5, 0.75); heat.add(st.g); const bb = bubbles(BR * 0.9, 60); heat.add(bb.mesh);
     const c = document.createElement("canvas"); c.width = 384; c.height = 160; const cx = c.getContext("2d"), ct = new THREE.CanvasTexture(c); ct.colorSpace = THREE.SRGBColorSpace; const card = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.54), new THREE.MeshBasicMaterial({ map: ct, transparent: true, toneMapped: false })); heat.add(card); let lastT = -1;
@@ -75,10 +85,11 @@ export default {
     const poseSpoon = (t, a) => { const i = seg(t, a - 1.6, a - 0.4), out = seg(t, a + 0.9, a + 1.9); spn.visible = i > 0.001 && out < 0.999; spn.position.set(0.12 + 4.6 * (1 - i + out), 2.42 + 1.3 * (1 - i + out), 0.05); spn.rotation.z = 0.42; tip.rotation.x = 1.9 * seg(t, a - 0.1, a + 0.7) * (1 - out); spn.updateMatrixWorld(true); return tip.matrixWorld; };
     const stirIt = (o, on, time) => { stirrer.visible = on > 0.01; const a = time * 4.2; stirrer.position.set(o.x + 0.33 * Math.cos(a), o.y + 0.1 + 3.6 * (1 - on), o.z + 0.33 * Math.sin(a)); stirrer.rotation.set(0.10 * Math.sin(a), 0, 0.24 + 0.07 * Math.cos(a)); };
     return function frame(k, t, time) {
-      scene.background = k === 4 ? bgW : bgC; S.key.intensity = 2.6; S.rim.intensity = k === 4 ? 1.6 : 2.4; const one = k === 0 || k === 2 || k === 3;
-      main.g.visible = one; left.g.visible = right.g.visible = k === 1; [...sp, pile].forEach((s) => { s.mesh.visible = false; }); spn.visible = stirrer.visible = false; heat.visible = k === 3; tea.visible = k === 4; qz.visible = k === 5; lA.set(t, k === 1 ? seg(t, 1.0, 2.2) : 0, S.camera); lB.set(t, k === 1 ? seg(t, 5.4, 6.6) : 0, S.camera); main.g.position.copy(O);
+      scene.background = k === 4 ? bgW : bgC; S.key.intensity = 2.6; S.rim.intensity = k === 4 ? 1.6 : 2.4; const two = k === 2 && t >= 15.005, one = k === 0 || (k === 2 && !two) || k === 3; cmp.visible = two;
+      main.g.visible = one; left.g.visible = right.g.visible = k === 1 || two; [...sp, pile].forEach((s) => { s.mesh.visible = false; }); spn.visible = stirrer.visible = false; heat.visible = k === 3; tea.visible = k === 4; qz.visible = k === 5; lA.set(t, k === 1 ? seg(t, 1.0, 2.2) : 0, S.camera); lB.set(t, k === 1 ? seg(t, 5.4, 6.6) : 0, S.camera); main.g.position.copy(O);
       if (k === 0) { const m = poseSpoon(t, 2.3), g = lin(t, 4.6, 8.8); sp[0].mesh.visible = true; sp[0].pose(O, m, t - 2.3, 1, g, seg(t, 4.4, 5.4), time); stirIt(O, seg(t, 3.7, 4.7), time); tint(main, 0.42 * smooth(0, 1, g) + 0.03 * seg(t, 3, 4)); }
       else if (k === 1) { left.g.position.set(-1.55, LIFT, 0); right.g.position.set(1.55, LIFT, 0); tint(left, 0.16, 0.88); tint(right, 0.95, 0.88); }
+      else if (two) { left.g.position.set(-2.0, LIFT, -1.3); right.g.position.set(1.6, LIFT, -2.0); tint(left, 0, 0.88); tint(right, 0, 0.88); ht.forEach((l, i) => { pop(l, seg(t, 18.6 + 0.3 * i, 19.3 + 0.3 * i)); l.quaternion.copy(S.camera.quaternion); }); }
       else if (k === 2) {
         // three spoonfuls: all of the first, a third of the second and none of the third dissolve
         const add = [1.7, 4.9, 8.0].map((a) => a), n = t < 3.7 ? 0 : t < 6.9 ? 1 : 2, m = poseSpoon(t, add[n]), g0 = lin(t, 3.2, 6.2), g1 = lin(t, 6.6, 9.6), so = seg(t, 2.9, 3.7) * (1 - seg(t, 11.0, 12.2)), st1 = seg(t, 3.3, 4.2) * (1 - seg(t, 10.2, 12.2)); M.copy(m);

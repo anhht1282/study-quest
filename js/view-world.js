@@ -87,7 +87,7 @@
     import("./world3d/" + file).then(function (mod) {
       if (!alive) return;
       scene = mod.mount(sh.canvas, sh.labels, makeDesc(function () { if (alive) giveUp("context lost"); }));
-      sh.loading.remove();
+      (scene.ready || Promise.resolve()).then(function () { sh.loading.remove(); });
       onReady(scene);
     }).catch(function (e) { if (alive) giveUp(e); });
   }

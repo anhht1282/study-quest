@@ -94,34 +94,46 @@ function buildRow(scene) {
   });
 }
 
+// ------------------------------------------------------------------ gravity around the Earth: melons fall towards its centre
+function globe(scene) {
+  const g = new THREE.Group(), R0 = 1.4, C = V(0, 2.3, 0); scene.add(g); const e = makeEarth(R0); e.u.uSun.value.copy(SUN); e.u.uAmb.value = 0.12; e.u.uCloud.value = 0.7; e.lon(15); const o = new THREE.Group(); e.g.rotation.y = -Math.PI / 2; o.add(e.g); o.position.copy(C); g.add(o);
+  const S = 0.32, H = 0.665 * S, dir = (a, z = 0) => V(Math.sin(a), Math.cos(a), z).normalize(), UPV = V(0, 1, 0), DOWN = V(0, -1, 0), mk = (d) => { const m = melon(g, false); m.scale.setScalar(S); m.quaternion.setFromUnitVectors(UPV, d); return { m, d }; };
+  const M = [0.35, 2.55, 4.0, 5.35].map((a) => mk(dir(a, 0.12))), A = []; for (let k = 0; k < 10; k++) { const d = dir(k * 0.6283 + 0.05), a = forceArrow(g, 0.62); a.quaternion.setFromUnitVectors(DOWN, d.clone().negate()); a.position.copy(C).addScaledVector(d, R0 + 0.82); A.push(a); }
+  const far = mk(dir(1.45, 0.1)), fa = forceArrow(g, 1.05); fa.quaternion.setFromUnitVectors(DOWN, far.d.clone().negate()); return { g, set(t) {
+    M.forEach((q, k) => { const f = clamp((t - 1.0 - k * 0.7) / 1.3), on = 1 - seg(t, 7.0, 7.7); q.m.visible = on > 0.02; q.m.scale.setScalar(S * Math.max(0.01, on)); q.m.position.copy(C).addScaledVector(q.d, lerp(R0 + 1.05, R0 + H * 0.98, f * f)); });
+    A.forEach((a, k) => { const p = seg(t, 4.3 + k * 0.08, 5.1 + k * 0.08) * (1 - seg(t, 6.9, 7.6)); a.visible = p > 0.01; a.scale.setScalar(Math.max(0.01, p)); });
+    const on = seg(t, 7.4, 8.0), r = lerp(2.55, 4.15, seg(t, 8.2, 11.4)), w = (2.55 / r) ** 2; far.m.visible = fa.visible = on > 0.01; far.m.scale.setScalar(1.35 * S * Math.max(0.01, on)); far.m.position.copy(C).addScaledVector(far.d, r); fa.position.copy(far.m.position).addScaledVector(far.d, -0.12); fa.position.z += 0.24; fa.scale.setScalar(Math.max(0.01, on * w)); } }; // force: 1 / distance from the centre squared
+}
+
 const swing = (t, a, slow = 2.0) => (t < a ? 0 : 1 - Math.exp(-slow * (t - a)) * Math.cos(6.2 * (t - a)));   // how a spring settles
-const MAIN = [0, 2.35, 0];
+const MAIN = [0, 2.35, 0], PAN = 11;
 export default {
   id: "weight", poster: 3, title: { en: "Does a melon weigh the same on the Moon?", vi: "Quả dưa có nặng như nhau trên Mặt Trăng không?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Mang một quả dưa hấu lên Mặt Trăng. Nó có nặng như ở Trái Đất không?", caps: [[0.8, 8, "Does a melon <b>weigh</b> the same on the Moon?"]],
-      cam: [[0, [2.6, 1.0, 5.2], [0.3, 0.95, 0]], [8, [3.4, 2.4, 10.8], [-0.2, 2.35, 0]]] },
-    { name: "On Earth", dur: 14, vi: "Khối lượng là lượng chất trong vật (kg). Trọng lượng là lực hấp dẫn kéo vật xuống (N). Trên Trái Đất mỗi 1 kg bị kéo với lực 10 N.", caps: [[0.8, 14, "<b class='lo'>Mass</b>: 2 kg"], [5.4, 14, "<b class='hi'>Weight</b> on Earth: 2 × 10 = <b>20 N</b>"]],
-      cam: [[0, [-2.4, 2.4, 11.0], MAIN], [5.4, [-1.4, 2.6, 11.0], MAIN], [8.2, [0.3, 4.2, 4.2], [0.05, 3.75, 0]], [10.2, [0.3, 4.2, 4.2], [0.05, 3.75, 0]], [12.8, [1.4, 2.6, 10.8], MAIN], [14, [1.5, 2.6, 10.7], MAIN]] },
-    { name: "On the Moon", dur: 13, vi: "Mặt Trăng hút yếu hơn: mỗi 1 kg chỉ bị kéo với lực 1.6 N. Mũi tên lực ngắn hơn nhiều, lò xo gần như không dãn.", caps: [[0.8, 13, "<b class='hi'>Weight</b> on the Moon: 2 × 1.6 = <b>3.2 N</b>"]],
-      cam: [[0, [1.6, 2.5, 10.8], MAIN], [4.6, [0.8, 2.6, 10.6], MAIN], [7.2, [0.3, 4.4, 4.2], [0.05, 3.95, 0]], [9.2, [0.3, 4.4, 4.2], [0.05, 3.95, 0]], [11.8, [-1.2, 2.7, 9.7], [0, 2.5, 0]], [13, [-1.4, 2.7, 9.6], [0, 2.5, 0]]] },
-    { name: "Same mass", dur: 12, vi: "Cân thăng bằng so sánh khối lượng. Trên Mặt Trăng quả dưa vẫn cân bằng với quả cân 2 kg: lượng chất không đổi.", caps: [[0.8, 12, "<b class='lo'>Mass</b> is still 2 kg."], [6.0, 12, "Only <b class='hi'>weight</b> changed."]],
-      cam: [[0, [-2.6, 2.4, 6.6], [-0.2, 1.5, 0]], [6, [0.6, 2.3, 7.3], [0, 1.5, 0]], [12, [1.8, 2.3, 7.0], [0.1, 1.5, 0]]] },
-    { name: "Four worlds", dur: 12, vi: "Cùng quả dưa 2 kg ở bốn nơi. Sao Mộc hút mạnh nhất: 25 N/kg. (Kích thước không đúng tỉ lệ; Sao Mộc thật ra không có mặt đất.)", caps: [[0.8, 12, "Stronger gravity <i>→</i> more <b>weight</b>"]],
-      cam: [[0, [-2.6, 2.9, 9.4], [-1.9, 2.85, 0]], [5.4, [2.2, 2.9, 10.6], [1.6, 2.75, 0]], [8.0, [0.2, 2.8, 13.2], [0, 2.6, 0]], [12, [-0.4, 2.8, 13.0], [0, 2.6, 0]]] },
+    { name: "Question", dur: 7, vi: "Mang một quả dưa hấu lên Mặt Trăng. Nó có nặng như ở Trái Đất không?", caps: [[0.8, 7, "Does a melon <b>weigh</b> the same on the Moon?"]],
+      cam: [[0, [2.6, 1.0, 5.2], [0.3, 0.95, 0]], [7, [3.4, 2.4, 10.8], [-0.2, 2.35, 0]]] },
+    { name: "Gravity", dur: 13.5, flow: true, vi: "Lực hấp dẫn của Trái Đất kéo mọi vật về phía tâm Trái Đất, dù vật ở phía nào. Càng ra xa, lực càng yếu. (Quả dưa vẽ to hơn thật rất nhiều.)", caps: [[0.8, 7.2, "<b class='hi'>Gravity</b> pulls <b>towards the centre</b> of the Earth."], [8.0, 13.5, "Further away, the force is <b class='hi'>weaker</b>."]],
+      cam: [[0, [-1.6, 3.2, 9.4], [0, 2.3, 0]], [7.2, [0.4, 2.9, 9.0], [0, 2.3, 0]], [10.5, [1.2, 2.7, 8.8], [1.45, 2.3, 0]], [13.5, [1.6, 2.7, 8.4], [1.5, 2.3, 0]]] },
+    { name: "On Earth", dur: 13, vi: "Khối lượng là lượng chất trong vật (kg). Trọng lượng là lực hấp dẫn kéo vật xuống (N). Trên Trái Đất mỗi 1 kg bị kéo với lực 10 N.", caps: [[0.8, 13, "<b class='lo'>Mass</b>: 2 kg"], [5.4, 13, "<b class='hi'>Weight</b> on Earth: 2 × 10 = <b>20 N</b>"]],
+      cam: [[0, [-2.4, 2.4, 11.0], MAIN], [5.4, [-1.4, 2.6, 11.0], MAIN], [8.2, [0.3, 4.2, 4.2], [0.05, 3.75, 0]], [10.2, [0.3, 4.2, 4.2], [0.05, 3.75, 0]], [12.4, [1.4, 2.6, 10.8], MAIN], [13, [1.5, 2.6, 10.7], MAIN]] },
+    { name: "On the Moon", dur: 19, flow: true, vi: "Mặt Trăng hút yếu hơn: mỗi 1 kg chỉ bị kéo với lực 1.6 N. Nhưng cân thăng bằng cho thấy khối lượng vẫn là 2 kg: lượng chất không đổi.", caps: [[0.8, 10.6, "<b class='hi'>Weight</b> on the Moon: 2 × 1.6 = <b>3.2 N</b>"], [11.6, 19, "<b class='lo'>Mass</b> is still 2 kg."], [14.4, 19, "Only <b class='hi'>weight</b> changed."]],
+      cam: [[0, [1.6, 2.5, 10.8], MAIN], [4.0, [0.8, 2.6, 10.6], MAIN], [6.3, [0.3, 4.4, 4.2], [0.05, 3.95, 0]], [7.8, [0.3, 4.4, 4.2], [0.05, 3.95, 0]], [9.8, [-1.2, 2.7, 9.7], [0, 2.5, 0]], [PAN - 0.01, [-1.4, 2.7, 9.6], [0, 2.5, 0]], [PAN, [-2.0, 2.4, 6.7], [-0.2, 1.5, 0]], [15, [0.6, 2.3, 7.3], [0, 1.5, 0]], [19, [1.6, 2.3, 7.0], [0.1, 1.5, 0]]] },
+    { name: "Four worlds", dur: 10.5, vi: "Cùng quả dưa 2 kg ở bốn nơi. Sao Mộc hút mạnh nhất: 25 N/kg. (Kích thước không đúng tỉ lệ; Sao Mộc thật ra không có mặt đất.)", caps: [[0.8, 10.5, "Stronger gravity <i>→</i> more <b>weight</b>"]],
+      cam: [[0, [-2.6, 2.9, 9.4], [-1.9, 2.85, 0]], [5.0, [2.2, 2.9, 10.6], [1.6, 2.75, 0]], [7.6, [0.2, 2.8, 13.2], [0, 2.6, 0]], [10.5, [-0.4, 2.8, 13.0], [0, 2.6, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Một chiếc cặp sách có khối lượng 3 kg ở trên Sao Hỏa. Nhân khối lượng với cường độ hấp dẫn ở đó.", caps: [[0.6, 10, "3 kg bag on <b>Mars</b>: 3.7 N/kg"], [2.4, 10, "<b class='hi'>Weight</b> in newtons?"], [10.5, 14, "<b class='big'>11.1 N</b> 3 × 3.7"]],
       cam: [[0, [-2.6, 1.7, 6.6], [0, 1.15, 0]], [10, [1.4, 2.0, 6.4], [0, 1.15, 0]], [10.01, [-1.2, 2.6, 11.0], MAIN], [14, [0.4, 2.8, 10.2], [0, 2.4, 0]]] }
   ],
   async build(S) {
     const { scene, hq } = S, P = { earth: place("earth", "wgtSoil", "#5d7a35", null, hq), moon: place("moon", "wgtMoon", "#8d8b87", "#7d7b78", hq), mars: place("mars", "wgtMars", "#a8694a", "#84503a", hq) }; for (const k in P) scene.add(P[k]);
     const rig = new THREE.Group(); scene.add(rig); buildFrame(rig); const top = new THREE.Group(); top.position.y = BAR; rig.add(top); const nm = newtonMeter(top), me = melon(rig), bag = schoolBag(rig), LEN = 1.15 / 20, ar = { earth: forceArrow(rig, 20 * LEN), moon: forceArrow(rig, 3.2 * LEN), mars: forceArrow(rig, 11.1 * LEN) };
-    buildBalance(scene); buildRow(scene); const stars = makeStars(700, 60); scene.add(stars); const far = makeEarth(1.5); far.lon(100); far.g.position.set(-7.5, 9.2, -24); far.g.rotation.y = -Math.PI / 2; scene.add(far.g);
+    buildBalance(scene); buildRow(scene); const gl = globe(scene), stars = makeStars(700, 60); scene.add(stars); const far = makeEarth(1.5); far.lon(100); far.g.position.set(-7.5, 9.2, -24); far.g.rotation.y = -Math.PI / 2; scene.add(far.g);
     const sky = { earth: backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#5f9fd6"); l.addColorStop(0.62, "#d5e8f0"); l.addColorStop(1, "#8fae6a"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(10px)"; const q = rng(6); for (let k = 0; k < 90; k++) { const x = q() * 1000 - 20; c.fillStyle = ["#4f7a3a", "#6b9148", "#3e6634", "#86a45a"][k % 4]; c.beginPath(); c.arc(x, 350 - q() * 70 * (0.5 + 0.5 * Math.sin(x * 0.012 + 1)), 18 + q() * 32, 0, 7); c.fill(); } }),
       moon: new THREE.Color("#020306"), row: new THREE.Color("#04070f"), mars: backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#b98a63"); l.addColorStop(0.6, "#e6c39b"); l.addColorStop(1, "#c08a5e"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(5px)"; c.fillStyle = "#b27a54"; c.beginPath(); c.moveTo(0, 540); for (let x = 0; x <= 960; x += 20) c.lineTo(x, 335 - 26 * Math.sin(x * 0.009) - 12 * Math.sin(x * 0.031 + 1)); c.lineTo(960, 540); c.fill(); }) };
     const L = { earth: [3.0, "#fff1da", 0.95, 0.6, 0.6], moon: [3.6, "#ffffff", 0.05, 0.12, 0.28], mars: [2.7, "#ffe3c4", 0.7, 0.5, 0.45], row: [2.7, "#fff6ea", 0.25, 0.5, 0.5] };
-    return function frame(k, t) {
+    return function frame(K, T0) {
+      const gv = K === 1, k = K === 0 ? 0 : K === 3 && T0 >= PAN ? 3 : K > 3 ? K : gv ? 4 : K - 1, t = K === 3 ? (k === 3 ? T0 - PAN : T0 * 1.18) : T0; gl.g.visible = gv; if (gv) gl.set(T0); // k, t: the older scenes keep their numbers and times
       const at = ["moon", "earth", "moon", "moon", "row", "mars"][k], l = L[at], W = { 1: 20, 2: 3.2, 5: 11.1 }[k] || 0; for (const q in P) P[q].visible = q === at; scene.background = sky[at]; S.key.intensity = l[0]; S.key.color.set(l[1]); S.hemi.intensity = l[2]; S.fill.intensity = l[3]; scene.environmentIntensity = l[4]; S.rim.intensity = at === "row" ? 1.6 : at === "moon" ? 0.5 : 1.1;
-      stars.visible = at === "moon" || at === "row"; far.g.visible = at === "moon"; far.u.uSun.value.set(20, 24, 10); rig.visible = k !== 3 && k !== 4; B.g.visible = k === 3; ROW.g.visible = k === 4;
+      stars.visible = at === "moon" || at === "row"; far.g.visible = at === "moon"; far.u.uSun.value.set(20, 24, 10); rig.visible = k !== 3 && k !== 4; B.g.visible = k === 3; ROW.g.visible = k === 4 && !gv;
       me.visible = k < 3; bag.visible = k === 5; for (const q in ar) ar[q].visible = false;
       if (rig.visible) {
         const hung = k === 1 || k === 2 || (k === 5 && t >= 10), T = k === 5 ? 10.2 : k === 1 ? 2.6 : 2.0, N = hung ? W * swing(t, T, k === 5 ? 1.7 : 1.5) : 0, hook = BAR + nm.set(N), o = k === 5 ? bag : me, rest = k === 5 ? 1.99 : 1.69; // rest: height of the loop when it stands on the ground

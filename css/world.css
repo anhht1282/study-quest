@@ -146,6 +146,7 @@ button.world-log-row { cursor: pointer; }
 .world-label.on .full, .world-label.hover .full, .world-label.next .full { display: inline; }
 .world-label.quiet:not(.on):not(.hover):not(.next) { visibility: hidden; }
 .world-label.hover { z-index: 3; background: #fff; }
+.world-label.on.hover { background: #1f2a44; }
 
 /* 🔎 Search inside the compass */
 .search-box { display: flex; gap: 8px; align-items: center; background: var(--card); border: 2px solid #d9cdb4; border-radius: 99px; padding: 6px 14px; margin: 8px 0 4px; }

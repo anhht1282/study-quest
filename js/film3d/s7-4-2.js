@@ -103,19 +103,20 @@ function buildDoor(scene) {
   const m = dr.m = new THREE.Group(); scene.add(m); const pg = new THREE.PlaneGeometry(44, 30, 1, 1); pg.rotateX(-Math.PI / 2); mesh(pg, real("s742metal", "#b9c0c4", { metalness: 0.7, roughness: 0.38 }), m, 0, 0, -4); dr.v = makeVirus(m); dr.v.g.position.set(-0.4, 1.24, 0.4); dr.v.g.rotation.set(0.3, 0.6, 0.1); dr.few = manyVirus(9, m); [[2.7, -1.4, 0.95], [-3.4, -1.9, 1.0], [4.9, -4.2, 1], [0.7, -4.4, 0.95], [-6.4, -4.8, 1], [-1.9, -7.2, 1], [8.0, -7.5, 1], [3.4, -9.2, 1], [-7.4, -10, 1]].forEach(([x, z, s], k) => dr.few.set(k, V(x, s * 1.22, z), s, k * 2, k * 3)); dr.few.done();
 }
 
+const STILL = 14.6; // in the scene "Replication": from here one virus on its own, quite still
 export default {
   id: "s7-4-2", book: "s7", sec: "4.2", poster: 1, title: { en: "How does a virus make copies?", vi: "Virus tự nhân lên bằng cách nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Đây là mô hình một virus cúm, phóng to hàng trăm nghìn lần. Màu sắc chỉ để dễ nhìn.", caps: [[0.8, 8, "How does a <b>flu virus</b> make copies?"]],
-      cam: [[0, [-2.0, 1.2, 8.6], [0, -0.1, 0]], [8, [1.4, 0.6, 6.6], [0, -0.1, 0]]] },
-    { name: "Structure", dur: 14, flow: true, vi: "Virus không phải là tế bào. Bên ngoài là lớp vỏ protein có các gai nhỏ (pegs), bên trong là những sợi RNA mang chỉ dẫn để tạo virus mới.", caps: [[0.8, 6.8, "A virus is <b>not a cell</b>."], [7.4, 14, "<b class='hi'>RNA</b>: instructions for making viruses."]],
-      cam: [[0, [1.2, 0.7, 7.0], [0, -0.1, 0]], [5, [0.2, 0.9, 6.4], [0, -0.1, 0]], [14, [-0.4, 0.7, 5.8], [0.0, -0.08, 0]]] },
-    { name: "Size", dur: 11, vi: "Virus nhỏ hơn tế bào khoảng 100 lần: nếu virus to bằng quả bóng tennis thì tế bào to bằng cả ngôi nhà.", caps: [[0.8, 11, "Virus: a <b>tennis ball</b>."], [4.8, 11, "Your cell: a <b>house</b>!"]],
-      cam: [[0, [0.35, 0.28, 1.0], [-0.02, 0.09, 0]], [3.4, [0.3, 0.26, 0.95], [-0.02, 0.09, 0]], [8.0, [0.25, 0.36, 3.4], [0.0, 0.74, 0]], [11, [0.2, 0.36, 3.5], [0.0, 0.75, 0]]] },
-    { name: "Getting in", dur: 13, flow: true, vi: "Mặt ngoài của một tế bào, được cắt ra để nhìn. Virus trôi đến theo không khí em hít vào, gai của nó dính vào tế bào.", caps: [[0.8, 5.6, "<b>Pegs</b> stick to a living cell."], [6.2, 13, "The virus gets inside the cell."]],
-      cam: [[0, [-0.8, 3.2, 10.6], [0, 0.9, 0]], [4.2, [0.6, 2.6, 9.4], [0, 0.35, 0]], [13, [0.9, 1.9, 9.8], [0, -0.7, 0]]] },
-    { name: "Replication", dur: 15, flow: true, vi: "Virus bung ra. Tế bào bị buộc phải sao chép RNA và tạo ra nhiều virus mới. Tế bào chết, virus mới thoát ra. Kích thước không đúng tỉ lệ.", caps: [[0.6, 6.4, "The cell must copy the virus's <b class='hi'>RNA</b>."], [7.0, 9.8, "Many new viruses: <b>replication</b>."], [10.4, 15, "They burst out. The cell <b>dies</b>."]],
-      cam: [[0, [2.2, 1.0, 9.4], [1.1, 0.2, 0.6]], [4.8, [1.8, 1.2, 11.2], [1.0, 0.1, 0.4]], [9.4, [0.6, 1.6, 18.6], [0, -0.45, 0]], [15, [-0.8, 1.6, 20.5], [0, -0.5, 0]]] },
+    { name: "Question", dur: 7, vi: "Đây là mô hình một virus cúm, phóng to hàng trăm nghìn lần. Màu sắc chỉ để dễ nhìn.", caps: [[0.8, 7, "How does a <b>flu virus</b> make copies?"]],
+      cam: [[0, [-2.0, 1.2, 8.6], [0, -0.1, 0]], [7, [1.4, 0.6, 6.6], [0, -0.1, 0]]] },
+    { name: "Structure", dur: 12.5, flow: true, vi: "Virus không phải là tế bào. Bên ngoài là lớp vỏ protein có các gai nhỏ (pegs), bên trong là những sợi RNA mang chỉ dẫn để tạo virus mới.", caps: [[0.8, 6.8, "A virus is <b>not a cell</b>."], [7.4, 12.5, "<b class='hi'>RNA</b>: instructions for making viruses."]],
+      cam: [[0, [1.2, 0.7, 7.0], [0, -0.1, 0]], [5, [0.2, 0.9, 6.4], [0, -0.1, 0]], [12.5, [-0.4, 0.7, 5.8], [0.0, -0.08, 0]]] },
+    { name: "Size", dur: 9, vi: "Virus nhỏ hơn tế bào khoảng 100 lần: nếu virus to bằng quả bóng tennis thì tế bào to bằng cả ngôi nhà.", caps: [[0.8, 9, "Virus: a <b>tennis ball</b>."], [4.4, 9, "Your cell: a <b>house</b>!"]],
+      cam: [[0, [0.35, 0.28, 1.0], [-0.02, 0.09, 0]], [3.0, [0.3, 0.26, 0.95], [-0.02, 0.09, 0]], [7.0, [0.25, 0.36, 3.4], [0.0, 0.74, 0]], [9, [0.2, 0.36, 3.5], [0.0, 0.75, 0]]] },
+    { name: "Getting in", dur: 12, flow: true, vi: "Mặt ngoài của một tế bào, được cắt ra để nhìn. Virus trôi đến theo không khí em hít vào, gai của nó dính vào tế bào.", caps: [[0.8, 5.6, "<b>Pegs</b> stick to a living cell."], [6.2, 12, "The virus gets inside the cell."]],
+      cam: [[0, [-0.8, 3.2, 10.6], [0, 0.9, 0]], [4.2, [0.6, 2.6, 9.4], [0, 0.35, 0]], [12, [0.9, 1.9, 9.8], [0, -0.7, 0]]] },
+    { name: "Replication", dur: 25, flow: true, vi: "Virus bung ra. Tế bào bị buộc phải sao chép RNA và tạo ra nhiều virus mới. Ở ngoài tế bào, virus không hô hấp, không ăn, không lớn lên, không tự di chuyển. Vậy virus có phải là sinh vật sống? Em nghĩ sao?", caps: [[0.6, 6.4, "The cell must copy the virus's <b class='hi'>RNA</b>."], [7.0, 9.8, "Many new viruses: <b>replication</b>."], [10.4, STILL, "They burst out. The cell <b>dies</b>."], [15.2, 19.8, "On its own, it does not <b>grow, feed or move</b>."], [20.4, 25, "<b class='hi'>Living</b> or <b class='lo'>non-living</b>? Scientists do not agree."]],
+      cam: [[0, [2.2, 1.0, 9.4], [1.1, 0.2, 0.6]], [4.8, [1.8, 1.2, 11.2], [1.0, 0.1, 0.4]], [9.4, [0.6, 1.6, 18.6], [0, -0.45, 0]], [STILL - 0.01, [-0.8, 1.6, 20.5], [0, -0.5, 0]], [STILL, [-1.6, 1.0, 8.4], [0, -0.1, 0]], [25, [1.5, 0.6, 6.7], [0, -0.1, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Trên tay nắm cửa có virus cúm. Virus có tạo thêm bản sao ở đó được không?", caps: [[0.6, 10, "Flu viruses on this handle."], [2.6, 10, "Can they make copies <b>here</b>?"], [10.5, 14, "<b class='big'>No! They need living cells.</b>"]],
       cam: [[0, [-1.6, 1.8, 8.2], [1.2, 0.1, 0]], [10, [-0.6, 1.4, 7.4], [1.35, 0.1, 0]], [10.01, [-1.0, 3.4, 9.0], [0.2, 0.75, 0]], [14, [0.4, 3.2, 8.4], [0.2, 0.75, 0]]] }
   ],
@@ -124,7 +125,8 @@ export default {
     const R = rng(33), fp = Array.from({ length: 16 }, (_, k) => ({ p: V((k % 2 ? 1 : -1) * (3 + R() * 8), (R() - 0.5) * 9, -4 - R() * 13), s: 0.6 + R() * 0.5, j: R() * 6.28 }));
     const bg = [backdrop((g) => radial(g, 480, 230, 660, [[0, "#4a5f78"], [0.5, "#26364c"], [1, "#0e1724"]])), backdrop((g) => { const l = g.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#6aa9da"); l.addColorStop(0.6, "#d6e8ef"); l.addColorStop(1, "#d8d3c6"); g.fillStyle = l; g.fillRect(0, 0, 960, 540); }), backdrop((g) => radial(g, 480, 160, 700, [[0, "#c9dbe0"], [0.5, "#8fadb8"], [1, "#546f7c"]])), backdrop((g) => radial(g, 480, 240, 660, [[0, "#3c4c63"], [0.55, "#1d2a3b"], [1, "#0a111b"]])), backdrop((g) => radial(g, 480, 180, 760, [[0, "#ccd3d4"], [1, "#6d7a80"]]))];
     const T = { pegs: tag("pegs", scene), coat: tag("protein coat", scene) };
-    return function frame(k, t, time) {
+    return function frame(K, T0, now) {
+      const still = K === 4 && T0 >= STILL, k = still ? 0 : K, t = still ? 7 : T0, time = still ? 3 : now;
       const macro = k === 5 && t >= 10; hero.g.visible = k < 2; far.m.visible = k < 2; sz.g.visible = k === 2; sk.g.visible = k === 3; ce.g.visible = k === 4; dr.g.visible = k === 5 && !macro; dr.m.visible = macro; scene.background = bg[k < 2 ? 0 : k === 2 ? 1 : k === 3 ? 2 : k === 4 ? 3 : 4]; T.pegs.g.visible = T.coat.g.visible = false;
       S.key.intensity = k === 2 ? 2.8 : 2.5; S.hemi.intensity = k === 2 ? 1.0 : 0.55; S.rim.intensity = k === 2 ? 0.4 : k === 5 ? 1.0 : 2.2; S.fill.intensity = k === 3 ? 1.1 : 0.8; scene.environmentIntensity = 0.6; S.key.position.set(k === 2 ? -4 : 5, 8, k === 5 ? 6 : 8);
       if (k < 2) {

@@ -1,6 +1,7 @@
 // Film "What is inside blood?" - Science 8, topic 1.5 Blood: plasma, red blood cells, white blood cells.
 import { THREE, V, clamp, lerp, seg, lin, smooth, rng, real, mesh, sphere, cyl, std, studio, backdrop, radial, dots, glass, testTube, vessel, bench, LOOKS } from "./core.js";
 import { tag } from "./s8-1-1.js";
+import { joinGeo } from "./s7-1-3.js";
 
 LOOKS.bloodWall = `float r = length(q.xz), n = fbm(q * vec3(3., 1.2, 3.)), s = .5 + .5 * sin(q.y * 34. + 6. * n), m = smoothstep(1.66, 1.70, r) * (1. - smoothstep(1.86, 1.90, r)); hgt = .02 * n + .010 * s * m; tint = mix(vec3(1.05, .82, .78), vec3(1.12, .95, .86), n * 1.4); tint = mix(tint, vec3(.80, .36, .34) * (.8 + .35 * s), m);`;
 LOOKS.bloodWhite = `float n = fbm(q * 5.), s = vn(q * 13.); hgt = .05 * n + .035 * s; tint = vec3(.8 + .32 * n) * mix(vec3(.93, .90, .97), vec3(1.05), s);`;
@@ -72,6 +73,21 @@ function poseOxy(t, time, t0) { // t0: when the oxygen starts to move into the c
   oxy.p.forEach((p, k) => { const c = OC[p.c], q = seg(t, t0 + p.d * 2.6, t0 + 2 + p.d * 2.6), h = p.from.clone(); h.x += 0.08 * Math.sin(time * 1.3 + p.j); h.y += 0.08 * Math.cos(time * 1.1 + p.j); h.lerp(V(c[0] + p.o.x, c[1] + p.o.y, c[2] - 0.1), q); oxy.d.set(k, h, 1 - smooth(0.86, 1, q), OB); }); oxy.d.done();
 }
 
+/** a tiny blood vessel next to body cells: the oxygen goes from the red cells into the body cells. u: seconds */
+function buildTissue() {
+  const g = oxy.tis = new THREE.Group(), R = rng(61); oxy.g.add(g); const skin = cellMat({ color: "#e9b9c4", transparent: true, opacity: 0.5, depthWrite: true, roughness: 0.35, clearcoat: 0.7 }, "#fff0f2", 0.5), nu = real("bloodNuc", "#7a3fa6", { roughness: 0.5 });
+  for (const [x, y, z] of [[-4.5, -1.32, 0], [-2.25, -1.4, 0.1], [0, -1.3, 0], [2.25, -1.4, 0.1], [4.5, -1.32, 0], [-5.6, -1.25, -2.1], [-3.4, -1.2, -2.1], [-1.15, -1.25, -2.1], [1.15, -1.2, -2.1], [3.4, -1.25, -2.1], [5.6, -1.2, -2.1]]) {
+    const G = new THREE.SphereGeometry(1, 56, 40), P = G.attributes.position, o = R() * 9; for (let i = 0; i < P.count; i++) { const a = P.getX(i), b = P.getY(i), c = P.getZ(i), sq = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.72), w = 1 + 0.03 * Math.sin(a * 5 + o) * Math.cos(c * 4 + b * 3 + o); P.setXYZ(i, sq(a) * 1.08 * w, sq(b) * 0.92 * w, sq(c) * 0.95 * w); } G.computeVertexNormals();
+    const m = mesh(G, skin, g, x, y, z); m.renderOrder = 5; m.castShadow = false; mesh(sphere(0.36, 32, 24), nu, g, x + (R() - 0.5) * 0.5, y - 0.12 + R() * 0.2, z - 0.1).scale.set(1.15, 0.85, 1);
+  }
+  const W = new THREE.PlaneGeometry(18, 3.6, 140, 14).rotateX(-Math.PI / 2), P = W.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, 0.025 * Math.sin(P.getX(i) * 2.1) + 0.02 * Math.cos(P.getX(i) * 4.7 + P.getZ(i) * 2)); W.computeVertexNormals(); const wall = mesh(W, new THREE.MeshPhysicalMaterial({ color: "#e8837c", roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide, transparent: true, opacity: 0.55, depthWrite: false }), g, 0, -0.17, -0.7); wall.renderOrder = 6; wall.castShadow = false;
+  oxy.q = Array.from({ length: oxy.n }, (_, k) => ({ c: k % 6, x: lerp(-3.0, 3.2, Math.pow(R(), 1.1)), o: V((R() - 0.5) * 1.1, (R() - 0.5) * 0.4, R() * 0.5), d: V(R() - 0.35, -1.0 - 0.7 * R(), (R() - 0.3) * 0.7), j: R() * 6 }));
+}
+function poseTissue(u, time) {
+  const X = (k) => -10.4 + 2.35 * k + 0.95 * u; OC.forEach((_, k) => { const x = X(k); oxy.red.set(k, V(x, 0.95 + 0.08 * Math.sin(time * 0.9 + k * 2), 0.05), E3.set(1.05 + 0.15 * Math.sin(time * 0.5 + k), 0.1 * time, 0.25 * Math.sin(k * 2.3 + time * 0.3)), 0.92, col.copy(BRIGHT).lerp(DARK, seg(x, -2.6, 2.8))); }); oxy.red.done();
+  oxy.q.forEach((q, k) => { const x = q.x, c = 2.25 * Math.round((x + q.o.x + q.d.x) / 2.25), xe = c + Math.max(-0.75, Math.min(0.75, x + q.o.x + q.d.x - c)), t0 = (x + 10.4 - 2.35 * q.c) / 0.95, w = (u - t0) / 1.7, e = seg(w, 0, 1); oxy.d.set(k, V(lerp(x + q.o.x, xe, e), lerp(0.95 + q.o.y, q.d.y, e) + 0.05 * Math.sin(time * 1.4 + q.j), lerp(0.6 + q.o.z, 0.35 + q.d.z, e)), w <= 0 ? 0.0001 : 1.15 * smooth(0, 0.15, w), OB); }); oxy.d.done();
+}
+
 /** two cells to choose from: dark red and bright red */
 function posePair(time) {
   OC.forEach((c, k) => oxy.red.set(k, V(k ? 1.55 : -1.55, 0.85 + 0.05 * Math.sin(time * 0.9 + k * 2), 0), E3.set(1.05 + 0.12 * Math.sin(time * 0.5 + k), 0.1 * time, (k ? -0.35 : 0.35) + 0.1 * Math.sin(time * 0.4)), k < 2 ? 1.3 : 0.0001, k ? BRIGHT : DARK)); oxy.red.done(); oxy.p.forEach((p, k) => oxy.d.set(k, p.from, 0.0001, OB)); oxy.d.done();
@@ -86,6 +102,17 @@ function buildWhite(scene, hq) {
   const R = rng(3), gr = dots(70, 0.035, std("#c9a7d8", { roughness: 0.6 })); gr.mesh.castShadow = false; wh.n.add(gr.mesh); for (let k = 0; k < 70; k++) { const a = R() * 6.28, b = Math.acos(2 * R() - 1), r = 1.05 * Math.cbrt(R()); gr.set(k, V(Math.sin(b) * Math.cos(a) * r, Math.sin(b) * Math.sin(a) * r, Math.cos(b) * r), 0.6 + R() * 0.7); } gr.done();
   const germ = () => { const b = new THREE.Group(), m = real("bloodGerm", "#8fb53a", { roughness: 0.45, clearcoat: 0.5 }); mesh(new THREE.CapsuleGeometry(0.15, 0.42, 14, 30), m, b); for (let k = 0; k < 26; k++) { const a = R() * 6.28, y = (R() - 0.5) * 0.55, h = mesh(cyl(0.004, 0.011, 0.13, 5), m, b, Math.cos(a) * 0.2, y, Math.sin(a) * 0.2); h.quaternion.setFromUnitVectors(V(0, 1, 0), V(Math.cos(a), 0.3 * (R() - 0.5), Math.sin(a)).normalize()); } g.add(b); return b; };
   wh.germ = germ(); wh.far = [germ(), germ()]; wh.red = reds(7, redGeo(16, 48), g);
+  // another kind of white cell: round nucleus, it makes antibodies (small Y shapes)
+  const h = wh.h = new THREE.Group(); scene.add(h); const B = mesh(sphere(1.28, 72, 52), cellMat({ color: "#e4dcf0", transparent: true, opacity: 0.42, depthWrite: true, roughness: 0.3, clearcoat: 0.8 }, "#f4f0ff", 0.6), h, ...AC); B.renderOrder = 5; B.castShadow = false; mesh(sphere(0.78, 48, 36), nm, h, AC[0] - 0.12, AC[1] + 0.05, AC[2]).scale.set(1, 0.95, 0.95); wh.gs = GP.map(() => { const b = germ(); h.add(b); return b; });
+  const arm = (x0, y0, x1, y1) => { const d = V(x1 - x0, y1 - y0, 0), L = d.length(), G = new THREE.CapsuleGeometry(0.02, L, 6, 12); G.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())); G.translate((x0 + x1) / 2, (y0 + y1) / 2, 0); return G; };
+  const n = wh.yn = 66; wh.y = new THREE.InstancedMesh(joinGeo([arm(-0.085, 0, 0, 0.13), arm(0.085, 0, 0, 0.13), arm(0, 0.13, 0, 0.3)]), new THREE.MeshPhysicalMaterial({ color: "#e8452c", roughness: 0.4, clearcoat: 0.4, emissive: "#e8452c", emissiveIntensity: 0.18 }), n); wh.y.frustumCulled = false; h.add(wh.y);
+  wh.ab = Array.from({ length: n }, (_, k) => { const a = R() * 6.28, y = (R() - 0.5) * 0.62, b = (R() - 0.5) * 1.9, e = (R() - 0.5) * 1.6; return { g: k % GP.length, l: V(Math.cos(a) * 0.17, y, Math.sin(a) * 0.17), u: V(Math.cos(a), y * 0.6, Math.sin(a)).normalize(), s: V(Math.cos(b) * Math.cos(e), Math.sin(b), Math.cos(b) * Math.sin(e)).multiplyScalar(1.25), d: R(), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 6, R() * 6, R() * 6)), z: 0.85 + 0.35 * R() }; });
+}
+const AC = [-2.25, 0.35, 0], GP = [[1.2, 1.55, 0.2], [2.9, 1.2, -0.3], [1.7, -0.75, 0.3], [3.3, -0.4, 0.0], [2.2, 0.45, 0.5]], GE = [[1.62, 0.78, 0.0], [2.24, 0.86, -0.15], [1.72, 0.06, 0.12], [2.36, 0.16, -0.05], [1.98, 0.46, 0.42]], QB = new THREE.Quaternion();
+/** u: seconds since the cut */
+function poseAnti(u, time) {
+  wh.gs.forEach((b, k) => { const c = seg(u, 2.7, 4.7); b.position.set(...GP[k]).lerp(V(...GE[k]), c); b.position.y += 0.05 * Math.sin(time * 1.6 + k * 2) * (1 - 0.8 * c); b.rotation.set(0.4 + k, 0.2 * k + 0.15 * time * (1 - c), 0.9 + k * 1.3 + 0.25 * Math.sin(time * 0.7 + k) * (1 - c)); b.scale.setScalar(1.25); b.updateMatrix(); });
+  wh.ab.forEach((p, k) => { const b = wh.gs[p.g], e = seg(u, 0.3 + 1.3 * p.d, 1.9 + 1.5 * p.d), a = V(...AC).add(p.s), t = p.l.clone().multiplyScalar(1.25).applyQuaternion(b.quaternion).add(b.position), pos = a.lerp(t, e); pos.y += 0.35 * Math.sin(Math.PI * e) * (p.d - 0.5); QB.setFromUnitVectors(V(0, 1, 0), p.u.clone().applyQuaternion(b.quaternion)); QA.copy(p.q).slerp(QB, seg(e, 0.45, 1)); const s = p.z * smooth(0, 0.35, u - 1.3 * p.d); M4.compose(pos, QA, S3.set(s, s, s).multiplyScalar(s > 0.001 ? 1 : 0.001)); wh.y.setMatrixAt(k, M4); }); wh.y.instanceMatrix.needsUpdate = true;
 }
 const WR = [[-3.6, 1.9, -2.6], [-3.3, -1.4, -2.2], [0.6, 2.5, -3.2], [3.6, 2.0, -3.0], [4.2, -0.9, -2.6], [2.7, -2.7, -2.8], [-4.6, 0.2, -3.4]];
 function poseWhite(t, time) {
@@ -113,33 +140,34 @@ function buildTube(scene) {
   const shelf = (y, holes) => { const s = holes ? sh : new THREE.Shape([[-2.2, -0.75], [2.2, -0.75], [2.2, 0.75], [-2.2, 0.75]].map((p) => new THREE.Vector2(...p))), m = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2, curveSegments: 40 }), pl, g, 0, y, 0); m.rotation.x = -Math.PI / 2; }; shelf(0.18, false); shelf(0.92, true); for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.12, 1.06, 1.54), pl, g, s * 2.26, 0.53, 0);
   tb.bg = backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#bfd3d8"); l.addColorStop(1, "#7f979e"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); radial(c, 480, 190, 430, [[0, "rgba(255,255,250,.8)"], [1, "rgba(255,255,250,0)"]]); });
 }
-function poseTube(t) { const s = seg(t, 1.8, 7.2), top = 2.35, y = lerp(top, 1.08, s); tb.pl.fill(top); tb.rd.fill(y); tb.rd.liquid.material.color.set("#b5121a").lerp(col.set("#7d060d"), s); tb.pl.liquid.visible = s > 0.005; tb.buf.position.y = y + 0.02; tb.buf.visible = s > 0.5; tb.buf.scale.y = Math.max(0.01, smooth(0.5, 1, s)); }
+function poseTube(t) { const s = seg(t, 0.8, 5.2), top = 2.35, y = lerp(top, 1.08, s); tb.pl.fill(top); tb.rd.fill(y); tb.rd.liquid.material.color.set("#b5121a").lerp(col.set("#7d060d"), s); tb.pl.liquid.visible = s > 0.005; tb.buf.position.y = y + 0.02; tb.buf.visible = s > 0.5; tb.buf.scale.y = Math.max(0.01, smooth(0.5, 1, s)); }
 
 export default {
   id: "s8-1-5", book: "s8", sec: "1.5", title: { en: "What is inside blood?", vi: "Trong máu có gì?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Máu có màu đỏ. Nhưng phần chất lỏng của máu có đỏ không?", caps: [[0.8, 8, "Blood looks red. Is the <b>liquid</b> red?"]],
       cam: [[0, [0.5, 2.6, 7.6], [0, 1.25, 0]], [2.4, [0.5, 2.4, 7.2], [0, 1.1, 0]], [5.4, [0.3, 1.9, 4.6], [0, 0.1, 0]], [8, [0.05, 1.0, 1.5], [0, 0.15, 0]]] },
-    { name: "Plasma", dur: 13, flow: true, vi: "Huyết tương là chất lỏng màu vàng rất nhạt. Máu đỏ vì có rất nhiều hồng cầu trôi trong đó. (Các mảnh nhỏ nhạt màu là tiểu cầu.)", caps: [[0.8, 6.0, "The liquid, <b>plasma</b>, is pale yellow."], [6.6, 13, "<b class='hi'>Red blood cells</b> make blood red."]],
+    { name: "Plasma", dur: 13, flow: true, vi: "Huyết tương là chất lỏng màu vàng rất nhạt, chủ yếu là nước. Máu đỏ vì có rất nhiều hồng cầu trôi trong đó. Huyết tương chở các tế bào máu và những chất tan trong nó. (Các mảnh nhỏ nhạt màu là tiểu cầu.)", caps: [[0.8, 5.0, "The liquid, <b>plasma</b>, is pale yellow."], [5.5, 8.9, "<b class='hi'>Red blood cells</b> make blood red."], [9.3, 13, "Plasma carries cells and <b>dissolved substances</b>."]],
       cam: [[0, [-2.6, 1.2, 7.0], [-0.4, -0.25, 0]], [6, [-1.0, 0.9, 6.6], [0, -0.25, 0]], [13, [1.7, 0.7, 5.4], [0.3, -0.2, 0]]] },
-    { name: "Red blood cells", dur: 13, flow: true, vi: "Hồng cầu chứa hemoglobin. Hemoglobin kết hợp với oxygen thành oxyhaemoglobin màu đỏ tươi.", caps: [[0.8, 7.0, "<b>Haemoglobin</b> in red cells picks up <b class='lo'>oxygen</b>."], [7.6, 13, "It becomes bright red <b class='hi'>oxyhaemoglobin</b>."]],
-      cam: [[0, [-1.2, 1.9, 9.4], [0, 0.65, 0]], [6, [0.4, 1.7, 8.0], [0, 0.6, 0]], [13, [1.4, 1.5, 7.2], [0, 0.55, 0]]] },
-    { name: "White blood cells", dur: 14, flow: true, vi: "Bạch cầu có nhân. Loại này vươn “ngón tay” ra bắt mầm bệnh rồi tiêu hoá nó.", caps: [[0.8, 5.0, "<b>White blood cells</b> defend you."], [5.6, 10.4, "This one captures a <b class='hi'>pathogen</b>."], [11, 14, "Then it <b>digests</b> it."]],
-      cam: [[0, [0.2, 1.2, 9.4], [0.5, -0.15, 0]], [5, [0.6, 0.9, 8.4], [0.5, -0.15, 0]], [10, [1.6, 0.8, 7.6], [0.4, -0.15, 0]], [14, [1.2, 0.8, 6.8], [0.2, -0.15, 0]]] },
-    { name: "Blood test", dur: 12, vi: "Trong ống máu xét nghiệm để yên, tế bào máu chìm xuống, huyết tương ở trên. (Thật ra mất nhiều giờ; ống có chất chống đông.)", caps: [[0.8, 12, "Blood test: the <b class='hi'>cells</b> sink."], [6.6, 12, "<b>Plasma</b> stays on top."]],
-      cam: [[0, [1.6, 3.0, 9.4], [0, 1.95, 0]], [5, [0.6, 2.5, 8.2], [0, 1.9, 0]], [12, [-0.5, 2.4, 7.8], [0, 1.85, 0]]] },
+    { name: "Red blood cells", dur: 17, flow: true, vi: "Ở phổi: hemoglobin trong hồng cầu kết hợp với oxygen thành oxyhaemoglobin màu đỏ tươi. Ở các tế bào cơ thể: nó nhả oxygen cho tế bào rồi trở nên đỏ sẫm.", caps: [[0.6, 5.2, "<b>Haemoglobin</b> in red cells picks up <b class='lo'>oxygen</b>."], [5.6, 9.6, "It becomes bright red <b class='hi'>oxyhaemoglobin</b>."], [10.2, 17, "At body cells, it lets go of the <b class='lo'>oxygen</b>."]],
+      cam: [[0, [-1.2, 1.9, 9.4], [0, 0.65, 0]], [6, [0.4, 1.7, 8.0], [0, 0.6, 0]], [9.89, [1.0, 1.6, 7.5], [0, 0.55, 0]], [9.9, [-0.9, 1.5, 8.6], [0, -0.1, 0]], [17, [0.7, 1.3, 8.0], [0.1, -0.1, 0]]] },
+    { name: "White blood cells", dur: 19, flow: true, vi: "Bạch cầu có nhân. Loại này vươn “ngón tay” ra bắt mầm bệnh rồi tiêu hoá nó. Loại khác tạo ra kháng thể (hình chữ Y): kháng thể bám vào mầm bệnh, có thể dính chúng lại với nhau. Vẽ không đúng tỉ lệ.", caps: [[0.8, 5.0, "<b>White blood cells</b> defend you."], [5.6, 10.4, "This one captures a <b class='hi'>pathogen</b>."], [10.8, 13.2, "Then it <b>digests</b> it."], [13.8, 16.2, "Others make <b class='hi'>antibodies</b>."], [16.5, 19, "They stick the pathogens <b>together</b>."]],
+      cam: [[0, [0.2, 1.2, 9.4], [0.5, -0.15, 0]], [5, [0.6, 0.9, 8.4], [0.5, -0.15, 0]], [10, [1.6, 0.8, 7.6], [0.4, -0.15, 0]], [13.49, [1.2, 0.8, 6.8], [0.2, -0.15, 0]], [13.5, [-0.4, 1.0, 8.6], [0.3, 0.1, 0]], [16, [0.4, 0.9, 8.0], [0.4, 0.1, 0]], [19, [1.6, 0.8, 5.8], [1.35, 0.2, 0]]] },
+    { name: "Blood test", dur: 9, vi: "Trong ống máu xét nghiệm để yên, tế bào máu chìm xuống, huyết tương ở trên. (Thật ra mất nhiều giờ; ống có chất chống đông.)", caps: [[0.6, 9, "Blood test: the <b class='hi'>cells</b> sink."], [4.8, 9, "<b>Plasma</b> stays on top."]],
+      cam: [[0, [1.6, 3.0, 9.4], [0, 1.95, 0]], [4, [0.6, 2.5, 8.2], [0, 1.9, 0]], [9, [-0.5, 2.4, 7.8], [0, 1.85, 0]]] },
     { name: "Quiz", dur: 14, quiz: [4, 10], stack: true, vi: "Máu vừa rời phổi: đỏ tươi hay đỏ sẫm? Hãy nghĩ tới oxygen.", caps: [[0.6, 10, "Blood is leaving the lungs."], [2.4, 10, "<b>Bright</b> red or <b>dark</b> red?"], [10.5, 14, "<b class='big'>Bright red!</b>"]],
       cam: [[0, [-0.9, 1.3, 7.6], [0, 0.35, 0]], [10, [0.9, 1.3, 7.2], [0, 0.35, 0]], [10.01, [0.4, 1.7, 8.2], [0, 0.5, 0]], [14, [1.2, 1.5, 7.4], [0, 0.5, 0]]] }
   ],
   async build(S) {
-    const { scene, camera } = S, hq = S.hq !== false; buildDrop(scene); buildVessel(scene, hq); buildOxy(scene, hq); buildWhite(scene, hq); buildTube(scene);
-    const bgDrop = studio("#dfe6e6", "#b9c6c8", "#7e9094"), bgV = studio("#5a2327", "#2c1013", "#120506"), bgP = studio("#f4e6bb", "#dcc084", "#8a6a3c"), T = {}; ["plasma", "red blood cell", "white blood cell", "pathogen", "nucleus", "oxygen"].forEach((x) => { T[x] = tag(x, scene); });
+    const { scene, camera } = S, hq = S.hq !== false; buildDrop(scene); buildVessel(scene, hq); buildOxy(scene, hq); buildTissue(); buildWhite(scene, hq); buildTube(scene);
+    const bgDrop = studio("#dfe6e6", "#b9c6c8", "#7e9094"), bgV = studio("#5a2327", "#2c1013", "#120506"), bgP = studio("#f4e6bb", "#dcc084", "#8a6a3c"), T = {}; ["plasma", "red blood cell", "white blood cell", "pathogen", "nucleus", "oxygen", "body cells", "antibodies"].forEach((x) => { T[x] = tag(x, scene); });
     return function frame(k, t, time) {
-      const an = k === 5 && t > 10; drop.g.visible = k === 0; ves.g.visible = k === 1 ; oxy.g.visible = k === 2 || k === 5; wh.g.visible = k === 3; tb.g.visible = k === 4; Object.values(T).forEach((x) => { x.g.visible = false; });
+      const an = k === 5 && t > 10; drop.g.visible = k === 0; ves.g.visible = k === 1 ; oxy.g.visible = k === 2 || k === 5; oxy.tis.visible = k === 2 && t >= 9.895; wh.g.visible = k === 3 && t < 13.495; wh.h.visible = k === 3 && !wh.g.visible; tb.g.visible = k === 4; Object.values(T).forEach((x) => { x.g.visible = false; });
       scene.background = k === 0 ? bgDrop : k === 4 ? tb.bg : oxy.g.visible || k === 3 ? bgP : bgV; const L = k === 0 || k === 4; S.hemi.intensity = L ? 0.7 : 0.6; S.key.intensity = L ? 2.1 : 2.6; S.rim.color.set(L ? "#cfe6ff" : "#ffd0b8"); S.rim.intensity = L ? 1 : 1.8; S.fill.intensity = 0.8;
       if (k === 0) poseDrop(t);
       else if (k === 1) { poseVessel(time, lerp(0.1, 1, seg(t, 5.2, 9.4))); T.plasma.show(camera, seg(t, 1.4, 2.2) * (1 - seg(t, 5.2, 5.8)), V(0.9, -0.62, 0.7), V(1.5, 0.72, 1.2)); }
-      else if (k === 2) poseOxy(t, time, 2.2);
+      else if (k === 2) { if (!oxy.tis.visible) poseOxy(t, time, 1.6); else { poseTissue(t - 9.9 + 2.5, time); T["body cells"].show(camera, seg(t, 10.3, 11) * (1 - seg(t, 13.4, 14.2)), V(-2.2, -0.85, 0.95), V(-2.3, 0.3, 1.2)); } }
+      else if (wh.h.visible) { poseAnti(t - 13.5, time); T.antibodies.show(camera, seg(t, 14.6, 15.2) * (1 - seg(t, 15.7, 16.2)), V(0.2, 0.35, 0.3), V(-0.1, 1.75, 0)); }
       else if (k === 3) { poseWhite(t, time); T.pathogen.show(camera, seg(t, 5.8, 6.4) * (1 - seg(t, 7.4, 8)), wh.germ.position.clone().add(V(0.1, 0.1, 0.15)), V(3.0, 0.95, 0)); T.nucleus.show(camera, seg(t, 1.4, 2.2) * (1 - seg(t, 4.6, 5.2)), V(-0.55, 0.55, 0.35), V(-2.3, 1.0, 0)); }
       else if (k === 4) poseTube(t);
       else if (an) poseOxy(t - 10 + 6, time, 2.2 - 0.6); else posePair(time);

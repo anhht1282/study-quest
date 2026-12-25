@@ -14,6 +14,10 @@ LOOKS.dietBall = `vec3 n = normalize(q), a = abs(n); const float F = 1.618034; v
   float p = max(dot(a, P1), max(dot(a, P2), dot(a, P3))) / 2.327438; vec3 H = vec3(1. / F, 0., F) / 1.7320508; float h[7]; h[0] = dot(a, vec3(.57735)); h[1] = dot(a, H); h[2] = dot(a, H.zxy); h[3] = dot(a, H.yzx); h[4] = dot(a, H * vec3(-1., 1., 1.)); h[5] = dot(a, H.zxy * vec3(1., -1., 1.)); h[6] = dot(a, H.yzx * vec3(1., 1., -1.));
   float b = p, c = -9.; for (int i = 0; i < 7; i++) { float v = h[i] / 2.267284; if (v > b) { c = b; b = v; } else c = max(c, v); } float seam = smoothstep(0., .0075, b - c); hgt = .03 * seam + .0015 * vn(q * 40.); tint = (p >= b ? vec3(.045) : vec3(1.)) * mix(.45, 1., seam) * (.94 + .08 * fbm(q * 3.));`;
 
+LOOKS.dietTooth = `float n = fbm(q * 4.), d = length((q - vec3(.10, .40, .16)) * vec3(1., .8, 1.)) + .16 * (fbm(q * 8.) - .45); float k = smoothstep(uDec, uDec - .09, d) * step(.001, uDec); hgt = .003 * n - .05 * k; tint = mix(vec3(.95 + .08 * n), vec3(.16, .085, .035) * (.6 + .9 * n), k) * mix(vec3(1., .90, .70), vec3(1.), smoothstep(-.25, .12, q.y));`;
+LOOKS.dietGum = `float n = fbm(q * 5.), s = vn(q * 38.); hgt = .008 * n + .002 * s; tint = mix(vec3(.86, .72, .72), vec3(1.1, 1.02, 1.), n * 1.4);`;
+LOOKS.dietCube = `float n = vn(q * 46.), m = vn(q * 90.); hgt = .016 * n + .008 * m; tint = vec3(.86 + .2 * n);`;
+
 const v2 = (a) => a.map((p) => new THREE.Vector2(...p)), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), UPV = V(0, 1, 0);
 const TOP = 0.13; // height of the plate's flat part
 
@@ -67,20 +71,30 @@ function laptop(scene) {
   mesh(new THREE.PlaneGeometry(4.45, 2.8), dk, lid, 0, 1.5, 0.012); const s = mesh(new THREE.PlaneGeometry(4.2, 2.55), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }), lid, 0, 1.52, 0.02); s.castShadow = false; return g;
 }
 
+/** sugar cubes, a glass of cola and a large model of three back teeth. decay(0..1) on the middle tooth */
+function sugarAndTeeth(scene) {
+  const g = new THREE.Group(); scene.add(g); const pw = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e), block = (rx, ry, rz, e, f, n = 88) => { const G = new THREE.SphereGeometry(1, n, Math.round(n * 0.7)), P = G.attributes.position, q = V(0, 0, 0); for (let i = 0; i < P.count; i++) { q.set(pw(P.getX(i), e) * rx, pw(P.getY(i), e) * ry, pw(P.getZ(i), e) * rz); if (f) f(q); P.setXYZ(i, q.x, q.y, q.z); } G.computeVertexNormals(); return G; };
+  const T = new THREE.Group(); g.add(T); T.position.set(1.05, 0, 0); mesh(block(2.0, 0.55, 0.86, 0.55, (q) => { q.y += 0.55 + 0.07 * Math.cos(q.x * 5.2) * smooth(0.2, 0.5, q.y); q.z *= 1 - 0.12 * smooth(-0.3, 0.55, q.y - 0.55); }, 120), real("dietGum", "#d8737c", { roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.12 }), T);
+  const crown = block(0.57, 0.52, 0.55, 0.62, (q) => { const ax = Math.abs(q.x), az = Math.abs(q.z); if (q.y > 0) q.y += (0.13 * Math.exp(-((ax - 0.27) ** 2 + (az - 0.25) ** 2) / 0.022) - 0.13 * Math.exp(-(q.x * q.x + q.z * q.z) / 0.03) - 0.05 * Math.exp(-(ax * ax) / 0.004) - 0.05 * Math.exp(-(az * az) / 0.004)) * smooth(0.25, 0.46, q.y); else { const k = 1 + 0.28 * q.y; q.x *= k; q.z *= k; } }, 128);
+  const U = [-1.18, 0, 1.18].map((x, i) => { const u = { value: 0 }, m = real("dietTooth", "#f6f1e6", { roughness: 0.16, clearcoat: 0.9, clearcoatRoughness: 0.07 }), f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.uniforms.uDec = u; s.fragmentShader = "uniform float uDec;\n" + s.fragmentShader; }; const o = mesh(crown, m, T, x, 1.36, 0); o.rotation.y = i === 1 ? 0 : Math.PI * i / 2; return u; });
+  const cube = block(0.23, 0.23, 0.23, 0.16, null, 36), cm = real("dietCube", "#fbfaf6", { roughness: 0.7 }), R = rng(5); [[-2.7, 0, 0.5], [-2.2, 0, 0.62], [-1.72, 0, 0.42], [-2.5, 0, 0.0], [-2.0, 0, 0.05], [-2.45, 1, 0.34], [-1.98, 1, 0.36], [-2.2, 2, 0.35], [-1.45, 0, 1.05], [-2.85, 0, 1.15]].forEach(([x, y, z]) => { mesh(cube, cm, g, x, 0.232 + y * 0.464, z).rotation.y = (R() - 0.5) * 0.7; });
+  const c = vessel([[0.42, 0.09], [0.44, 0.14], [0.55, 1.95]], { wall: 0.03, liquid: "#2b0d05", opacity: 0.94 }); c.fill(1.55); c.g.position.set(-2.55, 0, -1.15); g.add(c.g); return { g, decay(k) { U[1].value = 0.42 * k; } };
+}
+
 const A0 = [0, 0.15, 0.1];
 export default {
-  id: "s8-7-2", book: "s8", poster: 3, sec: "7.2", title: { en: "Is one food enough?", vi: "Ăn một món đã đủ chưa?" },
+  id: "s8-7-2", book: "s8", poster: 2, sec: "7.2", title: { en: "Is one food enough?", vi: "Ăn một món đã đủ chưa?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Trưa nay chỉ có cơm. Ăn như vậy đã đủ chưa?", caps: [[0.8, 8, "Only rice for lunch. Is that <b>enough</b>?"]],
       cam: [[0, [0.8, 6.2, 8.6], A0], [8, [0.2, 4.6, 6.2], [0, 0.1, 0.15]]] },
-    { name: "Rice", dur: 11, flow: true, vi: "Cơm cho em carbohydrate để có năng lượng. Nhưng cơ thể còn cần những chất dinh dưỡng khác.", caps: [[0.8, 6.0, "Rice gives <b>carbohydrate</b>, for energy."], [6.6, 11, "Your body needs other <b>nutrients</b> too."]],
-      cam: [[0, [-1.2, 2.2, 3.6], [-0.6, 0.25, -0.2]], [5.4, [-0.9, 1.9, 3.1], [-0.6, 0.25, -0.2]], [8.6, [0.2, 4.6, 6.2], [0, 0.1, 0.15]], [11, [0.2, 4.5, 6.1], [0, 0.1, 0.15]]] },
-    { name: "Eggs", dur: 11, vi: "Trứng thêm protein, dùng để tạo tế bào mới. Em đang lớn nên cần nhiều protein.", caps: [[0.8, 11, "Eggs add <b>protein</b>, to make new cells."]],
-      cam: [[0, [0.2, 4.5, 6.4], [0, 0.2, 0.15]], [3.4, [0.1, 3.9, 5.8], [0, 0.15, 0.3]], [7.4, [-0.5, 2.5, 4.2], [-0.2, 0.15, 0.6]], [11, [-0.7, 2.4, 4.1], [-0.2, 0.15, 0.6]]] },
+    { name: "Rice and eggs", dur: 22, flow: true, vi: "Cơm cho em carbohydrate để có năng lượng. Nhưng cơ thể còn cần những chất dinh dưỡng khác. Trứng thêm protein, dùng để tạo tế bào mới; em đang lớn nên cần nhiều protein.", caps: [[0.8, 6.0, "Rice gives <b>carbohydrate</b>, for energy."], [6.6, 11, "Your body needs other <b>nutrients</b> too."], [11.8, 22, "Eggs add <b>protein</b>, to make new cells."]],
+      cam: [[0, [-1.2, 2.2, 3.6], [-0.6, 0.25, -0.2]], [5.4, [-0.9, 1.9, 3.1], [-0.6, 0.25, -0.2]], [8.6, [0.2, 4.6, 6.2], [0, 0.1, 0.15]], [11, [0.2, 4.5, 6.2], [0, 0.15, 0.15]], [14.4, [0.1, 3.9, 5.8], [0, 0.15, 0.3]], [18.4, [-0.5, 2.5, 4.2], [-0.2, 0.15, 0.6]], [22, [-0.7, 2.4, 4.1], [-0.2, 0.15, 0.6]]] },
     { name: "Vegetables", dur: 15, flow: true, vi: "Rau củ và trái cây thêm vitamin, chất khoáng và chất xơ. Bữa ăn có đủ các loại chất và năng lượng vừa phải gọi là cân bằng.", caps: [[0.8, 8.4, "Fruit and vegetables: <b>vitamins</b>, <b>minerals</b> and <b>fibre</b>."], [9.0, 15, "Every kind of nutrient: a <b>balanced diet</b>."]],
       cam: [[0, [0.2, 4.4, 6.4], [0.1, 0.2, 0.1]], [4.4, [0.8, 3.6, 5.6], [0.3, 0.2, 0.1]], [8, [1.9, 2.4, 3.9], [0.8, 0.25, 0.05]], [11.4, [0.4, 5.0, 7.6], [0.35, 0.3, -0.1]], [15, [0.2, 4.9, 7.5], [0.35, 0.3, -0.1]]] },
-    { name: "Energy", dur: 13, flow: true, vi: "Người chơi thể thao nhiều cần nhiều năng lượng hơn người ngồi cả ngày. Năng lượng ăn vào nên gần bằng năng lượng dùng.", caps: [[0.8, 6.0, "Sport uses more <b class='hi'>energy</b>: eat more carbohydrate."], [6.6, 13, "Sitting still uses <b class='lo'>less</b> energy."]],
+    { name: "Energy", dur: 13, flow: true, vi: "Người chơi thể thao nhiều cần nhiều năng lượng hơn người ngồi cả ngày. Tinh bột (carbohydrate) là nguồn cung cấp năng lượng chính.", caps: [[0.8, 6.0, "Sport uses more <b class='hi'>energy</b>. Carbohydrate supplies it."], [6.6, 13, "Sitting still uses <b class='lo'>less</b> energy."]],
       cam: [[0, [3.6, 5.6, 10.4], [2.9, 0.9, -0.8]], [5.6, [3.2, 5.3, 9.8], [2.8, 0.9, -0.8]], [8.8, [-2.6, 5.6, 10.4], [-2.9, 0.9, -0.8]], [10.2, [-2.2, 5.8, 10.8], [-2.7, 0.9, -0.8]], [13, [0, 7.6, 14.2], [0, 0.6, -0.9]]] },
+    { name: "Sugar", dur: 8, flow: true, vi: "Đường cũng là một loại carbohydrate. Quá nhiều đường có thể làm sâu răng. (Răng là mô hình phóng to, cảnh sâu răng được tua nhanh.)", caps: [[0.5, 3.0, "Sugar is a kind of <b>carbohydrate</b>."], [3.4, 8, "Too much <b>sugar</b> can make your teeth <b class='hi'>decay</b>."]],
+      cam: [[0, [-1.6, 3.4, 7.6], [-0.7, 0.65, 0]], [3, [-0.4, 3.2, 6.8], [0.0, 0.75, 0]], [8, [0.7, 3.0, 4.9], [0.85, 0.95, 0.1]]] },
     { name: "Quiz", dur: 14, quiz: [4, 10], stack: true, vi: "Trong ba món này, món nào cho nhiều protein nhất?", caps: [[0.6, 10, "Rice, eggs and vegetables."], [2.4, 10, "Which gives the most <b>protein</b>?"], [10.5, 14, "<b class='big'>The eggs!</b>"]],
       cam: [[0, [0.6, 5.0, 6.8], [0, -0.1, 0.25]], [10, [-0.4, 4.7, 6.4], [0, -0.1, 0.25]], [10.01, [-0.6, 2.2, 3.7], [-0.25, 0.1, 0.75]], [14, [-0.2, 2.1, 3.5], [-0.2, 0.1, 0.75]]] }
   ],
@@ -93,7 +107,9 @@ export default {
     [0, 1].forEach((k) => { const c = mesh(cyl(0.028, 0.058, 3.7, 14), real("wood", "#6b3a22", { roughness: 0.35, clearcoat: 0.5 }), scene, -2.55 - k * 0.2, 0.05, 0.1); c.rotation.set(-Math.PI / 2, 0, 0.03 + 0.05 * k); c.userData.side = 1; side.add(c); });
     scene.background = backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#cdd8d2"); l.addColorStop(1, "#93a49b"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); radial(c, 640, 120, 460, [[0, "rgba(255,248,226,.8)"], [1, "rgba(255,248,226,0)"]]); });
     S.key.position.set(-6, 9, 4); S.key.intensity = 2.3; S.key.color.set("#fff1dc"); S.hemi.intensity = 0.6; S.rim.intensity = 0.8; S.fill.intensity = 0.5; const C = S.key.shadow.camera; C.left = -8; C.right = 8; C.top = 7; C.bottom = -7; C.updateProjectionMatrix();
-    return function frame(k, t) {
+    const sw = sugarAndTeeth(scene);
+    return function frame(k, t) { // scene 1 = rice (2 = eggs from 11 s), then vegetables 3, energy 4, quiz 5, sugar 6
+      if (k === 1 && t >= 11) { k = 2; t -= 11; } else if (k > 1) k = [0, 0, 3, 4, 6, 5][k]; sw.g.visible = k === 6; if (k === 6) { P.visible = A.g.visible = side.visible = false; sw.decay(seg(t, 2.8, 6.8)); return; }
       const two = k === 4; P.visible = two; A.g.visible = side.visible = !two; if (two) return; A.show("rice", 99); A.show("egg", k < 2 ? -1 : k === 2 ? t - 1.0 : 99); A.show("veg", k < 3 ? -1 : k === 3 ? t - 1.0 : 99); ap.visible = k === 5 || (k === 3 && t > 4.2); ap.position.y = 0.47 + (k === 3 ? 6 * (1 - lin(t, 4.2, 4.8) ** 2) + (t > 4.8 ? 0.1 * Math.abs(Math.sin((t - 4.8) * 9)) * Math.exp(-5 * (t - 4.8)) : 0) : 0);
     };
   }

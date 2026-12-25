@@ -178,6 +178,15 @@ export function beam(color, h) {
   return b;
 }
 
+/** a soft round spot for sparks */
+function spark() {
+  const c = document.createElement("canvas"); c.width = c.height = 32;
+  const x = c.getContext("2d"), l = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+  l.addColorStop(0, "#fff"); l.addColorStop(0.4, "rgba(255,255,255,.7)"); l.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = l; x.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(c);
+}
+
 /** an emoji (or short text) drawn on a small canvas, always facing the camera */
 export function emojiSprite(text, size) {
   const c = document.createElement("canvas");
@@ -229,7 +238,7 @@ export function burst(engine, at, color, n) {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const m = new THREE.PointsMaterial({ color: color || 0xffe27a, size: 0.4, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const m = new THREE.PointsMaterial({ color: color || 0xffe27a, size: 0.55, map: spark(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const pts = new THREE.Points(geo, m);
   pts.position.copy(at);
   pts.frustumCulled = false;

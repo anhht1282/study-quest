@@ -53,7 +53,8 @@ window.GAME_TR.push({
       "m is the gradient: when x goes up by 1, y goes up by m. If m is negative the line slopes down; if m = 0 the line is horizontal.",
       "c is the y-intercept: the line crosses the y-axis at (0, c).",
       "Lines with the same m are parallel; lines with the same c cross the y-axis at the same point.",
-      "In a real-life situation, m is the change per unit (price per hour) and c is the starting value (the fixed fee)."
+      "In a real-life situation, m is the change per unit (price per hour) and c is the starting value (the fixed fee).",
+      "The x-intercept is where the line crosses the x-axis; y = 0 there."
     ],
     "ex.11.3.q": "The line y = 6x − 2. Find the gradient and the y-intercept.",
     "ex.11.3.steps": [

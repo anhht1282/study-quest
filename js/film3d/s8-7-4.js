@@ -23,7 +23,7 @@ function middle(A, y0, y1, n = 24) { const s = Array.from({ length: n + 1 }, () 
 const arm = {};
 async function buildArm(scene) {
   const g = arm.g = new THREE.Group(); scene.add(g); const p = await loadParts("anatomy-arm.bin"), bone = () => real("armBone", "#eadfc6", { roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.45 });
-  arm.up = ["humerus", "scapula", "clavicle"].map((k) => mesh(p[k], bone(), g)); const f = arm.f = new THREE.Group(); g.add(f); arm.low = ["radius", "ulna", "hand"].map((k) => mesh(p[k], bone(), f)); [...arm.up, ...arm.low].forEach((o) => { o.frustumCulled = false; });
+  arm.up = ["humerus", "scapula", "clavicle"].map((k) => mesh(p[k], bone(), g)); const f = arm.f = new THREE.Group(); arm.mv = new THREE.Group(); g.add(arm.mv); arm.mv.add(f, arm.up[0]); /* mv: everything that turns at the shoulder */ arm.low = ["radius", "ulna", "hand"].map((k) => mesh(p[k], bone(), f)); [...arm.up, ...arm.low].forEach((o) => { o.frustumCulled = false; });
   const muscle = (k, look, lo, hi) => { const G = p[k], P = G.attributes.position, I = G.index.array, keep = []; for (let i = 0; i < I.length; i += 3) if ([0, 1, 2].every((j) => { const y = P.getY(I[i + j]); return y > lo && y < hi; })) keep.push(I[i], I[i + 1], I[i + 2]); G.setIndex(keep); const rest = keepRest(G), o = mesh(G, restReal(look, "#a62f28", { roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3, emissive: "#ff2a10", emissiveIntensity: 0 }), g); o.frustumCulled = false; return { o, G, rest, mid: middle(rest, lo, hi) }; };
   arm.bi = muscle("biceps", "armBiceps", -1.42, 2.16); arm.tri = muscle("triceps", "armTriceps", -1.2, 1.75);
   const S = arm.s = { G: p.skin, rest: keepRest(p.skin) }; S.o = mesh(p.skin, restReal("armSkin", "#d59a78", { roughness: 0.55, sheen: 0.4, sheenColor: "#ff9d7a", sheenRoughness: 0.5 }), g); S.o.frustumCulled = false; S.o.renderOrder = 8; S.o.userData.dw = true; S.o.material.side = THREE.DoubleSide;
@@ -31,6 +31,12 @@ async function buildArm(scene) {
   S.glass = mesh(own, new THREE.ShaderMaterial({ transparent: true, depthWrite: true, uniforms: { uA: { value: 1 } }, vertexShader: "attribute vec3 aRest; varying vec3 vN, vE; varying float vX; void main() { vX = aRest.x ; vec4 e = modelViewMatrix * vec4(position, 1.); vE = -e.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * e; }",
     fragmentShader: "uniform float uA; varying vec3 vN, vE; varying float vX; void main() { float f = pow(1. - abs(dot(normalize(vN), normalize(vE))), 2.4); gl_FragColor = vec4(mix(vec3(.30, .58, .72), vec3(.72, .93, 1.), f), uA * (.04 + .55 * f) * (1. - smoothstep(-1.62, -1.32, vX))); }" }), g); S.glass.renderOrder = 9; S.glass.castShadow = S.glass.receiveShadow = false; S.glass.frustumCulled = false;
   let z = -9; const c = V(-2.62, -3.95, 0); for (let i = 0; i < S.rest.length; i += 3) if (Math.hypot(S.rest[i] - c.x, S.rest[i + 1] - c.y) < 0.16) z = Math.max(z, S.rest[i + 2]); arm.palm = V(c.x, c.y + 0.06, z + 0.3); arm.key = "";
+}
+const SH = V(-1.64, 1.72, -0.26), D0 = V(-0.2, -1, 0).normalize(), CONE = V(-0.95, -0.75, 0.45).normalize(), C1 = V(0, 0, 1).addScaledVector(CONE, -CONE.z).normalize(), C2 = V(0, 0, 0).crossVectors(CONE, C1);   // middle of the ball of the humerus; the arm turns round CONE
+/** out 0..1: ball pulled out of the socket; lift 0..1: arm raised; f: how far round the circle (radians) */
+function shoulder(out, lift, f) {
+  const d = CONE.clone().multiplyScalar(Math.cos(0.46)).addScaledVector(C1, Math.sin(0.46) * Math.cos(f)).addScaledVector(C2, Math.sin(0.46) * Math.sin(f)).normalize(); const q = arm.mv.quaternion.identity().slerp(Q.setFromUnitVectors(D0, d), lift);
+  arm.mv.position.copy(SH).sub(TMP.copy(SH).applyQuaternion(q)).add(TMP.set(-0.52, -0.1, 0.1).multiplyScalar(out));
 }
 /** a = elbow angle (0 straight, 1.6 bent); b, t = how hard the biceps / triceps contracts (0..1) */
 function bend(a, b, t) {
@@ -67,9 +73,9 @@ export default {
   scenes: [
     { name: "Question", dur: 9, vi: "Em gập tay hàng trăm lần mỗi ngày. Bên trong cánh tay có gì làm việc đó?", caps: [[0.8, 9, "What <b>bends</b> your arm?"]],
       cam: [[0, [-15.0, 0.6, 6.8], [-2.1, -1.15, 0.6]], [4.4, [-12.2, 1.0, 6.4], [-2.1, 0, 0.8]], [9, [-11.2, 1.0, 5.4], T0]] },
-    { name: "Joint", dur: 12, flow: true, vi: "Xương không uốn cong được. Khuỷu tay là khớp bản lề: chỉ gập và duỗi theo một hướng.", caps: [[0.8, 5.4, "Bones cannot bend. <b>Joints</b> let them move."], [6.0, 12, "The elbow is a <b>hinge joint</b>."]],
-      cam: [[0, [-9.4, 0.6, 4.8], [-2.1, -0.5, 0.4]], [5, [-6.8, 0.0, 3.4], [-2.1, -0.95, 0.3]], [12, [-6.6, -0.1, 2.2], [-2.1, -0.95, 0.35]]] },
-    { name: "Biceps", dur: 13, flow: true, vi: "Khi cơ nhị đầu co, nó ngắn lại và dày lên, kéo cẳng tay lên. Lúc đó cơ tam đầu giãn.", caps: [[0.8, 6.8, "<b>Biceps</b> contracts: shorter and thicker."], [7.4, 13, "The arm bends. The <b class='lo'>triceps</b> relaxes."]],
+    { name: "Joint", dur: 19, flow: true, vi: "Xương không uốn cong được. Khuỷu tay là khớp bản lề: chỉ gập và duỗi theo một hướng. Vai là khớp cầu: đầu xương tròn như quả bóng nằm trong ổ khớp, nên tay xoay được cả vòng tròn.", caps: [[0.8, 5.4, "Bones cannot bend. <b>Joints</b> let them move."], [6.0, 11.8, "The elbow is a <b>hinge joint</b>."], [12.4, 15.2, "The shoulder is a <b>ball-and-socket joint</b>."], [15.5, 19, "It lets the arm move in a complete circle."]],
+      cam: [[0, [-9.4, 0.6, 4.8], [-2.1, -0.5, 0.4]], [5, [-6.8, 0.0, 3.4], [-2.1, -0.95, 0.3]], [11.99, [-6.6, -0.1, 2.2], [-2.1, -0.95, 0.35]], [12, [-2.0, 1.95, 3.0], [-1.72, 1.55, -0.2]], [14.4, [-1.8, 1.9, 3.1], [-1.72, 1.55, -0.2]], [16, [-2.7, 1.1, 10.6], [-3.1, 0.2, 0]], [19, [-1.9, 1.0, 10.4], [-3.1, 0.2, 0]]] },
+    { name: "Biceps", dur: 13, flow: true, vi: "Khi cơ nhị đầu co, nó ngắn lại và dày lên. Cơ kéo gân (phần trắng, dai), gân kéo xương cẳng tay lên. Lúc đó cơ tam đầu giãn.", caps: [[0.8, 4.4, "<b>Biceps</b> contracts: shorter and thicker."], [4.8, 8.8, "It pulls the <b>tendon</b>. The tendon pulls the bone."], [9.2, 13, "The arm bends. The <b class='lo'>triceps</b> relaxes."]],
       cam: [[0, [-11.8, 1.0, 4.8], T0], [6, [-11.6, 0.9, 3.8], T0], [13, [-11.4, 0.9, 2.8], T0]] },
     { name: "Triceps", dur: 13, flow: true, vi: "Cơ chỉ kéo được, không đẩy được. Muốn duỗi tay thì cơ tam đầu ở phía sau phải co lại.", caps: [[0.8, 5.0, "Muscles can only <b>pull</b>, never push."], [5.6, 13, "<b class='hi'>Triceps</b> contracts: the arm straightens."]],
       cam: [[0, [-11.4, 0.9, 2.8], T0], [5, [-11.8, 0.8, 0.8], [-2.0, 0.05, 0.6]], [13, [-11.6, 0.7, -0.6], [-2.0, 0.05, 0.4]]] },
@@ -80,12 +86,12 @@ export default {
   ],
   async build(S) {
     const { scene, camera } = S; await buildArm(scene); arm.apple = apple(scene); scene.background = studio(); S.key.position.set(-7, 8, 6); S.rim.position.set(5, 4, -7); S.fill.position.set(-5, 0, 8);
-    const T = {}; ["biceps", "triceps", "humerus", "ulna", "elbow"].forEach((x) => { T[x] = tag(x, scene); }); const up = arrow(V(-2.35, -0.75, 0.52), V(-2.3, 0.2, 0.48)), down = arrow(V(-2.35, -0.7, -1.02), V(-2.3, 0.25, -1.08), "#ff9b3d"); scene.add(up, down);
+    const T = {}; ["biceps", "triceps", "humerus", "ulna", "elbow", "ball", "socket", "tendon"].forEach((x) => { T[x] = tag(x, scene); }); const up = arrow(V(-2.35, -0.75, 0.52), V(-2.3, 0.2, 0.48)), down = arrow(V(-2.35, -0.7, -1.02), V(-2.3, 0.25, -1.08), "#ff9b3d"); scene.add(up, down);
     const at = (m, y, z) => { let b = null; const A = m.rest, P = m.G.attributes.position.array; for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i + 1] - y) < 0.06) { const s = A[i] + z * A[i + 2]; if (!b || s < b[0]) b = [s, i]; } return b ? V(P[b[1]], P[b[1] + 1], P[b[1] + 2]) : V(-2, y, 0); };
     return function frame(k, t) {
-      Object.values(T).forEach((x) => { x.g.visible = false; }); showArrow(up, 0); showArrow(down, 0); let a = 0, b = 0, c = 0, skin = 0, glass = 1, mus = 1;
+      Object.values(T).forEach((x) => { x.g.visible = false; }); showArrow(up, 0); showArrow(down, 0); let a = 0, b = 0, c = 0, skin = 0, glass = 1, mus = 1; shoulder(0, 0, 0);
       if (k === 0) { a = 1.45 * seg(t, 1.0, 4.0); b = seg(t, 1, 2.4); skin = 1 - seg(t, 5.0, 7.4); }
-      else if (k === 1) { mus = 0; glass = 0.7; a = 1.45 * (1 - seg(t, 1.6, 4.4)) + 1.45 * seg(t, 6.2, 8.8) * (1 - seg(t, 9.4, 11.6)); }
+      else if (k === 1) { mus = 0; glass = 0.7; a = 1.45 * (1 - seg(t, 1.6, 4.4)) + 1.45 * seg(t, 6.2, 8.8) * (1 - seg(t, 9.4, 11.6)); if (t >= 11.995) { a = 0.35; glass = 0; shoulder(1 - seg(t, 13.6, 14.8), seg(t, 14.6, 15.9), 6.2832 * seg(t, 15.7, 18.7)); } }
       else if (k === 2) { b = seg(t, 1.4, 2.6); a = 1.55 * seg(t, 2.4, 6.0); showArrow(up, seg(t, 2.0, 3.0) * (1 - seg(t, 5.8, 6.6))); }
       else if (k === 3) { b = 1 - seg(t, 4.4, 5.6); c = seg(t, 5.8, 7.0); a = 1.55 * (1 - seg(t, 6.8, 10.4)); showArrow(down, seg(t, 6.2, 7.2) * (1 - seg(t, 10.4, 11.4))); }
       else if (k === 4) { b = 0.5 + 0.5 * seg(t, 1, 2.2); a = 1.3 + 0.62 * seg(t, 1.6, 5.2); }
@@ -94,8 +100,8 @@ export default {
       bend(a, b, c); const inside = skin < 0.995; [...arm.up, ...arm.low].forEach((o) => { o.visible = inside; }); arm.bi.o.visible = arm.tri.o.visible = inside && mus > 0; fade(arm.s.o, skin); arm.s.glass.visible = inside; arm.s.glass.material.uniforms.uA.value = (1 - skin) * glass;
       arm.apple.visible = k === 4; if (k === 4) { arm.apple.position.copy(turn(arm.palm.clone(), a)); arm.apple.rotation.set(-0.15 - (a - 1.5), 0.4, 0.08); }
       const tri = (p) => T.triceps.show(camera, p, at(arm.tri, 0.4, 0.4), V(-2.3, 1.35, -1.75)), bic = (p) => T.biceps.show(camera, p, at(arm.bi, 0.4, -0.6), V(-2.4, k === 4 ? 1.95 : 1.35, k === 4 ? 1.75 : 1.6));
-      if (k === 1) { const p = seg(t, 1.2, 2) * (1 - seg(t, 5, 5.6)); T.humerus.show(camera, p, V(-2.1, 0.05, -0.33), V(-2.2, 0.35, 1.0)); T.ulna.show(camera, p, turn(V(-2.12, -1.5, -0.42), a), V(-2.2, -1.75, -1.2)); T.elbow.show(camera, seg(t, 6.4, 7.2), J.clone().add(V(-0.3, 0, 0)), V(-2.3, -0.35, -1.35)); }
-      else if (k === 2) { bic(seg(t, 0.8, 1.6)); tri(seg(t, 7.4, 8.2)); } else if (k === 3) { bic(seg(t, 0.8, 1.6) * (1 - seg(t, 5, 5.6))); tri(seg(t, 5.8, 6.6)); } else if (k === 4) { bic(seg(t, 1, 1.8)); tri(seg(t, 6.6, 7.4)); } else if (k === 5 && t > 10) tri(seg(t, 10.6, 11.2));
+      if (k === 1) { const p = seg(t, 1.2, 2) * (1 - seg(t, 5, 5.6)); T.humerus.show(camera, p, V(-2.1, 0.05, -0.33), V(-2.2, 0.35, 1.0)); T.ulna.show(camera, p, turn(V(-2.12, -1.5, -0.42), a), V(-2.2, -1.75, -1.2)); T.elbow.show(camera, seg(t, 6.4, 7.2) * (t < 11.995 ? 1 : 0), J.clone().add(V(-0.3, 0, 0)), V(-2.3, -0.35, -1.35)); const w = t < 12 ? 0 : seg(t, 12.2, 12.8) * (1 - seg(t, 14.2, 14.6)); T.ball.show(camera, w, SH.clone().add(arm.mv.position).add(V(0.02, 0, 0.18)), V(-2.75, 2.05, 0)); T.socket.show(camera, w, V(-1.4, 1.68, -0.2), V(-0.8, 1.98, 0)); }
+      else if (k === 2) { bic(seg(t, 0.8, 1.6)); tri(seg(t, 9.2, 10)); T.tendon.show(camera, seg(t, 4.8, 5.5) * (1 - seg(t, 8.7, 9.2)), at(arm.bi, -0.95, -0.8), V(-2.3, 0.35, 1.7)); } else if (k === 3) { bic(seg(t, 0.8, 1.6) * (1 - seg(t, 5, 5.6))); tri(seg(t, 5.8, 6.6)); } else if (k === 4) { bic(seg(t, 1, 1.8)); tri(seg(t, 6.6, 7.4)); } else if (k === 5 && t > 10) tri(seg(t, 10.6, 11.2));
     };
   }
 };

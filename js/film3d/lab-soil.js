@@ -109,19 +109,28 @@ function hydrangea(parent, x, cols, R, hq) {
   const lm = real("soilLeaf", "#3f6f2c", { side: THREE.DoubleSide, roughness: 0.55, clearcoat: 0.15 }), ob = lm.onBeforeCompile; lm.onBeforeCompile = (s) => { ob(s); s.vertexShader = "attribute vec2 aLf; varying vec2 vLf;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vLf = aLf;"); s.fragmentShader = "varying vec2 vLf;\n" + s.fragmentShader; }; mesh(LG, lm, g); return g;
 }
 
+const ASH = 6.4; // second part of the scene "Garden": wood ash on acidic soil
+/** a pale dusty layer on the heap (same shape, a little higher) that grows from the middle, and falling flakes */
+function ashes(parent, ground) {
+  const u = { uA: { value: 0 } }, m = real("soilEarth", "#ffffff", { roughness: 1, transparent: true }), was = m.onBeforeCompile; m.onBeforeCompile = (s) => { was(s); s.uniforms.uA = u.uA; s.fragmentShader = "uniform float uA;\n" + s.fragmentShader.replace("#include <normal_fragment_maps>", "{ float c = vn(vRest * 5.) * .7 + vn(vRest * 26.) * .5, a = smoothstep(uA, uA - .5, length(vRest.xz * vec2(.8, 1.)) + c * .75); diffuseColor = vec4(vec3(.40, .385, .36) * (.75 + .45 * vn(vRest * 60.)), a * (.45 + .4 * vn(vRest * 9.))); }\n#include <normal_fragment_maps>"); }; m.customProgramCacheKey = () => "soil-ash";
+  const layer = mesh(ground.geometry, m, parent, ground.position.x, ground.position.y + 0.02, ground.position.z); layer.castShadow = false; layer.renderOrder = 1; const load = mesh(new THREE.SphereGeometry(0.3, 40, 20, 0, 6.283, 0, 1.571), std("#bdb8b0", { roughness: 1 }), null); { const p = load.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setY(i, y * 0.55 + 0.02 * Math.sin(x * 40) * Math.cos(z * 36)); } load.geometry.computeVertexNormals(); load.scale.set(1.5, 1, 0.75); }
+  const N = 260, R = rng(61), I = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.02, 0), std("#cbc6bd", { roughness: 1 }), N), P = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(); I.frustumCulled = false; parent.add(I); for (let k = 0; k < N; k++) P.push([k / N, (R() - 0.5) * 1.5, (R() - 0.5) * 1.0, 0.4 + R() * 1.1]);
+  return { layer, load, I, set(t, tip) { u.uA.value = lerp(-0.4, 2.35, seg(t, 1.6, 6.2)); layer.visible = t > 1.5; let any = false; P.forEach(([o, x, z, s], k) => { const T = (t - 1.4 - o * 3.6) / 0.62, on = T > 0 && T < 1; any = any || on; M.compose(V(tip.x + (x * 0.8 + 0.25) * T, lerp(tip.y, 0.55, T * T), tip.z + z * (0.2 + 0.8 * T)), Q, V(1, 1, 1).multiplyScalar(on ? s : 0.0001)); I.setMatrixAt(k, M); }); I.visible = any; I.instanceMatrix.needsUpdate = true; const g = Math.max(0.01, 1 - seg(t, 1.4, 5.0)); load.scale.set(1.5 * g, g, 0.75 * g); load.visible = g > 0.03; } };
+}
+
 export default {
   id: "lab-soil", title: { en: "Is this soil acidic?", vi: "Đất này có tính acid không?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Cây trồng cần loại đất phù hợp. Làm sao biết đất có tính acid?", caps: [[0.8, 8, "Is this soil <b>acidic</b>?"]],
-      cam: [[0, [-3.0, 2.6, 5.8], [0, 0.45, 0]], [8, [1.6, 2.2, 4.8], [0, 0.35, 0]]] },
-    { name: "Shake", dur: 13, vi: "Cho đất vào ống nghiệm, thêm nước rồi lắc: các chất trong đất tan vào nước.", caps: [[0.8, 13, "Add <b>water</b> to the soil."], [6.4, 13, "Shake."]],
-      cam: [[0, [-1.6, 3.0, 8.0], [0.3, 2.35, 0]], [5.6, [0.4, 2.7, 7.8], [0.3, 2.35, 0]], [8.4, [0.8, 2.3, 6.3], [0.2, 1.8, 0]], [13, [1.4, 2.2, 5.9], [0.2, 1.75, 0]]] },
-    { name: "Filter", dur: 15, stack: true, vi: "Lọc: đất ở lại trên giấy lọc, chất lỏng trong chảy xuống gọi là dịch lọc (filtrate).", caps: [[0.8, 15, "The <b>filter paper</b> keeps the soil."], [8.6, 15, "Clear liquid: <b>filtrate</b>."]],
-      cam: [[0, [-1.2, 5.4, 9.2], [0.5, 2.75, 0]], [5.6, [0.0, 6.5, 8.2], [0.4, 2.95, 0]], [7.8, [0.2, 6.4, 5.0], [0.1, 2.5, 0]], [10.4, [1.0, 2.9, 6.8], [0, 1.5, 0]], [15, [-0.8, 2.5, 6.6], [0, 1.6, 0]]] },
-    { name: "Test", dur: 14, stack: true, vi: "Thêm vài giọt chất chỉ thị vạn năng vào dịch lọc rồi so màu với bảng màu pH. Mẫu đất trong phim có pH khoảng 5.", caps: [[0.8, 14, "Add <b>universal indicator</b>."], [8.6, 14, "About <b class='hi'>pH 5</b>: acidic."]],
-      cam: [[0, [-0.6, 2.6, 6.8], [0, 1.9, 0]], [5.4, [0, 2.5, 6.6], [0, 1.85, 0]], [8.4, [1.4, 2.2, 7.4], [1.0, 1.2, 0]], [14, [1.0, 2.1, 7.0], [1.0, 1.15, 0]]] },
-    { name: "Garden", dur: 11, vi: "Hoa cẩm tú cầu nở màu xanh lam trong đất acid và màu hồng trong đất kiềm. Màu hoa khác với màu của chất chỉ thị, em đừng nhầm nhé.", caps: [[0.8, 11, "Hydrangeas: <b class='lo'>blue</b> in acidic soil,"], [4.4, 11, "<b class='hi'>pink</b> in alkaline soil."]],
-      cam: [[0, [-3.0, 3.0, 6.4], [-0.9, 1.6, 0]], [4.2, [-2.0, 2.8, 6.2], [-0.8, 1.6, 0]], [7.6, [1.6, 2.7, 7.6], [0, 1.5, 0]], [11, [0.2, 2.7, 7.6], [0, 1.5, 0]]] },
+    { name: "Question", dur: 7, vi: "Cây trồng cần loại đất phù hợp. Làm sao biết đất có tính acid?", caps: [[0.8, 7, "Is this soil <b>acidic</b>?"]],
+      cam: [[0, [-3.0, 2.6, 5.8], [0, 0.45, 0]], [7, [1.6, 2.2, 4.8], [0, 0.35, 0]]] },
+    { name: "Shake", dur: 12.5, vi: "Cho đất vào ống nghiệm, thêm nước rồi lắc: các chất trong đất tan vào nước.", caps: [[0.8, 12.5, "Add <b>water</b> to the soil."], [6.4, 12.5, "Shake."]],
+      cam: [[0, [-1.6, 3.0, 8.0], [0.3, 2.35, 0]], [5.6, [0.4, 2.7, 7.8], [0.3, 2.35, 0]], [8.4, [0.8, 2.3, 6.3], [0.2, 1.8, 0]], [12.5, [1.4, 2.2, 5.9], [0.2, 1.75, 0]]] },
+    { name: "Filter", dur: 14, stack: true, vi: "Lọc: đất ở lại trên giấy lọc, chất lỏng trong chảy xuống gọi là dịch lọc (filtrate).", caps: [[0.8, 14, "The <b>filter paper</b> keeps the soil."], [8.6, 14, "Clear liquid: <b>filtrate</b>."]],
+      cam: [[0, [-1.2, 5.4, 9.2], [0.5, 2.75, 0]], [5.6, [0.0, 6.5, 8.2], [0.4, 2.95, 0]], [7.8, [0.2, 6.4, 5.0], [0.1, 2.5, 0]], [10.4, [1.0, 2.9, 6.8], [0, 1.5, 0]], [14, [-0.8, 2.5, 6.6], [0, 1.6, 0]]] },
+    { name: "Test", dur: 13.5, stack: true, vi: "Thêm vài giọt chất chỉ thị vạn năng vào dịch lọc rồi so màu với bảng màu pH. Mẫu đất trong phim có pH khoảng 5.", caps: [[0.8, 13.5, "Add <b>universal indicator</b>."], [8.6, 13.5, "About <b class='hi'>pH 5</b>: acidic."]],
+      cam: [[0, [-0.6, 2.6, 6.8], [0, 1.9, 0]], [5.4, [0, 2.5, 6.6], [0, 1.85, 0]], [8.4, [1.4, 2.2, 7.4], [1.0, 1.2, 0]], [13.5, [1.0, 2.1, 7.0], [1.0, 1.15, 0]]] },
+    { name: "Garden", dur: 18, flow: true, vi: "Cẩm tú cầu có màu xanh lam trong đất acid, màu hồng trong đất kiềm (khác màu chất chỉ thị). Đất chua quá thì rắc tro củi: tro có tính kiềm nên trung hoà acid (ngoài đời phải mất nhiều tuần).", caps: [[0.8, 6, "Hydrangeas: <b class='lo'>blue</b> in acidic soil,"], [3.2, 6, "<b class='hi'>pink</b> in alkaline soil."], [7.0, 11.4, "Too acidic? Add wood ash: it is <b class='lo'>alkaline</b>."], [12, 18, "It <b>neutralises</b> the acid. Now <b>pH 7</b>."]],
+      cam: [[0, [-3.0, 3.0, 6.4], [-0.9, 1.6, 0]], [2.6, [-2.0, 2.8, 6.2], [-0.8, 1.6, 0]], [5.0, [1.4, 2.7, 7.6], [0, 1.5, 0]], [ASH - 0.01, [1.0, 2.7, 7.6], [0, 1.5, 0]], [ASH, [-1.7, 3.1, 6.6], [0.05, 0.75, 0]], [11, [-0.9, 3.1, 6.5], [0.05, 0.75, 0]], [18, [0.8, 3.0, 6.1], [0.05, 0.75, 0]]] },
     { name: "Quiz", dur: 14, quiz: [4, 10], vi: "Nếu nhỏ chất chỉ thị thẳng vào nước bùn thì em thấy gì?", caps: [[0.8, 10, "Why <b>filter</b> the muddy water first?"], [10.5, 14, "<b class='big'>To see the colour!</b>"]],
       cam: [[0, [-1.4, 2.2, 6.2], [0, 1.5, 0]], [10, [1.2, 2.0, 5.6], [0, 1.4, 0]], [10.01, [1.2, 2.2, 6.6], [0, 1.45, 0]], [14, [-0.6, 2.1, 6.0], [0, 1.4, 0]]] }
   ],
@@ -129,7 +138,7 @@ export default {
     const { scene } = S, G = () => { const g = new THREE.Group(); scene.add(g); return g; }, R = rng(41), lab = labRoom(); S.renderer.localClippingEnabled = true; S.rim.intensity = 1.6; S.hemi.intensity = 0.7; scene.environmentIntensity = 0.8; scene.add(bench(26, 9, "#7b5236"));
     const yard = backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#9fbfc4"); l.addColorStop(0.35, "#7f9d72"); l.addColorStop(1, "#2c3f28"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(16px)"; const q = rng(12); for (let k = 0; k < 90; k++) { c.fillStyle = ["rgba(70,110,50,.55)", "rgba(120,155,70,.45)", "rgba(40,75,40,.6)", "rgba(215,225,170,.28)"][Math.floor(q() * 4)]; c.beginPath(); c.ellipse(q() * 960, 90 + q() * 380, 20 + q() * 55, 14 + q() * 34, q() * 3, 0, 7); c.fill(); } c.filter = "none"; radial(c, 480, 230, 640, [[0, "rgba(10,20,10,0)"], [0.45, "rgba(10,20,10,.05)"], [1, "rgba(8,16,8,.75)"]]); });
     // 1: earth and trowel
-    const A = G(); heap(A, 0.15, 0, 1.75, 0.85, R, S.hq === false ? 150 : 330, 2); const tr = trowel(); tr.position.set(-0.75, 0.86, 0.55); tr.rotation.set(0.1, 0.35, -0.85, "YXZ"); A.add(tr);
+    const A = G(); heap(A, 0.15, 0, 1.75, 0.85, R, S.hq === false ? 150 : 330, 2); const tr = trowel(); tr.position.set(-0.75, 0.86, 0.55); tr.rotation.set(0.1, 0.35, -0.85, "YXZ"); A.add(tr); const ash = ashes(A, A.children[0]); tr.add(ash.load); ash.load.position.set(0.62, 0.02, 0); const TP = tr.position.clone(), TR = tr.rotation.clone(), tip = V(0, 0, 0);
     // 2, 3: the tilting tubes; tube B with funnel and paper
     const Bg = G(), ta = tilter(null, Bg, "#cfe3e8", 0.42, [RT, HT]), hd = holder(RT); hd.position.y = 1.75; ta.g.add(hd);
     const sed = mesh(lathe([[0.0001, 0.006], [RT * 0.5, RT * 0.13], [RT * 0.87, RT * 0.5], [RT * 0.98, RT], [RT * 0.98, 0.62], [RT * 0.6, 0.66], [0.0001, 0.69]], 40), EARTH({ side: THREE.DoubleSide }), ta.g), cut = PL(); sed.renderOrder = 1; sed.material.clippingPlanes = [cut];
@@ -151,7 +160,10 @@ export default {
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), GREEN = "#2c7a3f";
     const pour = (x, y0, y1, on, off) => { st.visible = on > 0 && off < 1; const a = lerp(y0, y1, on), b = lerp(y0, y1, off); st.scale.y = Math.max(0.01, b - a); st.position.set(x, (a + b) / 2, 0); };
     return function frame(k, t, time) {
-      A.visible = k === 0; Bg.visible = k === 1 || k === 2; C.visible = k === 2 || k === 3; E.visible = k === 4; Fq.visible = k === 5; scene.background = k === 0 || k === 4 ? yard : lab; drip.hide(); pip.g.visible = false; card.visible = false; showArrow(ptr, 0); st.visible = false; grains.visible = false; jugA.g.visible = k === 1;
+      const dust = k === 4 && t >= ASH; A.visible = k === 0 || dust; Bg.visible = k === 1 || k === 2; C.visible = k === 2 || k === 3; E.visible = k === 4 && !dust; Fq.visible = k === 5; scene.background = k === 0 || k === 4 ? yard : lab; drip.hide(); pip.g.visible = false; card.visible = false; showArrow(ptr, 0); st.visible = false; grains.visible = false; jugA.g.visible = k === 1; ash.layer.visible = ash.load.visible = ash.I.visible = false; tr.position.copy(TP); tr.rotation.copy(TR);
+      if (dust) { // the trowel tips ash over the heap; the arrow on the colour chart moves from pH 5 to pH 7
+        const T = t - ASH, away = seg(T, 5.2, 6.6), pq = seg(T, 6.0, 8.6); tr.position.set(lerp(-3.4, -1.25, seg(T, 0.1, 1.2)) - 6 * away + 0.06 * Math.sin(T * 9) * seg(T, 1.3, 1.6) * (1 - away), 1.62 + 0.5 * away, 0.35); tr.rotation.set(0, 0.15, lerp(0.0, -0.34, seg(T, 1.0, 2.0)) + 0.34 * away, "YXZ"); tr.updateMatrixWorld(); tip.set(1.35, -0.02, 0); tr.localToWorld(tip); ash.set(T, tip);
+        card.visible = true; card.position.set(0.05, 0.98, -2.1); ptr.position.set(0.05 + (lerp(SOILPH, 7, pq) - 7) * CW, 2.08 + 0.04 * Math.sin(t * 3), -2.0); showArrow(ptr, seg(T, 0.6, 1.4)); }
       if (k === 1) {
         const fall = lin(t, 0.6, 2.6), sh = seg(t, 6.6, 7.4) * (1 - seg(t, 11.0, 12.0)), mix = lin(t, 6.8, 11), wat = lin(t, 3.9, 5.7), a = 0.42 * sh * Math.sin((t - 6.6) * 9.5);
         ta.g.rotation.z = 0; sed.visible = fall > 0.05 && mix < 0.45; cut.constant = 0.56 + 0.7 * clamp(fall * 1.15) * (1 - mix * 2.1); grains.visible = fall > 0 && fall < 1;

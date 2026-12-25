@@ -43,6 +43,9 @@ function popcorn() {
   const mt = real("s8_6_corn", "#fbf4e2", { roughness: 0.8 }), q = rng(77), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(); kern.forEach((K, v) => { const n = v ? 34 : 38, im = new THREE.InstancedMesh(K, mt, n); for (let k = 0; k < n; k++) { let r = Math.sqrt(q()), a = q() * 6.28, px = 0.72 * r * Math.cos(a) * 1.05, pz = 0.72 * r * Math.sin(a) * 1.05, py = h - 0.12 + 0.46 * (1 - r * r) + 0.10 * q(); if (v === 0 && k < 4) { px = [-1.35, 1.25, 1.55, -1.1][k]; pz = [0.7, 0.85, 0.3, 1.15][k]; py = 0.12; } E.set(q() * 6, q() * 6, q() * 6); const s = 0.95 + 0.4 * q(); M.compose(V(px, py, pz), Q.setFromEuler(E), V(s, s, s)); im.setMatrixAt(k, M); } im.castShadow = im.receiveShadow = true; g.add(im); }); return g;
 }
 
+const C3 = (c, w) => `<b style='color:${c}'>${w}</b>`;
+/** when each stage lamp (red, green, blue) is on: pairs first, then all three */
+const ON = [[[1.0, 12.1], [15.1, 99]], [[2.0, 8.6], [12.1, 99]], [[3.0, 5.1], [8.6, 99]]], lampOn = (t, j) => Math.max(...ON[j].map(([a, b]) => seg(t, a, a + 0.6) * (1 - seg(t, b, b + 0.6))));
 const PR = V(-0.98, 0, 0), PG = V(1.0, 0, -0.1), LP = V(-2.6, 4.6, 3.2), FY = 1.55;
 export default {
   id: "s8-6-4", book: "s8", poster: 2, sec: "6.4", title: { en: "Why did the red pepper turn black?", vi: "Vì sao quả ớt đỏ hóa đen?" },
@@ -55,8 +58,9 @@ export default {
       cam: [[0, [-0.6, 2.4, 6.4], [-0.75, 1.2, 0.2]], [12, [-0.2, 2.3, 5.8], [-0.7, 1.2, 0.2]]] },
     { name: "Black", dur: 13, stack: true, vi: "Trong ánh sáng lục không có ánh sáng đỏ để quả ớt đỏ phản xạ. Quả ớt xanh vẫn phản xạ ánh sáng lục.", caps: [[0.8, 13, "Green light: no red to reflect."], [6.6, 13, "So it looks <b>black</b>."]],
       cam: [[0, [-0.4, 2.5, 6.8], [-0.2, 1.05, 0.2]], [13, [0.5, 2.4, 6.4], [0, 1.05, 0.2]]] },
-    { name: "Adding", dur: 13, stack: true, vi: "Đỏ, lục và lam là ba màu cơ bản của ánh sáng. Màn hình điện thoại cũng tạo màu bằng cách cộng ba màu này.", caps: [[0.8, 13, "Stage lights: add the three <b>primary colours</b>."], [8.2, 13, "You get <b>white</b>."]],
-      cam: [[0, [-1.8, 2.5, 11.6], [0, 2.35, -1.5]], [13, [0.6, 2.4, 10.4], [0, 2.3, -1.5]]] },
+    { name: "Adding", dur: 18, flow: true, vi: "Đỏ, lục và lam là ba màu cơ bản của ánh sáng. Cộng từng đôi được màu vàng, đỏ cánh sen (magenta), lục lam (cyan); cộng cả ba được màu trắng. Màn hình điện thoại cũng tạo màu bằng cách này.",
+      caps: [[0.6, 4.9, "Stage lights: add the three <b>primary colours</b>."], [5.4, 8.5, `${C3("#ff6a5c", "red")} + ${C3("#4be36a", "green")} = ${C3("#ffe83a", "yellow")}`], [8.9, 12.0, `${C3("#ff6a5c", "red")} + ${C3("#6f9bff", "blue")} = ${C3("#ff63f2", "magenta")}`], [12.4, 15.0, `${C3("#6f9bff", "blue")} + ${C3("#4be36a", "green")} = ${C3("#55e6ea", "cyan")}`], [15.4, 18, `All three = ${C3("#ffffff", "white")}`]],
+      cam: [[0, [-1.6, 2.5, 11.6], [0, 2.35, -1.5]], [5, [-0.8, 2.4, 9.6], [0, 2.2, -1.5]], [18, [0.8, 2.4, 8.9], [0, 2.2, -1.5]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Nhớ nhé: màu trắng phản xạ mọi màu ánh sáng chiếu tới.", caps: [[0.6, 10, "Shine <b style='color:#ff6a5c'>red light</b> on it."], [2.6, 10, "Can you see the stripes?"], [10.5, 14, "<b class='big'>No! White reflects red too.</b>"]],
       cam: [[0, [-1.0, 2.7, 7.4], [0, 1.25, 0]], [14, [0.9, 2.6, 6.8], [0, 1.25, 0]]] }
   ],
@@ -92,7 +96,7 @@ export default {
         S.hemi.color.set("#dcecff"); S.hemi.groundColor.set("#6a5a50"); S.hemi.intensity = 0.4; S.key.color.set("#dfe8ff"); S.key.intensity = 1.5; S.rim.intensity = 1.2; scene.environmentIntensity = 0.4; const p = lin(t, 1.4, 4.2), q = lin(t, 4.2, 6.6); inR.forEach((r, j) => r.set(V(-2.1, yR(j), 0.12), V(0.07, yR(j), 0.12), p)); thru.set(V(0.13, yR(3), 0.12), V(2.95, yR(3), 0.12), q); L1.lens.material.color.setScalar(0.15 + 0.85 * seg(t, 1.0, 1.4)); spot.material.uniforms.uK.value = 0.95 * seg(t, 6.4, 6.9);
       } else {
         S.hemi.color.set("#aab4c4"); S.hemi.groundColor.set("#444444"); S.hemi.intensity = 0.05; S.key.color.set("#c4d6ff"); S.key.intensity = 0.02; S.rim.intensity = 0.0; scene.environmentIntensity = 0.12;
-        [1.6, 3.6, 5.8].forEach((a, j) => { const w = seg(t, a, a + 0.6), s = spots[j], d = aim[j].clone().sub(from[j]).normalize(); s.position.copy(from[j]).addScaledVector(d, 0.1); s.target.position.copy(aim[j]); s.angle = 0.30; s.penumbra = 0.12; s.color.copy(LIGHT[names[j]]); s.intensity = [56, 62, 68][j] * w; bm[j].set(from[j].clone().addScaledVector(d, 0.1), aim[j], 0.33, 1.15, LIGHT[names[j]], 0.11 * w); WL[j].lens.material.color.setScalar(0.1 + 0.9 * w); WL[j].film.material.opacity = 0.75; WL[j].film.material.color.set(RAINBOW[[0, 3, 4][j]]).multiplyScalar(0.18 + 0.82 * w); });
+        [0, 1, 2].forEach((j) => { const w = lampOn(t, j), s = spots[j], d = aim[j].clone().sub(from[j]).normalize(); s.position.copy(from[j]).addScaledVector(d, 0.1); s.target.position.copy(aim[j]); s.angle = 0.30; s.penumbra = 0.12; s.color.copy(LIGHT[names[j]]); s.intensity = [56, 62, 68][j] * w; bm[j].set(from[j].clone().addScaledVector(d, 0.1), aim[j], 0.33, 1.15, LIGHT[names[j]], 0.11 * w); WL[j].lens.material.color.setScalar(0.1 + 0.9 * w); WL[j].film.material.opacity = 0.75; WL[j].film.material.color.set(RAINBOW[[0, 3, 4][j]]).multiplyScalar(0.18 + 0.82 * w); });
       }
     };
   }

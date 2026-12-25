@@ -1,5 +1,6 @@
 // Film "Fractions, decimals and percentages" - Mathematics 7, section 10.1 (percentgrid): a tray of 100 seeds.
 import { THREE, V, clamp, lerp, seg, lin, rng, real, mesh, sphere, cyl, std, studio, backdrop, radial, bench, LOOKS } from "./core.js";
+import { chip, dimLine } from "./m8-8-2.js";
 
 LOOKS.pgSoil = `float n = fbm(q * 9.), m = vn(q * 34.), w = smoothstep(.80, .9, vn(q * 21. + 5.)); hgt = .05 * n + .03 * m; tint = mix(vec3(.42, .38, .36), vec3(1.25, 1.15, 1.05), n * .8 + m * .45); tint = mix(tint, vec3(3.4, 3.2, 3.), w * .7);`;
 LOOKS.pgLeaf = `float n = fbm(q * 8.), v = vn(q * 40.); hgt = .003 * v; tint = mix(vec3(.72, .84, .6), vec3(1.18, 1.1, .9), n * 1.4);`;
@@ -39,6 +40,7 @@ function buildTray(scene, R, hq) {
   T.string = (p) => T.str.forEach(([o, h, k]) => { const q = clamp(p * 1.6 - k * 0.12); o.visible = q > 0.01; o.scale.y = Math.max(0.01, q); }); return T;
 }
 
+const HOURS = 15, PCT = 80, PER = HOURS / 5, PART = HOURS * PCT / 100;   // a full battery lasts 15 hours: 5 blocks of 3 hours; 80% = 4 blocks = 12 hours
 // ------------------------------------------------------------------ phone on a wooden stand: five battery blocks, four of them full
 function buildPhone(scene) {
   const K = { g: new THREE.Group() }, g = K.g; scene.add(g); g.add(bench(24, 10, "#7a5238")); const F = new THREE.Group(); F.position.set(0, 0.42, 0); F.rotation.x = -0.2; g.add(F);
@@ -48,10 +50,12 @@ function buildPhone(scene) {
   const s = new THREE.Shape(), a = 1.05, b = 2.19, r = 0.27; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b); const sg = new THREE.ShapeGeometry(s, 16), uv = sg.attributes.uv, sp = sg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, sp.getX(i) / (2 * a) + 0.5, sp.getY(i) / (2 * b) + 0.5);
   const sc = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); sc.position.set(0, 2.35, 0.28); F.add(sc); const sh = mesh(sg, new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.05, roughness: 0.04, clearcoat: 1, depthWrite: false }), F, 0, 2.35, 0.285); sh.castShadow = false;
   mesh(plate(0.62, 0.16, 0.02, 0.07, 0.006), std("#000", { roughness: 0.2 }), F, 0, 4.32, 0.285);
-  K.draw = (v) => { v = Math.round(v * 100) / 100; if (v === last) return; last = v; const l = c.createLinearGradient(0, 0, 720, 1500); l.addColorStop(0, "#17345c"); l.addColorStop(0.55, "#23264f"); l.addColorStop(1, "#0f1830"); c.fillStyle = l; c.fillRect(0, 0, 720, 1500);
+  K.draw = (v, named = 0) => { const key = v + 10000 * named; if (key === last) return; last = key; const l = c.createLinearGradient(0, 0, 720, 1500); l.addColorStop(0, "#17345c"); l.addColorStop(0.55, "#23264f"); l.addColorStop(1, "#0f1830"); c.fillStyle = l; c.fillRect(0, 0, 720, 1500);
     c.fillStyle = "#e9f1ff"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "800 200px " + FONT; c.fillText(Math.round(v) + "%", 366, 290); c.lineWidth = 16; c.strokeStyle = "#e9f1ff"; c.beginPath(); c.roundRect(190, 470, 340, 880, 56); c.stroke(); c.beginPath(); c.roundRect(290, 420, 140, 44, 18); c.fill();
-    for (let k = 0; k < 5; k++) { const y = 1314 - k * 168, f = clamp((v - k * 20) / 20); c.fillStyle = "rgba(255,255,255,.10)"; c.beginPath(); c.roundRect(220, y - 146, 280, 146, 22); c.fill(); if (f > 0) { const g2 = c.createLinearGradient(220, 0, 500, 0); g2.addColorStop(0, "#39d06a"); g2.addColorStop(1, "#8df05e"); c.fillStyle = g2; c.beginPath(); c.roundRect(220, y - 146 * f, 280, 146 * f, Math.min(22, 60 * f)); c.fill(); } } tx.needsUpdate = true; };
+    for (let k = 0; k < 5; k++) { const y = 1314 - k * 168, f = clamp((v - k * 20) / 20); c.fillStyle = "rgba(255,255,255,.10)"; c.beginPath(); c.roundRect(220, y - 146, 280, 146, 22); c.fill(); if (f > 0) { const g2 = c.createLinearGradient(220, 0, 500, 0); g2.addColorStop(0, "#39d06a"); g2.addColorStop(1, "#8df05e"); c.fillStyle = g2; c.beginPath(); c.roundRect(220, y - 146 * f, 280, 146 * f, Math.min(22, 60 * f)); c.fill(); } if (k < named) { c.fillStyle = f > 0 ? "#0b2a16" : "#e9f1ff"; c.font = "800 104px " + FONT; c.fillText(PER + " h", 360, y - 68); } } tx.needsUpdate = true; };
   const w = real("wood", "#a9713f", { roughness: 0.45, clearcoat: 0.3 }); mesh(plate(3.0, 0.42, 1.5, 0.12, 0.05), w, g, 0, 0.21, -0.75); mesh(plate(3.0, 0.26, 0.26, 0.1, 0.04), w, g, 0, 0.5, 0.42); const bk = mesh(plate(2.0, 2.6, 0.2, 0.2, 0.05), w, g, 0, 1.6, -0.5); bk.rotation.x = -0.2;
+  // lengths beside the phone, measured on the picture of the battery: y of the bottom of block 0 and of the top of a block
+  F.updateMatrixWorld(true); const at = (x, py) => F.localToWorld(V(x, 2.35 + (0.5 - py / 1500) * 2 * b, 0.3)), low = 1314, high = (n) => 1314 - (n - 1) * 168 - 146, full = (PCT / 100) * 5; K.dim = [[-1.62, high(5), HOURS, "#1f6fb5"], [1.62, high(full), PART, "#9c4a00"]].map(([x, h, n, col]) => ({ l: dimLine(g, col === "#9c4a00" ? "#ff9a2e" : "#59b0ff", 0.035), a: at(x, low), b: at(x, h), c: chip(g, n + " hours", { h: 0.1, bg: col }), m: at(x * 1.75, (low + h) / 2) }));
   return K;
 }
 
@@ -67,17 +71,17 @@ export default {
       cam: [[0, TOP, LK], [14, [0.9, 9.0, 6.8], LK]] },
     { name: "Simplest form", dur: 13, stack: true, vi: "Chia tử và mẫu cho 4: mỗi nhóm có 4 ô, có 25 nhóm và 9 nhóm xanh.", caps: [[0.8, 13, "Make groups of 4."], [5.0, 13, `${F36} = <b>${fr("⁹⁄₂₅")}</b>`]],
       cam: [[0, [0.9, 9.0, 6.8], LK], [13, [-0.8, 9.2, 6.4], LK]] },
-    { name: "Phone battery", dur: 11, stack: true, vi: "Pin điện thoại 80%: 4 trong 5 vạch đầy.", caps: [[0.8, 11, "Your battery is at 80%."], [5.0, 11, `80% = <b class='hi'>0.8</b> = <b>${fr("⁴⁄₅")}</b>`]],
-      cam: [[0, [-3.6, 3.6, 10.6], [0, 2.55, 0]], [5, [-1.6, 3.2, 9.9], [0, 2.42, 0]], [11, [1.0, 3.1, 9.7], [0, 2.42, 0]]] },
+    { name: "Phone battery", dur: 18, stack: true, flow: true, vi: "Pin 80%: 4 trong 5 vạch đầy. Pin đầy dùng được 15 giờ (số liệu ví dụ), nên mỗi vạch là 3 giờ. Tính 80% của 15 bằng phân số hoặc bằng số thập phân.", caps: [[0.8, 5.0, `Battery: 80% = <b class='hi'>0.8</b> = <b>${fr("⁴⁄₅")}</b>`], [5.2, 9.6, "A full battery lasts <b class='lo'>15 hours</b>."], [9.8, 12.8, "What is <b>80% of 15 hours</b>?"], [13.0, 18, `${fr("⁴⁄₅")} × 15 = <b>12 hours</b>`], [14.8, 18, "<b class='hi'>0.8</b> × 15 = <b>12 hours</b>"]],
+      cam: [[0, [-3.6, 3.6, 10.6], [0, 2.4, 0]], [5, [-1.2, 3.2, 9.9], [0, 2.2, 0]], [18, [1.0, 3.1, 9.9], [0, 2.2, 0]]] },
     { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "0.07 là mấy phần trăm? Nghĩ xem mấy ô trong 100 ô.", caps: [[0.6, 10, "<b>0.07</b> of the seeds grow."], [2.4, 10, "Is it 7% or 70%?"], [10.5, 14, `0.07 = ${fr("⁷⁄₁₀₀")} = <b class='big'>7%</b>`]],
       cam: [[0, [-0.9, 9.2, 6.6], LK], [10, TOP, LK], [14, [0.3, 8.8, 6.0], [0, 0.4, 0.25]]] }
   ],
   async build(S) {
-    const { scene } = S, R = rng(29), T = buildTray(scene, R, S.hq), K = buildPhone(scene), dark = studio("#4a5f78", "#253242", "#0e151d");
+    const { scene, camera: cam } = S, R = rng(29), T = buildTray(scene, R, S.hq), K = buildPhone(scene), dark = studio("#4a5f78", "#253242", "#0e151d");
     const green = backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#dfeedd"); l.addColorStop(0.6, "#a9c99a"); l.addColorStop(1, "#6e8f62"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(16px)"; const q = rng(4); for (let k = 0; k < 46; k++) { c.fillStyle = ["rgba(74,128,58,.35)", "rgba(240,250,220,.4)", "rgba(120,170,80,.35)"][k % 3]; c.beginPath(); c.arc(q() * 960, q() * 540, 20 + q() * 55, 0, 7); c.fill(); } });
     return function frame(k, t, time) {
       const ph = k === 4; T.g.visible = !ph; K.g.visible = ph; scene.background = ph ? dark : green; S.key.position.set(ph ? 5 : -4.5, 9, ph ? 8 : 4.5); S.key.intensity = ph ? 2.2 : 3.0; S.hemi.intensity = ph ? 0.45 : 0.9; S.rim.intensity = ph ? 1.8 : 0.9; S.fill.intensity = 0.6;
-      if (ph) { K.draw(80); return; }
+      if (ph) { K.draw(PCT, t < 7.0 ? 0 : Math.min(5, 1 + Math.floor((t - 7.0) / 0.4))); K.dim.forEach((q, i) => { const s = i ? 13.0 : 5.4; q.l.set(q.a, q.b, seg(t, s, s + 1.4)); q.c.at(cam, q.m, seg(t, s + 0.8, s + 1.4)); }); return; }
       T.string(k === 3 ? seg(t, 1.4, 4.2) : 0);
       T.grow(k === 0 ? () => 0 : k === 1 ? (n) => n === 0 ? seg(t, 0.8, 3.8) : 0 : k === 2 ? (n) => n === 0 ? 1 : n < 36 ? seg(t, 0.6 + n * 0.14, 2.8 + n * 0.14) : 0 : k === 3 ? (n) => n < 36 ? 1 : 0 : (n) => n < 7 ? seg(t, 10.0 + n * 0.12, 12.0 + n * 0.12) : 0, time);
     };

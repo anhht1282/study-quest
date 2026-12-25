@@ -1,7 +1,8 @@
 // Film "How does an electric bell keep ringing?" - Science 8, topic 9.3 Electromagnets.
 import { THREE, V, clamp, lerp, smooth, seg, lin, rng, real, mesh, sphere, cyl, std, UP, backdrop, label, bench, dots, LOOKS } from "./core.js";
 import { rbox, lathe, brassM, blackM, steelM, plastic, terminal, cellBox, wire, electronM, room } from "./lab-emag.js";
-import { fieldLines, trace, even } from "./s8-9-1.js";
+import { fieldLines, trace, even, clipGeo } from "./s8-9-1.js";
+import { pointer } from "./s8-5-1.js";
 
 LOOKS.s893_crumb = `float n = fbm(q * 7.), h = smoothstep(.40, .62, vn(q * 17.)), f = vn(q * 60.); float e = smoothstep(.30, .52, max(abs(q.x) * .82, abs(q.y))); hgt = .018 * n - .016 * h + .003 * f; tint = mix(vec3(1.05, .98, .85), vec3(.72, .42, .18), clamp(n * 1.1 - .12 + .35 * e, 0., 1.)) * (.86 + .2 * f);`;
 LOOKS.s893_crust = `float n = fbm(q * 6.), f = vn(q * 50.); hgt = .008 * n + .002 * f; tint = mix(vec3(.75), vec3(1.15), n * 1.2);`;
@@ -37,6 +38,21 @@ function buildBell(parent) {
   return B;
 }
 
+// ------------------------------------------------------------------ the simplest electromagnet: insulated wire, an iron nail and a cell
+const NY = 1.2, NR = 0.12, NT = 17, hx = (s) => { const a = 1.9 - s * NT * 6.28319; return V(lerp(-0.98, 0.60, s), NY + (NR + 0.046) * Math.sin(a), (NR + 0.046) * Math.cos(a)); };
+function buildNail(scene, camera) {
+  const g = new THREE.Group(); scene.add(g); const n = mesh(lathe([[0, 0], [0.02, 0.03], [NR, 0.34], [NR, 2.82], [0.14, 2.86], [0.28, 2.9], [0.29, 2.93], [0.29, 2.97], [0.26, 3.0], [0, 3.01]], 40), real("emagIron", "#a9afb5", { metalness: 0.9, roughness: 0.33 }), g, 1.5, NY, 0); n.rotation.z = Math.PI / 2;
+  for (const x of [-1.24, 0.86]) mesh(rbox(0.32, NY - NR, 0.7, 0.04), real("wood", "#b98a5c", { roughness: 0.5, clearcoat: 0.3 }), g, x, (NY - NR) / 2, 0); const bx = cellBox(g, -0.1, 1.55), SEG = NT * 24, pts = Array.from({ length: SEG + 1 }, (_, k) => hx(k / SEG)), ins = "#c8322b", R = 0.045;
+  const coil = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, R, 10), plastic(ins), g), h0 = hx(0), h1 = hx(1), A = wire(g, ins, R, 60).path([bx.minus, V(-1.5, 0.22, 1.25), V(-1.42, 0.75, 0.75), h0.clone().add(V(-0.12, -0.12, 0.22)), h0]), Z = wire(g, ins, R, 60), last = [h1, h1.clone().add(V(0.14, 0.02, 0.22)), V(1.2, 0.8, 0.85), V(1.3, 0.24, 1.35), bx.plus];
+  const free = (s, m) => { const h = hx(s), a = 1.9 - s * NT * 6.28319, tn = V(0.02, -Math.cos(a), Math.sin(a)), F = [h, h.clone().addScaledVector(tn, 0.32), V(h.x + 0.45, 0.95 + 0.12 * Math.sin(a), 0.95), V(1.5, 0.62 + 0.05 * Math.sin(a), 1.55), V(2.3, 0.5, 2.0)]; return F.map((v, i) => i ? v.lerp(last[i], m) : v); };
+  const path = even([...A.curve.getPoints(60), ...pts, ...Z.path(last).curve.getPoints(60)], 1600), ne = Math.round(path.len / 0.42), e = dots(ne, 0.056, electronM()); g.add(e.mesh);
+  const cg = clipGeo().scale(0.6, 0.6, 0.6), cm = steelM("#d5dade"), q = rng(12), C = [[1.40, 0.90, 0.06, 0.5], [1.30, 0.89, -0.07, -0.9], [1.47, 0.91, -0.03, 1.9], [1.42, 0.43, 0.08, 0.9], [1.30, 0.42, -0.05, -0.4]].map(([x, y, z, r], i) => { const o = mesh(cg, cm, g), a = i * 1.257 + 0.4; o.userData = { a: V(1.62 + 0.34 * Math.cos(a), 0.03 + 0.012 * i, 0.12 + 0.30 * Math.sin(a)), b: V(x, y, z), qa: new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, q() * 6.28)), qb: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, r, 0.06 * (i % 2 ? 1 : -1))) }; return o; });
+  const lc = pointer(scene, "coil", 0.8, 0.34), lk = pointer(scene, "core", 0.85, 0.34), O = V(0, 0, 0);
+  return { g, hide() { lc(camera, O, null, 0); lk(camera, O, null, 0); }, set(t) { const w = lin(t, 0.7, 3.9), m = seg(t, 4.1, 5.0), k = Math.round(w * SEG); coil.geometry.setDrawRange(0, k * 60); Z.path(free(k / SEG, m)); const on = t > 5.1, f = Math.max(0, t - 5.1);
+    e.mesh.visible = on; if (on) { for (let i = 0; i < ne; i++) e.set(i, path[Math.min(1599, Math.floor(((i / ne + f * 0.55 / path.len) % 1) * 1600))], seg(t, 5.1, 5.4)); e.done(); }
+    C.forEach((o, i) => { const u = o.userData, p = lin(t, 5.35 + 0.13 * i, 5.6 + 0.13 * i) ** 2; o.position.lerpVectors(u.a, u.b, p); o.quaternion.slerpQuaternions(u.qa, u.qb, p); }); lc(camera, V(-0.1, 1.95, 0), V(-0.18, NY + 0.18, 0.05), seg(t, 2.6, 3.3)); lk(camera, V(-1.8, 1.9, 0), V(-1.13, NY + 0.09, 0.07), seg(t, 3.2, 3.9)); } };
+}
+
 // ------------------------------------------------------------------ toaster with a clear end, so the electromagnet can be seen
 function breadGeo(k, d) { const s = new THREE.Shape(), w = 0.72 * k, h = 0.62 * k; s.moveTo(-w + 0.08, -h); s.lineTo(w - 0.08, -h); s.quadraticCurveTo(w, -h, w, -h + 0.1); s.lineTo(w * 0.97, h * 0.35); s.bezierCurveTo(w * 1.2, h * 0.75, w * 0.85, h * 1.12, w * 0.45, h * 1.04); s.quadraticCurveTo(0, h * 0.98, -w * 0.45, h * 1.04); s.bezierCurveTo(-w * 0.85, h * 1.12, -w * 1.2, h * 0.75, -w * 0.97, h * 0.35); s.lineTo(-w, -h + 0.1); s.quadraticCurveTo(-w, -h, -w + 0.08, -h); const g = new THREE.ExtrudeGeometry(s, { depth: d - 0.05, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 3, curveSegments: 14 }); g.translate(0, 0, -(d - 0.05) / 2); return g; }
 function buildToaster(parent) {
@@ -60,28 +76,29 @@ const ringing = (t) => { const p = (t * 6.5) % 1; return TH * (p < 0.5 ? (p / 0.
 export default {
   id: "s8-9-3", book: "s8", sec: "9.3", title: { en: "How does an electric bell keep ringing?", vi: "Chuông điện tự reo liên tục bằng cách nào?" },
   scenes: [
-    { name: "Question", dur: 8.5, stack: true, vi: "Nối pin vào, búa tự gõ chuông liên tục, không cần ai đẩy. Vì sao?", caps: [[0.8, 8.5, "The hammer hits <b>again and again</b>."], [3.4, 8.5, "What moves it?"]],
-      cam: [[0, [4.6, 5.0, 12.6], [1.4, 2.7, 0.4]], [8.5, [-0.6, 4.5, 10.4], [0, 3.5, 0.4]]] },
-    { name: "Electromagnet", dur: 13, flow: true, vi: "Dây đồng quấn quanh lõi sắt. Có dòng điện: lõi sắt thành nam châm, có hai cực N và S. Ngắt dòng điện: lõi mất gần hết từ tính. (Thanh sắt được tháo ra cho dễ nhìn và thay bằng một dây nối; chấm xanh là mô hình electron.)", caps: [[0.8, 7.4, "Current <b>on</b>: the iron <b>core</b> is a magnet."], [8.0, 13, "Current <b>off</b>: not a magnet."]],
-      cam: [[0, [1.6, 4.0, 7.2], [-0.9, 2.95, 0.5]], [4.0, [1.9, 3.7, 5.6], [-0.75, 2.8, 0.6]], [13, [1.2, 3.6, 5.6], [-0.75, 2.8, 0.6]]] },
+    { name: "Question", dur: 8, stack: true, vi: "Nối pin vào, búa tự gõ chuông liên tục, không cần ai đẩy. Vì sao?", caps: [[0.8, 8, "The hammer hits <b>again and again</b>."], [3.4, 8, "What moves it?"]],
+      cam: [[0, [4.6, 5.0, 12.6], [1.4, 2.7, 0.4]], [8, [-0.6, 4.5, 10.4], [0, 3.5, 0.4]]] },
+    { name: "Electromagnet", dur: 21, flow: true, vi: "Quấn dây quanh đinh sắt: dây là cuộn dây (coil), đinh là lõi (core). Có dòng điện: lõi thành nam châm, có hai cực N và S. Ngắt dòng điện: lõi mất gần hết từ tính. (Ở chuông, thanh sắt được tháo ra cho dễ nhìn; chấm xanh là mô hình electron.)", caps: [[0.6, 4.9, "Wrap wire round an <b>iron</b> nail."], [5.2, 8.8, "Current on: the core is <b class='hi'>magnetised</b>."], [9.6, 16.5, "Current <b>on</b>: the iron <b>core</b> is a magnet."], [17.0, 21, "Current <b>off</b>: not a magnet."]],
+      cam: [[0, [-0.6, 3.5, 6.2], [0.05, 0.85, 0.3]], [4.6, [0.3, 3.2, 6.3], [0.1, 0.88, 0.3]], [9, [1.4, 3.0, 6.0], [0.15, 0.88, 0.3]], [9.01, [1.6, 4.0, 7.2], [-0.9, 2.95, 0.5]], [13.0, [1.9, 3.7, 5.6], [-0.75, 2.8, 0.6]], [21, [1.3, 3.6, 5.6], [-0.75, 2.8, 0.6]]] },
     { name: "Pull", dur: 13, flow: true, vi: "Quay chậm: nam châm điện hút thanh sắt, búa gắn trên thanh sắt đập vào chuông.", caps: [[0.8, 3.8, "Slow motion: the current is <b>on</b>."], [4.2, 8.2, "The <b>electromagnet</b> pulls the iron bar."], [8.6, 13, "<b class='hi'>Ding!</b> The hammer hits the bell."]],
       cam: [[0, [1.6, 4.0, 9.9], [-0.2, 3.65, 0.5]], [4.4, [0.9, 4.0, 9.5], [-0.3, 3.7, 0.5]], [8.4, [0.6, 4.2, 8.6], [-0.4, 3.9, 0.5]], [13, [0.4, 4.2, 8.4], [-0.4, 3.9, 0.5]]] },
     { name: "Break and return", dur: 14, flow: true, vi: "Thanh sắt rời khỏi vít tiếp xúc nên mạch hở, dòng điện ngắt. Lò xo kéo thanh sắt về, mạch kín lại và mọi thứ lặp lại.", caps: [[0.8, 5.0, "But the movement <b>breaks the circuit</b>."], [5.4, 8.8, "Magnet off. A spring pulls back."], [9.2, 14, "Circuit <b>complete</b>: it starts again!"]],
       cam: [[0, [1.5, 4.1, 5.4], [0.15, 3.5, 0.6]], [2.4, [1.0, 4.0, 4.2], [0.2, 3.5, 0.6]], [5.2, [0.9, 4.0, 4.1], [0.2, 3.5, 0.6]], [8.8, [1.0, 4.0, 5.2], [0.15, 3.35, 0.6]], [11.0, [0.8, 4.2, 9.4], [-0.3, 3.7, 0.5]], [14, [0.4, 4.2, 9.4], [-0.3, 3.7, 0.5]]] },
-    { name: "Toaster", dur: 11, flow: true, vi: "Máy nướng bánh mì cũng có nam châm điện: nó giữ giỏ bánh ở dưới. Hết giờ, dòng điện ngắt, lò xo đẩy bánh lên. (Đầu máy được làm trong suốt.)", caps: [[0.8, 5.4, "An <b>electromagnet</b> holds the toast down."], [5.8, 11, "Current <b>off</b>: toast up!"]],
-      cam: [[0, [3.4, 4.6, 5.4], [0.35, 1.25, 0]], [4.6, [4.9, 2.7, 4.4], [0.75, 1.2, 0]], [7.0, [4.0, 3.5, 6.0], [0.35, 1.55, 0]], [11, [3.4, 3.5, 6.2], [0.35, 1.55, 0]]] },
+    { name: "Toaster", dur: 10, flow: true, vi: "Máy nướng bánh mì cũng có nam châm điện: nó giữ giỏ bánh ở dưới. Hết giờ, dòng điện ngắt, lò xo đẩy bánh lên. (Đầu máy được làm trong suốt.)", caps: [[0.8, 5.4, "An <b>electromagnet</b> holds the toast down."], [5.8, 10, "Current <b>off</b>: toast up!"]],
+      cam: [[0, [3.4, 4.6, 5.4], [0.35, 1.25, 0]], [4.6, [4.9, 2.7, 4.4], [0.75, 1.2, 0]], [7.0, [4.0, 3.5, 6.0], [0.35, 1.55, 0]], [10, [3.4, 3.5, 6.2], [0.35, 1.55, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Búa đang chạm chuông. Lúc này trong mạch có dòng điện không? Hãy nhìn chỗ tiếp xúc.", caps: [[0.6, 10, "The hammer hits the bell."], [2.6, 10, "Current: <b>on</b> or <b>off</b>?"], [10.5, 14, "<b class='big'>Off!</b> There is a gap."]],
       cam: [[0, [1.0, 4.2, 9.6], [-0.3, 3.35, 0.5]], [10, [0.4, 4.2, 9.2], [-0.3, 3.35, 0.5]], [10.01, [1.0, 4.0, 3.9], [0.2, 3.5, 0.6]], [14, [0.8, 4.0, 3.6], [0.2, 3.52, 0.6]]] }
   ],
   async build(S) {
-    const { scene } = S, bg = scene.background = room(), bn = bench(20, 9); scene.add(bn); const set = new THREE.Group(); scene.add(set); const B = buildBell(set), T = buildToaster(scene);
+    const { scene } = S, bg = scene.background = room(), bn = bench(20, 9); scene.add(bn); const set = new THREE.Group(); scene.add(set); const B = buildBell(set), T = buildToaster(scene), NL = buildNail(scene, S.camera);
     // the field in front of the two iron ends: north above, south below
     const C = []; for (const s of [1, -1]) for (let k = 0; k < 5; k++) { const a = k * 1.2566; C.push([X1 + 0.2, s * YC + 0.12 * Math.cos(a), ZC + 0.12 * Math.sin(a), s]); } const ls = []; for (const tilt of [-0.75, 0, 0.75]) for (const h of [-50, -15, 15, 48, 80]) { const w = h * Math.PI / 180, d = V(Math.cos(w) , Math.sin(w) , 0); d.applyAxisAngle(UP, -tilt); const l = trace(C, V(X1 + 0.22, YC, ZC).addScaledVector(d, 0.17), 1, { R: 2.6, mid: V(X1, 0, ZC), step: 0.03 }); if (l.every((p) => p.x > X1 + 0.1 || Math.abs(Math.abs(p.y) - YC) < 0.3 || p.z > ZC + 0.4)) ls.push(l); }
     const F = fieldLines(B.g, ls.length, { r: 0.014, pts: 60 }); const tag = (t, c, x, y) => { const o = label(t, { w: 0.4, h: 0.4, bg: c, color: "#ffffff", size: 0.8, round: 0.28 }); o.position.set(x, y, ZC + 0.56); B.g.add(o); return o; }, tN = tag("N", "#c8281e", X1 - 0.02, YC + 0.32), tS = tag("S", "#1f55b8", X1 - 0.02, -YC - 0.32);
     const kit = backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#dfe4df"); l.addColorStop(0.62, "#c3cbc4"); l.addColorStop(1, "#8b7a66"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(11px)"; c.fillStyle = "#6f8f8a"; c.fillRect(0, 0, 330, 120); c.fillRect(700, 0, 260, 120); c.fillStyle = "#f7fbfd"; c.fillRect(400, 20, 220, 210); c.fillStyle = "#a9cfa2"; c.fillRect(415, 140, 190, 80); [["#d0683f", 100, 50], ["#e7c265", 170, 64], ["#7f9c57", 250, 46], ["#b94a48", 760, 56], ["#e9e2d2", 840, 70]].forEach(([k, x, h]) => { c.fillStyle = k; c.fillRect(x, 270 - h, 46, h); }); });
     return function frame(k, t) {
-      const toast = k === 4; set.visible = !toast; T.g.visible = toast; scene.background = toast ? kit : bg; S.key.intensity = toast ? 2.6 : 2.8; S.hemi.intensity = toast ? 0.8 : 0.55; S.rim.intensity = toast ? 1.2 : 2.0; S.fill.intensity = 0.8; scene.environmentIntensity = toast ? 0.8 : 0.65;
+      const toast = k === 4, nail = k === 1 && t < 9.005; if (k === 1 && !nail) t -= 9; NL.g.visible = nail; if (!nail) NL.hide(); set.visible = !toast && !nail; T.g.visible = toast; scene.background = toast ? kit : bg; S.key.intensity = toast ? 2.6 : 2.8; S.hemi.intensity = toast ? 0.8 : 0.55; S.rim.intensity = toast ? 1.2 : 2.0; S.fill.intensity = 0.8; scene.environmentIntensity = toast ? 0.8 : 0.65;
       if (toast) { const q = t - 5.8, up = q < 0 ? 0 : 1 - Math.exp(-q * 5) * Math.cos(q * 9); T.pose(clamp(up / 1.3) * 1.3, 1 - seg(t, 5.7, 7.2)); return; }
+      if (nail) { S.camera.updateMatrixWorld(); NL.set(t); return; }
       let th = 0, flow = t, on = true, mag = 0; B.arm.visible = B.spr.visible = k !== 1;
       if (k === 0) { th = ringing(t); flow = t * 0.62; }
       else if (k === 1) { flow = t < 2 ? 0 : Math.min(t, 8.0) - 2; on = t > 2 && t < 8.0; mag = seg(t, 2.2, 3.4) * (1 - seg(t, 8.0, 8.7)); }

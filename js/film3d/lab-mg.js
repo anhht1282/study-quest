@@ -1,6 +1,6 @@
 // Film "Burning magnesium" - Science 7, topic 8.1 Simple chemical reactions (lab-mg).
 import { THREE, V, clamp, lerp, seg, lin, rng, real, LOOKS, mesh, sphere, cyl, std, studio, backdrop, bench } from "./core.js";
-import { lathe, tube, steel, hump, glow, flame, smoke, safetyGlasses, bunsen, tongs, strip, lump } from "./lab-metalacid.js";
+import { lathe, tube, steel, hump, glow, flame, smoke, safetyGlasses, bunsen, tongs, strip, lump, tag } from "./lab-metalacid.js";
 
 const M4 = new THREE.Matrix4(), Q1 = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), UP = V(0, 1, 0), LEN = 1.3, N = 90;
 LOOKS.labMgOxide = "float n = fbm(q * 14.), f = vn(q * 60.); hgt = .035 * n + .006 * f; tint = vec3(.80 + .28 * n + .06 * f);";
@@ -9,19 +9,31 @@ LOOKS.labMgRibbon = "float l = vn(vec3(q.x * 90., q.y * 3., q.z * 90.)), n = fbm
 const hang = (s) => V(0.05 * Math.sin(s * 3.2) + 0.09 * s * s, -LEN * s, 0.05 * Math.sin(s * 4.4)); // the ribbon below the tongs, s = 0 at the grip
 function nightSky() { return backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#0b1024"); l.addColorStop(0.6, "#1d2140"); l.addColorStop(1, "#15131f"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(8px)"; const q = rng(21); for (let k = 0; k < 46; k++) { c.fillStyle = ["rgba(255,196,110,.22)", "rgba(255,130,90,.15)", "rgba(130,170,255,.14)"][k % 3]; c.beginPath(); c.arc(q() * 960, 250 + q() * 230, 8 + q() * 24, 0, 7); c.fill(); } }); }
 
+/** a hanging ribbon that scissors cut twice; the pieces fall on the bench */
+const CUT = [2.4, 4.4];
+function cutting(scene) {
+  const g = new THREE.Group(); scene.add(g); const X = -2.5, Z = 0.7, Y = 1.95, L = 1.25, W = 0.19, tg = tongs(g); tg.position.set(X, Y, Z); tg.rotation.z = 0.12; const m = real("labMgRibbon", "#d3dbe0", { metalness: 0.5, roughness: 0.36, clearcoat: 0.4 });
+  const part = (a, b) => { const l = (b - a) * L, q = new THREE.Group(); g.add(q); strip((s) => V(0.012 * Math.sin((a + s * (b - a)) * 7), l * (0.5 - s), 0.03 * Math.sin((a + s * (b - a)) * 6)), W, m, q, 30, V(1, 0, 0.12)); return { q, y: Y - (a + b) / 2 * L }; }, P = [part(0, 0.4), part(0.4, 0.7), part(0.7, 1)];
+  const sc = new THREE.Group(); g.add(sc); const st = std("#dfe5e9", { metalness: 0.55, roughness: 0.3 }), bl = std("#23272b", { roughness: 0.45 }), half = [1, -1].map((s) => { const h = new THREE.Group(); sc.add(h); const sh = new THREE.Shape(); sh.moveTo(-1.6, 0); sh.quadraticCurveTo(-0.9, 0.17 * s, -0.1, 0.17 * s); sh.lineTo(0.2, 0.05 * s); sh.lineTo(1.2, -0.3 * s); sh.lineTo(1.16, -0.4 * s); sh.lineTo(0.1, -0.13 * s); sh.lineTo(-0.12, -0.02 * s); sh.closePath();
+    const G = new THREE.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 20 }); G.rotateX(Math.PI / 2); mesh(G, st, h, 0, s * 0.018 + 0.011, 0); const r = mesh(new THREE.TorusGeometry(0.34, 0.075, 16, 48), bl, h, 1.6, s * 0.018, -0.46 * s); r.rotation.x = Math.PI / 2; r.scale.set(1.35, 0.9, 1); return h; }); mesh(cyl(0.07, 0.07, 0.1, 28), steel("#8d959b"), sc);
+  return { g, set(t) {
+    sc.visible = t < 6.6; tg.visible = P[0].q.visible = t < 8.4; const y = lerp(Y - 0.7 * L, Y - 0.4 * L, seg(t, 2.9, 3.8)), x = lerp(4.2, 0.85, seg(t, 0.3, 1.9)) + 0.25 * hump(t, 2.6, 3.1, 3.5, 4.0) + 4.0 * seg(t, 4.9, 6.4), open = 0.3 * (1 - hump(t, CUT[0] - 0.45, CUT[0], CUT[0] + 0.2, CUT[0] + 0.7) - hump(t, CUT[1] - 0.45, CUT[1], CUT[1] + 0.2, CUT[1] + 0.7)); sc.position.set(X + x, y, Z); half[0].rotation.y = open; half[1].rotation.y = -open;
+    P.forEach((p, k) => { const T = k ? t - CUT[2 - k] : -1, land = 0.05, h = p.y - land, te = Math.sqrt(h / 3.2), f = clamp(T / te), dn = clamp(T / (te * 0.95)); p.q.position.set(X + (k ? (k === 2 ? -0.3 : 0.28) * f : 0), T > 0 ? p.y - h * f * f : p.y, Z + (k ? (k === 2 ? 0.28 : 0.1) * f : 0)); p.q.rotation.set(-1.5 * dn, 0, (k === 2 ? 0.9 : -0.7) * dn); }); } };
+}
+
 export default {
   id: "lab-mg", poster: 2, title: { en: "Burning magnesium", vi: "Đốt cháy magnesium" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Dải magnesium là kim loại màu xám bạc. Đốt lên thì chuyện gì xảy ra?", caps: [[0.8, 8, "What happens when <b>magnesium</b> burns?"]],
-      cam: [[0, [-1.2, 2.6, 4.7], [0.55, 1.98, 0]], [8, [0.8, 2.4, 3.9], [0.45, 2.02, 0]]] },
-    { name: "Safety", dur: 12, vi: "Đeo kính bảo hộ, đặt đèn Bunsen trên tấm lót chịu nhiệt, cầm kẹp xa người.", caps: [[0.8, 6.2, "Wear <b>safety glasses</b>."], [6.8, 12, "Hold the tongs at arm's length."]],
-      cam: [[0, [-2.0, 1.7, 5.4], [-1.75, 0.45, 0.8]], [4.6, [-1.6, 1.8, 6.0], [-1.3, 0.75, 0.6]], [8.6, [0, 2.7, 9.2], [0.6, 2.1, 0]], [12, [0.3, 2.7, 8.8], [0.7, 2.1, 0]]] },
-    { name: "Burning", dur: 13, vi: "Magnesium bắt lửa thì lấy ra khỏi ngọn lửa. Nó cháy sáng chói: không nhìn thẳng vào.", caps: [[0.8, 5.0, "Put the ribbon in the flame."], [6.2, 13, "Very bright! Do <b>not</b> look at it."]],
-      cam: [[0, [0.3, 2.7, 8.4], [0.8, 2.25, 0]], [4.4, [-0.3, 2.8, 7.2], [0.5, 2.6, 0]], [6.0, [-0.3, 2.8, 7.2], [0.5, 2.6, 0]], [9.2, [0.9, 2.6, 6.1], [1.4, 2.1, 0]], [13, [1.2, 2.6, 5.5], [1.6, 2.15, 0]]] },
-    { name: "New substance", dur: 13, stack: true, vi: "Magnesium kết hợp với oxygen trong không khí, tạo ra chất mới là magnesium oxide.", caps: [[0.8, 13, "A new white <b>powder</b>."], [6.6, 13, "magnesium + oxygen <i>→</i> <b class='lo'>magnesium oxide</b>"]],
-      cam: [[0, [1.2, 2.6, 5.3], [1.6, 2.05, 0]], [2.2, [1.2, 2.5, 5.2], [1.5, 1.6, 0]], [6.2, [1.1, 1.35, 2.9], [1.52, -0.06, 0]], [13, [2.1, 1.15, 2.5], [1.52, -0.04, 0]]] },
-    { name: "Sparkler", dur: 12, vi: "Pháo bông que cũng vậy: những hạt kim loại nhỏ cháy sáng trong không khí.", caps: [[0.8, 12, "Sparklers burn tiny bits of <b>metal</b>."], [5.6, 12, "They react with oxygen."]],
-      cam: [[0, [-1.4, 1.6, 6.4], [0, 1.75, 0]], [12, [1.2, 1.5, 5.4], [0, 1.45, 0]]] },
+    { name: "Question", dur: 7, vi: "Dải magnesium là kim loại màu xám bạc. Đốt lên thì chuyện gì xảy ra?", caps: [[0.8, 7, "What happens when <b>magnesium</b> burns?"]],
+      cam: [[0, [-1.2, 2.6, 4.7], [0.55, 1.98, 0]], [7, [0.8, 2.4, 3.9], [0.45, 2.02, 0]]] },
+    { name: "Burning", dur: 18, flow: true, vi: "Đeo kính bảo hộ, cầm kẹp xa người. Magnesium bắt lửa thì lấy ra khỏi ngọn lửa. Nó cháy sáng chói: không nhìn thẳng vào.", caps: [[0.8, 4.8, "Wear <b>safety glasses</b>."], [5.8, 10, "Put the ribbon in the flame."], [11.2, 18, "Very bright! Do <b>not</b> look at it."]],
+      cam: [[0, [-2.0, 1.7, 5.4], [-1.75, 0.45, 0.8]], [4.99, [-1.6, 1.8, 6.0], [-1.3, 0.75, 0.6]], [5, [0.3, 2.7, 8.4], [0.8, 2.25, 0]], [9.4, [-0.3, 2.8, 7.2], [0.5, 2.6, 0]], [11, [-0.3, 2.8, 7.2], [0.5, 2.6, 0]], [14.2, [0.9, 2.6, 6.1], [1.4, 2.1, 0]], [18, [1.2, 2.6, 5.5], [1.6, 2.15, 0]]] },
+    { name: "New substance", dur: 14, stack: true, flow: true, vi: "Magnesium và oxygen là hai chất phản ứng. Chúng kết hợp, tạo ra sản phẩm là chất mới: magnesium oxide.", caps: [[0.8, 5.8, "A new white <b>powder</b>."], [6.4, 14, "magnesium + oxygen <i>→</i> <b class='lo'>magnesium oxide</b>"], [8.8, 14, "<b class='hi'>reactants</b> <i>→</i> <b class='lo'>product</b>"]],
+      cam: [[0, [1.2, 2.6, 5.3], [1.6, 2.05, 0]], [2.2, [1.2, 2.5, 5.2], [1.5, 1.6, 0]], [6.2, [1.1, 1.35, 2.9], [1.52, -0.06, 0]], [14, [2.1, 1.15, 2.5], [1.52, -0.04, 0]]] },
+    { name: "Two changes", dur: 14, flow: true, vi: "Cắt dải magnesium: các mẩu vẫn là magnesium, không có chất mới, đó là biến đổi vật lí. Magnesium cháy tạo ra chất mới: biến đổi hoá học.", caps: [[0.8, 6.8, "Cut it: still magnesium. A <b class='lo'>physical change</b>."], [8.6, 14, "A new substance: a <b class='hi'>chemical change</b>."]],
+      cam: [[0, [-2.6, 2.7, 5.0], [-2.3, 1.0, 0.7]], [6.4, [-2.0, 2.5, 4.7], [-2.35, 0.85, 0.7]], [8.8, [0.9, 1.75, 2.95], [0.98, 0.05, 0.22]], [14, [1.05, 1.65, 2.75], [0.98, 0.05, 0.22]]] },
+    { name: "Sparkler", dur: 11, vi: "Pháo bông que cũng vậy: những hạt kim loại nhỏ cháy sáng trong không khí.", caps: [[0.8, 11, "Sparklers burn tiny bits of <b>metal</b>."], [5.2, 11, "They react with oxygen."]],
+      cam: [[0, [-1.4, 1.6, 6.4], [0, 1.75, 0]], [11, [1.2, 1.5, 5.4], [0, 1.45, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Than củi đang cháy. Nó phản ứng với khí nào trong không khí?", caps: [[0.6, 10, "This <b>charcoal</b> is burning."], [2.4, 10, "Which gas is it reacting with?"], [10.5, 14, "<b class='big'>Oxygen!</b>"]],
       cam: [[0, [-1.5, 2.5, 4.9], [0, 0.6, 0]], [10, [1.3, 2.4, 4.7], [0, 0.6, 0]], [10.01, [0.6, 1.9, 3.9], [0, 0.7, 0]], [14, [0.2, 1.8, 3.6], [0, 0.7, 0]]] }
   ],
@@ -46,8 +58,11 @@ export default {
     const hot = real("coal", "#2b2624", { roughness: 0.95, emissive: "#ff3a08", emissiveIntensity: 1 }), was = hot.onBeforeCompile, uH = { value: 1 }; hot.onBeforeCompile = (s) => { was(s); s.uniforms.uH = uH; s.fragmentShader = "uniform float uH;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>", "float hv = fbm(vRest * 5.5 + 3.), up = clamp(vNormal.y, 0., 1.), hot = smoothstep(.44, .72, hv + .06 * uH - .24 * up); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55, .53, .5), .75 * smoothstep(.35, .8, up) * smoothstep(.42, .6, fbm(vRest * 9.))); totalEmissiveRadiance *= hot * (1. + 1.4 * hot) * uH; totalEmissiveRadiance.g *= 1. + 2.4 * hot;"); }; hot.customProgramCacheKey = () => "lab-mg-hot";
     for (let k = 0; k < 40; k++) { const a = k * 2.4, q = Math.sqrt((k % 24 + 0.5) / 24) * (k < 24 ? 0.80 : 0.46), up = k < 24 ? 0.03 : 0.27; const m = mesh(lump(0.17 + R() * 0.06, k + 40, 3, 0.22), hot, fire, Math.cos(a) * q, 0.35 + 0.34 * q * q + up + R() * 0.05, Math.sin(a) * q); m.rotation.set(R() * 3, R() * 3, R() * 3); m.scale.set(1.3, 0.9, 0.95); }
     const FF = [[-0.35, 0.7, 0.1, 3], [0.25, 0.8, -0.15, 5], [0.02, 0.75, 0.3, 7], [0.5, 0.65, 0.2, 9], [-0.1, 0.8, -0.35, 11]].map(([x, y, z, s]) => { const f = flame(fire, 0.34, 1, 2, s); f.position.set(x, y, z); return f; }), fl = new THREE.PointLight("#ff6a22", 0, 9, 1.6), fg = glow(fire, "#ff6a22"); fl.position.set(0, 1.4, 0.2); fire.add(fl); fg.position.y = 0.8;
-    return function frame(k, t, time) {
-      const l = k <= 3, sp = k === 4, qz = k === 5; lab.visible = k >= 1 && l; gog.visible = k === 1; hold.visible = l; spk.visible = sp; fire.visible = qz; B.visible = !sp; scene.background = sp ? night : day; const fk = 1 + 0.06 * Math.sin(time * 31) + 0.05 * Math.sin(time * 47.3);
+    // physical change: scissors cut the ribbon; chemical change: the ribbon and what it became
+    const snip = cutting(scene), two = new THREE.Group(); scene.add(two); strip((s) => V(-0.2 + 0.95 * s, 0.165 + 0.06 * Math.sin(s * 3.14) + 0.02 * Math.sin(s * 9), 0.12 + 0.08 * Math.sin(s * 5)), 0.17, real("labMgRibbon", "#9aa4ab", { metalness: 0.5, roughness: 0.36, clearcoat: 0.4 }), two, 60, V(0, -0.5, 1)); tag("magnesium", 0.86, 0.22, two, 0.28, 0.2, 0.72).rotation.x = -0.75; tag("magnesium oxide", 1.2, 0.22, two, 1.56, 0.2, 0.72).rotation.x = -0.75;
+    return function frame(K, T, time) {
+      const cmp = K === 3, k = cmp ? 3 : K === 1 ? (T < 5 ? 1 : 2) : K === 2 ? 3 : K, t = cmp ? 13 : K === 1 && T >= 5 ? T - 5 : T; snip.g.visible = two.visible = cmp; if (cmp) snip.set(T); // k, t: the old scenes keep their numbers
+      const l = k <= 3, sp = k === 4, qz = k === 5; lab.visible = k >= 1 && l; gog.visible = k === 1; hold.visible = l && !cmp; bun.visible = !cmp; spk.visible = sp; fire.visible = qz; B.visible = !sp; scene.background = sp ? night : day; const fk = 1 + 0.06 * Math.sin(time * 31) + 0.05 * Math.sin(time * 47.3);
       const lit = k === 2 ? seg(t, 4.6, 5.4) : 0, front = k < 2 ? 0 : k === 2 ? 0.02 + 0.78 * lin(t, 5.0, 13) * lit : lerp(0.8, 1, lin(t, 0, 1.2)), br = k === 2 ? lit : k === 3 ? 1 - seg(t, 1.0, 1.8) : 0;
       S.key.intensity = sp ? 0.25 : qz ? 0.9 : lerp(2.5, 0.9, br); S.rim.intensity = sp ? 0.5 : qz ? 1.0 : lerp(2.5, 1.2, br); S.fill.intensity = sp ? 0.1 : qz ? 0.25 : lerp(0.7, 0.3, br); S.hemi.intensity = sp ? 0.15 : qz ? 0.25 : lerp(0.45, 0.25, br); scene.environmentIntensity = sp ? 0.25 : qz ? 0.35 : lerp(0.6, 0.35, br);
       bun.set(time, k === 1 ? seg(t, 5.6, 6.8) : k === 2 ? 1 : k === 3 ? 1 - seg(t, 1.0, 2.0) : 0); const fall = k === 3 ? lin(t, 2.4, 5.4) : 0;

@@ -15,8 +15,15 @@ const clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 export function createEngine(canvas, labelsEl, opts) {
   const o = opts || {};
   const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" });
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, o.real && Math.min(window.innerWidth, window.innerHeight) < 700 ? 1.75 : 2);   // a phone's small dots hide the difference
   renderer.setPixelRatio(dpr);
+  if (o.real) {                                        // the realistic scenes: soft shadows and film-like light
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;             // the land stands still: drawn once, again when asked
+  }
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 400);
@@ -35,6 +42,7 @@ export function createEngine(canvas, labelsEl, opts) {
     const s = Math.sin(cam.polar) * cam.dist;
     camera.position.set(cam.target.x + s * Math.sin(cam.azimuth), cam.target.y + Math.cos(cam.polar) * cam.dist,
       cam.target.z + s * Math.cos(cam.azimuth));
+    if (cam.floor) camera.position.y = Math.max(camera.position.y, cam.floor(camera.position.x, camera.position.z));   // never inside a hill
     camera.lookAt(cam.target);
   }
 
@@ -206,6 +214,32 @@ export function createEngine(canvas, labelsEl, opts) {
     return obj;
   }
   function add(obj) { scene.add(obj); return register(obj); }
+
+  // Nothing may stop the picture: a phone needs seconds to translate all the materials of a scene, and waits while it
+  // does. So they are translated in the background, and an object appears when its materials are ready.
+  function ready(obj) {
+    const left = renderer.compile(obj, camera, scene);
+    return new Promise(function (done) {
+      const t0 = performance.now();
+      (function look() {
+        if (disposed) { done(false); return; }
+        left.forEach(function (m) { const p = renderer.properties.get(m).currentProgram; if (!p || p.isReady()) left.delete(m); });
+        if (left.size && performance.now() - t0 < 15000) setTimeout(look, 12); else done(true);
+      })();
+    });
+  }
+  let line = Promise.resolve();
+  /** puts what make() returns (an object or a promise) under parent, one after the other; resolves when it is there */
+  function bring(parent, make, after) {
+    line = line.then(function () { return new Promise(function (r) { setTimeout(r, 8); }); }).then(function () { return disposed ? null : make(); }).then(function (o) {
+      if (disposed || !o) return;
+      return ready(o).then(function (ok) { if (ok && !disposed) { parent.add(o); register(o); if (after) after(o); } });
+    }).catch(function (e) { console.error("map object", e); });
+    return line;
+  }
+  /** first picture: waits for what is in the scene, then starts */
+  function open() { const p = ready(scene).then(function () { if (!disposed) start(); }); line = line.then(function () { return p; }); return p; }
+
   function pickable(obj, id) { obj.userData.pickId = id; pickables.push(obj); return obj; }
 
   /** an HTML label that floats above obj; returns its element */
@@ -259,7 +293,7 @@ export function createEngine(canvas, labelsEl, opts) {
 
   placeCamera();
   const api = {
-    THREE: THREE, scene: scene, camera: camera, cam: cam, quality: quality, add: add, register: register,
+    THREE: THREE, renderer: renderer, scene: scene, camera: camera, cam: cam, quality: quality, add: add, register: register, bring: bring, open: open,
     pickable: pickable, onPick: function (fn) { pickFn = fn; }, label: label, setLabelAlways: setLabelAlways, setLabelLift: setLabelLift,
     onTick: function (fn) { ticks.push(fn); }, onHover: function (fn) { hoverFn = fn; }, flyTo: flyTo, start: start, dispose: dispose,
     get disposed() { return disposed; }

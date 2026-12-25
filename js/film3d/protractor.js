@@ -56,6 +56,10 @@ function toppings(g, spots) { // [angle, radius] of each salami; three basil lea
   spots.forEach(([a, r, l], k) => { const x = Math.cos(a * D) * r, z = -Math.sin(a * D) * r; if (l) { mesh(leaf, std(k % 2 ? "#3f7d2c" : "#4f9136", { roughness: 0.55 }), g, x, 0.19, z).rotation.set(0.15, a, 0.1); return; } const m = mesh(cyl(0.235, 0.25, 0.045, 36), sal, g, x, 0.17, z); m.rotation.set(0.05 * Math.sin(k), 0, 0.05 * Math.cos(k)); });
 }
 
+/** quadrilateral with the angles 75° (A), 70° (B), 100° (C) and 115° (D): side AB = 4.2, AD = 2.2, the other two sides follow from the angles. Its corners are torn off along ragged lines */
+const QA = [0, 0], QB = [4.2, 0], QD = [2.2 * Math.cos(75 * D), 2.2 * Math.sin(75 * D)], qs = (() => { const c = [Math.cos(10 * D), Math.sin(10 * D)], b = [Math.cos(110 * D), Math.sin(110 * D)], x = QB[0] - QD[0], y = QB[1] - QD[1]; return (x * b[1] - y * b[0]) / (c[0] * b[1] - c[1] * b[0]); })(), QC = [QD[0] + qs * Math.cos(10 * D), QD[1] + qs * Math.sin(10 * D)], QUAD = [QA, QB, QC, QD];
+const CORNER = QUAD.map((p, i) => { const dir = (q) => Math.atan2(q[1] - p[1], q[0] - p[0]) / D, a = dir(QUAD[(i + 1) % 4]); let w = dir(QUAD[(i + 3) % 4]) - a; while (w < 0) w += 360; const R = rng(31 + i), rag = Array.from({ length: 27 }, (_, k) => 1.0 + (R() - 0.5) * (k % 26 ? 0.075 : 0.02)); return { p, a, w, edge: rag.map((r, k) => { const u = (a + w * k / 26) * D; return [Math.cos(u) * r, Math.sin(u) * r]; }) }; });
+
 export default {
   id: "protractor", title: { en: "What do angles around a point add up to?", vi: "Các góc quanh một điểm cộng lại bằng bao nhiêu?" },
   scenes: [
@@ -67,8 +71,8 @@ export default {
       cam: [[0, [0.2, 6.4, 4.4], [0, 0, -0.75]], [11, [-0.2, 6.6, 4.0], [0, 0, -0.75]]] },
     { name: "Around a point", dur: 13, stack: true, vi: "Hai thước ghép lại thành một vòng tròn: 180° + 180° = 360°.", caps: [[0.8, 13, "Around a point:"], [6.8, 13, "50° + 130° + 110° + 70° = <b>360°</b>"]],
       cam: [[0, [0, 6.8, 4.0], [0, 0, -0.4]], [5, [0, 9.4, 4.6], [0, 0, 0.55]], [13, [0.6, 9.4, 4.4], [0, 0, 0.55]]] },
-    { name: "Pizza", dur: 12, vi: "Bánh pizza cũng là một vòng 360°. Chia 6 miếng bằng nhau: 360° ÷ 6 = 60°.", caps: [[0.8, 12, "A whole pizza: 360°."], [4.8, 12, "6 equal slices: <b>60°</b> each."]],
-      cam: [[0, [-1.6, 5.2, 6.4], [0, 0, 0.1]], [5, [0.2, 5.8, 5.6], [0.2, 0, 0.1]], [12, [1.4, 5.6, 5.4], [0.4, 0, 0.1]]] },
+    { name: "Quadrilateral", dur: 16, flow: true, stack: true, vi: "Tứ giác có bốn cạnh thẳng và bốn góc. Xé bốn góc ra rồi ghép quanh một điểm: vừa khít một vòng. Tứ giác nào cũng vậy.", caps: [[0.8, 5.0, "A <b>quadrilateral</b> has four angles."], [5.2, 10.2, "Tear off the corners. Put them together."], [10.4, 16, "75° + 70° + 100° + 115° = <b>360°</b>"], [12.4, 16, "True for <b>any</b> quadrilateral"]],
+      cam: [[0, [-2.6, 6.2, 4.6], [-1.5, 0, 0.1]], [4.6, [-1.5, 7.0, 3.6], [-1.4, 0, 0.1]], [8, [0.1, 8.4, 3.6], [0.05, 0, 0.35]], [10.2, [0.2, 8.4, 3.6], [0.1, 0, 0.35]], [13, [1.4, 6.4, 3.1], [1.25, 0, 0.42]], [16, [1.6, 6.4, 3.0], [1.3, 0, 0.42]]] },
     { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Ba miếng ghép thành cả cái bánh. Miếng còn lại bao nhiêu độ?", caps: [[0.6, 10, "Three slices make a whole pizza."], [2.4, 10, "Find the <b>missing angle</b>."], [10.5, 14, "360° − 90° − 140° = <b class='big'>130°</b>"]],
       cam: [[0, [0.3, 6.6, 5.6], [0, 0, 0.15]], [14, [-0.3, 7.0, 5.0], [0, 0, 0.15]]] }
   ],
@@ -89,16 +93,28 @@ export default {
     const rub = mesh(new THREE.BoxGeometry(0.8, 0.26, 0.4), std("#f3f1ec", { roughness: 0.9 }), scene, 4.5, 0.13, -1.2); rub.rotation.y = 0.4; mesh(new THREE.BoxGeometry(0.5, 0.27, 0.41), std("#2867a8", { roughness: 0.7 }), rub, 0.12, 0, 0);
     // ---- pizza on a round board
     const piz = new THREE.Group(); scene.add(piz); const plate = mesh(cyl(2.75, 2.7, 0.14, 96), real("wood", "#c99258", { roughness: 0.5, clearcoat: 0.2 }), piz, 0, 0.07, 0); plate.scale.set(1.0, 1, 1);
-    const six = [], three = []; for (let k = 0; k < 6; k++) { const g = slice(k * 60, k * 60 + 60); piz.add(g); six.push(g); const a = k * 60; toppings(g, k % 2 ? [[a + 18, 1.38], [a + 43, 1.0], [a + 46, 1.5], [a + 20, 0.86, 1]] : [[a + 30, 0.8], [a + 16, 1.36], [a + 45, 1.4], [a + 31, 1.24, 1]]); }
+    const three = [];
     [[0, 90], [90, 230], [230, 360]].forEach(([a, b], i) => { const g = slice(a, b); piz.add(g); three.push(g); const T = []; for (let q = a + 13, k = 0; q < b - 9; q += 24, k++) { T.push([q, 1.42]); if (k % 2 === 0 && q + 12 < b - 12) T.push([q + 12, 1.1, 1]); } toppings(g, T); const m = (a + b) / 2 * D, c = card(["90°", "140°", "?"][i], 0.8, i === 2 ? "#c22a1f" : "#14283c"); c.position.set(Math.cos(m) * 0.86, 0.32, -Math.sin(m) * 0.86); g.add(c); if (i === 2) { g.userData.q = c; const d = card("130°", 0.95, "#c22a1f"); d.position.copy(c.position); g.add(d); g.userData.a = d; } });
-    const arc = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.7, 40, 1, 0, 60 * D), new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide, transparent: true, depthTest: false, toneMapped: false })); arc.rotation.x = -Math.PI / 2; arc.renderOrder = 10; piz.add(arc); const c60 = card("60°", 0.62, "#c22a1f"); c60.renderOrder = 11; c60.material.depthTest = false; piz.add(c60);
+    // ---- paper quadrilateral: the middle and its four corners, which move to the point J
+    const qg = new THREE.Group(); scene.add(qg); const TH = 0.03, O = V(-3.55, 0.004, 1.35), J = V(2.3, 0.004, 0.25), craft = real("protractorPaper", "#f2c65a", { roughness: 0.92 }), sheet = (sh, par) => { const G = new THREE.ExtrudeGeometry(sh, { depth: TH, bevelEnabled: false }); G.rotateX(-Math.PI / 2); return mesh(G, craft, par); };
+    const mid = new THREE.Shape(); CORNER.forEach((c, i) => { [...c.edge].reverse().forEach((e, k) => mid[i || k ? "lineTo" : "moveTo"](c.p[0] + e[0], c.p[1] + e[1])); }); mid.closePath(); const rest = sheet(mid, qg);
+    const torn = (E, par) => { const s = new THREE.Shape(); E.forEach((e, k) => s[k ? "lineTo" : "moveTo"](e[0], e[1])); for (let k = E.length - 1; k >= 0; k--) { const r = 1 - 0.035 - 0.02 * ((k * 7) % 3) / 2; s.lineTo(E[k][0] * r, E[k][1] * r); } s.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshStandardMaterial({ color: "#fff6df", roughness: 1 })); m.rotation.x = -Math.PI / 2; m.position.y = TH + 0.002; m.receiveShadow = true; par.add(m); return m; };
+    let turn = 0; const bits = CORNER.map((c, i) => { const g = new THREE.Group(); qg.add(g); const s = new THREE.Shape(); s.moveTo(0, 0); c.edge.forEach((e) => s.lineTo(e[0], e[1])); s.closePath(); sheet(s, g); const white = torn(c.edge, g), col = new THREE.Mesh(new THREE.CircleGeometry(0.84, 48, c.a * D, c.w * D), new THREE.MeshBasicMaterial({ color: ["#f08a24", "#2f8fd0", "#c85a9c", "#49a35c"][i], transparent: true, opacity: 0.85, depthWrite: false })); col.rotation.x = -Math.PI / 2; col.position.y = TH + 0.004; col.renderOrder = 1; g.add(col);
+      const n = card(Math.round(c.w) + "°", 0.62); n.renderOrder = 12; qg.add(n); let r = turn - c.a; while (r > 180) r -= 360; while (r < -180) r += 360; turn += c.w; const h = (c.a + c.w / 2) * D; return { g, white, col, n, r: r * D, h, from: V(O.x + c.p[0], O.y, O.z - c.p[1]) }; });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.18, 120, 1, 0, turn * D), new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide, toneMapped: false })); ring.rotation.x = -Math.PI / 2; ring.position.copy(J).setY(0.02); qg.add(ring);
 
     return function frame(k, t) {
-      const p = k >= 4; geo.visible = !p; piz.visible = p; rub.visible = !p; S.key.intensity = p ? 2.5 : 2.2; S.fill.intensity = 0.5; S.rim.intensity = 1.1; S.hemi.intensity = 0.5; scene.environmentIntensity = 0.5;
+      const p = k >= 4; geo.visible = !p; piz.visible = k === 5; qg.visible = k === 4; rub.visible = !p; S.key.intensity = p ? 2.5 : 2.2; S.fill.intensity = 0.5; S.rim.intensity = 1.1; S.hemi.intensity = 0.5; scene.environmentIntensity = 0.5;
+      if (k === 4) {
+        rest.position.copy(O); bits.forEach((b, i) => {
+          const pull = seg(t, 5.4 + i * 0.15, 6.4 + i * 0.15), go = seg(t, 6.8 + i * 0.7, 8.4 + i * 0.7), d = 0.16 * pull * (1 - go), a = seg(t, 1.2 + i * 0.6, 2.0 + i * 0.6), n = seg(t, 1.7 + i * 0.6, 2.3 + i * 0.6), h = b.h + b.r * go;
+          b.g.position.copy(b.from).lerp(J, go); b.g.position.x -= Math.cos(b.h) * d; b.g.position.z += Math.sin(b.h) * d; b.g.position.y += 0.5 * Math.sin(go * Math.PI) + 0.02 * pull * (1 - go); b.g.rotation.y = b.r * go; b.white.visible = pull > 0.02;
+          b.col.visible = a > 0.01; b.col.geometry.setDrawRange(0, 3 * Math.round(48 * a)); b.n.visible = n > 0.01; b.n.scale.setScalar(Math.max(0.01, n)); b.n.position.set(b.g.position.x + Math.cos(h) * 0.6, b.g.position.y + 0.12, b.g.position.z - Math.sin(h) * 0.6);
+        });
+        const c = seg(t, 10.6, 12.0); ring.visible = c > 0.01; ring.geometry.setDrawRange(0, 6 * Math.round(120 * c)); return;
+      }
       if (p) {
-        six.forEach((g, i) => { g.visible = k === 4; const e = seg(t, 2.2, 4.2) * 0.07 + (i === 0 ? 0.42 * seg(t, 4.8, 7) : 0); g.position.copy(g.userData.dir).multiplyScalar(e); g.position.y = 0.14 + (i === 0 ? 0.0 : 0); });
-        three.forEach((g) => { g.visible = k === 5; g.position.copy(g.userData.dir).multiplyScalar(0.16); g.position.y = 0.14; });
-        const s = k === 4 ? seg(t, 7, 7.8) : 0, d = six[0].userData.dir; arc.visible = c60.visible = s > 0.01; arc.position.copy(d).multiplyScalar(0.49); arc.position.y = 0.36; arc.material.opacity = s; c60.scale.setScalar(Math.max(0.01, s)); c60.position.copy(d).multiplyScalar(1.6); c60.position.y = 0.42;
+        three.forEach((g) => { g.position.copy(g.userData.dir).multiplyScalar(0.16); g.position.y = 0.14; });
         const u = three[2].userData, a = k === 5 && t > 10; u.q.visible = !a; u.a.visible = a; return;
       }
       pr.position.set(0, 0, 0); pr.rotation.y = 0; pr2.visible = false; pen.visible = true; pen.position.set(3.3, 0.13, 2.3); pen.rotation.set(-1.545, 0, 0.03); let L = [1, 1, 1, 1], W = [1, 1, 1, 1], T = [0, 0, 0, 0];

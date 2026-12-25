@@ -1,6 +1,6 @@
 // Film "How do you make an electromagnet stronger?" - Science 8, topic 9.4 (lab-emag).
 // Also exports the electrical parts (cell, switch, wire, bench things) that ammeter, circuit and conductors use.
-import { THREE, V, clamp, lerp, smooth, seg, lin, rng, real, mesh, sphere, cyl, std, UP, backdrop, radial, studio, dots, bench, LOOKS } from "./core.js";
+import { THREE, V, clamp, lerp, smooth, seg, lin, rng, real, mesh, sphere, cyl, std, UP, backdrop, radial, studio, dots, bench, label, LOOKS } from "./core.js";
 
 LOOKS.emagIron = `float n = fbm(vec3(q.x * 14., q.y * 3., q.z * 14.)), l = vn(vec3(q.x * 60., q.y * 9., q.z * 60.)); hgt = .0015 * l; tint = vec3(.78 + .3 * n + .12 * l);`;
 LOOKS.emagRust = `float n = fbm(q * 3.2), f = vn(q * 34.); hgt = .012 * n + .003 * f; tint = mix(vec3(1.25, .62, .34), vec3(.92, .98, 1.05), smoothstep(.40, .62, n)) * (.72 + .4 * f);`;
@@ -137,6 +137,22 @@ function buildRow(scene, list, X0) {
   return { g, pose(on) { parts.forEach((p, i) => clips.setMatrixAt(i, held(p[0], p[1], p[2], on, -1))); clips.instanceMatrix.needsUpdate = true; } };
 }
 
+// two electromagnets, each with its own cells, side by side: list = [{ n clips, cells, steel, text }, ...]; 10 turns each
+function buildPair(scene, list) {
+  const g = new THREE.Group(); scene.add(g); const Y = 2.35, X = 1.95, R = rng(17), homes = list.map((l, j) => pile(R, 26, 0.62, 0.22).map((c) => { c.p.x += (j * 2 - 1) * X; return c; })), N = 52;
+  mesh(rbox(13, 0.3, 0.5, 0.05), real("wood", "#a9764a", { roughness: 0.5 }), g, 0, Y + 2.72, 0); const clips = new THREE.InstancedMesh(clipGeo(), steelM("#d5dade"), N); clips.frustumCulled = false; clips.castShadow = clips.receiveShadow = true; g.add(clips); let c = 0;
+  const loops = list.map((l, j) => {
+    const x = (j * 2 - 1) * X, m = magnet(g, 10, PITCH), at = V(x, Y, 0); m.g.position.copy(at); if (l.steel) m.g.children[0].material = new THREE.MeshStandardMaterial({ color: "#f2f6fa", metalness: 0.7, roughness: 0.22 });
+    const bx = l.cells > 1 ? [x - 0.98, x + 0.98] : [x], bz = -1.25, box = bx.map((q) => cellBox(g, q, bz)); if (box[1]) wire(g, "#2a2e33", 0.042).path([box[0].plus, box[0].plus.clone().add(V(0.02, 0.1, 0.1)), box[1].minus.clone().add(V(-0.02, 0.1, 0.1)), box[1].minus]);
+    const h0 = helix(0).add(at), h1 = helix(10).add(at), a = box[0].minus, b = box[box.length - 1].plus;
+    const A = wire(g, "#c8322b", WR, 80).path([h0, h0.clone().add(V(-0.3, 0.02, 0.05)), V(x - 0.75, 1.75, -0.35), V(lerp(x - 0.95, a.x, 0.9), 0.75, -0.95), a]), B = wire(g, "#c8322b", WR, 80).path([h1, h1.clone().add(V(0.3, 0.05, 0)), V(x + 0.8, 2.3, -0.35), V(lerp(x + 0.95, b.x, 0.9), 0.8, -0.95), b]);
+    for (let i = 0; i < 26; i++) clips.setMatrixAt(c++, i < l.n ? held(homes[j][i], hang(i, l.n), at, 1, -1) : M4.compose(homes[j][i].p, homes[j][i].q, ONE));
+    const card = label(l.text, { w: 1.75, h: 0.46 }); card.position.set(x, 4.13, 0.2); g.add(card); return { A, B, v: l.cells };
+  });
+  const e = dots(52, 0.055, electronM()); g.add(e.mesh);
+  return { g, pose(time) { loops.forEach((l, j) => { for (let k = 0; k < 26; k++) { const u = (time * 0.14 * l.v + (k % 13) / 13) % 1; e.set(j * 26 + k, k < 13 ? l.A.curve.getPointAt(1 - u) : l.B.curve.getPointAt(u), smooth(0, 0.06, u) * (1 - smooth(0.94, 1, u))); } }); e.done(); } };
+}
+
 // ------------------------------------------------------------------ set 3: scrapyard magnet
 const yard = {};
 function buildYard(scene) {
@@ -179,8 +195,8 @@ export default {
       cam: [[0, [1.2, 3.6, 5.2], [0.1, 3.1, 0]], [4.0, [0.4, 3.7, 5.0], [0.1, 3.1, 0]], [6.6, [2.4, 3.4, 8.8], T], [10.2, [1.6, 2.8, 8.4], [0.8, 2.0, 0]], [15, [0.4, 2.6, 7.4], [0.2, 2.15, 0]]] },
     { name: "Ten turns", dur: 14.5, vi: "Tắt điện: lõi sắt mất từ tính nên kẹp giấy rơi. Quấn thêm 5 vòng, dòng điện và đinh giữ nguyên, rồi thử lại.", caps: [[1.0, 5.2, "Switch off: the clips <b>drop</b>."], [5.6, 10.6, "Add 5 more turns."], [11, 14.5, "<b>10 turns</b> hold <b>6</b> paperclips."]],
       cam: [[0, [1.8, 2.8, 8.2], [0.9, 1.9, 0]], [3.0, [1.4, 2.8, 7.6], [0.7, 1.9, 0]], [5.0, [0.5, 3.6, 5.4], [0.1, 2.9, 0]], [7.0, [2.0, 3.0, 8.4], T], [10.6, [1.2, 2.6, 7.6], [0.5, 1.95, 0]], [14.5, [0.2, 2.5, 7.4], [0.2, 2.15, 0]]] },
-    { name: "Pattern", dur: 11, vi: "Cùng dòng điện, cùng loại đinh; chỉ số vòng dây khác nhau: 5, 10, 15, 20 vòng. Ví dụ: giữ được 3, 6, 8, 11 kẹp.", caps: [[0.8, 5.6, "Same <b>current</b>. Same <b>core</b>."], [6.0, 11, "More turns <i>→</i> <b>stronger</b> electromagnet"]],
-      cam: [[0, [-3.4, 2.6, 5.6], [-2.4, 2.4, 0]], [5.0, [2.6, 2.6, 5.8], [2.2, 2.4, 0]], [8.0, [0.4, 2.7, 9.6], [0, 2.45, 0]], [11, [-0.6, 2.7, 9.4], [0, 2.45, 0]]] },
+    { name: "Three factors", dur: 16, flow: true, vi: "Ba yếu tố, mỗi lần chỉ đổi một: số vòng dây; dòng điện (1 pin hay 2 pin, chấm electron chạy nhanh hơn); vật liệu làm lõi (thép hay sắt non). Số kẹp giữ được là ví dụ.", caps: [[0.6, 4.6, "<b>More turns</b> <i>→</i> stronger"], [5.4, 10.2, "<b>Greater current</b> <i>→</i> stronger"], [11.0, 16, "<b>Soft iron core</b> <i>→</i> stronger than steel"]],
+      cam: [[0, [-0.8, 2.7, 9.6], [0, 2.45, 0]], [4.79, [0.6, 2.7, 9.3], [0, 2.45, 0]], [4.8, [-1.1, 3.3, 9.9], [0, 2.3, 0]], [10.39, [0.9, 3.2, 9.5], [0, 2.3, 0]], [10.4, [-1.0, 3.2, 9.7], [0, 2.3, 0]], [16, [0.8, 3.1, 9.2], [0, 2.3, 0]]] },
     { name: "Scrapyard", dur: 12.5, vi: "Cần cẩu ở bãi phế liệu dùng nam châm điện rất lớn: có dòng điện thì hút sắt thép, ngắt dòng điện thì thả ra.", caps: [[0.8, 7.6, "Current <b>on</b>: the crane lifts steel."], [8.2, 12.5, "Current <b>off</b>: it drops."]],
       cam: [[0, [4.8, 3.6, 11.4], [0, 2.3, 0]], [4.0, [3.0, 2.6, 10.2], [0, 1.9, 0]], [7.6, [0.6, 2.2, 11.4], [0, 2.5, 0]], [12.5, [-1.8, 2.6, 11.4], [0, 2.1, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Hai đinh sắt giống nhau, cùng dòng điện. Hãy đếm số vòng dây. Bên nào là nam châm mạnh hơn?", caps: [[0.6, 10, "Same current. Same core."], [2.4, 10, "Which is stronger: <b>left</b> or <b>right</b>?"], [10.5, 14, "<b class='big'>Right!</b> More turns."]],
@@ -189,12 +205,13 @@ export default {
   async build(S) {
     const { scene } = S, bg = scene.background = room(), B = bench(18, 8); scene.add(B); buildOne(scene); buildYard(scene);
     const row = buildRow(scene, [{ x: -2.7, turns: 5, n: 3 }, { x: -0.9, turns: 10, n: 6 }, { x: 0.9, turns: 15, n: 8 }, { x: 2.7, turns: 20, n: 11 }], 2.7), duo = buildRow(scene, [{ x: -1.05, turns: 9, pitch: 0.165, n: 5 }, { x: 1.05, turns: 18, pitch: 0.0825, n: 10 }], 1.3);
+    const more = buildPair(scene, [{ n: 6, cells: 1, text: "1 cell" }, { n: 11, cells: 2, text: "2 cells" }]), core = buildPair(scene, [{ n: 4, cells: 1, steel: true, text: "steel core" }, { n: 6, cells: 1, text: "soft iron core" }]);
     return function frame(k, t, time) {
-      const y = k === 4; one.g.visible = k < 3; row.g.visible = k === 3; duo.g.visible = k === 5; yard.g.visible = y; B.visible = !y; scene.background = y ? yard.bg : bg; S.key.intensity = y ? 3.2 : 2.7; S.hemi.intensity = y ? 0.9 : 0.5; S.rim.intensity = y ? 1.2 : 2.2; S.fill.intensity = 0.8;
+      const y = k === 4; one.g.visible = k < 3; row.g.visible = k === 3 && t < 4.795; more.g.visible = k === 3 && t >= 4.795 && t < 10.395; core.g.visible = k === 3 && t >= 10.395; duo.g.visible = k === 5; yard.g.visible = y; B.visible = !y; scene.background = y ? yard.bg : bg; S.key.intensity = y ? 3.2 : 2.7; S.hemi.intensity = y ? 0.9 : 0.5; S.rim.intensity = y ? 1.2 : 2.2; S.fill.intensity = 0.8;
       if (k === 0) poseOne({ y: lerp(LOW, TOP, seg(t, 1.6, 5.0)), turns: 10, sw: 1, on: 1, n: 6 }, time);
       else if (k === 1) { const s = seg(t, 6.8, 7.4); poseOne({ y: lerp(TOP, LOW, seg(t, 4.4, 6.6)) + (TOP - LOW) * seg(t, 7.8, 10.6), turns: 5 * lin(t, 0.8, 4.0) + 0.001, sw: s, on: s >= 0.99 ? 1 : 0, n: 3 }, time); }
       else if (k === 2) { const a = seg(t, 1.2, 1.7), b = seg(t, 8.0, 8.5), off = t > 1.25 && t < 8.45; poseOne({ y: lerp(TOP, LOW, seg(t, 6.2, 7.9)) + (TOP - LOW) * seg(t, 8.7, 11.2), turns: 5 + 5 * lin(t, 3.2, 6.0), sw: 1 - a + b, on: off ? 0 : 1, n: t < 6 ? 3 : 6, fall: t >= 1.25 && t < 5 ? t - 1.25 : null }, time); }
-      else if (k === 3) row.pose(1); else if (k === 5) duo.pose(t < 10 ? 0 : 1);
+      else if (k === 3) { if (t < 4.795) row.pose(1); else (t < 10.395 ? more : core).pose(time); } else if (k === 5) duo.pose(t < 10 ? 0 : 1);
       else { const up = seg(t, 3.6, 6.8), down = seg(t, 0.4, 3.0); poseYard({ x: 0, y: lerp(3.7, 1.75, down) + 2.0 * up, on: t > 3.1 ? 1 : 0, fall: t > 8.6 ? t - 8.6 : null }); }
     };
   }

@@ -1,236 +1,149 @@
-// 🗺️ Region view: one land = one Learner's Book. Every unit is a landmark along a glowing path, in the order of
-// the book, labelled with its real number and title; the exam papers, mind maps, crash review and today's
-// review are buildings in the middle; secrets appear where the learner earned them.
+// 🗺️ Region view: one island = one Learner's Book. Every unit is a stone square on the road, in the order of the
+// book, with a real thing that tells what the unit is about, labelled with its number and title; the mind maps (the
+// old tree), the exam papers, the quick review and today's review stand in the middle; secrets appear where earned.
 // desc: { book, nodes: [{ id, unitId, kind, x, z, level, from, color, label, emoji, next, project }],
 //         sites: [{ id, kind, label }], secrets: [{ id, type, unit, strandUnits, ready, opened, isNew, color, emoji }],
 //         events: [{ type, unit, id, to }], ambience, avatarSvg, onPick(id|null), onEvent(e), onEventsDone(), onLost() }
 import { createEngine, THREE } from "./engine.js";
-import { mat, island, mountain, trees, clouds, fireflies, path, beam, svgSprite, sky, ambienceFx, aurora, burst, box, group, resetKit } from "./kit.js";
-import { landmark, site, secret, scatter, walker, ringRoute } from "./landmarks.js";
+import { beam, svgSprite, burst, resetKit } from "./kit.js";
+import { shape, ground, sky, sea, woods, boulders, square, rock, oldTree, SEA } from "./nature.js";
+import { thing, fit } from "./things.js";
+import * as P from "./places.js";
+import { theme } from "./themes.js";
+import { lighthouse, yacht } from "../film3d/m8-14-1.js";
 
-const R = 25;                                           // radius of the land
-const THEME = {
-  "7": { top: 0x8fd694, side: 0x8a6b4a, leaf: 0x3e9a57, sea: 0x58bde0, rim: "water" },
-  "8": { top: 0xdcb083, side: 0x7a4a2f, leaf: 0x7f9a57, sea: 0xf2e5d0, rim: "peaks" },
-  "s7": { top: 0x4fa868, side: 0x3f4f3a, leaf: 0x2f8f4e, sea: 0x4aa8a0, rim: "glow" },
-  "s8": { top: 0x6f8fd0, side: 0x3a4466, leaf: 0x3f7fa8, sea: 0x4a6fc0, rim: "glow" },
-  "e8": { top: 0xe9dcc0, side: 0x6a4a7a, leaf: 0xc58bd0, sea: 0xcab8e8, rim: "books" }
-};
+const R = 25, SQ = 3.0, BACK = Math.PI * 1.5 + 0.5, PORTAL = -0.9;      // radius of the road; radius of a square; where the mountains and the portal are
 
 export function mount(canvas, labelsEl, desc) {
-  resetKit();
-  const engine = createEngine(canvas, labelsEl, { dist: 58, minDist: 12, maxDist: 78, polar: 0.92, azimuth: -0.5, onLost: desc.onLost });
-  const th = THEME[desc.book] || THEME["7"];
-  sky(engine, desc.ambience.time, 110);
-  const dark = desc.ambience.time === "night" || desc.ambience.time === "dusk";   // fireflies belong to the evening
+  resetKit(); P.reset();
+  const low = Math.min(window.innerWidth, window.innerHeight) < 700, HOME = { dist: low ? 62 : 56, polar: 1.02 }, th = theme(desc.book), dark = desc.ambience.time === "night" || desc.ambience.time === "dusk";
+  const engine = createEngine(canvas, labelsEl, { real: true, dist: HOME.dist, minDist: 11, maxDist: 80, polar: HOME.polar, azimuth: -0.5, onLost: desc.onLost });
+  const again = () => { engine.renderer.shadowMap.needsUpdate = true; };   // the shadows stand still: ask for new ones
+  /** an invisible body for the finger: quick to test, easy to hit */
+  const hit = (g, id, r, h) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 10), new THREE.MeshBasicMaterial({ visible: false })); m.position.y = h / 2; g.add(m); engine.pickable(m, id); };
 
-  // ---- ground ----
-  engine.add(island(R + 4, th.top, th.side, 5));
-  const sea = new THREE.Mesh(new THREE.CircleGeometry(190, 40), mat(desc.ambience.time === "night" ? 0x2a3a6a : th.sea, { key: "sea" }));
-  sea.rotation.x = -Math.PI / 2;
-  sea.position.y = -7;
-  engine.add(sea);
-  engine.add(clouds(22, R + 10, R + 55, -3, 31));
-  engine.add(clouds(8, R + 6, R + 30, 14, 32));
-  engine.add(fireflies((desc.book === "s7" ? 160 : 80) * (dark ? 1 : 0.2), R, 1.5, desc.book === "s7" ? 0x9effc9 : 0xfff2a8, 0.16, 33));
-  ambienceFx(engine, desc.ambience, R + 6, { r: R + 16, y: -5.5 });
+  // ---- the island ----
+  const pts = desc.nodes.map((n) => new THREE.Vector3(n.x * R, 0, n.z * R)), road = pts.length > 1 ? new THREE.CatmullRomCurve3(pts).getPoints(260) : [];
+  const S = shape({ R, road, squares: pts.map((p) => [p.x, p.z, SQ]).concat([[0, 0, 9.4], [Math.cos(PORTAL) * (R + 1), Math.sin(PORTAL) * (R + 1), 2.2], [Math.cos(PORTAL) * (R + 4.5), Math.sin(PORTAL) * (R + 4.5), 1.6]]), back: BACK, seed: th.seed });
+  engine.cam.floor = (x, z) => S.height(x, z) + 1.6;
+  const u = sky(engine, desc.ambience.time, low);
+  engine.add(ground(S, { low, tone: th.tone })); sea(engine, S, u);
+  woods(engine, S, { count: Math.round((low ? 150 : 270) * th.woods), seed: 41 + th.seed, colours: th.leaves, conifers: th.conifers });
+  const ready = engine.open(), rest = new THREE.Group();     // first the land; then everything that stands on it (rest), then the things of the units
+  boulders({ add: (o) => rest.add(o) }, S, low ? 40 : 80);
 
-  const spots = desc.nodes.map(function (n) { return [n.x * R, n.z * R, 4.6]; }).concat([[0, 0, 9]]);
-  engine.add(trees(scatter(desc.book === "s7" ? 110 : 60, R + 2, 41, spots), th.leaf));
-  if (th.rim === "peaks") {
-    for (let i = 0; i < 7; i++) { const a = 2.4 + i * 0.42; const m = mountain(3 + (i % 3), 6 + (i % 4) * 1.6, 0x9a6a4a, true); m.position.set(Math.cos(a) * (R + 1.5), 0, Math.sin(a) * (R + 1.5)); engine.add(m); }
-  } else if (th.rim === "books") {
-    for (let i = 0; i < 6; i++) {
-      const a = 2 + i * 0.75, st = group();
-      for (let j = 0; j < 3 + (i % 3); j++) { const b = box(2.6, 0.55, 1.9, [0x8a4fb8, 0x2a8a8a, 0xc2477a, 0xe0a526][(i + j) % 4], 0, 0.28 + j * 0.58, 0); b.rotation.y = j * 0.4; st.add(b); }
-      st.position.set(Math.cos(a) * (R + 1), 0, Math.sin(a) * (R + 1));
-      engine.add(st);
-    }
-  } else if (th.rim === "water") {
-    for (let i = 0; i < 5; i++) { const a = 1 + i * 1.3; const isl = island(3 + (i % 2), i % 2 ? 0xead9a4 : th.top, th.side, 50 + i); isl.position.set(Math.cos(a) * (R + 12), -1.5, Math.sin(a) * (R + 12)); engine.add(isl); }
-  }
-
-  // ---- the path and the units ----
-  const pts = desc.nodes.map(function (n) { return { x: n.x * R, z: n.z * R }; });
-  engine.add(path(pts, 0.08));
-  // travellers on the road and boats round the coast: the land is lived in
-  if (pts.length > 1) {
-    const road = new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p.x, 0, p.z); }));
-    const there = function (k) { const q = road.getPointAt(k < 0.5 ? k * 2 : 2 - k * 2); return [q.x + 0.5, q.z + 0.5]; };   // there and back
-    for (let i = 0; i < 6; i++) engine.add(walker(40 + i, there, 150 + i * 23, 0.1));
-  }
+  // boats round the island and a lighthouse on its rock
   for (let i = 0; i < 3; i++) {
-    const boat = group(box(1.8, 0.4, 0.7, 0x8a5a2b, 0, 0.1, 0), box(0.06, 1.8, 0.06, 0x2b2b3a, 0, 1, 0), box(0.04, 1.1, 0.9, [0xffffff, 0xffd9a0, 0xd9f0ff][i], 0, 1.2, 0.5));
-    const route = ringRoute(R + 9 + i * 4, 0, 0, i === 1);
-    boat.userData.tick = function (t) { const k = (t / (140 + i * 30) + i / 3) % 1, p = route(k), q = route((k + 0.005) % 1); boat.position.set(p[0], -6.9 + Math.sin(t * 1.2 + i) * 0.08, p[1]); boat.rotation.y = Math.atan2(q[0] - p[0], q[1] - p[1]) + Math.PI / 2; boat.rotation.z = Math.sin(t * 1.2 + i) * 0.05; };
-    boat.scale.setScalar(1.3);
-    engine.add(boat);
+    const b = new THREE.Group(), h = new THREE.Group(); yacht(h, i + 2); b.add(fit(h, 3.4, 4)); b.traverse((m) => { m.castShadow = false; });
+    b.userData.tick = (t) => { const s = i % 2 ? -1 : 1, a = t / (70 + 25 * i) * s + i * 2.3, r = 45 + 8 * i; b.position.set(Math.cos(a) * r, SEA - 0.25 + 0.06 * Math.sin(t * 1.1 + i), Math.sin(a) * r); b.rotation.set(0.03 * Math.sin(t * 0.9 + i), -a - s * Math.PI / 2, 0); };
+    rest.add(b);
   }
-  const nodes = {};
-  desc.nodes.forEach(function (n) {
-    const g = landmark(n.kind, n.color, n.from, n.unitId, n.emoji);
-    g.position.set(n.x * R, 0, n.z * R);
-    g.rotation.y = Math.atan2(-n.x, -n.z) + Math.PI;       // face outwards, towards the visitor
-    engine.pickable(g, n.id);
-    engine.add(g);
-    const el = engine.label(g, n.label, { lift: g.userData.top + 2.6, range: 46, cls: n.next ? "next" : "", always: !!n.next, short: String(n.unitId) });
-    if (n.next) { const b = beam(0xffe27a, 15); g.add(b); engine.register(b); }
-    if (n.project) {
-      const pr = site("project");
-      const pa = Math.atan2(n.z, n.x) + 0.2, pd = Math.hypot(n.x, n.z) * R + 1.6;
-      pr.position.set(Math.cos(pa) * pd, 0, Math.sin(pa) * pd);
-      engine.pickable(pr, "project:" + n.unitId);
-      engine.add(pr);
-    }
-    nodes[n.id] = { g: g, el: el, n: n };
-  });
-  const byUnit = function (u) { return nodes["u" + u]; };
+  { const a = BACK - Math.PI - 1.15, d = R + 17, h = new THREE.Group(); lighthouse(h, 1.5); const f = fit(h, 6.2, 5); f.position.set(Math.cos(a) * d, SEA + 1.1, Math.sin(a) * d); rest.add(f, rock(Math.cos(a) * d, SEA - 0.4, Math.sin(a) * d, 3.4)); }
 
-  // ---- shared sites: the tree in the middle, the others around it ----
-  const sites = {};
-  desc.sites.forEach(function (s) {
-    const g = site(s.kind);
-    const others = desc.sites.filter(function (x) { return x.kind !== "mindmap"; });
-    const k = others.indexOf(s);
-    const hasTree = desc.sites.some(function (x) { return x.kind === "mindmap"; });
-    if (s.kind === "mindmap") g.position.set(0, 0, 0);
-    else if (!hasTree && others.length === 1) g.position.set(0, 0, 0);
-    else { const a = 0.9 + k * (Math.PI * 2 / Math.max(3, others.length)); g.position.set(Math.cos(a) * 6.2, 0, Math.sin(a) * 6.2); g.rotation.y = -a + Math.PI / 2; }
-    engine.pickable(g, s.id);
-    engine.add(g);
-    const el = engine.label(g, s.label, { lift: g.userData.top + (s.kind === "mindmap" ? 2.4 : 0.6), range: 40, cls: "site" + (s.kind === "mindmap" ? " mm" : ""), always: true });
-    sites[s.id] = { g: g, el: el };
+  // ---- the units ----
+  const nodes = {}, pops = [], paved = square(SQ), things = [];
+  desc.nodes.forEach((n) => {
+    const g = new THREE.Group(); g.position.set(n.x * R, 0, n.z * R); g.rotation.y = Math.atan2(n.x, n.z);   // faces outwards, towards the visitor
+    const css = "#" + ("000000" + n.color.toString(16)).slice(-6), flag = P.flag(css, 3.2), birds = P.gulls(6.2, 3.2, n.unitId), show = P.balloon(css, n.unitId), lamps = P.lanterns(SQ * 0.9), fog = P.mist(SQ * 0.95, dark ? 0.55 : 1, n.unitId);
+    flag.position.set(SQ * 0.62, 0.2, -SQ * 0.62); show.position.set(-1.6, 7.6, -1.4); lamps.position.y = 0.05; g.add(paved.clone(), flag, birds, show, lamps, fog); hit(g, n.id, SQ, 4.6); rest.add(g);
+    const el = engine.label(g, n.label, { lift: 6.2, range: 46, cls: n.next ? "next" : "", always: !!n.next, short: String(n.unitId) });
+    if (n.next) { const b = beam(0xffe27a, 15); g.add(b); }
+    let level = -1; const node = nodes[n.id] = { g, el, n };
+    /** 0 mist · 1 clear · 2 lanterns · 3 flag and birds · 4 a balloon in the unit's colour */
+    node.setLevel = (k, animate) => {
+      const was = level; level = k;
+      [[lamps, 2], [flag, 3], [birds, 3], [show, 4]].forEach(([o, at]) => { if (k >= at && !o.visible && animate) pops.push({ o, k: 0 }); o.visible = k >= at; });
+      if (k === 0) fog.visible = true; else fog.userData.clear(was === 0 && animate); again();
+    };
+    node.setLevel(n.from, false);
+    things.push([n.next ? 0 : 1, () => engine.bring(g, () => thing(desc.book, n.unitId, u).then((o) => {
+      if (!o) return null; o.g.position.y += o.y || 0.2; o.g.traverse((m) => { if (m.isMesh && !m.material.transparent) m.receiveShadow = true; }); if (o.tick) o.g.userData.tick = o.tick; return o.g;
+    }), again)]);
+    if (n.project) { const o = P.site("project"), a = Math.atan2(n.z, n.x) + 0.17, d = Math.hypot(n.x, n.z) * R - 2.6; o.position.set(Math.cos(a) * d, S.height(Math.cos(a) * d, Math.sin(a) * d), Math.sin(a) * d); o.rotation.y = Math.atan2(o.position.x, o.position.z); hit(o, "project:" + n.unitId, 0.8, 2.2); rest.add(o); }
+  });
+  engine.onTick((t, dt) => { for (let i = pops.length - 1; i >= 0; i--) { const p = pops[i]; p.k = Math.min(1, p.k + dt / 0.7); p.o.scale.setScalar(p.k * (1 + 0.35 * Math.sin(p.k * Math.PI))); if (p.k === 1) { pops.splice(i, 1); again(); } } });
+
+  // ---- the middle: the old tree and the buildings round it ----
+  const sites = {}, others = desc.sites.filter((s) => s.kind !== "mindmap"), tree = others.length < desc.sites.length;
+  desc.sites.forEach((s) => {
+    const mm = s.kind === "mindmap", g = new THREE.Group(), o = mm ? oldTree() : P.site(s.kind); g.add(o);
+    if (!mm && (tree || others.length > 1)) { const a = 0.9 + others.indexOf(s) * Math.PI * 2 / Math.max(3, others.length); g.position.set(Math.cos(a) * 6.6, 0.02, Math.sin(a) * 6.6); g.rotation.y = -a + Math.PI / 2; }
+    hit(g, s.id, mm ? 3 : 2, mm ? 8 : 4); rest.add(g);
+    sites[s.id] = { g, el: engine.label(g, s.label, { lift: mm ? 10 : (o.userData.top || 4) + 0.7, range: 40, cls: "site" + (mm ? " mm" : ""), always: true }) };
   });
 
   // ---- secrets ----
   const secrets = {};
-  function placeSecret(s) {
-    const g = secret(s.type, s.color, s.emoji);
-    if (s.type === "chest") {
-      const n = byUnit(s.unit);
-      if (!n) return null;
-      const p = n.g.position, k = 1 + 3.6 / Math.hypot(p.x, p.z);
-      g.position.set(p.x * k, 0.1, p.z * k);
-      g.rotation.y = Math.atan2(p.x, p.z);
-      if (s.opened) g.userData.open(false);
-    } else if (s.type === "legend") {
-      const us = (s.strandUnits || []).map(byUnit).filter(Boolean);
-      let cx = 0, cz = 0;
-      us.forEach(function (n) { cx += n.g.position.x; cz += n.g.position.z; });
-      if (us.length) { cx /= us.length; cz /= us.length; }
-      g.userData.orbit = { r: 6.5, y: 8.5, speed: 0.3 + (s.index || 0) * 0.04, cx: cx * 0.8, cz: cz * 0.8 };
-    } else if (s.type === "portal") {
-      g.position.set(Math.cos(-0.9) * (R + 1), 0, Math.sin(-0.9) * (R + 1));
-      g.rotation.y = Math.atan2(g.position.x, g.position.z);
-    } else {
-      const islet = island(3, 0xfff3c4, 0xc9a85a, 77);
-      islet.position.y = -0.2;
-      g.add(islet);
-      if (desc.avatarSvg) { const av = svgSprite(desc.avatarSvg, 2.6); av.position.y = 3; g.add(av); }
-      g.position.set(0, 13, 0);
-      const y0 = 13;
-      const inner = g.userData.tick;
-      g.userData.tick = function (t, dt) { inner(t, dt); g.position.y = y0 + Math.sin(t * 0.6) * 0.5; };
-      g.add(aurora(R * 1.2, 13));                         // part of the summit, so it arrives with it
-    }
-    engine.pickable(g, s.id);
-    engine.add(g);
-    const el = s.label ? engine.label(g, s.label, { lift: g.userData.top + 1, range: 36, cls: "secret" }) : null;
-    secrets[s.id] = { g: g, el: el, s: s };
-    return g;
-  }
-  desc.secrets.forEach(function (s) {
-    if (!s.ready) return;
-    const g = placeSecret(s);
-    if (g && s.isNew) g.visible = false;                  // arrives during the events
-  });
+  const placeSecret = (s) => {
+    const g = P.secret(s.type, s.color), own = nodes["u" + s.unit]; let r = 1.4, h = 2;
+    if (s.type === "chest") { if (!own) return null; const p = own.g.position, a = Math.atan2(p.z, p.x), d = Math.hypot(p.x, p.z) + 3.9; g.position.set(Math.cos(a) * d, Math.max(SEA + 0.1, S.height(Math.cos(a) * d, Math.sin(a) * d)) + 0.02, Math.sin(a) * d); g.rotation.y = Math.atan2(p.x, p.z); if (s.opened) g.userData.open(false); }
+    else if (s.type === "legend") { const us = (s.strandUnits || []).map((k) => nodes["u" + k]).filter(Boolean), c = new THREE.Vector3(); us.forEach((n) => c.add(n.g.position)); if (us.length) c.divideScalar(us.length); Object.assign(g.userData.orbit, { r: 6.5, y: 10, speed: 0.22 + (s.index || 0) * 0.03, cx: c.x * 0.8, cz: c.z * 0.8 }); r = 1.8; }
+    else if (s.type === "portal") { const a = PORTAL, d = R + 1; g.position.set(Math.cos(a) * d, S.height(Math.cos(a) * d, Math.sin(a) * d) - 0.05, Math.sin(a) * d); g.rotation.y = Math.atan2(g.position.x, g.position.z); r = 1.9; h = 4.2; }
+    else { let b = [0, -9, 0]; for (let x = -45; x <= 45; x += 0.8) for (let z = -45; z <= 45; z += 0.8) { const y = S.height(x, z); if (y > b[1]) b = [x, y, z]; } g.position.set(b[0], b[1] - 0.25, b[2]); g.rotation.y = Math.atan2(-b[0], -b[2]); r = 2; h = 4.5; if (desc.avatarSvg) { const av = svgSprite(desc.avatarSvg, 2.4); av.position.set(-1.6, 1.4, 0.6); g.add(av); } }
+    hit(g, s.id, r, h); rest.add(g); secrets[s.id] = { g, s, el: s.label ? engine.label(g, s.label, { lift: g.userData.top + 1, range: 36, cls: "secret" }) : null }; return g;
+  };
+  desc.secrets.forEach((s) => { if (!s.ready) return; const g = placeSecret(s); if (g && s.isNew) g.visible = false; });   // a new one arrives during the events
 
   // the learner's character stands beside the suggested unit
-  const here = desc.nodes.find(function (n) { return n.next; });
-  if (here && desc.avatarSvg) {
-    const av = svgSprite(desc.avatarSvg, 2.8);
-    av.position.set(here.x * R * 0.86, 1.6, here.z * R * 0.86);
-    av.userData.tick = function (t) { av.position.y = 1.6 + Math.abs(Math.sin(t * 2.2)) * 0.35; };
-    engine.add(av);
-  }
+  const here = desc.nodes.find((n) => n.next);
+  if (here && desc.avatarSvg) { const av = svgSprite(desc.avatarSvg, 2.4), k = 1 + 3.4 / (Math.hypot(here.x, here.z) * R), x = here.x * R * k, z = here.z * R * k, y = Math.max(SEA, S.height(x, z)) + 1.35; av.position.set(x, y, z); av.userData.tick = (t) => { av.position.y = y + 0.3 * Math.abs(Math.sin(t * 2.2)); }; rest.add(av); }
 
-  engine.onPick(function (id) { if (!playing) desc.onPick(id); });
-  engine.onHover(function (id) { Object.keys(nodes).forEach(function (k) { nodes[k].el.classList.toggle("hover", k === id); }); });
-  engine.start();
+  let playing = false, skipped = false;
+  engine.onPick((id) => { if (!playing) desc.onPick(id); });
+  engine.onHover((id) => { Object.keys(nodes).forEach((k) => nodes[k].el.classList.toggle("hover", k === id)); });
+  const built = engine.bring(engine.scene, () => rest, again); things.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]()); again();
 
   // ---- events: what changed since the last visit, played one by one ----
-  let playing = false, skipped = false;
-  const wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  function lookAt(g, dist) {
-    const p = new THREE.Vector3();
-    g.getWorldPosition(p);
-    const d = dist || 17;
-    // on a phone the card covers the lower half, so aim below the place and it shows in the upper half
-    const drop = canvas.clientWidth < 720 ? d * 0.24 : 0;
-    return engine.flyTo(new THREE.Vector3(p.x, Math.min(p.y, 6) + 1.5 - drop, p.z), { dist: d, polar: 1.05, azimuth: Math.atan2(p.x, p.z), ms: 900 });
-  }
-  function settle() {                                      // everything in its final state, without animation
-    desc.nodes.forEach(function (n) { nodes[n.id].g.userData.setLevel(n.level, false); });
-    Object.keys(secrets).forEach(function (k) { secrets[k].g.visible = true; secrets[k].g.scale.setScalar(1); });
-  }
-  async function play() {
-    if (!desc.events.length) { settle(); return; }
-    playing = true;
-    try { await playEvents(); }
-    catch (e) { console.warn("MathQuest: map events stopped", e); }
-    if (engine.disposed) return;
-    settle();
-    playing = false;
-    if (!skipped) engine.flyTo(new THREE.Vector3(0, 0, 0), { dist: 58, polar: 0.92, ms: 900 });
-    desc.onEventsDone();
-  }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const lookAt = (g, d = 17, back = 0) => {
+    const p = g.getWorldPosition(new THREE.Vector3()), phone = canvas.clientWidth < 720, drop = !phone ? 0 : playing ? -d * 0.04 : d * 0.17;   // on a phone a card covers the lower half (none while the events play)
+    return engine.flyTo(new THREE.Vector3(p.x, p.y + 2 - drop, p.z), { dist: d, polar: 1.1, azimuth: Math.atan2(p.x, p.z) + back, ms: 900 });
+  };
+  const settle = () => {                                 // everything in its final state, without animation
+    desc.nodes.forEach((n) => nodes[n.id].setLevel(n.level, false));
+    Object.keys(secrets).forEach((k) => { secrets[k].g.visible = true; secrets[k].g.scale.setScalar(1); }); again();
+  };
   async function playEvents() {
-    await wait(500);
+    await built; await wait(400);
     for (let i = 0; i < desc.events.length && !skipped && !engine.disposed; i++) {
       const e = desc.events[i];
       if (e.type === "secret") {
-        const s = secrets[e.id];
-        if (!s) continue;
-        s.g.visible = true;
-        s.g.scale.setScalar(0.001);
-        await lookAt(s.g, e.id === "summit" ? 30 : 16);
+        const s = secrets[e.id]; if (!s) continue;
+        s.g.visible = true; s.g.scale.setScalar(0.001);
+        await (e.id === "summit" ? lookAt(s.g, 24, Math.PI) : lookAt(s.g, 16));   // the summit is seen from the land
         if (skipped || engine.disposed) break;
-        s.g.userData.pop();
-        const p = new THREE.Vector3();
-        s.g.getWorldPosition(p);
-        burst(engine, p.setY(p.y + 1), 0xffe27a, 60);
+        s.g.userData.pop(); const p = s.g.getWorldPosition(new THREE.Vector3()); burst(engine, p.setY(p.y + 1), 0xffe27a, 60);
       } else {
-        const n = byUnit(e.unit);
-        if (!n) continue;
-        await lookAt(n.g);
-        if (skipped || engine.disposed) break;
-        n.g.userData.setLevel(e.to, true);
-        burst(engine, n.g.position.clone().setY(2), n.n.color, 44);
+        const n = nodes["u" + e.unit]; if (!n) continue;
+        await lookAt(n.g); if (skipped || engine.disposed) break;
+        n.setLevel(e.to, true); burst(engine, n.g.position.clone().setY(2), n.n.color, 44);
       }
       if (desc.onEvent) desc.onEvent(e);
       for (let k = 0; k < 17 && !skipped && !engine.disposed; k++) await wait(100);
     }
   }
-  play();
+  (async function () {
+    if (!desc.events.length) { settle(); return; }
+    playing = true;
+    try { await playEvents(); } catch (e) { console.warn("MathQuest: map events stopped", e); }
+    if (engine.disposed) return;
+    settle(); playing = false;
+    if (!skipped) engine.flyTo(new THREE.Vector3(0, 0, 0), { dist: HOME.dist, polar: HOME.polar, ms: 900 });
+    desc.onEventsDone();
+  })();
 
-  function focus(id) {
-    Object.keys(nodes).forEach(function (k) { nodes[k].el.classList.toggle("on", k === id); engine.setLabelAlways(nodes[k].el, k === id || nodes[k].n.next); });
-    const t = nodes[id] || sites[id] || secrets[id];
-    if (!t || playing) return Promise.resolve();          // the events own the camera while they play
-    return lookAt(t.g, 18);
-  }
-  /** units for which keep(node) is false shrink back (strand filter) */
-  function setDim(keep) {
-    Object.keys(nodes).forEach(function (k) {
-      const on = keep(nodes[k].n);
-      nodes[k].g.scale.setScalar(on ? 1 : 0.55);
-      nodes[k].el.classList.toggle("dim", !on);
-    });
-  }
-  function openChest(id) { if (secrets[id] && secrets[id].g.userData.open) { secrets[id].g.userData.open(true); const p = secrets[id].g.position.clone(); burst(engine, p.setY(1.2), 0xffe27a, 50); } }
-  /** fly up and away (the portal) */
-  function leave() { return engine.flyTo(new THREE.Vector3(0, 30, 0), { dist: 120, polar: 0.5, ms: 1000 }).then(function () { return !engine.disposed; }); }
-  function skip() { skipped = true; }
-
-  return { focus: focus, setDim: setDim, openChest: openChest, leave: leave, skip: skip, dispose: engine.dispose };
+  return {
+    ready,
+    focus(id) {
+      Object.keys(nodes).forEach((k) => { nodes[k].el.classList.toggle("on", k === id); engine.setLabelAlways(nodes[k].el, k === id || nodes[k].n.next); });
+      const t = nodes[id] || sites[id] || secrets[id];
+      return !t || playing ? Promise.resolve() : lookAt(t.g, (sites[id] ? 18 : 15) + (canvas.clientWidth < 720 ? 3 : 0), id === "summit" ? Math.PI : 0);   // the events own the camera while they play
+    },
+    /** units for which keep(node) is false shrink back (strand filter) */
+    setDim(keep) { Object.keys(nodes).forEach((k) => { const on = keep(nodes[k].n); nodes[k].g.scale.setScalar(on ? 1 : 0.55); nodes[k].el.classList.toggle("dim", !on); }); again(); },
+    openChest(id) { const s = secrets[id]; if (s && s.g.userData.open) { s.g.userData.open(true); const p = s.g.position; burst(engine, p.clone().setY(p.y + 1.2), 0xffe27a, 50); } },
+    /** fly up and away (the portal) */
+    leave() { return engine.flyTo(new THREE.Vector3(0, 30, 0), { dist: 120, polar: 0.5, ms: 1000 }).then(() => !engine.disposed); },
+    skip() { skipped = true; }, dispose: engine.dispose
+  };
 }

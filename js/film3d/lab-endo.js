@@ -1,6 +1,7 @@
 // Film "Can a reaction make things colder?" - Science 8, topic 8.2 Endothermic reactions (lab-endo). Also the thermometer, rod and fizz used by other films.
 import { THREE, V, clamp, lerp, seg, lin, rng, real, LOOKS, mesh, sphere, cyl, std, studio, glass, vessel, testTube, bench, dots, arrow, showArrow } from "./core.js";
 import { lathe } from "./lab-starch.js";
+import { digi } from "./s7-states-2-2.js";
 
 LOOKS.endoPowder = "float n = fbm(q * 9.), s = vn(q * 70.); hgt = .035 * n + .012 * s; tint = vec3(.84 + .14 * n + .08 * s);";
 LOOKS.endoRind = "vec2 c = cells(q * 15.); float n = fbm(q * 3.); hgt = .016 * smoothstep(0., .45, c.x); tint = mix(vec3(.93, .82, .55), vec3(1.06, 1.05, 1.), n * 1.4) * mix(.86, 1., smoothstep(0., .3, c.x));";
@@ -50,6 +51,28 @@ function rack(parent) {
   for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(2.95, 0.16, 1.5), w, g, s * 2.36, 1.475, 0).rotation.z = Math.PI / 2; return g;
 }
 
+/** instant cold pack: a clear pouch with ammonium nitrate (left) and water (right). set(open 0..1 water runs in, gone 0..1 dissolved) */
+function coldPack(parent, hq) {
+  const g = new THREE.Group(); parent.add(g); const X = 1.95, Z = 1.18, SEAL = 0.12;
+  const high = (x, z, o) => 0.46 * Math.sqrt(clamp(1 - Math.pow(Math.abs(x / X), 5))) * Math.sqrt(clamp(1 - Math.pow(Math.abs(z / Z), 3.4))) * (1 - 0.94 * (1 - o) * Math.exp(-Math.pow((x - SEAL) / 0.13, 2)));
+  const wr = (x, z) => 0.022 * (1 + Math.sin(x * 9 + 2 * Math.sin(z * 4))) * clamp((Math.abs(z) - 0.62) * 2.5) + 0.018 * (1 + Math.sin(z * 13 + x * 2)) * clamp((Math.abs(x) - 1.3) * 2);
+  const grid = (nx, nz, w, d) => new THREE.PlaneGeometry(w, d, nx, nz).rotateX(-Math.PI / 2);
+  const c = document.createElement("canvas"); c.width = 1720; c.height = 1080; const x = c.getContext("2d"); x.fillStyle = "rgba(70,150,225,.20)"; x.fillRect(0, 0, 1720, 1080); x.fillStyle = "rgba(20,86,176,.94)"; x.fillRect(0, 838, 1720, 242); x.fillRect(0, 0, 1720, 74);
+  x.fillStyle = "#ffffff"; x.font = "900 150px Arial"; x.textBaseline = "middle"; x.fillText("COLD PACK", 400, 940); x.strokeStyle = "#ffffff"; x.lineWidth = 13; x.lineCap = "round"; x.translate(270, 938); for (let k = 0; k < 6; k++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -76); x.moveTo(-22, -62); x.lineTo(0, -42); x.lineTo(22, -62); x.stroke(); }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const film = new THREE.MeshPhysicalMaterial({ map: tx, transparent: true, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.5, depthWrite: false }), T = grid(120, 70, 2 * X + 0.4, 2 * Z + 0.34), P = T.attributes.position, xz = []; for (let i = 0; i < P.count; i++) xz.push(P.getX(i), P.getZ(i));
+  const top = mesh(T, film, g); top.renderOrder = 6; const under = mesh(new THREE.BoxGeometry(2 * X + 0.4, 0.02, 2 * Z + 0.34), std("#cfe2f4", { roughness: 0.35 }), g, 0, 0.012, 0); under.receiveShadow = true;
+  const W = grid(80, 44, 2, 2), Q = W.attributes.position, uv = []; for (let i = 0; i < Q.count; i++) uv.push((Q.getX(i) + 1) / 2, Q.getZ(i)); const water = mesh(W, new THREE.MeshPhysicalMaterial({ color: "#4fb2ea", roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.36, depthWrite: false }), g); water.renderOrder = 3; water.castShadow = false;
+  const n = hq ? 620 : 380, R = rng(51), D = new THREE.InstancedMesh(sphere(0.052, 12, 9), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.55, emissive: "#ffffff", emissiveIntensity: 0.3 }), n), q = [], M = new THREE.Matrix4(); D.frustumCulled = false; D.receiveShadow = true; g.add(D);
+  for (let k = 0; k < n; k++) { const px = lerp(-1.72, -0.06, R()), pz = (R() * 2 - 1) * 0.86; q.push([px, pz, R(), 0.8 + 0.4 * R(), R(), R()]); }
+  let last = -1;
+  return { g, set(open, gone, time) {
+    if (last !== open) { last = open; for (let i = 0; i < P.count; i++) { const a = xz[2 * i], b = xz[2 * i + 1]; P.setY(i, 0.035 + high(a, b, open) + wr(a, b)); } P.needsUpdate = true; T.computeVertexNormals();
+      const from = lerp(SEAL + 0.05, -X + 0.02, open); for (let i = 0; i < Q.count; i++) { const a = lerp(from, X - 0.02, uv[2 * i]), b = uv[2 * i + 1] * (Z - 0.03); Q.setXYZ(i, a, 0.03 + 0.86 * high(a, b, open) * Math.sqrt(clamp((a - from) / 0.22)), b); } Q.needsUpdate = true; W.computeVertexNormals(); }
+    q.forEach((p, k) => { const v = open * p[4], a = lerp(p[0], lerp(p[0], X * 0.86 * (2 * p[5] - 1), 0.75), v), b = p[1] + 0.09 * Math.sin(time * 1.3 + k) * open, s = p[3] * clamp((1.02 - gone - 0.75 * p[2]) * 5), y = 0.05 + (0.72 * high(p[0], p[1], 0) - 0.05) * p[2] * (1 - 0.6 * open); M.makeScale(s, s, s).setPosition(a, Math.max(0.05, Math.min(y, high(a, b, open) - 0.05)), b); D.setMatrixAt(k, M); }); D.instanceMatrix.needsUpdate = true;
+  } };
+}
+
 const R0 = 0.44, BASE = 0.24, LEV = 1.95, T0 = 21, T1 = 15.5;
 export default {
   id: "lab-endo", title: { en: "Can a reaction make things colder?", vi: "Phản ứng có làm vật lạnh đi được không?" },
@@ -62,8 +85,9 @@ export default {
       cam: [[0, [1.4, 5.6, 8.6], [0.4, 3.25, 0]], [2.6, [1.2, 5.3, 8.2], [0.4, 3.2, 0]], [7.4, [0.6, 4.4, 7.8], [0.25, 2.85, 0]], [10, [-0.8, 3.1, 6.6], [0, 2.2, 0]], [15, [-1.4, 3.0, 6.4], [0, 2.2, 0]]] },
     { name: "Colder", dur: 14, vi: "Nhiệt độ giảm. Phản ứng lấy nhiệt năng từ xung quanh và dự trữ trong liên kết hóa học: phản ứng thu nhiệt.", caps: [[0.8, 14, "21.0 → <b class='lo'>15.5 °C</b>"], [8.2, 14, "<b>Endothermic</b>: takes in <b class='hi'>thermal energy</b>."]],
       cam: [[0, [0.4, 4.0, 5.4], [0, 3.5, 0]], [6.6, [0.1, 3.7, 4.8], [0, 3.35, 0]], [9.0, [-1.2, 3.0, 9.0], [0, 2.35, 0]], [14, [0.4, 2.9, 8.8], [0, 2.35, 0]]] },
-    { name: "Bath bomb", dur: 11, vi: "Viên sủi bồn tắm cũng chứa sodium hydrogencarbonate và citric acid: gặp nước là phản ứng.", caps: [[0.8, 11, "A <b>bath bomb</b> fizzes in water."], [5.2, 11, "Same reaction!"]],
-      cam: [[0, [-2.6, 4.2, 8.4], [0.4, 0.75, 0]], [11, [1.6, 3.6, 6.8], [0.2, 0.8, 0]]] },
+    { name: "Reaction or process", dur: 17, flow: true, vi: "Viên sủi bồn tắm: có chất mới, đó là phản ứng. Túi chườm lạnh: ấn mạnh, vách ngăn vỡ, ammonium nitrate tan vào nước và lấy nhiệt năng; không có chất mới nên gọi là quá trình. Số đo là ví dụ.",
+      caps: [[0.6, 5.4, "A <b>bath bomb</b> fizzes: the same <b>reaction</b>."], [6.2, 11.2, "<b class='lo'>Cold pack</b>: ammonium nitrate dissolves in water."], [11.6, 17, "No new substance: an <b>endothermic process</b>."]],
+      cam: [[0, [-2.6, 4.2, 8.4], [0.4, 0.75, 0]], [5.59, [0.2, 3.7, 7.0], [0.2, 0.8, 0]], [5.6, [-1.5, 5.0, 5.6], [0.35, 0.1, 0.1]], [11, [-0.4, 4.9, 5.2], [0.45, 0.1, 0.1]], [17, [0.9, 4.7, 5.6], [0.4, 0.15, 0.1]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "So sánh nhiệt độ lúc đầu và lúc cuối.", caps: [[0.6, 10, "Start: 23 °C. End: 18 °C."], [2.6, 10, "<b>Endothermic</b> or exothermic?"], [10.5, 14, "<b class='big'>Endothermic!</b>"]],
       cam: [[0, [1.2, 3.8, 6.6], [0, 3.15, 0]], [10, [0.2, 3.7, 6.0], [0, 3.15, 0]], [14, [-0.4, 3.5, 6.4], [0, 3.0, 0]]] }
   ],
@@ -79,9 +103,13 @@ export default {
     const bath = new THREE.Group(); scene.add(bath); const bowl = vessel([[0.95, 0.06], [1.5, 0.26], [1.95, 0.75], [2.15, 1.35], [2.2, 1.75]], { wall: 0.05 }); bath.add(bowl.g); const ball = () => { const g = new THREE.Group(), G = sphere(0.72, 72, 54), m = mesh(G, real("endoBomb", "#ef7fa8", { roughness: 0.92 }), g), s = mesh(new THREE.TorusGeometry(0.722, 0.022, 10, 90), m.material, g); s.rotation.x = Math.PI / 2; return g; };
     const wet = ball(), dry = ball(), third = ball(); bath.add(wet, dry, third); dry.position.set(3.2, 0.72, 0.5); dry.rotation.set(0.5, 0, 0.35); third.position.set(-3.1, 0.72, -0.9); third.rotation.set(-0.4, 0, -0.6); third.children.forEach((m) => { m.material = real("endoBomb", "#7fc3d8", { roughness: 0.92 }); });
     const bf = fizz(bath, hq ? 260 : 120, 0.95, 0.036, 31, hq ? 520 : 240), w0 = new THREE.Color("#bfe4ee"), w1 = new THREE.Color("#d8246c"), wc = new THREE.Color(), SP = [1.0, 3.2, 5.4];
+    // the cold pack, its thermometer (probe under the pack) and the energy that goes in
+    const cold = new THREE.Group(); scene.add(cold); const pack = coldPack(cold, hq), dg = digi(cold, [2.95, 0, -0.75], -0.42, [[2.75, 0.12, -0.95], [2.5, 0.05, -1.2], [2.35, 0.05, -0.6], [2.42, 0.06, 0.1], [1.75, 0.05, 0.12]], "°C");
+    const ca = [[-2.95, -0.5], [-2.75, 0.75], [2.95, 0.85], [-0.95, -1.95], [0.85, -1.95]].map(([x, z]) => { const a = V(x, 0.62, z), d = V(clamp(Math.abs(x) - 0.9) * -x, 0, -z * (Math.abs(z) > 1 ? 1 : 0.35)).normalize(), q = arrow(a, a.clone().addScaledVector(d, 0.92).setY(0.4), "#ff7a2a"); cold.add(q); q.userData = { a, d }; return q; });
     return function frame(k, t, time) {
-      const b = k === 4; lab.visible = !b; bath.visible = b; S.hemi.intensity = 0.55; S.rim.intensity = 1.8; scene.environmentIntensity = 0.7;
+      const b = k === 4 && t < 5.595, c = k === 4 && !b; lab.visible = k !== 4; bath.visible = b; cold.visible = c; S.hemi.intensity = 0.55; S.rim.intensity = 1.8; scene.environmentIntensity = 0.7;
       if (b) { const g = seg(t, 0, 2), z = lerp(1, 0.72, lin(t, 0, 11)); wet.position.set(0.02 * Math.sin(time * 5), 1.12 + 0.03 * Math.sin(time * 1.7), 0); wet.scale.setScalar(z); wet.rotation.set(0.4 + 0.12 * Math.sin(time * 1.1), time * 0.25, 0.25); bowl.fill(1.3, wc.copy(w0).lerp(w1, 0.25 + 0.6 * lin(t, 0, 11)), 0.42); bf.set(time, 0.5 + 0.5 * g, 0.55, 1.3, 1, 0.12); return; }
+      if (c) { const o = seg(t, 7.0, 9.6), u = lin(t, 8.2, 13.2); pack.set(o, u, time); dg.set(String(Math.round(lerp(21, 4, seg(t, 8.0, 13.6))))); ca.forEach((a, i) => { showArrow(a, seg(t, 11.4 + i * 0.12, 12.6 + i * 0.12)); a.position.copy(a.userData.a).addScaledVector(a.userData.d, 0.08 * Math.sin((t - 11) * 2.4)); }); return; }
       let f = 0, foam = 0, T = T0, dip = 0, stir = 0, milky = 0; const quiz = k === 5; showAll(false);
       if (k === 1) dip = seg(t, 1.6, 4.4), T = lerp(18, T0, seg(t, 3.6, 5.6));
       else if (k === 2) { f = seg(t, 2.2, 3.4) * (1 - 0.25 * seg(t, 11, 15)); foam = seg(t, 2.4, 6); milky = seg(t, 2.3, 7); stir = seg(t, 8.0, 9.2) * (1 - seg(t, 13.2, 14.6)); }

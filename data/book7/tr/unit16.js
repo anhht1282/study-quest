@@ -11,7 +11,7 @@ window.GAME_TR.push({
     "g.1.def": "A bar chart with the bars of two groups placed side by side for comparison.",
     "g.2.def": "A bar chart in which the parts of a group are stacked into one bar.",
     "g.3.def": "A circle divided into sectors; the angle at the centre shows each part's share of the whole 360°.",
-    "g.4.def": "A grid of 100 squares; each shaded square is 1% of the total.",
+    "g.4.def": "A grid of squares: each square is one item, each colour is one type.",
     "g.5.def": "A poster that combines pictures, numbers and words to communicate data.",
     "g.6.def": "The sum of the values divided by the number of values.",
     "g.7.def": "The middle value when the data are in order.",
@@ -59,7 +59,7 @@ window.GAME_TR.push({
       "A pie chart shows PROPORTIONS, not the real quantities. The angles at the centre add up to 360°.",
       "To draw one: angle of a part = (quantity of the part ÷ total) × 360°.",
       "To read it backwards: quantity of a part = (angle ÷ 360°) × total.",
-      "A waffle diagram has 100 squares; each square is 1% of the total.",
+      "Waffle diagram: each square is ONE item (one person, one car…) and each colour is one type; count the squares to find the number. Percentage of a type = squares of that type ÷ all squares × 100% (only with exactly 100 squares is each square 1%).",
       "Two pie charts with the same angle do not mean the same quantity if the totals are different."
     ],
     "ex.16.3.q": "40 students are surveyed and the 'walk' angle is 90°. How many students walk?",
@@ -117,7 +117,8 @@ window.GAME_TR.push({
       "If there is an even number of values, the median is the mean of the two middle values.",
       "Range = largest − smallest, showing how spread out the data are.",
       "Two groups with the same mean but a smaller range are more consistent.",
-      "To find a missing value: total = mean × number of values, then subtract the known values."
+      "To find a missing value: total = mean × number of values, then subtract the known values.",
+      "Choose the mode to know the most common value (two modes: bimodal); the median is not pulled by a few very large or very small values; the mean depends on every value, so it is."
     ],
     "ex.16.6.q": "Ages: 42, 38, 16, 12, 12. Work out the mean.",
     "ex.16.6.steps": [

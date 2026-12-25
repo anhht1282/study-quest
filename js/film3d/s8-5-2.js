@@ -1,8 +1,10 @@
 // Film "How pure is gold?" - Science 8, topic 5.2 Purity: pure elements, carat, percentage purity, diamonds, medicines.
 // Own numbers: 21 carat (87.5%) and 12 carat (50%); the book works out 18 carat and asks 9 carat.
 import { THREE, V, clamp, lerp, seg, lin, rng, real, LOOKS, mesh, sphere, cyl, std, studio, label, bench, vessel, glass } from "./core.js";
-import { lathe } from "./lab-metalacid.js";
-import { rbox } from "./lab-dissolve.js";
+import { lathe, pourer } from "./lab-metalacid.js";
+import { rbox, labBeaker, LIFT } from "./lab-dissolve.js";
+import { surface } from "./heating.js";
+import { precipitate } from "./s7-signs-8-4.js";
 import { ringShot, pointer, canvasTex } from "./s8-5-1.js";
 
 LOOKS.s852Slate = "float n = fbm(q * 2.2), l = vn(vec3(q.x * 3., q.y * 30., q.z * 3.)); hgt = .02 * n + .004 * l; tint = vec3(.7 + .5 * n);";
@@ -77,6 +79,19 @@ function medicine(scene) {
   const card = std("#f4f6f6", { roughness: 0.6 }), box = mesh(new THREE.BoxGeometry(4.2, 2.1, 0.8), [card, card, card, card, std("#ffffff", { map: face, roughness: 0.55 }), card], g, -0.9, 1.05, -1.4); box.rotation.y = 0.18; tab(g, 2.75, 0, 1.0, 0.7); tab(g, 3.3, 0, 0.55, 2.1); const w = vessel([[0.62, 0.1], [0.66, 0.16], [0.78, 2.1]], { wall: 0.04, liquid: "#d8eef6", opacity: 0.3 }); w.fill(1.5); w.g.position.set(2.75, 0, -1.0); g.add(w.g); return g;
 }
 
+// ------------------------------------------------------------------ one reaction, two products: blue copper hydroxide (solid) in sodium sulfate solution
+function products(scene, S) {
+  const g = new THREE.Group(); scene.add(g); g.add(bench(22, 9, "#6f4f38")); const v = labBeaker(0.95, 1.9, [], { liquid: "#0a62cc", opacity: 0.8 }), G = v.glass.geometry, p = G.attributes.position, I = G.index.array, keep = []; for (let i = 0; i < I.length; i += 3) if (Math.max(p.getY(I[i]), p.getY(I[i + 1]), p.getY(I[i + 2])) > 0.006) keep.push(I[i], I[i + 1], I[i + 2]); G.setIndex(keep); v.g.position.y = LIFT; g.add(v.g);
+  const po = pourer(g, S, { r: 0.42, h: 1.05, color: "#dcecf2", opacity: 0.42, full: 0.72 }), wt = surface(0.92, "#2f8fe6"); v.g.add(wt.mesh); const m = v.liquid.material, pr = precipitate(m, V(-0.35, 0.95, 0.62), 0.95, 0, 0.42), f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.fragmentShader = s.fragmentShader.replace("vec3(.93, .95, .96)", "vec3(.10, .50, .92)"); }; m.customProgramCacheKey = () => "s852-prec";
+  const n = 210, q = rng(9), D = [], F = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), std("#4aa8ea", { roughness: 0.9 }), n); F.frustumCulled = false; v.g.add(F); for (let k = 0; k < n; k++) D.push([q() * 6.283, 0.5 + 0.44 * Math.sqrt(q()), q(), 0.012 + 0.02 * q(), 0.3 + 0.5 * q()]);
+  const c0 = new THREE.Color("#0a62cc"), c1 = new THREE.Color("#4aa6e2"), c = new THREE.Color();
+  return { g, set(t) { // seconds from the cut
+    const a = seg(t, 0.3, 2.2) * (1 - seg(t, 4.2, 5.6)), poured = lin(t, 1.95, 4.1), grown = seg(t, 2.1, 5.2), lv = lerp(0.72, 1.16, poured), on = poured > 0.002 && poured < 0.998; v.fill(lv, c.copy(c0).lerp(c1, grown), lerp(0.8, 0.5, grown)); wt.set(t, 0.04 + 0.5 * (on ? 1 : 0) * seg(t, 1.95, 2.3), lv + 0.004); pr(t, grown, 0.12 * seg(t, 6, 9.4));
+    D.forEach((d, k) => { const u = (t * 0.16 * d[4] + d[2]) % 1, z = d[3] * seg(grown, 0.25, 0.8) * clamp(u * 10); M4.compose(A.set(Math.cos(d[0]) * d[1] * 0.93, lerp(lv - 0.05, 0.06, u), Math.sin(d[0]) * d[1] * 0.93), QI, B.set(z, z, z)); F.setMatrixAt(k, M4); }); F.instanceMatrix.needsUpdate = true;
+    po.set(lerp(-2.3, -0.62, seg(a, 0, 0.5)), lerp(3.6, 2.3, seg(a, 0, 0.5)), 0, seg(a, 0.45, 0.85), on ? LIFT + lv : null, a > 0.01);
+  } };
+}
+
 const K21 = Array(24).fill(AU); K21[3] = AG; K21[13] = CU; K21[10] = AG; const K24 = Array(24).fill(AU), K12 = K24.map((_, n) => ([0, 2, 3, 6, 9, 10, 13, 14, 16, 19, 20, 23].includes(n) ? AU : n % 3 ? AG : CU));
 export default {
   id: "s8-5-2", book: "s8", sec: "5.2", title: { en: "How pure is gold?", vi: "Vàng tinh khiết đến mức nào?" },
@@ -89,24 +104,25 @@ export default {
       cam: [[0, [1.6, 2.4, 4.6], [0, 0.8, 0.2]], [3.0, [0.8, 2.3, 4.0], [0, 0.8, 0.2]], [3.01, [2.0, 5.6, 7.6], [0, 0, 0]], [5.4, [1.2, 5.0, 7.4], [0, 0.2, 0]], [8.0, [0.4, 4.4, 12.4], [0, 2.3, 0]], [17, [-0.4, 4.0, 12.0], [0, 2.3, 0]]] },
     { name: "Diamond", dur: 13, flow: true, vi: "Kim cương tinh khiết chỉ gồm nguyên tử carbon, không màu. Chỉ cần vài nguyên tử nitrogen trong một triệu nguyên tử carbon là kim cương có màu vàng. Mô hình không đúng tỉ lệ.", caps: [[0.8, 5.6, "Pure diamond: only <b>carbon</b> atoms."], [6.2, 13, "A few <b class='lo'>nitrogen</b> atoms make it <b>yellow</b>."]],
       cam: [[0, [-2.8, 3.2, 8.8], [-1.7, 1.9, 0]], [5.4, [-1.8, 3.0, 8.0], [-1.7, 1.9, 0]], [8.2, [1.2, 3.1, 8.0], [1.7, 1.9, 0]], [13, [0.4, 3.3, 9.2], [0.4, 1.9, 0]]] },
-    { name: "Medicine", dur: 9, vi: "Thuốc phải tinh khiết: tạp chất có thể làm thuốc mất tác dụng hoặc gây hại cho người bệnh.", caps: [[0.8, 9, "Medicines must be <b>pure</b>."], [3.4, 9, "Impurities could harm people."]],
-      cam: [[0, [-2.2, 4.4, 8.4], [0.2, 0.75, 0]], [9, [1.8, 3.6, 7.0], [0.4, 0.7, 0.1]]] },
+    { name: "Medicine", dur: 17, flow: true, vi: "Thuốc phải tinh khiết: tạp chất có thể gây hại. Nhưng nhiều phản ứng tạo ra hơn một sản phẩm và chúng lẫn vào nhau, phải tách ra và làm sạch. Ví dụ: copper sulfate + sodium hydroxide → copper hydroxide (chất rắn) + sodium sulfate (tan trong nước).", caps: [[0.6, 3.6, "Medicines must be <b>pure</b>."], [4.0, 7.3, "Impurities could harm people."], [8.0, 12.2, "Many reactions make <b>more than one product</b>."], [12.6, 17, "Mixed up: difficult to get one <b>pure product</b>."]],
+      cam: [[0, [-2.2, 4.4, 8.4], [0.2, 0.75, 0]], [7.59, [1.6, 3.7, 7.2], [0.4, 0.7, 0.1]], [7.6, [-0.9, 2.5, 7.2], [0, 1.15, 0]], [12, [0.2, 2.2, 6.0], [0, 0.95, 0]], [17, [0.8, 2.1, 5.7], [0, 0.92, 0]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Nhẫn 12 cara: bao nhiêu phần trăm là vàng?", caps: [[0.6, 10, "This ring is <b>12 carat</b>."], [2.4, 10, "What percentage is gold?"], [10.5, 14, "12 ÷ 24 × 100 = <b class='big'>50%</b>"]],
       cam: [[0, [0.6, 3.2, 8.6], [1.0, 1.35, 0]], [14, [1.4, 3.0, 8.3], [1.0, 1.35, 0]]] }
   ],
   build(S) {
-    const { scene, hq, camera } = S, dark = studio("#3a4556", "#1b2330", "#090c12"), lab = studio("#5b7385", "#2b3d4a", "#101a21"), bright = studio("#a9bcc6", "#74909e", "#3f5560"), box = ringShot(scene), r0 = box.children[box.children.length - 1], bar = bars(scene), at = atoms(scene, hq), gm = gems(scene), med = medicine(scene);
+    const { scene, hq, camera } = S, dark = studio("#3a4556", "#1b2330", "#090c12"), lab = studio("#5b7385", "#2b3d4a", "#101a21"), bright = studio("#a9bcc6", "#74909e", "#3f5560"), box = ringShot(scene), r0 = box.children[box.children.length - 1], bar = bars(scene), at = atoms(scene, hq), gm = gems(scene), med = medicine(scene), prod = products(scene, S), Lh = pointer(scene, "copper hydroxide", 1.45, 0.26, "#d5ecfb", "#0d3f6d"), Ls = pointer(scene, "sodium sulfate", 1.3, 0.26);
     const gold = (c) => { const m = r0.material.clone(); m.color.set(c); m.emissive.set(c); m.emissiveIntensity = 0.12; return m; }, ma = gold("#f3ad25"), mb = gold("#dfa253"), mc = gold("#cb9666"), r1 = r0.clone(); box.add(r1); const cards = ["24 carat", "21 carat", "12 carat"].map((s) => { const c = label(s, { w: 1.25, h: 0.4 }); c.rotation.x = -0.35; box.add(c); return c; });
     const L1 = pointer(scene, "21 gold", 1.35, 0.5, "#ffe6ad", "#6d4300"), L2 = pointer(scene, "3 other metals", 2.3, 0.5, "#e4eaee", "#2c3941"), Lc = pointer(scene, "carbon", 1.0, 0.33), Ln = pointer(scene, "nitrogen", 1.2, 0.33, "#cfe2ff", "#0d3f8d"), P = V(0, 0, 0), Q = V(0, 0, 0), put = (r, x, s, m) => { r.visible = true; r.position.set(x, 0.12 + 0.86 * s, 0); r.scale.setScalar(s); r.material = m; };
     return function frame(k, t, time) {
-      const cut1 = k === 1 && t < 4.805, cut2 = k === 2 && t < 3.005; box.visible = k === 0 || cut2 || k === 5; bar.visible = cut1; at.g.visible = (k === 1 && !cut1) || (k === 2 && !cut2) || k === 5; gm.g.visible = k === 3; med.visible = k === 4; scene.background = k === 4 ? bright : k === 3 ? dark : lab; camera.updateMatrixWorld();
-      S.key.intensity = k === 4 ? 2.4 : 2.6; S.hemi.intensity = k === 4 ? 0.7 : 0.45; S.rim.intensity = k === 4 ? 0.8 : 2.4; scene.environmentIntensity = box.visible || cut1 ? 1.4 : at.g.visible ? 0.8 : 0.6; r1.visible = false; cards.forEach((c) => { c.visible = false; }); [L1, L2, Lc, Ln].forEach((f) => f(camera, P, null, 0)); box.position.set(0, 0, 0); box.scale.setScalar(1);
+      const cut1 = k === 1 && t < 4.805, cut2 = k === 2 && t < 3.005; box.visible = k === 0 || cut2 || k === 5; bar.visible = cut1; at.g.visible = (k === 1 && !cut1) || (k === 2 && !cut2) || k === 5; gm.g.visible = k === 3; const pp = k === 4 && t >= 7.595; med.visible = k === 4 && !pp; prod.g.visible = pp; scene.background = med.visible ? bright : k === 3 ? dark : lab; camera.updateMatrixWorld();
+      S.key.intensity = k === 4 ? 2.4 : 2.6; S.hemi.intensity = k === 4 ? 0.7 : 0.45; S.rim.intensity = med.visible ? 0.8 : pp ? 1.4 : 2.4; scene.environmentIntensity = box.visible || cut1 ? 1.4 : at.g.visible ? 0.8 : 0.6; r1.visible = false; cards.forEach((c) => { c.visible = false; }); [L1, L2, Lc, Ln, Lh, Ls].forEach((f) => f(camera, P, null, 0)); box.position.set(0, 0, 0); box.scale.setScalar(1);
       const card = (i, x) => { cards[i].visible = true; cards[i].position.set(x, 0.92, 1.12); };
       if (k === 0) { put(r0, -1.1, 0.9, ma); put(r1, 1.1, 0.9, mb); }
       else if (cut2) { put(r0, 0, 0.95, mb); card(1, 0); }
       else if (k === 1) { if (!cut1) at.set(K24); }
       else if (k === 2) { const so = seg(t, 8.4, 10.4); at.set(K21, { mix: true, up: lin(t, 5.0, 8.2), sort: so }); const q = seg(t, 10.0, 11.0); L1(camera, P.set(-4.3, 3.1, 0.3), Q.set(-3.2, 3.1, 0.3), q); L2(camera, P.set(4.8, 1.9, 0.3), Q.set(3.1, 1.15, 0.4), q); }
       else if (k === 3) { gm.D.forEach((o, i) => { o.d.rotation.y = 0.35 * time + i; o.d.face(camera); o.net.g.rotation.y = 0.12 + 0.12 * Math.sin(time * 0.5 + i); }); gm.g.updateMatrixWorld(true); const n = gm.D[1].net; Q.copy(n.special); n.g.localToWorld(Q); Ln(camera, P.set(3.35, 3.5, 0.6), Q, seg(t, 7.8, 8.8)); Q.copy(gm.D[0].net.some); gm.D[0].net.g.localToWorld(Q); Lc(camera, P.set(-3.4, 3.5, 0.4), Q, seg(t, 1.4, 2.4) * (1 - seg(t, 6.4, 7.2))); }
+      else if (pp) { prod.set(t - 7.6); const q = seg(t, 12.6, 13.4), q2 = seg(t, 13.4, 14.2); Lh(camera, P.set(-1.9, 1.35, 0.5), Q.set(-0.55, 0.75, 0.75), q); Ls(camera, P.set(1.82, 1.35, 0.5), Q.set(0.72, 0.98, 0.62), q2); }
       else if (k === 5) { box.position.set(-1.9, 0.25, 0); box.scale.setScalar(0.8); put(r0, 0, 0.95, mc); card(2, 0); at.set(K12, { base: false, up: 2, sort: seg(t, 10.2, 12.2), s: 0.56, x: 2.7, y: -0.15 }); }
     };
   }

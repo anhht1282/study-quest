@@ -128,7 +128,7 @@ export default {
     { name: "Lunar eclipse", dur: 13, stack: true, vi: "Trái Đất che ánh sáng Mặt Trời nên Mặt Trăng tối và đỏ đi. Quỹ đạo Mặt Trăng hơi nghiêng nên không phải tháng nào cũng có thực.", caps: [[6.4, 13, "Moon in the Earth's shadow: a <b class='lo'>lunar eclipse</b>."], [0.8, 6.0, "The <b>Earth</b> comes between the Sun and the Moon."]],
       cam: [[0, [0.6, 6.6, 12.6], [-3.4, -0.4, 0]], [4.8, [3.4, 3.6, 8.6], [0.9, -0.3, 0]], [8.0, [1.5, 1.0, 3.7], [3.2, -0.14, 0.2]], [13, [1.9, 0.8, 3.0], [3.5, -0.10, 0]]] },
     { name: "Everyday shadow", dur: 10, vi: "Dù che nắng cũng làm như Mặt Trăng: vật không trong suốt chặn tia sáng, phía sau vật có bóng tối.", caps: [[0.8, 10, "<b>Opaque</b> objects block light. That makes a <b>shadow</b>."]],
-      cam: [[0, [-3.4, 2.9, 8.8], [0.8, 1.15, 0.6]], [10, [-0.8, 3.3, 8.4], [1.0, 1.05, 0.6]]] },
+      cam: [[0, [-1.7, 3.05, 8.7], [0.8, 1.15, 0.6]], [10, [0.3, 3.3, 8.3], [1.0, 1.05, 0.6]]] },
     { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Mặt Trăng đi vào phía sau Trái Đất, thẳng hàng với Mặt Trời: nhật thực hay nguyệt thực?", caps: [[0.6, 10, "The Moon moves behind the Earth."], [2.6, 10, "<b>Solar</b> or <b>lunar</b> eclipse?"], [10.5, 14, "<b class='big'>Lunar!</b>"]],
       cam: [[0, [-0.6, 5.6, 13.6], [-3.6, -0.5, 0]], [9.8, [-0.2, 5.2, 13.0], [-3.4, -0.5, 0]], [12.6, [1.8, 0.9, 3.6], [3.4, -0.14, 0.1]], [14, [1.8, 0.9, 3.6], [3.4, -0.14, 0.1]]] }
   ],

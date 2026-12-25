@@ -36,7 +36,8 @@ window.GAME_TR.push({
       "A chord is a line segment joining two points on the circle; the diameter is the longest chord.",
       "A tangent touches the circle at exactly one point and is perpendicular to the radius at that point.",
       "If one side of a triangle is a diameter and the other vertex lies on the circle, the triangle has a right angle at that vertex.",
-      "A circle has infinitely many lines of symmetry and rotational symmetry of infinite order."
+      "A circle has infinitely many lines of symmetry and rotational symmetry of infinite order.",
+      "A regular polygon has all sides equal and all angles equal. A regular pentagon has 5 lines of symmetry and rotational symmetry of order 5; a regular octagon has 8 lines and order 8."
     ],
     "ex.8.2.q": "A circle has radius 6.5 cm. How long is its longest chord?",
     "ex.8.2.steps": [

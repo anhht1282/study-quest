@@ -1,10 +1,11 @@
 // Film "Simplifying ratios" - Mathematics 7, section 12.1 (paintmix): tins of blue and yellow paint, and orange squash.
 import { THREE, V, clamp, lerp, smooth, seg, lin, rng, real, mesh, sphere, cyl, std, studio, bench, beaker, vessel, LOOKS } from "./core.js";
+import { chip } from "./m8-8-2.js";
 
 LOOKS.pmPlaster = `float n = fbm(q * 2.), f = vn(q * 40.); hgt = .008 * n + .002 * f; tint = vec3(.93 + .1 * n);`;
 LOOKS.pmHair = `float s = vn(vec3(q.x * 70., q.y * 3., q.z * 70.)); hgt = .02 * s; tint = vec3(.6 + .6 * s);`;
 LOOKS.pmPeel = `vec2 c = cells(q * 26.); float p = smoothstep(.0, .5, c.x), n = fbm(q * 4.); hgt = .010 * p; tint = mix(vec3(.86, .74, .6), vec3(1.05, 1.02, 1.), p) * (.82 + .36 * n);`;
-const FONT = "'Segoe UI', Arial, sans-serif", LP = (a) => a.map((p) => new THREE.Vector2(...p)), BLUE = "#1a55c8", YEL = "#f6c414", G23 = "#2f9440", G13 = "#93bf2a", TR = 0.42, TH = 0.98;
+const FONT = "'Segoe UI', Arial, sans-serif", LP = (a) => a.map((p) => new THREE.Vector2(...p)), BLUE = "#1a55c8", YEL = "#f6c414", G23 = "#2f9440", G14 = "#a4c527", MIXA = [2, 3], MIXB = [1, 4], TR = 0.42, TH = 0.98;
 const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const paint = (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
 function label(text, h, color = "#23303c", bg = "#fdf8ea") {
@@ -37,7 +38,7 @@ function buildShop(scene) {
   T.board = new THREE.Group(); g.add(T.board); T.board.position.set(0, 0, -2.5); T.board.rotation.x = -0.1; mesh(new THREE.BoxGeometry(6.0, 3.3, 0.12), real("pmPlaster", "#f4f2ec", { roughness: 0.9 }), T.board, 0, 1.68, 0); for (const [w, h, x, y] of [[6.2, 0.14, 0, 0.08], [6.2, 0.14, 0, 3.32], [0.14, 3.3, -3.03, 1.7], [0.14, 3.3, 3.03, 1.7]]) mesh(new THREE.BoxGeometry(w, h, 0.2), real("wood", "#a97a4a"), T.board, x, y, 0);
   const R = rng(31), stroke = canvasTex(1024, 512, (c) => { for (let row = 0; row < 3; row++) for (let k = 0; k < 90; k++) { const y = 30 + row * 150 + k * 1.72, a = 20 + R() * 46 + (row % 2) * 16, b = 1004 - R() * 60 - (row === 1 ? 0 : 24), l = 214 + R() * 41 | 0; c.strokeStyle = `rgb(${l},${l},${l})`; c.lineWidth = 3.4; c.lineCap = "round"; c.beginPath(); c.moveTo(a, y); c.bezierCurveTo(350, y + 4, 650, y - 4, b, y + R() * 3); c.stroke(); } });
   for (let k = 0; k < 2; k++) { const gm = new THREE.PlaneGeometry(2.45, 1.5); gm.translate(1.225, 0, 0); const m = mesh(gm, new THREE.MeshPhysicalMaterial({ map: stroke, transparent: true, roughness: 0.3, clearcoat: 0.6, alphaTest: 0.2 }), T.board, 0, 2.2, 0.07); m.castShadow = false; T.sw.push(m); }
-  T.tags = { a: label("2 : 3", 0.52), b: label("4 : 6", 0.52), c: label("1 : 3", 0.52) }; for (const [k, x] of [["a", -1.45], ["b", 1.45], ["c", 1.45]]) { T.tags[k].position.set(x, 1.02, 0.08); T.board.add(T.tags[k]); }
+  T.tags = { a: label("2 : 3", 0.52), b: label("4 : 6", 0.52), c: label(MIXB.join(" : "), 0.52) }; for (const [k, x] of [["a", -1.45], ["b", 1.45], ["c", 1.45]]) { T.tags[k].position.set(x, 1.02, 0.08); T.board.add(T.tags[k]); }
   T.brush = new THREE.Group(); g.add(T.brush); mesh(new THREE.LatheGeometry(new THREE.SplineCurve(LP([[0.001, 1.9], [0.07, 1.85], [0.06, 1.5], [0.085, 1.0], [0.13, 0.75], [0.1, 0.62]].reverse())).getPoints(40), 28), new THREE.MeshPhysicalMaterial({ color: "#b8241d", roughness: 0.3, clearcoat: 0.8 }), T.brush).scale.z = 0.6; mesh(new THREE.BoxGeometry(0.42, 0.26, 0.17), steel, T.brush, 0, 0.55, 0); T.hair = mesh(new THREE.BoxGeometry(0.4, 0.46, 0.14, 1, 4, 1), real("pmHair", "#caa56a", { roughness: 0.9 }), T.brush, 0, 0.23, 0); T.wet = mesh(new THREE.BoxGeometry(0.41, 0.2, 0.15), paint(G23), T.brush, 0, 0.1, 0);
   /** stroke k drawn from its left edge, p 0..1, with the brush at its end */
   T.swatch = (k, color, x, p, brush = true) => { const m = T.sw[k]; m.visible = p > 0.005; m.material.color.set(color); m.position.x = x; m.scale.x = Math.max(0.01, p); if (brush && p > 0.005 && p < 0.995) { T.brush.visible = true; T.wet.material.color.set(color); T.brush.position.set(x + 2.45 * p, 2.15 + 0.55 * Math.sin(p * 14), -2.45); T.brush.rotation.set(0.75, 0, -0.55); } };
@@ -70,16 +71,17 @@ export default {
       cam: [[0, [-1.2, 4.6, 9.2], [-0.4, 1.0, 0]], [3, [0.0, 4.8, 9.0], [0.2, 1.15, 0]], [9.4, [0.8, 5.2, 8.6], [0.4, 1.1, 0]], [12.4, [1.6, 5.4, 6.8], [1.1, 0.9, 0]], [15, [1.7, 5.4, 6.6], [1.1, 0.9, 0]]] },
     { name: "Simplify", dur: 14, stack: true, vi: "4 xanh và 6 vàng: chia cả hai số cho ước chung lớn nhất là 2. Tỉ số như nhau thì màu như nhau.", caps: [[0.8, 14, "4 : 6 = <b>2 : 3</b> (divide both by 2)"], [9.0, 14, "Same green!"]],
       cam: [[0, [0.6, 5.6, 8.8], [0, 0.6, 0.4]], [5, F1, [0, 0.9, -0.3]], [14, [-0.4, 6.6, 9.8], [0, 0.95, -0.4]]] },
-    { name: "Another ratio", dur: 12, stack: true, vi: "Tỉ số 1 : 3 khác 2 : 3: nhiều vàng hơn nên màu cũng khác.", caps: [[0.8, 12, "1 : 3 is a different <b>ratio</b>."], [6.6, 12, "A different green."]],
-      cam: [[0, [-1.2, 5.6, 9.4], [0.5, 1.1, -0.5]], [12, [0.8, 5.6, 9.0], [0.5, 1.1, -0.5]]] },
+    { name: "Compare", dur: 15, flow: true, vi: "So sánh hai tỉ số bằng tỉ lệ (proportion) của màu xanh dương trong tất cả các hộp: 2 trên 5 hộp và 1 trên 5 hộp. Tỉ lệ xanh dương cao hơn thì màu xanh hơn.", caps: [[0.8, 4.8, "<b>Compare</b> 2 : 3 and 1 : 4."], [5.0, 9.8, "<b>Proportion</b> of blue: <b class='lo'>2/5</b> or <b class='lo'>1/5</b>?"], [10.0, 15, "Higher <b>proportion</b> of blue: a bluer green"]],
+      cam: [[0, [-1.0, 6.2, 10.2], [0.2, 0.9, 0]], [15, [0.7, 6.2, 10.0], [0.2, 0.9, 0]]] },
     { name: "Orange squash", dur: 12, stack: true, vi: "Pha nước cam: 1 phần xi-rô, 4 phần nước. Bình to dùng 3 phần và 12 phần, vị vẫn như cũ.", caps: [[0.8, 12, "squash : water = <b>1 : 4</b>"], [6.6, 12, "3 : 12 = <b>1 : 4</b>"]],
       cam: [[0, [-2.6, 2.6, 7.6], [-1.6, 1.15, 0]], [4.8, [-1.6, 2.9, 8.2], [-1.2, 1.15, 0]], [7.4, [0.2, 3.3, 9.6], [-0.1, 1.35, 0]], [12, [0.8, 3.3, 9.4], [0, 1.35, 0]]] },
     { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Tìm ước chung lớn nhất của 6 và 9 rồi chia cả hai số.", caps: [[0.6, 10, "<b class='lo'>6 blue</b> : <b>9 yellow</b>"], [2.4, 10, "What is the simplest form?"], [10.5, 14, "Divide by 3 → <b class='big'>2 : 3</b>"]],
       cam: [[0, [-1.0, 7.0, 8.8], [0, 0.3, 0.5]], [10, [0.6, 7.1, 8.6], [0, 0.3, 0.5]], [14, [0.3, 7.8, 10.0], [0, 0.3, 0.5]]] }
   ],
   async build(S) {
-    const { scene } = S, T = buildShop(scene), K = buildSquash(scene), bg = studio("#7b8791", "#434d56", "#1b2126"), BX = 2.5, home = [["blue", 0, -3.35, -0.75], ["blue", 1, -2.3, -0.75], ["yellow", 0, -3.9, 0.55], ["yellow", 1, -2.85, 0.55], ["yellow", 2, -1.8, 0.55]]; scene.background = bg;
+    const { scene, camera: cam } = S, share = [MIXA, MIXB].map(([b, y]) => chip(scene, `${b}/${b + y} blue`, { h: 0.095, bg: "#1a4390" })), T = buildShop(scene), K = buildSquash(scene), bg = studio("#7b8791", "#434d56", "#1b2126"), BX = 2.5, home = [["blue", 0, -3.35, -0.75], ["blue", 1, -2.3, -0.75], ["yellow", 0, -3.9, 0.55], ["yellow", 1, -2.85, 0.55], ["yellow", 2, -1.8, 0.55]]; scene.background = bg;
     return function frame(k, t) {
+      share.forEach((c, i) => c.at(cam, V(i ? 2.15 : -2.0, 0.1, 1.75), k === 3 ? seg(t, 5.4 + i * 1.6, 6.0 + i * 1.6) : 0));
       const sq = k === 4; T.g.visible = !sq; K.g.visible = sq; S.key.position.set(sq ? 5 : 4, 9, sq ? 7 : 7); S.key.intensity = 2.5; S.hemi.intensity = 0.6; S.rim.intensity = sq ? 2.0 : 0.9; S.fill.intensity = 0.7;
       if (sq) { const a1 = lin(t, 1.6, 2.6), a2 = lin(t, 3.2, 5.8), b1 = lin(t, 6.6, 7.4), b2 = lin(t, 7.7, 9.8); K.fill(K.a, a1, 4 * a2); K.fill(K.b, 3 * b1, 12 * b2); const on = (u, a, b) => seg(u, a - 0.25, a) * (1 - seg(u, b, b + 0.25)); const s1 = on(t, 1.6, 2.6), s2 = on(t, 3.2, 5.8), s3 = on(t, 6.6, 7.4), s4 = on(t, 7.7, 9.8); K.stream(K.p1, s3 > 0 ? K.b : K.a, Math.max(s1, s3)); K.stream(K.p2, s4 > 0 ? K.b : K.a, Math.max(s2, s4)); return; }
       T.reset();
@@ -90,7 +92,7 @@ export default {
         const st = lin(t, 9.4, 13.2), mix = seg(t, 9.4, 13.0), turn = 4 + 16 * st; T.b1.userData.set(lev, mix, tot ? blue / tot : 1, G23, Math.min(turn, 20)); const sv = seg(t, 9.0, 9.7) * (1 - seg(t, 13.2, 14.0)), a = st * 22; T.stick.visible = sv > 0.01; T.stick.position.set(BX + 0.42 * Math.cos(a), lerp(5.4, 1.72, sv), 0.42 * Math.sin(a)); T.stick.rotation.set(0.22 * Math.sin(a), 0, -0.22 * Math.cos(a));
         T.board.visible = false;
       } else if (k === 2) { T.sets(2, seg(t, 1.8, 4.2), -0.2, 1.05); T.b1.visible = T.b2.visible = true; T.b1.position.set(-4.35, 0, -1.7); T.b2.position.set(4.45, 0, -1.7); T.b1.userData.set(1.02, 1, 0.4, G23, 0); T.b2.userData.set(1.16, 1, 0.4, G23, 0); T.tags.a.visible = true; T.tags.b.visible = true; T.swatch(0, G23, -2.67, seg(t, 4.6, 6.4)); T.swatch(1, G23, 0.24, seg(t, 6.8, 8.6)); }
-      else if (k === 3) { T.tin("blue", 0, -1.6, 0.6); for (let i = 0; i < 3; i++) T.tin("yellow", i, -0.3 + i * 0.96, 0.6); T.b1.visible = true; T.b1.position.set(4.35, 0, -1.4); T.b1.userData.set(0.85, 1, 0.25, G13, 0); T.tags.a.visible = T.tags.c.visible = true; T.swatch(0, G23, -2.67, 1, false); T.swatch(1, G13, 0.24, seg(t, 3.6, 6.2)); }
+      else if (k === 3) { let nb = 0, ny = 0; [[MIXA, -2.0], [MIXB, 2.15]].forEach(([[b, y], cx], q) => { for (let i = 0; i < b; i++) T.tin("blue", nb++, cx + (i - (b - 1) / 2) * 0.96, -0.62); for (let i = 0; i < y; i++) T.tin("yellow", ny++, cx + (i - (y - 1) / 2) * 0.96, 0.58); }); T.b1.visible = T.b2.visible = true; T.b1.position.set(-4.55, 0, -1.7); T.b2.position.set(4.9, 0, -1.9); T.b1.userData.set(1.02, 1, MIXA[0] / 5, G23, 0); T.b2.userData.set(1.0, 1, MIXB[0] / 5, G14, 0); T.tags.a.visible = T.tags.c.visible = true; T.swatch(0, G23, -2.67, 1, false); T.swatch(1, G14, 0.24, seg(t, 1.6, 4.2)); }
       else { T.board.visible = false; T.sets(3, seg(t, 10.2, 12.2), -0.45, 0.95); }
     };
   }

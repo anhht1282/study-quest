@@ -72,7 +72,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
       { en: "dual bar chart", vi: "biểu đồ cột kép", def: "Biểu đồ cột có các cột của hai nhóm đặt cạnh nhau để so sánh." },
       { en: "compound bar chart", vi: "biểu đồ cột chồng", def: "Biểu đồ cột mà các phần của nhóm được xếp chồng thành một cột." },
       { en: "pie chart", vi: "biểu đồ hình quạt (tròn)", def: "Hình tròn chia thành các hình quạt; góc ở tâm cho biết tỉ lệ của từng phần so với toàn bộ 360°." },
-      { en: "waffle diagram", vi: "biểu đồ ô vuông", def: "Lưới 100 ô; mỗi ô tô màu là 1% của tổng." },
+      { en: "waffle diagram", vi: "biểu đồ ô vuông", def: "Lưới ô vuông: mỗi ô là một đối tượng, mỗi màu là một loại." },
       { en: "infographic", vi: "đồ họa thông tin", def: "Áp phích kết hợp hình, số và chữ để truyền đạt dữ liệu." },
       { en: "mean", vi: "số trung bình", def: "Tổng các giá trị chia cho số giá trị." },
       { en: "median", vi: "trung vị", def: "Giá trị ở giữa khi dữ liệu xếp theo thứ tự." },
@@ -132,7 +132,7 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Biểu đồ tròn cho thấy TỈ LỆ, không cho thấy số lượng thật. Tổng các góc ở tâm là 360°.",
           "Muốn vẽ: góc của một phần = (số lượng của phần ÷ tổng) × 360°.",
           "Muốn đọc ngược: số lượng của phần = (góc ÷ 360°) × tổng.",
-          "Biểu đồ ô vuông có 100 ô; mỗi ô là 1% của tổng.",
+          "Biểu đồ ô vuông (waffle diagram): mỗi ô là MỘT đối tượng (một người, một chiếc xe…), mỗi màu là một loại; đếm ô để biết số lượng. Phần trăm của một loại = số ô loại đó ÷ tổng số ô × 100% (chỉ khi có đúng 100 ô thì mỗi ô mới là 1%).",
           "Hai biểu đồ tròn có cùng góc không có nghĩa là cùng số lượng nếu tổng khác nhau."
         ],
         example: { q: "Điều tra 40 bạn, góc 'đi bộ' là 90°. Có bao nhiêu bạn đi bộ?", steps: ["90 ÷ 360 = ¼", "¼ × 40", "= 10 bạn"], prompts: ["Cả hình tròn là 360°; góc 90° chiếm mấy phần của cả hình (viết phân số)?", "Phần đó của 40 bạn là phép tính nào?", "Tính kết quả."], answer: { type: "num", value: 10 }, twist: { q: "Nếu góc 'đi xe buýt' là 135° thì có bao nhiêu bạn đi xe buýt?", answer: { type: "num", value: 15 } } },
@@ -203,7 +203,8 @@ window.GAME_DATA = window.GAME_DATA || { units: [] };
           "Nếu số giá trị chẵn, trung vị là trung bình cộng của hai giá trị ở giữa.",
           "Khoảng biến thiên = lớn nhất − nhỏ nhất, cho biết dữ liệu phân tán nhiều hay ít.",
           "Hai nhóm có cùng trung bình nhưng khoảng biến thiên nhỏ hơn thì ổn định hơn.",
-          "Tìm giá trị thiếu: tổng = trung bình × số giá trị, rồi trừ các giá trị đã biết."
+          "Tìm giá trị thiếu: tổng = trung bình × số giá trị, rồi trừ các giá trị đã biết.",
+          "Chọn mốt khi muốn biết giá trị nào hay gặp nhất (có hai mốt thì gọi là bimodal); trung vị không bị kéo lệch bởi vài giá trị quá lớn hay quá nhỏ; trung bình phụ thuộc vào mọi giá trị nên dễ bị lệch."
         ],
         example: { q: "Tuổi: 42, 38, 16, 12, 12. Tính trung bình.", steps: ["Tổng = 42 + 38 + 16 + 12 + 12 = 120", "Có 5 giá trị", "120 ÷ 5 = 24"], prompts: ["Trung bình cần tổng của các giá trị: em tính tổng các tuổi.", "Có bao nhiêu giá trị tất cả?", "Trung bình bằng tổng chia cho số giá trị."], answer: { type: "num", value: 24 }, twist: { q: "Nếu thêm một người 18 tuổi vào nhóm thì trung bình mới là bao nhiêu?", answer: { type: "num", value: 23 } } },
         questions: [

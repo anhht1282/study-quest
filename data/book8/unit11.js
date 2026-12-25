@@ -105,7 +105,7 @@ window.GAME_DATA.units.push({
       id: "11.3",
       title: "Gradient and intercept",
       titleVi: "Hệ số góc và tung độ gốc",
-      learn: ["Hàm bậc nhất có dạng y = mx + c; đồ thị là đường thẳng.","m là gradient (hệ số góc): x tăng 1 thì y tăng m. m âm thì đường đi xuống; m = 0 thì đường nằm ngang.","c là y-intercept: đường cắt trục y tại (0, c).","Các đường có cùng m thì song song; đường có cùng c thì cắt trục y tại cùng một điểm.","Trong tình huống thực tế, m là mức thay đổi mỗi đơn vị (giá mỗi giờ), c là giá trị ban đầu (phí cố định)."],
+      learn: ["Hàm bậc nhất có dạng y = mx + c; đồ thị là đường thẳng.","m là gradient (hệ số góc): x tăng 1 thì y tăng m. m âm thì đường đi xuống; m = 0 thì đường nằm ngang.","c là y-intercept: đường cắt trục y tại (0, c).","Các đường có cùng m thì song song; đường có cùng c thì cắt trục y tại cùng một điểm.","Trong tình huống thực tế, m là mức thay đổi mỗi đơn vị (giá mỗi giờ), c là giá trị ban đầu (phí cố định).","x-intercept là chỗ đường cắt trục x; tại đó y = 0."],
       example: {
         q: "Đường thẳng y = 6x − 2. Tìm gradient và y-intercept.",
         steps: ["Gradient m = 6: x tăng 1 thì y tăng 6.","y-intercept c = −2: đường cắt trục y tại (0, −2)."],

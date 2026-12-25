@@ -1,5 +1,6 @@
 // Film "How do you translate a shape?" - Mathematics 7, topic 14.3 Translating 2D shapes (transform).
 import { THREE, V, seg, lerp, rng, real, LOOKS, mesh, sphere, cyl, std, bench, backdrop, radial, arrow, showArrow } from "./core.js";
+import { chip } from "./m8-8-2.js";
 
 LOOKS.transformGrain = `float g = fbm(vec3(q.x * 7., q.y * .9, q.z * 7.)), l = vn(vec3(q.x * 40., q.y * 3., q.z * 40.)); float ring = .5 + .5 * sin(g * 26.); hgt = .002 * l; tint = mix(vec3(.74, .66, .58), vec3(1.1, 1.06, 1.), .45 * ring + .55 * l);`;
 const F = "'Segoe UI', system-ui, sans-serif", U = 0.62, X = (x) => (x - 5) * U, Z = (y) => (3 - y) * U;
@@ -25,9 +26,9 @@ export default {
   scenes: [
     { name: "Question", dur: 8, vi: "Làm sao đưa miếng gỗ tam giác đến chỗ mới mà không xoay, không lật?", caps: [[0.8, 8, "How do you <b>translate</b> a shape?"]],
       cam: [[0, [-3.4, 5.0, 6.6], [-0.2, 0, 0.3]], [8, [0.4, 8.2, 5.4], [0, 0, 0.32]]] },
-    { name: "Slide it", dur: 12, vi: "Tịnh tiến là trượt hình: 5 ô sang phải rồi 2 ô xuống dưới.", caps: [[0.8, 12, "<b>Slide</b> it:"], [1.4, 12, "<b class='lo'>5 squares right</b>,"], [5.6, 12, "<b class='hi'>2 squares down</b>"]],
-      cam: [[0, [0.4, 8.2, 5.4], [0, 0, 0.32]], [12, [0.7, 8.4, 5.0], [0, 0, 0.32]]] },
-    { name: "Coordinates", dur: 13, vi: "Cộng 5 vào hoành độ x, bớt 2 ở tung độ y. A′ là ảnh của A.", caps: [[0.8, 13, "<b class='lo'>x + 5</b>, <b class='hi'>y − 2</b>:"], [3.4, 13, "A (1, 3) <i>→</i> <b>A′ (6, 1)</b>"]],
+    { name: "Slide it", dur: 14, flow: true, vi: "Tịnh tiến là trượt hình: 5 ô sang phải rồi 2 ô xuống dưới. Hình ban đầu ABC gọi là vật (object), hình mới A′B′C′ là ảnh (image).", caps: [[0.8, 9.2, "<b>Slide</b> it:"], [1.4, 9.2, "<b class='lo'>5 squares right</b>,"], [5.6, 9.2, "<b class='hi'>2 squares down</b>"], [9.4, 14, "<b>Object</b> ABC <i>→</i> <b class='hi'>image</b> A′B′C′"]],
+      cam: [[0, [0.4, 8.2, 5.4], [0, 0, 0.32]], [14, [0.7, 8.4, 5.0], [0, 0, 0.32]]] },
+    { name: "Coordinates", dur: 13, flow: true, vi: "Cộng 5 vào hoành độ x, bớt 2 ở tung độ y. Đỉnh A′ của ảnh tương ứng với đỉnh A của hình ban đầu.", caps: [[0.8, 8.8, "<b class='lo'>x + 5</b>, <b class='hi'>y − 2</b>:"], [3.4, 8.8, "A (1, 3) <i>→</i> <b>A′ (6, 1)</b>"], [9.0, 13, "A′ <b>corresponds</b> to A."]],
       cam: [[0, [-0.8, 8.2, 5.0], [0, 0, 0.32]], [13, [0.6, 8.6, 4.5], [0, 0, 0.32]]] },
     { name: "Not a translation", dur: 13, vi: "Xoay là phép quay, lật là phép đối xứng. Chỉ trượt mới là tịnh tiến.", caps: [[0.8, 4.5, "Turning is a <b class='hi'>rotation</b>."], [4.7, 8.6, "Flipping is a <b class='hi'>reflection</b>."], [8.8, 13, "Sliding is a <b>translation</b>."]],
       cam: [[0, [0.6, 7.0, 6.8], [0, 0.35, 0.1]], [13, [-0.4, 7.4, 6.4], [0, 0.35, 0.1]]] },
@@ -37,7 +38,7 @@ export default {
       cam: [[0, [0.8, 8.3, 5.3], [0, 0, 0.32]], [14, [-0.4, 8.5, 4.9], [0, 0, 0.32]]] }
   ],
   async build(S) {
-    const { scene } = S; scene.add(bench(24, 14, "#7b5438")); scene.background = backdrop((g) => radial(g, 480, 200, 640, [[0, "#6d6a62"], [0.5, "#3c3d40"], [1, "#17191d"]]));
+    const { scene, camera: cam } = S, words = [["object", "#17222d", 2.05, 3.62], ["image", "#a3281c", 7.05, 1.62]].map(([s, bg, x, y]) => ({ c: chip(scene, s, { h: 0.075, bg }), p: V(X(x), 0.24, Z(y)) })); scene.add(bench(24, 14, "#7b5438")); scene.background = backdrop((g) => radial(g, 480, 200, 640, [[0, "#6d6a62"], [0.5, "#3c3d40"], [1, "#17191d"]]));
     const plan = new THREE.Group(); scene.add(plan); const PW = 7.7, PH = 5.1, q = 230, t0 = tex(PW * q, PH * q, (g) => {
       g.fillStyle = "#fbf9f2"; g.fillRect(0, 0, PW * q, PH * q); const x = (n) => (PW / 2 + X(n)) * q, y = (n) => (PH / 2 + Z(n)) * q; g.strokeStyle = "#86b4d2"; g.lineWidth = 3; for (let k = 0; k <= 10; k++) { g.beginPath(); g.moveTo(x(k), y(0)); g.lineTo(x(k), y(6.2)); g.stroke(); } for (let k = 0; k <= 6; k++) { g.beginPath(); g.moveTo(x(0), y(k)); g.lineTo(x(10.2), y(k)); g.stroke(); }
       g.strokeStyle = g.fillStyle = "#17222d"; g.lineWidth = 8; g.beginPath(); g.moveTo(x(0), y(6.45)); g.lineTo(x(0), y(0)); g.lineTo(x(10.45), y(0)); g.stroke(); g.beginPath(); g.moveTo(x(10.65), y(0)); g.lineTo(x(10.4), y(0.1)); g.lineTo(x(10.4), y(-0.1)); g.fill(); g.beginPath(); g.moveTo(x(0), y(6.65)); g.lineTo(x(0.1), y(6.4)); g.lineTo(x(-0.1), y(6.4)); g.fill();
@@ -60,11 +61,12 @@ export default {
     const ca = arrow(V(cx(2), 0.27, cz(0)), V(cx(6), 0.27, cz(0)), "#2f8fe0"), cb = arrow(V(cx(6), 0.27, cz(0)), V(cx(6), 0.27, cz(4)), "#f08a24"); chess.add(ca, cb); const mark = mesh(new THREE.BoxGeometry(Q * 0.96, 0.012, Q * 0.96), new THREE.MeshBasicMaterial({ color: "#ffd43b", transparent: true, opacity: 0.55 }), chess, cx(6), 0.222, cz(4)), mark0 = mesh(mark.geometry, mark.material, chess, cx(2), 0.222, cz(0)); mark.castShadow = mark0.castShadow = false;
 
     return function frame(k, t) {
+      words.forEach((w, i) => w.c.at(cam, w.p, k === 1 ? seg(t, 9.6 + i * 0.8, 10.2 + i * 0.8) : k === 2 ? 1 : 0));
       const c = k === 4; plan.visible = !c; chess.visible = c; S.key.intensity = 2.3; S.hemi.intensity = 0.55; S.rim.intensity = 1.0; S.fill.intensity = 0.5; scene.environmentIntensity = 0.5; Object.values(ar).concat(ca, cb).forEach((a) => showArrow(a, 0));
       if (c) { showArrow(ca, seg(t, 1.0, 2.0)); showArrow(cb, seg(t, 2.2, 3.2)); const s = seg(t, 3.4, 6.2); bis.position.set(lerp(cx(2), cx(6), s), 0.215 + 0.0, lerp(cz(0), cz(4), s)); mark.visible = t > 3.2; mark0.visible = true; return; }
       let px = 1, py = 3, h = 0, rz = 0, ry = 0; const n = k === 3; ghost.visible = k > 0 && k < 3; ghost.position.set(X(1), 0.024, Z(3)); target.visible = k === 0 || k === 1; mirror.visible = false; tile.visible = k < 5; counter.visible = ghostP.visible = k === 5; dA.visible = dA2.visible = false; obj.forEach((o) => pop(o, k < 3 ? 1 : 0)); img.forEach((o) => pop(o, 0)); wood.position.set(0, 0, 0);
       if (k === 1) { px = lerp(1, 6, seg(t, 1.8, 5)); py = lerp(3, 1, seg(t, 5.8, 8.2)); showArrow(ar.r, seg(t, 1.0, 1.8)); showArrow(ar.d, seg(t, 5.2, 5.9)); img.forEach((o, i) => pop(o, seg(t, 8.6 + i * 0.3, 9.2 + i * 0.3))); }
-      else if (k === 2) { px = 6; py = 1; img.forEach((o) => pop(o, 1)); dA.visible = dA2.visible = true; pop(dA, 1 + 0.5 * Math.max(0, Math.sin(t * 3)) * (t < 4 ? 1 : 0)); showArrow(ar.r3, seg(t, 1.4, 2.6)); showArrow(ar.d3, seg(t, 2.8, 3.8)); pop(dA2, 1.2 * seg(t, 3.6, 4.2)); }
+      else if (k === 2) { px = 6; py = 1; img.forEach((o) => pop(o, 1)); dA.visible = dA2.visible = true; pop(dA, 1 + 0.5 * Math.max(0, Math.sin(t * 3)) * (t < 4 ? 1 : 0)); showArrow(ar.r3, seg(t, 1.4, 2.6)); showArrow(ar.d3, seg(t, 2.8, 3.8)); const b = 0.6 * Math.max(0, Math.sin((t - 9.2) * 3.2)) * (t > 9.2 ? 1 : 0); pop(dA2, 1.2 * seg(t, 3.6, 4.2) + b); if (t > 9.2) pop(dA, 1 + b); }
       else if (n) {
         if (t < 4.5) { px = 5; py = 2; h = 0.0; ry = Math.PI / 2 * seg(t, 1.0, 3.4); ghost.visible = true; ghost.position.set(X(5), 0.024, Z(2)); }
         else if (t < 8.6) { ghost.visible = mirror.visible = true; const a = Math.PI * seg(t, 5.2, 7.6); px = 5; py = 3; wood.position.x = -4 * U; rz = -a; h = 0; if (a > 0) h = TH * seg(t, 5.2, 7.6); }
