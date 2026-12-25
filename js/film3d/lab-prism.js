@@ -82,7 +82,7 @@ function buildDrop(scene) {
 
 const CSS = ["#ff5a4d", "#ff9a3d", "#ffd93d", "#4fd66a", "#4da3ff", "#8b83ff", "#cf7bff"], ink = (w, k) => `<b style='color:${CSS[k]}'>${w}</b>`;
 export default {
-  id: "lab-prism", title: { en: "Where do rainbow colours come from?", vi: "Màu của cầu vồng từ đâu ra?" },
+  id: "lab-prism", poster: 2, title: { en: "Where do rainbow colours come from?", vi: "Màu của cầu vồng từ đâu ra?" },
   scenes: [
     { name: "Question", dur: 9, vi: "Sau cơn mưa, trời nắng lên và cầu vồng hiện ra. Các màu ấy từ đâu ra?", caps: [[0.8, 9, "Where do <b>rainbow</b> colours come from?"]],
       cam: [[0, [1.4, 2.1, 11.6], [0.2, 2.35, 0]], [9, [0.8, 2.3, 9.6], [0.1, 2.5, 0]]] },

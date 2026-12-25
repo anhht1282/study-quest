@@ -100,7 +100,7 @@ function buildSea(scene) {
 }
 
 export default {
-  id: "numberline", title: { en: "Adding and subtracting integers", vi: "Cộng và trừ số nguyên" },
+  id: "numberline", poster: 4, title: { en: "Adding and subtracting integers", vi: "Cộng và trừ số nguyên" },
   scenes: [
     { name: "Question", dur: 11, stack: true, vi: "Trời đang 2 °C rồi lạnh thêm 5 độ. Nhiệt độ mới là số nào?", caps: [[0.8, 11, "2 °C, then 5 degrees colder"], [5.6, 11, "<b>2 + −5</b>"]],
       cam: [[0, [3.6, 0.2, 18.4], [0, 0.25, 0]], [4.6, [1.8, 0.1, 9.8], [0.25, -0.35, 0]], [11, [1.2, -0.1, 9.4], [0.25, -0.4, 0]]] },

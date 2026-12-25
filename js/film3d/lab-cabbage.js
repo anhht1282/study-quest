@@ -100,7 +100,7 @@ const FLOOR = (r) => 0.2 + 0.62 * Math.pow(Math.max(0, r) / 0.86, 2.6);   // ins
 const POUR = seg;
 
 export default {
-  id: "lab-cabbage", title: { en: "How can a cabbage find acids?", vi: "Bắp cải tím nhận ra acid bằng cách nào?" },
+  id: "lab-cabbage", poster: 0, title: { en: "How can a cabbage find acids?", vi: "Bắp cải tím nhận ra acid bằng cách nào?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Bắp cải tím có thể giúp em nhận ra acid. Bằng cách nào?", caps: [[0.8, 8, "How can a cabbage find <b>acids</b>?"]],
       cam: [[0, [3.2, 2.7, 6.2], [0.1, 0.95, 0]], [8, [-0.8, 2.3, 5.2], [0, 0.95, 0]]] },

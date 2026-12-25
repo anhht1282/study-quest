@@ -97,7 +97,7 @@ function buildRow(scene) {
 const swing = (t, a, slow = 2.0) => (t < a ? 0 : 1 - Math.exp(-slow * (t - a)) * Math.cos(6.2 * (t - a)));   // how a spring settles
 const MAIN = [0, 2.35, 0];
 export default {
-  id: "weight", title: { en: "Does a melon weigh the same on the Moon?", vi: "Quả dưa có nặng như nhau trên Mặt Trăng không?" },
+  id: "weight", poster: 3, title: { en: "Does a melon weigh the same on the Moon?", vi: "Quả dưa có nặng như nhau trên Mặt Trăng không?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Mang một quả dưa hấu lên Mặt Trăng. Nó có nặng như ở Trái Đất không?", caps: [[0.8, 8, "Does a melon <b>weigh</b> the same on the Moon?"]],
       cam: [[0, [2.6, 1.0, 5.2], [0.3, 0.95, 0]], [8, [3.4, 2.4, 10.8], [-0.2, 2.35, 0]]] },

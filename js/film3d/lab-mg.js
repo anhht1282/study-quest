@@ -10,7 +10,7 @@ const hang = (s) => V(0.05 * Math.sin(s * 3.2) + 0.09 * s * s, -LEN * s, 0.05 * 
 function nightSky() { return backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#0b1024"); l.addColorStop(0.6, "#1d2140"); l.addColorStop(1, "#15131f"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); c.filter = "blur(8px)"; const q = rng(21); for (let k = 0; k < 46; k++) { c.fillStyle = ["rgba(255,196,110,.22)", "rgba(255,130,90,.15)", "rgba(130,170,255,.14)"][k % 3]; c.beginPath(); c.arc(q() * 960, 250 + q() * 230, 8 + q() * 24, 0, 7); c.fill(); } }); }
 
 export default {
-  id: "lab-mg", title: { en: "Burning magnesium", vi: "Đốt cháy magnesium" },
+  id: "lab-mg", poster: 2, title: { en: "Burning magnesium", vi: "Đốt cháy magnesium" },
   scenes: [
     { name: "Question", dur: 8, vi: "Dải magnesium là kim loại màu xám bạc. Đốt lên thì chuyện gì xảy ra?", caps: [[0.8, 8, "What happens when <b>magnesium</b> burns?"]],
       cam: [[0, [-1.2, 2.6, 4.7], [0.55, 1.98, 0]], [8, [0.8, 2.4, 3.9], [0.45, 2.02, 0]]] },

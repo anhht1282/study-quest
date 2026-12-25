@@ -1,4 +1,4 @@
-anatomy.bin: BodyParts3D, (c) 2008 Database Center for Life Science (DBCLS), licensed under
+anatomy.bin, anatomy-arm.bin: BodyParts3D, (c) 2008 Database Center for Life Science (DBCLS), licensed under
 Creative Commons Attribution-ShareAlike 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en).
 Source: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ (STL copies: https://github.com/Kevin-Mattheus-Moerman/BodyParts3D).
 Changes: meshes simplified, smoothed, skin surface rebuilt, packed into one file. anatomy.bin and the pictures of the body made

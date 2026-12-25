@@ -60,7 +60,7 @@ function buildSky(scene) {
 
 const TOP = [0.35, 7.6, 7.0], LOOK = [0.35, 0, 0.5];
 export default {
-  id: "counters", title: { en: "Zero pairs", vi: "Cặp số 0: quân + và quân −" },
+  id: "counters", poster: 4, title: { en: "Zero pairs", vi: "Cặp số 0: quân + và quân −" },
   scenes: [
     { name: "Question", dur: 9, stack: true, vi: "Có 2 quân +1. Làm sao bớt đi −3 khi không có quân − nào?", caps: [[0.8, 9, "<b>2 − −3 = ?</b>"], [3.6, 9, "No −1 counters to take away!"]],
       cam: [[0, [-2.2, 3.0, 6.4], [-0.7, 0, 0.2]], [5, [-0.9, 4.2, 4.8], [-0.8, 0, 0.35]], [9, [-0.7, 4.2, 4.6], [-0.8, 0, 0.35]]] },

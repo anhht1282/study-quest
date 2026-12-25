@@ -46,17 +46,22 @@ const tex = (c) => { const t = new THREE.CanvasTexture(c); t.generateMipmaps = f
 export function makeEarth(r = 1) {
   const u = { uMap: { value: earthMap() }, uSun: { value: V(-30, 0, 0) }, uRS: { value: 1.7 }, uC: { value: V(0, 0, 0) }, uR: { value: 0 }, uT: { value: 0 }, uCloud: { value: 1 }, uAmb: { value: 0.012 }, uSpec: { value: 1 } };
   const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: `varying vec3 vO, vW, vN; uniform sampler2D uMap; uniform vec3 uC; uniform float uR, uT, uCloud, uAmb, uSpec;` + SKYNOISE + SEEN + `
-    float cloud(vec3 o) { vec3 q = o * vec3(2.6, 4.2, 2.6) + vec3(uT * .05, 0., 0.); vec3 w = vec3(fbm(q + 3.), fbm(q + 11.), fbm(q + 23.)) - .5; float n = fbm(q + w * 2.3), y = abs(o.y);
+    float cloud(float n, vec3 o) { float y = abs(o.y);
       return smoothstep(.53, .74, n + .07 * smoothstep(.12, .0, y) + .08 * smoothstep(.5, .75, y) - .09 * smoothstep(.12, .0, abs(y - .4))); }
-    void main() { vec3 o = normalize(vO), N = normalize(vN), Vw = normalize(cameraPosition - vW), L = normalize(uSun - vW);
+    void main() { vec3 o = normalize(vO), N = normalize(vN), Vw = normalize(cameraPosition - vW), L = normalize(uSun - vW), lo = normalize(transpose(mat3(modelMatrix)) * L), o2 = normalize(o + lo * .012);
+      // all twelve patterns come from ONE call of fbm in a loop: twelve calls take Safari and Windows 12 s to compile
+      vec3 qa = o * vec3(2.6, 4.2, 2.6) + vec3(uT * .05, 0., 0.), qb = o2 * vec3(2.6, 4.2, 2.6) + vec3(uT * .05, 0., 0.), wa = vec3(-.5), wb = vec3(-.5); float n = 0., n2 = 0., rel = 0., ca = 0., cb = 0.;
+      for (int j = 0; j < 12; j++) { int k = j < 7 ? j - 4 : j - 7; vec3 sh3 = vec3(k == 0 ? 3. : k == 1 ? 11. : 23.), ax = vec3(k == 0, k == 1, k == 2);
+        float v = fbm(j == 0 ? o * 9. : j == 1 ? o * 26. + 5. : j == 2 ? o * 20. : j == 3 ? o * 20. + lo * .16 : j < 7 ? qa + sh3 : j < 10 ? qb + sh3 : j == 10 ? qa + wa * 2.3 : qb + wb * 2.3);
+        if (j == 0) n = v; else if (j == 1) n2 = v; else if (j == 2) rel += v; else if (j == 3) rel -= v; else if (j < 7) wa += ax * v; else if (j < 10) wb += ax * v; else if (j == 10) ca = v; else cb = v; }
       vec4 t = texture2D(uMap, vec2(atan(-o.z, o.x) / 6.2831853 + .5, asin(o.y) / 3.14159265 + .5));
-      float n = fbm(o * 9.), n2 = fbm(o * 26. + 5.), lat = abs(o.y), land = smoothstep(.47, .53, t.r + (n2 - .48) * .55 * smoothstep(0., .25, t.r) * smoothstep(1., .75, t.r)), dry = clamp(t.g * 1.25 + (n - .48) * .9, 0., 1.) * step(.02, t.g), wet = t.b;
+      float lat = abs(o.y), land = smoothstep(.47, .53, t.r + (n2 - .48) * .55 * smoothstep(0., .25, t.r) * smoothstep(1., .75, t.r)), dry = clamp(t.g * 1.25 + (n - .48) * .9, 0., 1.) * step(.02, t.g), wet = t.b;
       vec3 sea = mix(vec3(.006, .030, .095), vec3(.012, .085, .15), smoothstep(.02, .45, t.r) * .8 + .25 * (n - .4));
       vec3 g = mix(vec3(.105, .135, .045), vec3(.030, .080, .020), clamp(wet + (n - .45) * 1.6, 0., 1.)); g = mix(g, vec3(.045, .075, .035), smoothstep(.68, .80, lat) * .8); g = mix(g, mix(vec3(.46, .30, .15), vec3(.33, .20, .10), n2 * 1.4), smoothstep(.15, .8, dry));
-      vec3 lo = normalize(transpose(mat3(modelMatrix)) * L); float rel = fbm(o * 20.) - fbm(o * 20. + lo * .16); g *= clamp(1. + 3.2 * rel, .55, 1.6); g = mix(g, vec3(.17, .15, .11), smoothstep(.82, .93, lat + (n - .5) * .15) * .6);
+      g *= clamp(1. + 3.2 * rel, .55, 1.6); g = mix(g, vec3(.17, .15, .11), smoothstep(.82, .93, lat + (n - .5) * .15) * .6);
       bool green = o.y > .86 && o.x > 0. && o.x < .5 && o.z > .02 && o.z < .4; float ice = smoothstep(.90, .925, (green || o.y < -.8 ? lat + .07 : lat - .02) + (n2 - .5) * .05); vec3 white = vec3(.78, .84, .90) * (.85 + .3 * rel * 3.);
       vec3 col = mix(mix(sea, g, land), white, max(ice * land, smoothstep(.955, .975, lat + (n2 - .5) * .04)));
-      float cl = cloud(o) * uCloud, sh = cloud(normalize(o + lo * .012)) * uCloud; col *= 1. - .45 * sh * (1. - cl);
+      float cl = cloud(ca, o) * uCloud, sh = cloud(cb, o2) * uCloud; col *= 1. - .45 * sh * (1. - cl);
       float nl = dot(N, L), day = smoothstep(-.04, .32, nl) * max(nl, .0) * 1.15 + .05 * smoothstep(-.12, .1, nl), lit = seen(vW, uC, uR);
       float sp = pow(max(0., dot(N, normalize(L + Vw))), 90.) * (1. - land) * (1. - cl) * .55 * uSpec; col = mix(col, vec3(.86, .89, .93), cl * .93);
       float rim = pow(1. - max(0., dot(N, Vw)), 3.2); col = mix(col, vec3(.16, .36, .80), rim * .75); vec3 dusk = mix(vec3(1.25, .55, .28), vec3(1.), smoothstep(-.02, .30, nl));

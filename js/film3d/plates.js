@@ -26,7 +26,7 @@ const MANTLE = SKYNOISE + `uniform float uT; vec3 mantle(vec3 p) { vec2 w = vec2
 const F = 1.7, BACK = -6.5;   // the cut front and the far edge of the blocks
 
 export default {
-  id: "plates", title: { en: "Why do volcanoes and earthquakes happen?", vi: "Vì sao có núi lửa và động đất?" },
+  id: "plates", poster: 0, title: { en: "Why do volcanoes and earthquakes happen?", vi: "Vì sao có núi lửa và động đất?" },
   scenes: [
     { name: "Question", dur: 9, vi: "Núi lửa phun và mặt đất rung chuyển. Điều gì gây ra chúng?", caps: [[0.8, 9, "Why do <b>volcanoes</b> and <b>earthquakes</b> happen?"]],
       cam: [[0, [-3.4, 1.7, 14.5], [0.2, 2.9, 0]], [9, [0.6, 1.9, 12.2], [0.2, 2.9, 0]]] },

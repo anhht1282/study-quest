@@ -73,7 +73,7 @@
     const m = MQ.state.sectionMastery(u, s);
     const title = I.pick(s.title, s.titleVi);
     return h("article.card.section", { style: { "--i": i } }, [
-      h("div.section-top", [h("span.section-id", s.id), MQ.ui.stars(MQ.state.starsFor(m))]),
+      h("div.section-top", [h("span.section-id", s.id), MQ.film ? MQ.film.mark(MQ.book, s.id) : null, MQ.ui.stars(MQ.state.starsFor(m))]),
       h("h3", title.main),
       title.sub ? h("p.muted.en", title.sub) : null,
       h("div.bar.small", [h("i", { style: { width: Math.round(m * 100) + "%" } })]),
@@ -262,11 +262,11 @@
       MQ.modelButton ? MQ.modelButton(u.id) : null,              // 🧊 the unit's 3D model (js/view-place.js)
       h("h1", title.main),
       title.sub ? h("p.en", title.sub) : null,
-      MQ.film ? MQ.film.lesson(MQ.book, sec.id) : null,
       h("div.card.learn-card", [
         h("h3", "💡 " + t("learn.key")),
         sec.learnPages ? h("p.tiny.learn-note", t("learn.fromBook")) : null,
         keywordStrip(sec),
+        MQ.film ? MQ.film.lesson(MQ.book, sec.id) : null,       // 🎬 the lesson's 3D film, played in its place
         learnBody(u, sec, ideasOf(u, sec, learn), p)
       ]),
       // 🔭 with a book page: "Did you know?" cards; otherwise the plain list

@@ -28,7 +28,7 @@ export const GLSL_MOVE = `
 export const move = { r: { value: 0 }, d: { value: 0 } };
 
 // ------------------------------------------------------------------ materials with natural colour and relief, computed in the shader
-const NOISE = `
+export const NOISE = `
   float h3(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float vn(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
     return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
@@ -123,6 +123,16 @@ export function dots(n, r, material) {
   return { mesh: m, set(k, p, s = 1, c) { M4.compose(p, Q0, S3.set(s, s, s)); m.setMatrixAt(k, M4); if (c) m.setColorAt(k, c); }, done() { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; } };
 }
 
+/** flat card with sharp text (a sign, a label, a scale number). o = { w: width in units, h, bg, color, size: share of the height, round } */
+export function label(text, { w = 1, h = 0.32, bg = "#fffdf5", color = "#1d2a36", size = 0.62, round = 0.2 } = {}) {
+  const c = document.createElement("canvas"), H = 256, W = Math.round(H * w / h); c.width = W; c.height = H; const g = c.getContext("2d");
+  if (bg) { g.fillStyle = bg; g.beginPath(); const r = H * round; g.moveTo(r, 0); g.arcTo(W, 0, W, H, r); g.arcTo(W, H, 0, H, r); g.arcTo(0, H, 0, 0, r); g.arcTo(0, 0, W, 0, r); g.fill(); }
+  let s = H * size; const font = () => { g.font = "700 " + s + "px 'Segoe UI', system-ui, -apple-system, sans-serif"; }; font(); const m = g.measureText(text).width; if (m > W * 0.9) { s *= W * 0.9 / m; font(); }
+  g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, W / 2, H / 2 + s * 0.04);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.7, side: THREE.DoubleSide })); o.receiveShadow = true; return o;
+}
+
 // ------------------------------------------------------------------ laboratory glass and liquids
 /** clear glass: almost invisible in the middle, bright at the edge */
 export function glass(color = "#dff2f7", strength = 1) {
@@ -175,7 +185,7 @@ export async function mountFilm(canvas, els, film, { hq = true } = {}) {
     time = Math.min(total - 1e-4, Math.max(0, time)); let k = 0; while (k < starts.length - 1 && time >= starts[k + 1]) k++;
     const sc = film.scenes[k], t = time - starts[k], q = sc.quiz;   // quiz: [think from, answer at]
     pose(sc.cam, t); frame(k, t, time); pose(sc.cam, t); renderer.render(scene, camera);
-    els.caps.className = "film-caps" + (sc.stack ? " stack" : ""); const vis = sc.caps.filter((c) => (t >= c[0] && t < c[1]) || (!q && t < c[0])), html = vis.map((c) => "<span class='ln'>" + c[2] + "</span>").join(" ");
+    els.caps.className = "film-caps" + (sc.stack ? " stack" : ""); const vis = sc.caps.filter((c) => (t >= c[0] && t < c[1]) || (!q && !sc.flow && t < c[0])), html = vis.map((c) => "<span class='ln'>" + c[2] + "</span>").join(" ");
     if (els.caps.dataset.h !== html) { els.caps.innerHTML = html; els.caps.dataset.h = html; }
     [...els.caps.children].forEach((el, i) => { const p = seg(t, vis[i][0], vis[i][0] + 0.6); el.style.opacity = p; el.style.transform = "translateY(" + (1 - p) * 0.5 + "em)"; });
     let f = Math.max(k ? 1 - lin(t, 0, 0.4) : 0, k < starts.length - 1 ? lin(t, sc.dur - 0.4, sc.dur) : 0); if (q && sc.cutAtAnswer !== false) f = Math.max(f, 1 - Math.min(1, Math.abs(t - q[1]) / 0.35)); els.fade.style.opacity = f;

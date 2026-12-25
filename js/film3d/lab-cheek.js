@@ -37,7 +37,7 @@ function page(parent) { // a page of notes and a highlighter pen
 }
 
 export default {
-  id: "lab-cheek", title: { en: "What do your cells look like?", vi: "Tế bào của em trông thế nào?" }, credit: "Anatomy: BodyParts3D © 2008 DBCLS, CC BY-SA 2.1 JP",
+  id: "lab-cheek", poster: 3, title: { en: "What do your cells look like?", vi: "Tế bào của em trông thế nào?" }, credit: "Anatomy: BodyParts3D © 2008 DBCLS, CC BY-SA 2.1 JP",
   scenes: [
     { name: "Question", dur: 9, vi: "Dùng tăm bông sạch chà thật nhẹ phía trong má để lấy vài tế bào.", caps: [[0.8, 9, "What do <b>your</b> cells look like?"]], cam: [[0, [5.8, 3.5, 6.6], [0, 2.85, 0.6]], [9, [4.0, 3.5, 5.0], [0, 3.0, 0.8]]] },
     { name: "Stain", dur: 14, stack: true, vi: "Chà tăm bông lên lam kính (slide). Nhỏ một giọt xanh methylene (methylene blue) để nhuộm tế bào.", caps: [[0.8, 14, "Rub the bud on a <b>slide</b>."], [6.0, 14, "Add blue <b>stain</b>."]],

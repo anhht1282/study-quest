@@ -59,7 +59,7 @@
         h("p.world-stat", "★ " + info.stars + "/" + info.maxStars + " · " + Math.round(info.progress * 100) + "%"),
         h("p.kicker.world-lessons-k", t("place.lessons")),
         h("div.world-lessons", u.sections.map(function (sec) {
-          return h("button.world-lesson", { onclick: function () { pick("sec:" + sec.id); } }, [h("b", sec.id), " " + I.pick(sec.title, sec.titleVi).main]);
+          return h("button.world-lesson", { onclick: function () { pick("sec:" + sec.id); } }, [h("b", sec.id), " " + I.pick(sec.title, sec.titleVi).main + " ", MQ.film ? MQ.film.mark(MQ.book, sec.id) : null]);
         })),
         next ? h("button.btn.big", { onclick: function () { pick("sec:" + next.id); } }, t("place.lesson", { id: next.id }) + " →") : null
       ];

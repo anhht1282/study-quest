@@ -46,7 +46,7 @@ function buildRocket(scene) {
 }
 
 export default {
-  id: "lab-h2", title: { en: "Which gas is it?", vi: "Đó là khí gì?" },
+  id: "lab-h2", poster: 4, title: { en: "Which gas is it?", vi: "Đó là khí gì?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Có bọt khí nghĩa là có chất khí được tạo ra. Nhưng đó là khí gì?", caps: [[0.8, 8, "Bubbles! But <b>which gas</b> is it?"]],
       cam: [[0, [-1.1, 1.5, 3.4], [0, 0.9, 0]], [8, [0.8, 1.3, 2.7], [0, 0.8, 0]]] },

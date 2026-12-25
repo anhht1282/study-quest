@@ -87,7 +87,7 @@ function buildTurbine(S, scene) {
 
 const RE = 1.5, MX = 5.0, BU = 0.24;   // Earth, Moon distance, how much the water is stretched (greatly exaggerated)
 export default {
-  id: "tides", title: { en: "Where does the sea go?", vi: "Nước biển đi đâu mất?" },
+  id: "tides", poster: 0, title: { en: "Where does the sea go?", vi: "Nước biển đi đâu mất?" },
   scenes: [
     { name: "Question", dur: 11, stack: true, vi: "Cùng một bến thuyền, cách nhau 6 giờ. Vì sao nước biển rút đi? (Phim chạy nhanh hơn thật rất nhiều.)", caps: [[6.0, 11, "Six hours later: <b class='hi'>low tide</b>. Why?"], [0.8, 5.6, "12 o'clock: <b class='lo'>high tide</b>."]],
       cam: [[0, [-4.9, 4.4, 8.4], [0.75, 2.05, -1.4]], [11, [-4.5, 3.8, 8.6], [0.85, 1.7, -1.4]]] },

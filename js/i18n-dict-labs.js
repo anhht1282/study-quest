@@ -8,6 +8,9 @@ window.MQ = window.MQ || {};
 
   add({
     "film.hud": ["Phim 3D", "3D films"],
+    "film.lesson": ["Phim 3D của bài này", "The 3D film of this lesson"],
+    "film.here": ["Bài có phim 3D", "This lesson has a 3D film"],
+    "film.big": ["Xem to", "Larger"],
     "film.one": ["Phim 3D", "3D film"],
     "film.all": ["Tất cả phim 3D", "All 3D films"],
     "film.disk": ["Phim 3D cần mở game bằng start.bat hoặc trên trang web.", "The 3D films need the game opened with start.bat or on the website."],

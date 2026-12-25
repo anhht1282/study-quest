@@ -29,6 +29,16 @@ export async function buildBody(scene) {
   B.glass.renderOrder = 9; B.glass.castShadow = B.glass.receiveShadow = false; B.glass.frustumCulled = false;
 }
 
+/** any packed anatomy file as { name: BufferGeometry }. vendor/anatomy-arm.bin = the right arm: humerus radius ulna scapula clavicle hand
+ *  biceps triceps brachialis skin (same units and place as the chest; it hangs down; X is negative on the person's right) */
+export async function loadParts(file) {
+  const res = await fetch(new URL("../../vendor/" + file, import.meta.url)); if (!res.ok) throw new Error(file + " " + res.status); const bin = await res.arrayBuffer(), n = new DataView(bin).getUint32(0, true), base = 4 + n, H = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 4, n))), out = {};
+  Object.keys(H.meshes).forEach((k) => {
+    const h = H.meshes[k], G = new THREE.BufferGeometry(), q = new Int16Array(bin, base + h.p, h.nv * 3), p = new Float32Array(q.length); for (let i = 0; i < p.length; i++) p[i] = q[i] * 6 / 32767;
+    G.setAttribute("position", new THREE.BufferAttribute(p, 3)); G.setIndex(new THREE.BufferAttribute(h.big ? new Uint32Array(bin, base + h.i, h.ni) : new Uint16Array(bin, base + h.i, h.ni), 1)); G.computeVertexNormals(); out[k] = G;
+  }); return out;
+}
+
 // ------------------------------------------------------------------ air particles (a model, not to scale)
 const REST = 90;
 export const air = {};

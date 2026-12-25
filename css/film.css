@@ -23,11 +23,21 @@
 .film-msg { padding: 40px 10px; text-align: center; }
 @media (max-height: 480px) { .film-in { width: min(100%, calc((100dvh - 70px) * 16 / 9)); } }
 .film-open { margin-top: 8px; }
-.film-lesson { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .film-gallery .film-in { width: min(100%, 1000px); } .film-gallery h2 { margin: 0; color: #fff; font-size: 1.3rem; } .film-gallery h3 { margin: 18px 0 8px; color: #ffd43b; }
 .film-top { position: sticky; top: 0; background: #0b1b2c; z-index: 1; }
 .film-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
-.film-card { display: flex; gap: 10px; align-items: center; min-height: 52px; padding: 8px 12px; border: 1px solid #2f5a85; border-radius: 12px; background: #17324d; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.film-card { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; min-height: 52px; padding: 8px 12px; border: 1px solid #2f5a85; border-radius: 12px; background: #17324d; color: #fff; font: inherit; text-align: left; cursor: pointer; }
 .film-card:hover { background: #24507a; } .film-card:focus-visible { outline: 3px solid #ffd43b; } .film-card[disabled] { opacity: .5; }
 .film-sec { flex: none; min-width: 42px; font-weight: 700; color: #ffd43b; }
 .new-version { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9999; display: flex; gap: 12px; align-items: center; width: max-content; max-width: 94vw; padding: 10px 14px; border-radius: 14px; background: #0b1b2c; color: #fff; box-shadow: 0 6px 24px #0006; font-weight: 600; }
+.film-card img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; }
+.film-inline { margin: 14px 0; padding: 12px; border-radius: 16px; background: #0b1b2c; color: #fff; }
+.film-inline h3 { margin: 0 0 10px; color: #ffd43b; font-size: 1.05rem; }
+.film-item { max-width: 760px; margin: 0 auto; } .film-item + .film-item { margin-top: 14px; }
+.film-poster { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #17324d; color: #fff; font: inherit; cursor: pointer; }
+.film-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-go { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #ffd43b; color: #14283c; font-size: 27px; padding-left: 5px; box-shadow: 0 4px 18px #0007; }
+.film-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; background: linear-gradient(transparent, #000b); font-weight: 700; text-align: left; }
+.film-poster:focus-visible, .film-big:focus-visible { outline: 3px solid #ffd43b; outline-offset: 2px; }
+.film-big { min-height: 44px; margin-top: 4px; padding: 0 14px; border: 0; border-radius: 10px; background: #24507a; color: #fff; font: inherit; cursor: pointer; } .film-big[hidden] { display: none; }
+.film-mark { font-size: 1rem; }

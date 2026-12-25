@@ -91,7 +91,7 @@ function campfire(parent, hq) {
 
 const TY = 2.74, C0 = 22, C1 = 32;
 export default {
-  id: "lab-candle", title: { en: "How can a flame warm cooking oil?", vi: "Ngọn lửa làm dầu ăn nóng lên thế nào?" },
+  id: "lab-candle", poster: 5, title: { en: "How can a flame warm cooking oil?", vi: "Ngọn lửa làm dầu ăn nóng lên thế nào?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Một ngọn nến nhỏ có thể làm nóng dầu ăn. Bằng cách nào?", caps: [[0.8, 8, "How can a flame <b>warm</b> cooking oil?"]],
       cam: [[0, [-3.0, 1.9, 6.6], [0, 1.45, 0]], [8, [2.6, 2.3, 9.6], [0, 2.15, 0]]] },

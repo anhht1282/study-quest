@@ -20,12 +20,54 @@ MQ.film = (function () {
   const http = function () { return /^http/.test(location.protocol); };
   const name = function (f) { return MQ.i18n.uiLang() === "vi" ? f.vi : f.en; };
 
-  /** the films of one lesson, as buttons at the top of the lesson (every reading mode shows them) */
+  const listed = function (book, sec) { return (MQ.FILM_LIST || []).filter(function (f) { return f.b === book && f.s === String(sec); }); };
+  const poster = function (id) { return MQ.ui.h("img", { src: "img/film/" + id + ".jpg", alt: "", loading: "lazy", width: 640, height: 360 }); };
+
+  /** "🎬" after the name of a lesson that has a film (lists of lessons), or null */
+  function mark(book, sec) {
+    return listed(book, sec).length ? MQ.ui.h("span.film-mark", { title: MQ.t("film.here"), role: "img", "aria-label": MQ.t("film.here") }, "🎬") : null;
+  }
+
+  let live = null;                                            // the film playing inside a lesson: one at a time (memory of a phone)
+  function stopLive() { if (live) { const l = live; live = null; l(); } }
+
+  /** builds a film inside root; returns a function that ends it */
+  function run(id, root, onFilm) {
+    const t = MQ.t; let P = null, alive = true;
+    const drop = function () { const p = P; P = null; if (p) p.dispose(); };
+    const fail = function () { drop(); root.textContent = ""; root.appendChild(MQ.ui.h("p.film-msg", t("film.fail"))); };
+    root.textContent = ""; root.appendChild(MQ.ui.h("p.film-msg", "⏳ " + t("film.loading")));
+    Promise.all([import("./film3d/player.js"), import("./film3d/" + id + ".js")]).then(function (m) {
+      if (!alive) return null;
+      const film = m[1].default, vi = MQ.i18n.uiLang() === "vi", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (onFilm) onFilm(vi ? film.title.vi : film.title.en);
+      return m[0].play(root, film, {
+        vi: vi, autoplay: !still, onLost: fail,
+        words: { play: t("film.play"), pause: t("film.pause"), prev: t("film.prev"), next: t("film.next"), seek: t("film.seek") }
+      }).then(function (p) { if (alive) P = p; else p.dispose(); });
+    }).catch(function (e) { console.error(e); if (alive) fail(); });
+    return function () { alive = false; drop(); };
+  }
+
+  /** the film as a part of the lesson: a picture that starts the film in its place, in every reading mode */
   function lesson(book, sec) {
-    const L = http() ? (MQ.FILM_LIST || []).filter(function (f) { return f.b === book && f.s === String(sec); }) : [];
-    return L.length ? MQ.ui.h("div.film-lesson", L.map(function (f) {
-      return MQ.ui.h("button.btn", { "data-film": f.id, onclick: function () { open(f.id); } }, "🎬 " + MQ.t("film.one") + ": " + name(f));
-    })) : null;
+    const h = MQ.ui.h, t = MQ.t, L = http() ? listed(book, sec) : [];
+    if (!L.length) return null;
+    return h("section.film-inline", [h("h3", "🎬 " + t("film.lesson"))].concat(L.map(function (f) {
+      const box = h("div.film-box"), big = h("button.film-big", { type: "button", onclick: function () { stopLive(); open(f.id); } }, "⛶ " + t("film.big"));
+      const rest = function () {
+        box.textContent = ""; big.hidden = true;
+        box.appendChild(h("button.film-poster", { type: "button", "data-film": f.id, "aria-label": t("film.play") + ": " + name(f), onclick: start }, [poster(f.id), h("span.film-go", { "aria-hidden": "true" }, "▶"), h("span.film-name", name(f))]));
+      };
+      const start = function () {
+        stopLive(); const root = h("div.film-root"); box.textContent = ""; box.appendChild(root); big.hidden = false;
+        const end = run(f.id, root), ro = new ResizeObserver(function () { if (!root.isConnected && live === stop) stopLive(); });
+        const stop = function () { ro.disconnect(); end(); if (box.isConnected) rest(); };
+        live = stop; ro.observe(root);                        // leaving the lesson takes the film off the page: end it
+      };
+      rest();
+      return h("div.film-item", [box, big]);
+    })));
   }
 
   /** all films, book by book; the book in use comes first */
@@ -35,7 +77,7 @@ MQ.film = (function () {
     const x = h("button.film-x", { "aria-label": t("ui.close"), onclick: function () { win.close(); } }, "✕");
     const win = h("dialog.film-win.film-gallery", [h("div.film-in", [h("div.film-top", [h("h2", "🎬 " + t("film.all")), x]), http() ? null : h("p.film-msg", t("film.disk"))].concat(books.map(function (b) {
       return h("section", [h("h3", t("book." + b + ".real")), h("div.film-grid", all.filter(function (f) { return f.b === b; }).map(function (f) {
-        return h("button.film-card", { "data-film": f.id, disabled: !http(), onclick: function () { open(f.id); } }, [h("span.film-sec", f.s), h("span", name(f))]);
+        return h("button.film-card", { "data-film": f.id, disabled: !http(), onclick: function () { open(f.id); } }, [poster(f.id), h("span.film-sec", f.s), h("span", name(f))]);
       }))]);
     })))]);
     win.addEventListener("close", function () { win.remove(); if (from && from.isConnected) from.focus({ preventScroll: true }); });
@@ -43,32 +85,20 @@ MQ.film = (function () {
     win.showModal();
   }
 
+  /** a film in a window over the page */
   function open(id) {
-    const h = MQ.ui.h, t = MQ.t, from = document.activeElement;
-    let P = null, alive = true;
-    const title = h("h3", "🎬"), root = h("div", [h("p.film-msg", "⏳ " + t("film.loading"))]);
-    const x = h("button.film-x", { "aria-label": t("ui.close"), onclick: function () { win.close(); } }, "✕");
-    const win = h("dialog.film-win", [h("div.film-in", [h("div.film-top", [title, x]), root])]);
-    const drop = function () { const p = P; P = null; if (p) p.dispose(); };
-    const fail = function () { drop(); root.textContent = ""; root.appendChild(h("p.film-msg", t("film.fail"))); };
-    const gone = function () { win.close(); };
+    const h = MQ.ui.h, t = MQ.t, from = document.activeElement; stopLive();
+    const title = h("h3", "🎬"), root = h("div"), x = h("button.film-x", { "aria-label": t("ui.close"), onclick: function () { win.close(); } }, "✕");
+    const win = h("dialog.film-win", [h("div.film-in", [h("div.film-top", [title, x]), root])]), gone = function () { win.close(); };
+    const end = run(id, root, function (n) { title.textContent = "🎬 " + n; });
     win.addEventListener("close", function () {
-      alive = false; drop(); win.remove(); window.removeEventListener("hashchange", gone);
+      end(); win.remove(); window.removeEventListener("hashchange", gone);
       if (from && from.isConnected) from.focus({ preventScroll: true });
     });
     window.addEventListener("hashchange", gone);
     document.body.appendChild(win);
     win.showModal();
-    Promise.all([import("./film3d/player.js"), import("./film3d/" + id + ".js")]).then(function (m) {
-      if (!alive) return null;
-      const film = m[1].default, vi = MQ.i18n.uiLang() === "vi", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      title.textContent = "🎬 " + (vi ? film.title.vi : film.title.en);
-      return m[0].play(root, film, {
-        vi: vi, autoplay: !still, onLost: fail,
-        words: { play: t("film.play"), pause: t("film.pause"), prev: t("film.prev"), next: t("film.next"), seek: t("film.seek") }
-      }).then(function (p) { if (alive) P = p; else p.dispose(); });
-    }).catch(function (e) { console.error(e); if (alive) fail(); });
   }
-  return { IDS: IDS, has: has, button: button, lesson: lesson, gallery: gallery, open: open };
+  return { IDS: IDS, has: has, button: button, lesson: lesson, mark: mark, gallery: gallery, open: open };
 })();
 if (typeof module !== "undefined") module.exports = MQ.film;

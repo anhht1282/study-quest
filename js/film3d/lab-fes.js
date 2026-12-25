@@ -41,7 +41,7 @@ function bolt(parent, look, color, o, worn) { // lies along x, head on the left
 }
 
 export default {
-  id: "lab-fes", title: { en: "Mixture or compound?", vi: "Hỗn hợp hay hợp chất?" },
+  id: "lab-fes", poster: 2, title: { en: "Mixture or compound?", vi: "Hỗn hợp hay hợp chất?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Hai nguyên tố: mạt sắt màu xám và bột lưu huỳnh màu vàng. Làm sao để có chất mới?", caps: [[0.8, 8, "How do two <b>elements</b> make something new?"]],
       cam: [[0, [-1.4, 2.6, 5.2], [0, 0.22, 0]], [8, [0.9, 2.2, 4.5], [0, 0.2, 0]]] },

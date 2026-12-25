@@ -72,7 +72,7 @@ function magnetSet(scene) {
 const pile = (n, size, color, r, h, seed) => { const c = crystals(n, size, color, { emissiveIntensity: 0.03, clearcoat: 0.1 }), R = rng(seed); for (let k = 0; k < n; k++) { const a = R() * 6.283, q = Math.sqrt(R()) * r; c.set(k, V(Math.cos(a) * q, h * Math.pow(1 - q / r, 0.9) + size * 0.3, Math.sin(a) * q), 0.7 + 0.6 * R()); } c.done(); return c.mesh; };
 
 export default {
-  id: "separate", title: { en: "How do you separate a mixture?", vi: "Tách một hỗn hợp bằng cách nào?" },
+  id: "separate", poster: 3, title: { en: "How do you separate a mixture?", vi: "Tách một hỗn hợp bằng cách nào?" },
   scenes: [
     { name: "Question", dur: 8, vi: "Cát, muối và nước trộn lẫn. Làm sao tách chúng ra?", caps: [[0.8, 8, "Sand, salt, water: how to <b>separate</b> them?"]],
       cam: [[0, [0.6, 2.9, 6.6], [-0.35, 0.75, 0]], [8, [0.2, 2.2, 5.2], [-0.15, 0.75, 0]]] },

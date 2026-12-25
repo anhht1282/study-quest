@@ -9,7 +9,7 @@ LOOKS.labO2Stone = "float n = fbm(q * 4.), f = vn(q * 40.); hgt = .02 * n + .003
 function forest() { return backdrop((c) => { const l = c.createLinearGradient(0, 0, 0, 540); l.addColorStop(0, "#0a1326"); l.addColorStop(0.55, "#1b2a42"); l.addColorStop(1, "#1a1b1c"); c.fillStyle = l; c.fillRect(0, 0, 960, 540); const q = rng(3); for (let k = 0; k < 120; k++) { c.fillStyle = "rgba(255,255,255," + (0.15 + 0.5 * q()) + ")"; c.beginPath(); c.arc(q() * 960, q() * 230, 0.6 + q() * 0.9, 0, 7); c.fill(); } c.filter = "blur(5px)"; for (let j = 0; j < 2; j++) for (let k = 0; k < 26; k++) { const x = q() * 1000 - 20, h = 150 + q() * 170, w = 34 + q() * 34; c.fillStyle = j ? "#0a1013" : "#121c26"; c.beginPath(); c.moveTo(x, 420 - h + j * 40); c.lineTo(x + w, 440); c.lineTo(x - w, 440); c.closePath(); c.fill(); } c.fillStyle = "#0a0f11"; c.fillRect(0, 400, 960, 140); }); }
 
 export default {
-  id: "lab-o2", title: { en: "The glowing splint test", vi: "Thử khí bằng que đóm còn tàn đỏ" },
+  id: "lab-o2", poster: 3, title: { en: "The glowing splint test", vi: "Thử khí bằng que đóm còn tàn đỏ" },
   scenes: [
     { name: "Question", dur: 8, vi: "Que đóm chỉ còn tàn đỏ có thể bùng cháy trở lại không?", caps: [[0.8, 8, "Can a <b>glowing</b> splint burn again?"]],
       cam: [[0, [-0.9, 2.3, 2.9], [0.32, 2.0, 0]], [8, [0.3, 2.2, 2.0], [0.24, 1.97, 0]]] },

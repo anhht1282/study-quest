@@ -1,0 +1,103 @@
+// Film "Weather or climate?" - Science 8, topic 5.3 Weather and climate (s8-5-3).
+import { THREE, V, clamp, lerp, seg, lin, smooth, rng, mesh, sphere, cyl, std, real, LOOKS, glass, label, bench, studio, backdrop } from "./core.js";
+import { SKYNOISE } from "./eclipse.js";
+import { buildLand, buildCloud, buildRain } from "./watercycle.js";
+import { thermometer } from "./lab-endo.js";
+import { lathe, tube, steel } from "./lab-metalacid.js";
+
+const END = `\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n`, M4 = new THREE.Matrix4(), Q0 = new THREE.Quaternion();
+LOOKS.s853_grass = "float n = fbm(q * 1.7), f = vn(q * vec3(60., 9., 26.)), g = vn(q * vec3(24., 5., 70.)); hgt = .03 * f + .03 * g; tint = mix(vec3(.62, .70, .5), vec3(1.15, 1.1, .8), n * 1.2) * (.55 + .45 * f + .3 * g);";
+LOOKS.s853_cloth = "float w = vn(q * 85.), a = fbm(vec3(q.x * 2.2, q.y * .55, 2.)), f = sin(q.x * 13. + 9. * a), k = smoothstep(.1, -1.0, q.y); hgt = .0015 * w + .022 * f * (.25 + .75 * k); tint = vec3(.90 + .10 * f * (.3 + .7 * k)) * (.93 + .1 * w);";
+LOOKS.s853_paint = "float n = fbm(q * 5.), l = vn(vec3(q.x * 3., q.y * 50., q.z * 50.)); hgt = .002 * l; tint = vec3(.93 + .08 * n + .04 * l);";
+
+// ------------------------------------------------------------------ a weather station on a lawn
+function station(scene) {
+  const g = new THREE.Group(); scene.add(g); const lawn = new THREE.PlaneGeometry(60, 26, 100, 60); lawn.rotateX(-Math.PI / 2); mesh(lawn, real("s853_grass", "#4c6f30", { roughness: 1 }), g, 0, 0, -6).castShadow = false;
+  const u = { uT: { value: 0 }, uG: { value: 0 } }, sky = mesh(new THREE.PlaneGeometry(130, 60), new THREE.ShaderMaterial({ uniforms: u, depthWrite: false, vertexShader: "varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }", fragmentShader: "varying vec3 vW; uniform float uT, uG;" + SKYNOISE + `void main() { float h = clamp(vW.y / 26., 0., 1.); vec3 s = mix(vec3(.58, .74, .89), vec3(.10, .29, .68), pow(h, .7)); float p = 1. / (h + .22), n = fbm(vec3(vW.x * .055 * p + uT, h * 7. * p, uT * .3)), c = smoothstep(.47 - .10 * uG, .72 - .05 * uG, n) * smoothstep(-.05, .15, h); s = mix(s, vec3(.42, .52, .62), uG * .5); s = mix(s, mix(vec3(.97), vec3(.55, .60, .66), smoothstep(.62, .85, n) * (.5 + .5 * uG)), c * .9);
+    float t = 1.1 + 1.5 * vn(vec3(vW.x * .28, 1., 1.)) + .8 * vn(vec3(vW.x * 1.1, 5., 1.)) + .35 * vn(vec3(vW.x * 4., 9., 1.)); vec3 tr = vec3(.075, .14, .05) * (.65 + .8 * fbm(vec3(vW.xy * 1.2, 2.))); s = mix(s, mix(tr, s, .18), smoothstep(t + .12, t - .12, vW.y)); gl_FragColor = vec4(s, 1.);` + END + "}" }), g, 0, 27, -19); sky.castShadow = sky.receiveShadow = false; sky.renderOrder = -4;
+  // the white box with slats (its door is open) and two thermometers in the shade
+  const w = real("s853_paint", "#f4f5f2", { roughness: 0.5 }), b = new THREE.Group(); g.add(b); b.position.set(-1.35, 0, 0); const box = (x, y, z, X, Y, Z, p = b) => mesh(new THREE.BoxGeometry(x, y, z), w, p, X, Y, Z);
+  for (const x of [-0.68, 0.68]) for (const z of [-0.42, 0.42]) box(0.1, 2.75, 0.1, x, 1.375, z); box(1.5, 0.07, 0.98, 0, 1.3, 0); box(1.5, 0.05, 0.98, 0, 2.72, 0); const roof = box(1.75, 0.13, 1.25, 0, 2.86, 0); roof.rotation.x = 0.07; for (const s of [-1, 1]) box(1.36, 0.05, 0.05, 0, 0.55, s * 0.42);
+  for (let k = 0; k < 13; k++) { const y = 1.4 + k * 0.1; for (const s of [-1, 1]) { const o = box(0.022, 0.12, 0.78, s * 0.68, y, 0); o.rotation.z = s * 0.7; } const o = box(1.28, 0.12, 0.022, 0, y, -0.42); o.rotation.x = 0.7; }
+  const door = new THREE.Group(); b.add(door); door.position.set(-0.68, 0, 0.47); door.rotation.y = -2.0; for (const x of [0.04, 1.28]) box(0.07, 1.36, 0.05, x, 2.0, 0, door); for (const y of [1.36, 2.65]) box(1.3, 0.07, 0.05, 0.66, y, 0, door); for (let k = 0; k < 12; k++) { const o = box(1.2, 0.12, 0.02, 0.66, 1.46 + k * 0.1, 0, door); o.rotation.x = 0.7; }
+  const T = [-0.24, 0.24].map((x) => { const t = thermometer(b, { len: 1.12, max: 30, step: 10, y0: 0.2, top: 0.12, r: 0.13, minor: 2 }); (t.g || t).position.set(x, 1.42, -0.05); return t; });
+  // rain gauge
+  const st = steel("#b98a5a", 0.3), r = new THREE.Group(); g.add(r); r.position.set(0.75, 0, 0.75); r.scale.set(0.82, 0.95, 0.82); lathe([[0.001, 0.02], [0.3, 0.02], [0.3, 0.95], [0.325, 0.97], [0.325, 1.02], [0.29, 1.02], [0.27, 0.95], [0.04, 0.72], [0.001, 0.72]], st, r); lathe([[0.301, 0.4], [0.31, 0.41], [0.31, 0.45], [0.301, 0.46]], st, r);
+  // mast with cups and a wind vane
+  const m = new THREE.Group(), al = steel("#d7dcdf", 0.3), dark = std("#24292d", { roughness: 0.45 }); g.add(m); m.position.set(2.25, 0, -0.2); mesh(cyl(0.045, 0.055, 2.75, 24), al, m, 0, 1.37, 0); const arm = mesh(cyl(0.028, 0.028, 1.3, 16), al, m, 0, 2.62, 0); arm.rotation.z = Math.PI / 2; for (const s of [-1, 1]) mesh(cyl(0.035, 0.045, 0.3, 18), dark, m, s * 0.62, 2.76, 0);
+  const cups = new THREE.Group(); m.add(cups); cups.position.set(-0.62, 3.0, 0); mesh(cyl(0.05, 0.06, 0.12, 20), dark, cups); for (let k = 0; k < 3; k++) { const c = new THREE.Group(); cups.add(c); c.rotation.y = k * 2.0944; const q = mesh(cyl(0.013, 0.013, 0.36, 10), al, c, 0.18, 0, 0); q.rotation.z = Math.PI / 2; const h = mesh(new THREE.SphereGeometry(0.115, 28, 16, 0, 6.2832, 0, 1.5708), std("#1f2529", { roughness: 0.4, side: THREE.DoubleSide }), c, 0.42, 0, 0); h.rotation.x = Math.PI / 2; }
+  const vane = new THREE.Group(); m.add(vane); vane.position.set(0.62, 2.98, 0); mesh(cyl(0.045, 0.05, 0.12, 20), dark, vane); const rod = mesh(cyl(0.017, 0.017, 1.0, 12), al, vane); rod.rotation.z = Math.PI / 2; const tip = mesh(cyl(0, 0.06, 0.2, 20), std("#c8301f", { roughness: 0.4 }), vane, 0.56, 0, 0); tip.rotation.z = -Math.PI / 2; { const s = new THREE.Shape(); s.moveTo(-0.22, 0.02); s.lineTo(-0.36, 0.24); s.lineTo(-0.66, 0.24); s.lineTo(-0.56, 0); s.lineTo(-0.66, -0.24); s.lineTo(-0.36, -0.24); s.lineTo(-0.22, -0.02); s.closePath(); mesh(new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }), std("#c8301f", { roughness: 0.4, side: THREE.DoubleSide }), vane, 0, 0, -0.006); }
+  const tags = [["temperature", 1.62, -1.35, 3.28, 0.5], ["rain", 0.78, 0.75, 1.42, 0.75], ["wind", 0.84, 2.25, 3.52, 0]].map(([t, W, x, y, z]) => { const o = label(t, { w: W, h: 0.36, size: 0.72 }); o.position.set(x, y, z); o.castShadow = false; g.add(o); return o; });
+  return { g, u, T, cups, vane, tags, r };
+}
+
+// ------------------------------------------------------------------ thirty glass tubes: the rain of thirty years
+const RAIN = [92, 118, 84, 101, 73, 109, 126, 88, 97, 79, 112, 141, 95, 86, 104, 68, 99, 121, 90, 107, 83, 115, 96, 134, 77, 102, 89, 111, 94, 105], MEAN = RAIN.reduce((a, b) => a + b) / RAIN.length, TX = (k) => (k - 14.5) * 0.275, RISE = 0.0142;
+function tubes(scene) {
+  const g = new THREE.Group(); scene.add(g); g.add(bench(20, 8, "#8a5c3a")); const wood = real("wood", "#c39660", { roughness: 0.45, clearcoat: 0.3 }), s = new THREE.Shape(); { const W = 4.35, D = 0.24; s.moveTo(-W, -D); s.lineTo(W, -D); s.lineTo(W, D); s.lineTo(-W, D); s.closePath(); for (let k = 0; k < 30; k++) { const h = new THREE.Path(); h.absarc(TX(k), 0, 0.118, 0, 6.2832, true); s.holes.push(h); } }
+  mesh(new THREE.BoxGeometry(8.7, 0.16, 0.62), wood, g, 0, 0.08, 0); const pl = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: false, curveSegments: 18 }), wood, g, 0, 0.52, 0); pl.rotation.x = -Math.PI / 2; for (const x of [-4.27, 4.27]) mesh(new THREE.BoxGeometry(0.12, 0.5, 0.48), wood, g, x, 0.36, 0);
+  const P = [[0.001, 0], [0.06, 0.012], [0.095, 0.045], [0.105, 0.11], [0.105, 2.28], [0.122, 2.31], [0.118, 2.33], [0.095, 2.31], [0.092, 0.11], [0.05, 0.03], [0.001, 0.022]].map((p) => new THREE.Vector2(...p)), G = new THREE.InstancedMesh(new THREE.LatheGeometry(P, 28), glass("#e4f4f9", 1.05), 30), W = new THREE.InstancedMesh(cyl(0.088, 0.088, 1, 24), new THREE.MeshPhysicalMaterial({ color: "#2c8fd6", roughness: 0.08, clearcoat: 1, emissive: "#0b4f8e", emissiveIntensity: 0.35 }), 30);
+  G.renderOrder = 6; G.castShadow = false; W.castShadow = true; G.frustumCulled = W.frustumCulled = false; g.add(G, W); for (let k = 0; k < 30; k++) { M4.makeTranslation(TX(k), 0.165, 0); G.setMatrixAt(k, M4); }
+  const tag = (t, w, x, y, z, o = {}) => { const l = label(t, Object.assign({ w, h: 0.34, size: 0.74 }, o)); l.position.set(x, y, z); l.castShadow = false; g.add(l); return l; }; tag("year 1", 1.0, TX(0) + 0.32, 0.2, 0.33); tag("year 30", 1.12, TX(29) - 0.36, 0.2, 0.33);
+  const y0 = 0.2, lineM = std("#ff8a1f", { emissive: "#ff7a10", emissiveIntensity: 0.6, roughness: 0.4 }), bar = mesh(cyl(0.028, 0.028, 1, 14), lineM, g, 0, y0 + MEAN * RISE, 0.17); bar.rotation.z = Math.PI / 2; bar.castShadow = false; const al = tag("average", 1.25, -3.55, y0 + MEAN * RISE + 1.15, 0.2, { bg: "#ff8a1f", color: "#1d1206" });
+  return { g, set(n, p) { for (let k = 0; k < 30; k++) { const h = Math.max(0.0001, RAIN[k] * RISE * seg(n, k, k + 1.6)); M4.compose(V(TX(k), y0 + h / 2, 0), Q0, V(1, h, 1)); W.setMatrixAt(k, M4); } W.instanceMatrix.needsUpdate = true; const L = 8.5 * p; bar.visible = p > 0.01; bar.scale.y = Math.max(0.01, L); bar.position.x = -4.25 + L / 2; al.visible = p > 0.05; al.position.set(-3.5, y0 + MEAN * RISE + 0.95, 0.2); } };
+}
+
+// ------------------------------------------------------------------ clothes on a rail in a warm, wet place
+function clothes(scene) {
+  const g = new THREE.Group(); scene.add(g); const wall = mesh(new THREE.PlaneGeometry(24, 12), std("#cfd8d2", { roughness: 0.95 }), g, 0, 4, -1.5); wall.castShadow = false; const fl = bench(20, 9, "#a9825a"); g.add(fl); mesh(new THREE.BoxGeometry(24, 0.26, 0.06), std("#f3f2ec", { roughness: 0.6 }), g, 0, 0.13, -1.46);
+  const wood = real("wood", "#c79a63", { roughness: 0.5, clearcoat: 0.3 }), Y = 3.05, X = 2.75, rod = mesh(cyl(0.045, 0.045, X * 2 + 0.3, 20), wood, g, 0, Y, 0); rod.rotation.z = Math.PI / 2; const leg = (a, b) => { const A = V(...a), B = V(...b), o = mesh(cyl(0.045, 0.045, A.distanceTo(B), 18), wood, g); o.position.copy(A).lerp(B, 0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); }; for (const s of [-1, 1]) { leg([s * X, 0, 0.62], [s * X, Y + 0.12, -0.06]); leg([s * X, 0, -0.62], [s * X, Y + 0.12, 0.06]); } leg([-X, 0.5, 0.5], [X, 0.5, 0.5]); leg([-X, 0.5, -0.5], [X, 0.5, -0.5]);
+  const outline = (h) => { const s = new THREE.Shape(); h.forEach((p, i) => (i ? s.quadraticCurveTo(...(p.length > 2 ? p : [(h[i - 1].at(-2) + p[0]) / 2, (h[i - 1].at(-1) + p[1]) / 2, ...p])) : s.moveTo(...p))); return s; };
+  const TS = [[0, -0.15], [0.17, -0.14, 0.21, 0.02], [0.52, -0.10], [0.72, -0.18, 0.95, -0.52], [0.72, -0.66], [0.60, -0.46, 0.51, -0.42], [0.50, -0.95, 0.53, -1.5], [0, -1.56]], CO = [[0, -0.10], [0.15, -0.10, 0.2, 0.02], [0.52, -0.10], [0.74, -0.2, 0.90, -1.32], [0.68, -1.38], [0.58, -0.70, 0.53, -0.55], [0.54, -1.2, 0.66, -1.95], [0, -2.02]];
+  const both = (h) => { const m = h.slice(0, -1).reverse(), L = [h[0], ...h.slice(1)]; let prev = h.at(-1); for (const p of [h.at(-1)]) prev = p; const src = h.map((p) => [p.at(-2), p.at(-1)]), ctl = h.map((p) => (p.length > 2 ? [p[0], p[1]] : null)); for (let i = h.length - 2; i >= 0; i--) { const e = [-src[i][0], src[i][1]], c = ctl[i + 1]; L.push(c ? [-c[0], c[1], ...e] : e); } return outline(L); };
+  const cloth = (sh, color, thick, o = {}) => { const G = new THREE.ExtrudeGeometry(sh, { depth: thick, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.045, bevelSegments: 5, curveSegments: 20 }); G.translate(0, 0, -thick / 2); return new THREE.Mesh(G, real("s853_cloth", color, Object.assign({ roughness: 0.85, side: THREE.DoubleSide }, o))); };
+  const wire = steel("#c9ced2", 0.25), hang = (item) => { const h = new THREE.Group(); item.position.y = -0.36; item.castShadow = item.receiveShadow = true; h.add(item); g.add(h); h.position.y = Y + 0.02; tube([[-0.03, 0.02, 0], [0.0, 0.065, 0], [0.055, 0.045, 0], [0.06, -0.02, 0], [0.01, -0.09, 0], [0, -0.2, 0], [0, -0.32, 0]], 0.014, wire, h, 40, 10); tube([[-0.44, -0.47, 0], [-0.2, -0.375, 0], [0, -0.31, 0], [0.2, -0.375, 0], [0.44, -0.47, 0]], 0.034, wood, h, 40, 12); return h; };
+  const tee = both(TS), list = ["#d9534a", "#f1efe8", "#2f7fb8", "#4d9c6a", "#f0b53a", "#24425f"].map((c, k) => { const h = hang(cloth(tee, c, 0.05)); const col = mesh(new THREE.TorusGeometry(0.205, 0.022, 8, 40, Math.PI), std(c, { roughness: 0.8 }), h, 0, -0.33, 0.07); col.rotation.z = Math.PI; col.scale.y = 0.8; return h; });
+  // yellow raincoat with a hood, buttons and pockets
+  const yel = { roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25 }, coat = hang(cloth(both(CO), "#f2c11c", 0.10, yel)), ym = real("s853_cloth", "#f2c11c", yel), hood = mesh(sphere(0.3, 36, 24), ym, coat, 0, -0.33, -0.03); hood.scale.set(1.0, 0.72, 0.5); const hole = mesh(sphere(0.225, 32, 20), std("#9c7608", { roughness: 0.9 }), coat, 0, -0.35, 0.085); hole.scale.set(1, 0.62, 0.28);
+  const flap = mesh(new THREE.BoxGeometry(0.13, 1.72, 0.03), ym, coat, 0, -1.42, 0.108); flap.castShadow = false; for (let k = 0; k < 5; k++) { const o = mesh(cyl(0.032, 0.032, 0.02, 20), std("#4a3a10", { roughness: 0.4 }), coat, 0, -0.72 - k * 0.32, 0.13); o.rotation.x = Math.PI / 2; } for (const s of [-1, 1]) { const o = mesh(new THREE.BoxGeometry(0.27, 0.1, 0.035), ym, coat, s * 0.32, -1.62, 0.105); o.rotation.z = s * 0.05; }
+  // closed umbrella leaning on the rail
+  const um = new THREE.Group(); g.add(um); um.position.set(3.05, 0.02, 0.62); um.rotation.z = 0.10; um.rotation.x = -0.12; lathe([[0.001, 0], [0.014, 0.0], [0.014, 0.2], [0.02, 0.22], [0.085, 0.45], [0.12, 1.05], [0.135, 1.45], [0.12, 1.5], [0.02, 1.5]], real("s853_cloth", "#1f3f73", { roughness: 0.6 }), um, 16); mesh(cyl(0.018, 0.018, 0.5, 12), steel(), um, 0, 1.7, 0); tube([[0, 1.9, 0], [0, 2.08, 0], [0.05, 2.18, 0], [0.13, 2.18, 0], [0.18, 2.09, 0]], 0.034, wood, um, 40, 14); mesh(new THREE.TorusGeometry(0.125, 0.018, 8, 30), std("#16305a"), um, 0, 1.12, 0).rotation.x = Math.PI / 2;
+  return { g, list, coat };
+}
+
+export default {
+  id: "s8-5-3", book: "s8", sec: "5.3", title: { en: "Weather or climate?", vi: "Thời tiết hay khí hậu?" },
+  scenes: [
+    { name: "Question", dur: 8, vi: "Hôm nay trời mưa. Vậy khí hậu đã thay đổi chưa?", caps: [[0.8, 8, "It is raining today. Has the <b>climate</b> changed?"]],
+      cam: [[0, [0.6, 1.9, 9.6], [-0.9, 1.35, 0]], [8, [0.1, 1.6, 7.6], [-0.8, 1.2, 0]]] },
+    { name: "One day", dur: 14, stack: true, vi: "Thời tiết là trạng thái của khí quyển lúc này, ở đây. Nó có thể đổi trong vài giờ.", caps: [[0.8, 14, "<b>Weather</b> can change in a few hours."]],
+      cam: [[0, [0.5, 2.0, 9.8], [-0.4, 1.35, 0]], [14, [-0.5, 1.9, 9.2], [-0.6, 1.35, 0]]] },
+    { name: "Measure it", dur: 12, stack: true, vi: "Người ta đo thời tiết hằng ngày: nhiệt độ (trong hộp trắng có bóng râm), lượng mưa, gió. Ngành học về thời tiết là khí tượng học.", caps: [[0.8, 12, "Scientists <b>measure</b> the weather every day."], [7.6, 12, "This is <b>meteorology</b>."]],
+      cam: [[0, [-0.6, 2.2, 8.4], [-0.5, 1.5, 0]], [5, [0.6, 2.2, 9.6], [0.3, 1.42, 0]], [12, [1.0, 2.2, 9.5], [0.35, 1.42, 0]]] },
+    { name: "Thirty years", dur: 14, flow: true, vi: "Mỗi ống là lượng mưa của một năm (số liệu ví dụ, vẽ thu nhỏ). Năm nhiều, năm ít. Khí hậu là mức trung bình qua nhiều năm, thường hơn 30 năm.", caps: [[0.8, 7.4, "Each tube: the <b class='lo'>rain</b> of one year."], [7.8, 14, "The average of many years: <b class='hi'>climate</b>."]],
+      cam: [[0, [-3.0, 2.2, 5.4], [-2.3, 1.0, 0]], [6.6, [0.6, 2.4, 9.2], [0, 1.05, 0]], [14, [0.2, 2.2, 9.2], [0, 1.05, 0]]] },
+    { name: "Your clothes", dur: 12, stack: true, vi: "Ở nơi có khí hậu nóng ẩm, tủ đồ có nhiều áo mỏng. Còn hôm nay mặc gì thì phải xem thời tiết.", caps: [[0.8, 12, "<b class='hi'>Climate</b>: the clothes you own."], [5.4, 12, "<b class='lo'>Weather</b>: what you wear today."]],
+      cam: [[0, [-1.6, 2.4, 8.6], [-0.1, 1.65, 0]], [5.4, [0, 2.3, 8.2], [0.1, 1.6, 0]], [9, [0.7, 2.2, 7.7], [0.45, 1.45, 0]], [12, [0.7, 2.2, 7.7], [0.45, 1.45, 0]]] },
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "“Sáng nay gió rất mạnh.” Đó là nói về thời tiết hay khí hậu?", caps: [[0.6, 10, "This morning is very windy."], [2.4, 10, "<b>Weather</b> or <b>climate</b>?"], [10.5, 14, "<b class='big'>Weather!</b>"]],
+      cam: [[0, [1.3, 2.7, 4.6], [2.2, 2.65, 0]], [14, [2.6, 2.6, 4.3], [2.25, 2.62, 0]]] }
+  ],
+  async build(S) {
+    const { scene, hq } = S, fog = scene.fog = new THREE.Fog("#a7bccc", 13, 40), hor = new THREE.Color("#a9bfd0"); scene.background = hor;
+    const L = buildLand(S, scene), C = buildCloud(L.g, hq ? 95 : 60, 7), C2 = buildCloud(L.g, hq ? 50 : 30, 19, 1.7, 0.6, 0.8), C3 = buildCloud(L.g, hq ? 50 : 30, 33, 1.9, 0.6, 0.8), RN = buildRain(L.g, hq ? 3000 : 1400, 3.4, 1.8, 3.3), RF = buildRain(L.g, hq ? 700 : 350, 3.4, 1.2, 3.6, 21);
+    const hours = [["8 am"], ["11 am"], ["2 pm"], ["5 pm"]].map(([t]) => { const o = label(t, { w: 1.5, h: 0.58, size: 0.74, bg: "#16242f", color: "#ffffff" }); o.material = new THREE.MeshBasicMaterial({ map: o.material.map, transparent: true, fog: false, toneMapped: false }); o.position.set(-3.0, 2.92, 1.2); o.renderOrder = 12; L.g.add(o); return o; });
+    const ST = station(scene), TU = tubes(scene), CL = clothes(scene), sb = studio("#5f7f8e", "#2f4a59", "#12212b"), key0 = S.key.position.clone(), c1 = new THREE.Color("#8b979f");
+    return function frame(k, t, time) {
+      const val = k < 2, sta = k === 2 || k === 5; L.g.visible = val; ST.g.visible = sta; TU.g.visible = k === 3; CL.g.visible = k === 4; scene.background = k === 3 ? sb : hor;
+      S.key.position.copy(key0); S.key.color.set("#fff3e2"); S.key.intensity = 2.6; S.hemi.intensity = 0.45; S.rim.intensity = 1.2; S.fill.intensity = 0.6; scene.environmentIntensity = 0.6;
+      if (val) {
+        const wet = k === 0 ? 1 : seg(t, 5.6, 7.2) * (1 - seg(t, 9.6, 11.2)), cl = k === 0 ? 1 : seg(t, 2.6, 6.4) * (1 - 0.85 * seg(t, 10.0, 12.6)), grey = 0.75 * cl, d = k === 0 ? 0.6 : lin(t, 0, 14);
+        L.u.uT.value = time; L.u.uGrey.value = grey; fog.color.set("#a7bccc").lerp(c1, grey); S.key.position.set(lerp(7.5, -6.5, d), 5.5 + 4 * Math.sin(Math.PI * d), 4.5); S.key.intensity = lerp(3.4, 1.4, cl); S.key.color.set("#ffe0b8").lerp(new THREE.Color("#fff6ea"), Math.sin(Math.PI * d)); S.hemi.intensity = lerp(0.75, 0.6, cl); S.rim.intensity = 0.5; scene.environmentIntensity = 0.45;
+        const go = k === 0 ? 0 : lerp(-5.0, 4.6, lin(t, 1.5, 13.5)), dk = 0.9 * cl; C.m.visible = cl > 0.01; C.u.uAl.value = clamp(cl * 1.3); C.u.uDark.value = dk; C.u.uT.value = time; C.m.position.set(-1.2 + (k ? go * 0.35 : 0.03 * t), 3.15, -0.5); C2.m.visible = C3.m.visible = true; C2.u.uT.value = C3.u.uT.value = time; C2.u.uDark.value = C3.u.uDark.value = dk * 0.9; C2.m.position.set((k ? -2.4 : 1.6) + go * 0.3 + 0.02 * t, 3.7, -4.6); C3.m.position.set((k ? 5.0 : 4.6) + go * 0.3, 3.5, -4.0);
+        RN.m.visible = RF.m.visible = wet > 0.01; RN.m.position.set(-0.8, 3.1, 0.2); RF.m.position.set(-0.6, 3.6, 3.2); RN.u.uT.value = time; RF.u.uT.value = time * 1.1 + 3; RN.u.uA.value = wet; RF.u.uA.value = wet * 0.7;
+        const hr = t < 3.2 ? 0 : t < 6.4 ? 1 : t < 10.4 ? 2 : 3; hours.forEach((h, i) => { h.visible = k === 1 && i === hr; }); return;
+      }
+      if (sta) {
+        const q = k === 5; ST.u.uT.value = q ? time * 0.13 : time * 0.012; ST.u.uG.value = q ? 0.9 : 0.1; S.key.position.set(-5.5, 8.5, 7); S.key.intensity = q ? 2.4 : 3.1; S.hemi.intensity = 0.7; S.rim.intensity = 0.5; ST.T.forEach((o, i) => { o.set(i ? 18 : 21); if (o.face) o.face(S.camera); });
+        ST.cups.rotation.y = -(q ? t * 11 : t * 1.7); ST.vane.rotation.y = 0.35 + (q ? 0.16 * Math.sin(t * 3.1) + 0.10 * Math.sin(t * 7.3) : 0.22 * Math.sin(t * 0.7)); ST.tags.forEach((o, i) => { const p = q ? 0 : seg(t, 1.2 + i * 1.7, 1.9 + i * 1.7); o.visible = p > 0.02; o.scale.setScalar(Math.max(0.01, p)); o.rotation.y = 0.06; }); return;
+      }
+      if (k === 3) { S.rim.intensity = 2.2; TU.set(lerp(0, 33, lin(t, 1.0, 7.2)), seg(t, 7.8, 10.2)); return; }
+      S.key.position.set(-4, 8, 7.5); S.key.intensity = 2.9; S.hemi.intensity = 0.7; const f = seg(t, 5.8, 8.6); CL.list.forEach((h, i) => { h.position.x = lerp(-2.2 + i * 0.62, -2.35 + i * 0.4, f); h.rotation.y = lerp(0.72, 0.98, f) + 0.02 * Math.sin(t * 0.9 + i); }); CL.coat.position.x = lerp(1.9, 1.25, f); CL.coat.rotation.y = lerp(0.72, 0.05, f) + 0.05 * Math.sin((t - 8.6) * 2.4) * Math.exp(-Math.max(0, t - 8.6)) * (t > 8.6 ? 1 : 0);
+    };
+  }
+};
