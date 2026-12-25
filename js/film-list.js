@@ -198,5 +198,13 @@ MQ.FILM_LIST = [
   {"id":"m7-15-5","b":"7","s":"15.5","en":"How much card makes a gift box?","vi":"Cần bao nhiêu bìa để làm hộp quà?"},
   {"id":"m7-16-3","b":"7","s":"16.3","en":"How does a row become a pie chart?","vi":"Một hàng mũ thành biểu đồ tròn thế nào?"},
   {"id":"datastats","b":"7","s":"16.6","en":"Mode, median, mean and range","vi":"Mốt, trung vị, trung bình và khoảng biến thiên"},
-  {"id":"e8-1-6","b":"e8","s":"1.6","en":"How do you work out a new word?","vi":"Gặp từ lạ, em đoán nghĩa thế nào?"}
+  {"id":"e8-1-6","b":"e8","s":"1.6","en":"How do you work out a new word?","vi":"Gặp từ lạ, em đoán nghĩa thế nào?"},
+  {"id":"e8-2-3","b":"e8","s":"2.3","en":"How does the speaker feel?","vi":"Người nói đang cảm thấy thế nào?"},
+  {"id":"e8-3-2","b":"e8","s":"3.2","en":"Can a punctuation mark change the mood?","vi":"Một dấu câu đổi được giọng văn không?"},
+  {"id":"e8-4-5","b":"e8","s":"4.5","en":"Which word tells it best?","vi":"Nhiều từ gần nghĩa: chọn từ nào?"},
+  {"id":"e8-5-4","b":"e8","s":"5.4","en":"Could, should or must?","vi":"Lời khuyên: could, should hay must?"},
+  {"id":"e8-6-6","b":"e8","s":"6.6","en":"Can a digger be a dinosaur?","vi":"Máy xúc có thể là khủng long không?"},
+  {"id":"e8-7-6","b":"e8","s":"7.6","en":"Who took the sandwich?","vi":"Ai đã lấy chiếc bánh mì kẹp?"},
+  {"id":"e8-8-4","b":"e8","s":"8.4","en":"What does one phrase add?","vi":"Một cụm từ nhỏ thêm được điều gì?"},
+  {"id":"e8-9-4","b":"e8","s":"9.4","en":"How can one sentence show two actions?","vi":"Một câu kể hai hành động cùng lúc?"}
 ];
