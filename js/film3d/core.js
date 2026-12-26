@@ -195,8 +195,9 @@ export async function mountFilm(canvas, els, film, { hq = true } = {}) {
   function dispose() { scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => m.dispose()); if (o.dispose && o.isInstancedMesh) o.dispose(); }); renderer.dispose(); renderer.forceContextLoss(); }
   /** gets the shaders of every scene ready, side by side, without blocking the page */
   async function prepare(alive) {
-    renderer.debug.checkShaderErrors = false; const jobs = [];
-    for (let k = 0; k < starts.length; k++) { const t = film.scenes[k].dur * 0.6; pose(film.scenes[k].cam, t); frame(k, t, starts[k] + t); jobs.push(renderer.compileAsync(scene, camera)); }
+    renderer.debug.checkShaderErrors = false; const jobs = []; const draw = renderer.render; renderer.render = (s, c) => { jobs.push(renderer.compileAsync(s, c)); };   // a mirror pass: only get its shaders ready; drawing now would make the page wait for one after the other
+    for (let k = 0; k < starts.length; k++) for (const p of [0.3, 0.6, 0.8]) { const t = film.scenes[k].dur * p; pose(film.scenes[k].cam, t); frame(k, t, starts[k] + t); jobs.push(renderer.compileAsync(scene, camera)); }
+    renderer.render = draw;
     await Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 12000))]);
     for (let k = 0; k < starts.length && alive(); k++) for (const p of [0.3, 0.8]) { if (!alive()) return; renderAt(starts[k] + film.scenes[k].dur * p); await new Promise((r) => setTimeout(r)); }
   }
