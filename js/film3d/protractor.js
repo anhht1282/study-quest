@@ -63,17 +63,17 @@ const CORNER = QUAD.map((p, i) => { const dir = (q) => Math.atan2(q[1] - p[1], q
 export default {
   id: "protractor", title: { en: "What do angles around a point add up to?", vi: "Các góc quanh một điểm cộng lại bằng bao nhiêu?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Bốn góc cùng chung một đỉnh. Cộng lại thì được bao nhiêu độ?", caps: [[0.8, 8, "What do <b>angles</b> around a point add up to?"]],
+    { name: "Question", dur: 8, en: "These four angles share one vertex. How many degrees are there altogether?", vi: "Bốn góc cùng chung một đỉnh. Cộng lại thì được bao nhiêu độ?", caps: [[0.8, 8, "What do <b>angles</b> around a point add up to?"]],
       cam: [[0, [2.6, 6.2, 7.4], [-0.2, 0, 0.4]], [8, [0.2, 8.4, 6.0], [-0.2, 0, 0.45]]] },
-    { name: "Measure", dur: 14, stack: true, vi: "Đặt tâm thước đúng đỉnh góc, vạch 0° trùng một cạnh, rồi đọc số ở cạnh kia.", caps: [[0.8, 7.6, "Put the centre on the <b>vertex</b>."], [7.8, 14, "Start at 0°. Read <b class='hi'>50°</b>."]],
+    { name: "Measure", dur: 14, stack: true, en: "Put the centre of the protractor on the vertex, with zero along one side. Then read the number at the other side.", vi: "Đặt tâm thước đúng đỉnh góc, vạch 0° trùng một cạnh, rồi đọc số ở cạnh kia.", caps: [[0.8, 7.6, "Put the centre on the <b>vertex</b>."], [7.8, 14, "Start at 0°. Read <b class='hi'>50°</b>."]],
       cam: [[0, [0.2, 7.0, 5.0], [0.2, 0, -0.5]], [7, [0.2, 6.6, 4.4], [0.1, 0, -0.75]], [10.4, [1.0, 4.2, 1.9], [0.85, 0, -0.95]], [14, [1.0, 4.2, 1.9], [0.85, 0, -0.95]]] },
-    { name: "Straight line", dur: 11, vi: "Các góc trên một đường thẳng cộng lại bằng 180°.", caps: [[0.8, 11, "On a straight line:"], [4.6, 11, "50° + 130° = <b>180°</b>"]],
+    { name: "Straight line", dur: 11, en: "Angles on a straight line always add up to 180 degrees.", vi: "Các góc trên một đường thẳng cộng lại bằng 180°.", caps: [[0.8, 11, "On a straight line:"], [4.6, 11, "50° + 130° = <b>180°</b>"]],
       cam: [[0, [0.2, 6.4, 4.4], [0, 0, -0.75]], [11, [-0.2, 6.6, 4.0], [0, 0, -0.75]]] },
-    { name: "Around a point", dur: 13, stack: true, vi: "Hai thước ghép lại thành một vòng tròn: 180° + 180° = 360°.", caps: [[0.8, 13, "Around a point:"], [6.8, 13, "50° + 130° + 110° + 70° = <b>360°</b>"]],
+    { name: "Around a point", dur: 13, stack: true, en: "Two protractors together make a full circle. 180 plus 180 is 360 degrees.", vi: "Hai thước ghép lại thành một vòng tròn: 180° + 180° = 360°.", caps: [[0.8, 13, "Around a point:"], [6.8, 13, "50° + 130° + 110° + 70° = <b>360°</b>"]],
       cam: [[0, [0, 6.8, 4.0], [0, 0, -0.4]], [5, [0, 9.4, 4.6], [0, 0, 0.55]], [13, [0.6, 9.4, 4.4], [0, 0, 0.55]]] },
-    { name: "Quadrilateral", dur: 16, flow: true, stack: true, vi: "Tứ giác có bốn cạnh thẳng và bốn góc. Xé bốn góc ra rồi ghép quanh một điểm: vừa khít một vòng. Tứ giác nào cũng vậy.", caps: [[0.8, 5.0, "A <b>quadrilateral</b> has four angles."], [5.2, 10.2, "Tear off the corners. Put them together."], [10.4, 16, "75° + 70° + 100° + 115° = <b>360°</b>"], [12.4, 16, "True for <b>any</b> quadrilateral"]],
+    { name: "Quadrilateral", dur: 16, flow: true, stack: true, en: "A quadrilateral has four straight sides and four angles. Tear off the corners, and they fit around one point exactly. This works for any quadrilateral.", vi: "Tứ giác có bốn cạnh thẳng và bốn góc. Xé bốn góc ra rồi ghép quanh một điểm: vừa khít một vòng. Tứ giác nào cũng vậy.", caps: [[0.8, 5.0, "A <b>quadrilateral</b> has four angles."], [5.2, 10.2, "Tear off the corners. Put them together."], [10.4, 16, "75° + 70° + 100° + 115° = <b>360°</b>"], [12.4, 16, "True for <b>any</b> quadrilateral"]],
       cam: [[0, [-2.6, 6.2, 4.6], [-1.5, 0, 0.1]], [4.6, [-1.5, 7.0, 3.6], [-1.4, 0, 0.1]], [8, [0.1, 8.4, 3.6], [0.05, 0, 0.35]], [10.2, [0.2, 8.4, 3.6], [0.1, 0, 0.35]], [13, [1.4, 6.4, 3.1], [1.25, 0, 0.42]], [16, [1.6, 6.4, 3.0], [1.3, 0, 0.42]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Ba miếng ghép thành cả cái bánh. Miếng còn lại bao nhiêu độ?", caps: [[0.6, 10, "Three slices make a whole pizza."], [2.4, 10, "Find the <b>missing angle</b>."], [10.5, 14, "360° − 90° − 140° = <b class='big'>130°</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Three slices make a whole pizza. How many degrees is the missing angle?", ans: "It is 130 degrees!", vi: "Ba miếng ghép thành cả cái bánh. Miếng còn lại bao nhiêu độ?", caps: [[0.6, 10, "Three slices make a whole pizza."], [2.4, 10, "Find the <b>missing angle</b>."], [10.5, 14, "360° − 90° − 140° = <b class='big'>130°</b>"]],
       cam: [[0, [0.3, 6.6, 5.6], [0, 0, 0.15]], [14, [-0.3, 7.0, 5.0], [0, 0, 0.15]]] }
   ],
   async build(S) {

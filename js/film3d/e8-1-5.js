@@ -77,18 +77,18 @@ const at = (o, a, b) => [[o.x + a[0], a[1], a[2]], [o.x + b[0], b[1], b[2]]];
 export default {
   id: "e8-1-5", book: "e8", sec: "1.5", poster: 1, title: { en: "Same message, different words?", vi: "Cùng một thông báo, sao viết khác nhau?" },
   scenes: [
-    { name: "Two signs", dur: 14, flow: true, vi: "Hai tấm biển trên cùng một con phố báo cùng một tin: hôm nay không mở cửa, ngày mai hãy quay lại. Cách viết khác nhau ở đâu?", caps: [[10.4, 14, "What <b>changed</b>?"]],
+    { name: "Two signs", dur: 14, flow: true, en: "Two signs on one street give the same message: we are closed today, so come back tomorrow. How is the writing different?", vi: "Hai tấm biển trên cùng một con phố báo cùng một tin: hôm nay không mở cửa, ngày mai hãy quay lại. Cách viết khác nhau ở đâu?", caps: [[10.4, 14, "What <b>changed</b>?"]],
       cam: [[0, [0.6, 2.3, 13.5], [-0.6, 2.35, 0]], [3.4, ...plateShot], [7.4, ...plateShot], [9.6, ...boardShot], [14, ...boardShot]] },
-    { name: "Formal to informal", dur: 21, flow: true, vi: "Mỗi khối lật từ trang trọng sang thân mật: viết đủ cannot → viết tắt can’t (contraction); dấu chấm phẩy → gạch ngang; từ trang trọng → từ đơn giản; dấu chấm → dấu chấm than.",
+    { name: "Formal to informal", dur: 21, flow: true, en: "The language turns from formal to informal. “Cannot” becomes the contraction “can’t”, and the semi-colon becomes a dash. Formal words become simpler, and the full stop becomes an exclamation mark.", vi: "Mỗi khối lật từ trang trọng sang thân mật: viết đủ cannot → viết tắt can’t (contraction); dấu chấm phẩy → gạch ngang; từ trang trọng → từ đơn giản; dấu chấm → dấu chấm than.",
       caps: [[5.6, 8.0, "<b>contraction</b>"], [9.2, 11.6, "<b>dash</b>"], [12.8, 15.2, "<b>simpler</b> words"], [16.4, 18.6, "<b>exclamation mark</b>"]],
       cam: [[0, [RK.x + 0.9, 2.1, RK.z + 6.2], [RK.x, 1.44, RK.z]], [2.6, ...rackShot], [21, [RK.x + 0.1, 1.9, RK.z + 5.2], [RK.x, 1.48, RK.z]]] },
-    { name: "Names", dur: 14, flow: true, vi: "Thư viện viết cho mọi người đọc: formal language, nghiêm túc và tôn trọng. Quán cà phê nói chuyện với khách quen: informal language, thoải mái và gần gũi.",
+    { name: "Names", dur: 14, flow: true, en: "The library writes for everyone, so its formal language is serious and respectful. The café chats with regular customers, so its informal language is relaxed and friendly.", vi: "Thư viện viết cho mọi người đọc: formal language, nghiêm túc và tôn trọng. Quán cà phê nói chuyện với khách quen: informal language, thoải mái và gần gũi.",
       caps: [[1.4, 6.8, "<b>formal language</b>: serious"], [8.4, 14, "<b class='hi'>informal language</b>: friendly"]],
       cam: [[0, [-1.45, 1.75, 4.1], [-2.75, 1.6, 0]], [6.99, [-1.65, 1.75, 3.6], [-2.6, 1.62, 0]], [7, [1.1, 1.5, 6.2], [3.0, 1.05, 1.6]], [14, [1.35, 1.4, 5.7], [2.95, 0.98, 1.7]]] },
-    { name: "Audience", dur: 15, flow: true, vi: "Bạn nghỉ một buổi tập. Viết cho thầy cô: câu đầy đủ, trang trọng. Nhắn cho bạn thân: ngắn, viết tắt, dấu gạch ngang. Hãy nghĩ đến người đọc (audience) và mục đích (purpose) trước khi viết.",
+    { name: "Audience", dur: 15, flow: true, en: "You miss a practice. Write full, formal sentences to your teacher, but a short, informal message to a friend. Always think about your audience and your purpose first.", vi: "Bạn nghỉ một buổi tập. Viết cho thầy cô: câu đầy đủ, trang trọng. Nhắn cho bạn thân: ngắn, viết tắt, dấu gạch ngang. Hãy nghĩ đến người đọc (audience) và mục đích (purpose) trước khi viết.",
       caps: [[2.6, 7.2, "<b>audience</b>: a teacher"], [9.8, 15, "<b class='hi'>audience</b>: a friend"]],
       cam: [[0, ...at(DESK, [-0.9, 3.7, 3.3], [-0.75, 0, 0.1])], [7.2, ...at(DESK, [-0.8, 3.6, 3.0], [-0.75, 0, 0.1])], [9.2, ...at(DESK, [0.35, 3.9, 3.4], [0.15, 0, 0.12])], [15, ...at(DESK, [0.3, 3.8, 3.25], [0.15, 0, 0.12])]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Một tấm biển ở bờ ao trong công viên. Người viết chọn lối viết nào? Tìm dấu hiệu trong câu.", caps: [[0.8, 10, "<b>Formal</b> or <b>informal</b>?"], [10.6, 14, "<b class='big'>informal</b>: contractions, dash"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "This sign is beside a pond in a park. Is it formal or informal? Look for clues.", ans: "Right! Contractions and a dash: it’s informal.", vi: "Một tấm biển ở bờ ao trong công viên. Người viết chọn lối viết nào? Tìm dấu hiệu trong câu.", caps: [[0.8, 10, "<b>Formal</b> or <b>informal</b>?"], [10.6, 14, "<b class='big'>informal</b>: contractions, dash"]],
       cam: [[0, ...at(POND, [0.9, 1.75, 5.2], [0.35, 0.86, 0])], [4, ...at(POND, [0.6, 1.6, 4.5], [0.3, 0.88, 0])], [14, ...at(POND, [0.6, 1.6, 4.4], [0.3, 0.88, 0])]] },
   ],
   async build(S) {

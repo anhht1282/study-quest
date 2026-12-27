@@ -82,17 +82,17 @@ const T1 = [6.0, 0.75, 0.0];
 export default {
   id: "roundzoom", title: { en: "Rounding", vi: "Làm tròn số" },
   scenes: [
-    { name: "Question", dur: 9, stack: true, vi: "Chìa khoá dài 6.274 cm. Làm tròn đến 1 chữ số thập phân thì được số nào?", caps: [[0.8, 9, "The key: 6.274 cm"], [4.4, 9, "Round to <b>1 decimal place</b>."]],
+    { name: "Question", dur: 9, stack: true, en: "This key is 6.274 centimetres long. Round it to 1 decimal place.", vi: "Chìa khoá dài 6.274 cm. Làm tròn đến 1 chữ số thập phân thì được số nào?", caps: [[0.8, 9, "The key: 6.274 cm"], [4.4, 9, "Round to <b>1 decimal place</b>."]],
       cam: [[0, [1.6, 5.2, 7.4], [3.0, 0, 0.1]], [4.4, [3.2, 5.8, 6.6], [3.4, 0, 0.25]], [9, [4.4, 4.9, 5.3], [4.2, 0, 0.25]]] },
-    { name: "Zoom in", dur: 14, stack: true, vi: "Phóng to: 6.274 nằm giữa 6.2 và 6.3. Nó gần số nào hơn? Hãy nhìn vạch chính giữa.", caps: [[0.8, 7.6, "6.2 or 6.3?"], [7.6, 14, "It is past <b>halfway</b>."], [10.0, 14, "6.274 = <b>6.3</b> (1 d.p.)"]],
+    { name: "Zoom in", dur: 14, stack: true, en: "Zoom in. Our number is between 6.2 and 6.3. Look at the halfway mark: which one is nearer?", vi: "Phóng to: 6.274 nằm giữa 6.2 và 6.3. Nó gần số nào hơn? Hãy nhìn vạch chính giữa.", caps: [[0.8, 7.6, "6.2 or 6.3?"], [7.6, 14, "It is past <b>halfway</b>."], [10.0, 14, "6.274 = <b>6.3</b> (1 d.p.)"]],
       cam: [[0, [4.6, 4.9, 5.2], [4.6, 0, 0.3]], [3.4, [5.5, 6.1, 6.3], T1], [14, [6.3, 6.0, 6.1], T1]] },
-    { name: "Digit rule", dur: 13, stack: true, vi: "Quy tắc: nhìn chữ số ngay bên phải. Từ 5 trở lên thì tăng chữ số cần làm tròn thêm 1.", caps: [[0.8, 13, "Digit on the <b>right</b>: 7"], [5.6, 13, "5 or more: 2 → <b>3</b>"]],
+    { name: "Digit rule", dur: 13, stack: true, en: "Look at the digit just to the right. If it is 5 or more, the rounded digit goes up by 1.", vi: "Quy tắc: nhìn chữ số ngay bên phải. Từ 5 trở lên thì tăng chữ số cần làm tròn thêm 1.", caps: [[0.8, 13, "Digit on the <b>right</b>: 7"], [5.6, 13, "5 or more: 2 → <b>3</b>"]],
       cam: [[0, [-3.4, 2.6, 9.0], [0, 1.95, 0]], [4, [0.4, 2.2, 7.6], [0.1, 1.55, 0]], [13, [1.4, 2.2, 7.8], [0.1, 1.55, 0]]] },
-    { name: "Two places", dur: 13, stack: true, vi: "Làm tròn đến 2 chữ số thập phân: chữ số bên phải là 4, nhỏ hơn 5, nên giữ nguyên 6.27.", caps: [[0.8, 13, "2 d.p.: next digit is <b>4</b>"], [8.6, 13, "Less than 5: <b>6.27</b>"]],
+    { name: "Two places", dur: 13, stack: true, en: "For 2 decimal places, the next digit is 4. That is less than 5, so keep 6.27.", vi: "Làm tròn đến 2 chữ số thập phân: chữ số bên phải là 4, nhỏ hơn 5, nên giữ nguyên 6.27.", caps: [[0.8, 13, "2 d.p.: next digit is <b>4</b>"], [8.6, 13, "Less than 5: <b>6.27</b>"]],
       cam: [[0, [6.3, 6.1, 6.4], T1], [13, [5.6, 6.0, 6.1], T1]] },
-    { name: "At the shop", dur: 12, stack: true, vi: "Cân chỉ 1.286 kg. Khi nói chuyện, ta thường làm tròn: khoảng 1.3 kg.", caps: [[0.8, 12, "The scales show 1.286 kg."], [5.6, 12, "That is about <b>1.3 kg</b>."]],
+    { name: "At the shop", dur: 12, stack: true, en: "The scales show 1.286 kilograms. When we talk, we usually round it and say about 1.3 kilograms.", vi: "Cân chỉ 1.286 kg. Khi nói chuyện, ta thường làm tròn: khoảng 1.3 kg.", caps: [[0.8, 12, "The scales show 1.286 kg."], [5.6, 12, "That is about <b>1.3 kg</b>."]],
       cam: [[0, [-3.4, 4.0, 9.4], [0, 1.35, 0.3]], [5, [-1.2, 3.8, 8.4], [0, 1.4, 0.3]], [12, [0.8, 3.7, 8.1], [0, 1.4, 0.3]]] },
-    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Chỉ nhìn chữ số ngay bên phải của chữ số cần làm tròn.", caps: [[0.6, 10, "Round <b>7.348</b> to 1 decimal place."], [10.5, 14, "4 is less than 5: <b class='big'>7.3</b>"]],
+    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], en: "Look only at the digit to the right of the tenths. Does the tenths digit change?", ans: "Right! It rounds to 7.3.", vi: "Chỉ nhìn chữ số ngay bên phải của chữ số cần làm tròn.", caps: [[0.6, 10, "Round <b>7.348</b> to 1 decimal place."], [10.5, 14, "4 is less than 5: <b class='big'>7.3</b>"]],
       cam: [[0, [-1.2, 2.2, 8.2], [0, 1.6, 0]], [14, [1.0, 2.2, 7.8], [0, 1.6, 0]]] }
   ],
   async build(S) {

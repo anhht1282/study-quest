@@ -87,17 +87,17 @@ function kitchen(scene, dot) {
 export default {
   id: "e8-5-5", book: "e8", sec: "5.5", poster: 1, title: { en: "What makes a superhero story?", vi: "Truyện siêu anh hùng có gì đặc trưng?" },
   scenes: [
-    { name: "Hook", dur: 12, flow: true, vi: "Áo choàng, nóc nhà, trăng tròn: em nhận ra ngay thể loại. Những nét quen thuộc như thế gọi là quy ước thể loại (conventions).",
+    { name: "Hook", dur: 12, flow: true, en: "A cape, a rooftop, a full moon: you know this genre at once. Familiar features like these are called conventions.", vi: "Áo choàng, nóc nhà, trăng tròn: em nhận ra ngay thể loại. Những nét quen thuộc như thế gọi là quy ước thể loại (conventions).",
       caps: [[1.2, 5.6, "Who is this <b>superhero</b>?"], [7.6, 12, "<b>Conventions</b>: features we expect in a genre"]], cam: [[0, [-1.2, 0.7, 9.0], [0, 1.15, 0]], [5.6, [0, 0.75, 8.2], [0, 1.1, 0]], [12, [1.4, 1.05, 6.9], [0.0, 0.95, 0]]] },
-    { name: "Secret identity", dur: 13, flow: true, vi: "Danh tính bí mật: ban ngày là một chú bồ câu bình thường, ban đêm là siêu anh hùng. Càng khác nhau càng thú vị.",
+    { name: "Secret identity", dur: 13, flow: true, en: "By day, he is an ordinary pigeon. By night, he is a superhero. The bigger the difference, the more fun it is.", vi: "Danh tính bí mật: ban ngày là một chú bồ câu bình thường, ban đêm là siêu anh hùng. Càng khác nhau càng thú vị.",
       caps: [[9, 13, "<b>Secret identity</b>"]], cam: [[0, [0.9, 1.5, 11.0], [0.55, 1.5, 0]], [13, [0.6, 1.35, 10.0], [0.5, 1.5, 0]]] },
-    { name: "Backstory", dur: 13, flow: true, vi: "Backstory: chuyện đã xảy ra trước đó, giải thích vì sao nhân vật có siêu năng lực.",
+    { name: "Backstory", dur: 13, flow: true, en: "The backstory tells us what happened before the story began. It explains how the character got these special powers.", vi: "Backstory: chuyện đã xảy ra trước đó, giải thích vì sao nhân vật có siêu năng lực.",
       caps: [[8.6, 13, "<b>Backstory</b>: where the powers come from"]], cam: [[0, [-1.6, 1.3, 10.6], [-0.6, 2.4, 0]], [5, [-0.7, 1.3, 9.2], [0, 1.75, 0]], [13, [0.6, 1.3, 8.2], [0.05, 1.75, 0]]] },
-    { name: "Exaggeration", dur: 13, flow: true, vi: "Phóng đại (exaggeration): đổi một từ là chuyện thường thành chuyện không tưởng. Truyện siêu anh hùng rất thích phóng đại.",
+    { name: "Exaggeration", dur: 13, flow: true, en: "Change one word, and something ordinary becomes impossible. That is exaggeration, and superhero stories love it.", vi: "Phóng đại (exaggeration): đổi một từ là chuyện thường thành chuyện không tưởng. Truyện siêu anh hùng rất thích phóng đại.",
       caps: [[8.4, 13, "<b>Exaggeration</b>: better than reality"]], cam: [[0, [1.6, 6.6, 9.4], [0.1, 6.35, 0]], [4.2, [0.8, 6.5, 8.8], [0.1, 6.35, 0]], [6.0, [4.0, 5.8, 25], [0.1, 5.75, 0]], [13, [-1.0, 5.4, 23.5], [0.1, 5.75, 0]]] },
-    { name: "Light-hearted voice", dur: 14, flow: true, vi: "Giọng văn dí dỏm: một lời chen trong ngoặc cùng dấu ?! cho thấy người viết đang đùa với người đọc.",
+    { name: "Light-hearted voice", dur: 14, flow: true, en: "The writer adds a playful comment in brackets, with a question mark and an exclamation mark. This voice is joking with the reader.", vi: "Giọng văn dí dỏm: một lời chen trong ngoặc cùng dấu ?! cho thấy người viết đang đùa với người đọc.",
       caps: [[9.2, 14, "<b>Light-hearted voice</b>: playful, not serious"]], cam: [[0, [0.1, 1.5, 10.8], [0.5, 1.45, 0]], [14, [0.9, 1.4, 10.3], [0.6, 1.45, 0]]] },
-    { name: "Question", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Đồ vật hằng ngày cũng thành nhân vật được: chú rô-bốt hút bụi này đóng vai gì trong truyện siêu anh hùng?",
+    { name: "Question", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Everyday objects can be characters too. What part does this robot vacuum cleaner play in the story?", ans: "Yes! It is the supervillain.", vi: "Đồ vật hằng ngày cũng thành nhân vật được: chú rô-bốt hút bụi này đóng vai gì trong truyện siêu anh hùng?",
       caps: [[0.8, 10, "Which <b>convention</b>?"], [10.5, 14, "<b>a supervillain</b>"]], cam: [[0, [304.8, 2.5, 7.4], [301.3, 2.5, -4]], [14, [304.0, 2.4, 6.4], [301.2, 2.5, -4]]] }
   ],
   async build(S) {

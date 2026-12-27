@@ -94,17 +94,17 @@ function burette(parent) {
 export default {
   id: "titration", title: { en: "How do you make an alkali neutral?", vi: "Làm sao để kiềm trở thành trung tính?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Trong bình là một chất kiềm. Làm sao để nó trở thành trung tính?", caps: [[0.8, 8, "How do you make an <b>alkali</b> neutral?"]],
+    { name: "Question", dur: 8, en: "There is an alkali in this flask. How can you make it neutral?", vi: "Trong bình là một chất kiềm. Làm sao để nó trở thành trung tính?", caps: [[0.8, 8, "How do you make an <b>alkali</b> neutral?"]],
       cam: [[0, [3.4, 3.9, 14.6], [0, 3.35, 0]], [8, [-1.4, 3.3, 11.8], [0, 2.75, 0]]] },
-    { name: "Set up", dur: 12, vi: "Buret chứa acid, có vạch chia chính xác. Bình tam giác chứa kiềm và chất chỉ thị vạn năng.", caps: [[0.8, 12, "<b>Burette</b>: acid."], [6.2, 12, "Flask: alkali, <b class='lo'>pH 13</b>."]],
+    { name: "Set up", dur: 12, en: "The burette measures the acid exactly. The flask holds an alkali and some universal indicator.", vi: "Buret chứa acid, có vạch chia chính xác. Bình tam giác chứa kiềm và chất chỉ thị vạn năng.", caps: [[0.8, 12, "<b>Burette</b>: acid."], [6.2, 12, "Flask: alkali, <b class='lo'>pH 13</b>."]],
       cam: [[0, [-1.3, 6.3, 3.6], [0, 6.1, 0]], [4.6, [-0.4, 4.9, 3.7], [0, 4.9, 0]], [8.2, [1.4, 2.2, 5.8], [0, 1.0, 0]], [12, [0.6, 2.1, 5.5], [0, 1.0, 0]]] },
-    { name: "Neutralise", dur: 18, stack: true, vi: "Thêm acid từ từ và lắc bình: pH giảm dần. Khi đã thêm 25 cm³ acid, dung dịch có pH 7: trung tính.", caps: [[0.8, 18, "Add acid <b>slowly</b>: pH falls."], [12.4, 18, "25 cm³: <b>pH 7</b>, neutral."]],
+    { name: "Neutralise", dur: 18, stack: true, en: "Add the acid slowly and swirl the flask. The pH falls little by little. After 25 cubic centimetres of acid, it reaches pH 7. The solution is neutral.", vi: "Thêm acid từ từ và lắc bình: pH giảm dần. Khi đã thêm 25 cm³ acid, dung dịch có pH 7: trung tính.", caps: [[0.8, 18, "Add acid <b>slowly</b>: pH falls."], [12.4, 18, "25 cm³: <b>pH 7</b>, neutral."]],
       cam: [[0, [0.6, 2.4, 6.6], [0, 1.25, 0]], [4, [0.6, 2.3, 6.2], [0, 1.15, 0]], [8.6, [-0.8, 2.3, 5.8], [0, 1.0, 0]], [13.6, [0.4, 2.3, 5.6], [0, 0.95, 0]], [15.8, [0.2, 5.0, 3.5], [0, 4.78, 0]], [18, [0.1, 5.0, 3.3], [0, 4.78, 0]]] },
-    { name: "Too much", dur: 10, stack: true, vi: "Thêm quá 25 cm³, ví dụ 28 cm³: dung dịch có pH khoảng 6, trở thành acid yếu.", caps: [[0.8, 10, "A little <b>too much acid</b>:"], [4.6, 10, "<b class='hi'>pH 6</b>, weakly acidic."]],
+    { name: "Too much", dur: 10, stack: true, en: "A little too much acid! Now the pH is below 7, so the solution is weakly acidic.", vi: "Thêm quá một chút acid: pH xuống dưới 7, dung dịch có tính acid yếu.", caps: [[0.8, 10, "A little <b>too much acid</b>:"], [4.6, 10, "<b class='hi'>pH 6</b>, weakly acidic."]],
       cam: [[0, [1.0, 2.4, 6.0], [0, 1.1, 0]], [10, [-0.8, 2.2, 5.3], [0, 0.95, 0]]] },
-    { name: "Antacid", dur: 12, stack: true, vi: "Khi dạ dày có quá nhiều acid, em bị khó tiêu. Thuốc kháng acid (antacid) là kiềm nên trung hoà bớt acid. Cốc acid ở đây là mô hình.", caps: [[0.8, 12, "Too much <b class='hi'>stomach acid</b>?"], [4.4, 12, "An antacid <b>neutralises</b> it."]],
+    { name: "Antacid", dur: 12, stack: true, en: "Too much stomach acid gives you indigestion. An antacid is an alkali, so it neutralises some acid. This beaker is a model.", vi: "Khi dạ dày có quá nhiều acid, em bị khó tiêu. Thuốc kháng acid (antacid) là kiềm nên trung hoà bớt acid. Cốc acid ở đây là mô hình.", caps: [[0.8, 12, "Too much <b class='hi'>stomach acid</b>?"], [4.4, 12, "An antacid <b>neutralises</b> it."]],
       cam: [[0, [-2.2, 2.7, 6.2], [0.45, 0.8, 0]], [5, [-0.4, 2.5, 6.0], [0.45, 0.78, 0]], [12, [1.0, 2.3, 5.8], [0.4, 0.75, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Chất chỉ thị vạn năng có màu gì khi dung dịch trung tính?", caps: [[0.6, 10, "The flask is <b class='lo'>purple</b>."], [2.6, 10, "Is it neutral yet?"], [10.5, 14, "<b class='big'>No, add more acid!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], en: "What colour is universal indicator in a neutral solution? Is this flask neutral yet?", ans: "Not yet! Purple is alkaline, so add acid.", vi: "Chất chỉ thị vạn năng có màu gì khi dung dịch trung tính?", caps: [[0.6, 10, "The flask is <b class='lo'>purple</b>."], [2.6, 10, "Is it neutral yet?"], [10.5, 14, "<b class='big'>No, add more acid!</b>"]],
       cam: [[0, [-1.2, 2.5, 6.4], [0, 1.15, 0]], [10, [1.2, 2.3, 5.8], [0, 1.05, 0]], [10.01, [0.8, 2.5, 6.4], [0, 1.2, 0]], [14, [-0.8, 2.3, 5.8], [0, 1.05, 0]]] }
   ],
   async build(S) {

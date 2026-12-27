@@ -70,17 +70,17 @@ const WIDE = [[0, 4.8, 14.6], [0, 2.95, -3.2]], WB = [[39.8, 4.9, 13.8], [39.8, 
 export default {
   id: "e8-9-2", book: "e8", sec: "9.2", poster: 1, title: { en: "Can the shape of a poem tell a story?", vi: "Hình dạng bài thơ có kể chuyện được không?" },
   scenes: [
-    { name: "Question", dur: 7, vi: "Một nắm tuyết nhỏ lăn xuống đồi và lớn dần. Bài thơ có thể ‘lớn lên’ giống như nó không?", caps: [[0.6, 7, "Can the <b>shape</b> of a poem tell a story?"]],
+    { name: "Question", dur: 7, en: "A small snowball rolls and grows. Can a poem grow like that too?", vi: "Một nắm tuyết nhỏ lăn xuống đồi và lớn dần. Bài thơ có thể ‘lớn lên’ giống như nó không?", caps: [[0.6, 7, "Can the <b>shape</b> of a poem tell a story?"]],
       cam: [[0, [-4.0, 5.0, -4.6], [-5.15, 5.2, -9.6]], [7, [-2.4, 3.6, 2.6], [-5.0, 2.95, -5.2]]] },
-    { name: "Longer lines", dur: 14, flow: true, vi: "Bài thơ in xuống tuyết: quả cầu càng lớn, dòng thơ càng dài. Rồi dòng cuối chỉ có một từ: ‘stops’. Độ dài các dòng cũng kể chuyện.", caps: [[9.2, 14, "<b>uneven</b> lines"]],
+    { name: "Longer lines", dur: 14, flow: true, en: "As the snowball gets bigger, the lines get longer. Then the last line is one word: “stops”. The line lengths tell the story too.", vi: "Bài thơ in xuống tuyết: quả cầu càng lớn, dòng thơ càng dài. Rồi dòng cuối chỉ có một từ: ‘stops’. Độ dài các dòng cũng kể chuyện.", caps: [[9.2, 14, "<b>uneven</b> lines"]],
       cam: [[0, ...WIDE], [14, [0, 4.7, 14.0], [0, 2.95, -3.2]]] },
-    { name: "One sentence, one full stop", dur: 20, flow: true, vi: "Cả bài là một câu, một khổ. Dấu phẩy (cam) giữ cho quả cầu lăn tiếp; dấu chấm duy nhất nằm ở chỗ nó dừng. Nếu dòng nào cũng có dấu chấm, chuyển động bị ngắt mãi.", caps: [[1.0, 6.2, "one <b>sentence</b>"], [6.6, 10.6, "one <b class='hi'>full stop</b>"], [15.6, 20, "it keeps <b class='hi'>stopping</b>"]],
+    { name: "One sentence, one full stop", dur: 20, flow: true, en: "The whole poem is one sentence. The orange commas keep the snowball rolling, and the only full stop is where it stops. With a full stop on every line, the movement would keep breaking.", vi: "Cả bài là một câu, một khổ. Dấu phẩy (cam) giữ cho quả cầu lăn tiếp; dấu chấm duy nhất nằm ở chỗ nó dừng. Nếu dòng nào cũng có dấu chấm, chuyển động bị ngắt mãi.", caps: [[1.0, 6.2, "one <b>sentence</b>"], [6.6, 10.6, "one <b class='hi'>full stop</b>"], [15.6, 20, "it keeps <b class='hi'>stopping</b>"]],
       cam: [[0, ...WIDE], [10.99, [0, 4.7, 14.0], [0, 2.95, -3.2]], [11, ...WB], [20, [39.8, 4.8, 13.2], [39.8, 2.8, -3.4]]] },
-    { name: "Another form", dur: 12, flow: true, vi: "Nước nhỏ từng giọt thì cần hình thức khác: dòng thật ngắn, dấu chấm sau mỗi từ. Hình thức phải hợp với nội dung.", caps: [[8.0, 12, "<b>short lines</b>, many <b class='hi'>full stops</b>"]],
+    { name: "Another form", dur: 12, flow: true, en: "Dripping water needs a different form: very short lines, with a full stop after each word. The form must match the content.", vi: "Nước nhỏ từng giọt thì cần hình thức khác: dòng thật ngắn, dấu chấm sau mỗi từ. Hình thức phải hợp với nội dung.", caps: [[8.0, 12, "<b>short lines</b>, many <b class='hi'>full stops</b>"]],
       cam: [[0, [59.3, 2.5, 11.4], [59.5, 2.22, 0.6]], [12, [59.6, 2.45, 10.8], [59.6, 2.22, 0.6]]] },
-    { name: "Every day: a card", dur: 10, flow: true, vi: "Trên tấm thiệp, ba dòng thơ dài dần ra và tạo thành dáng cây thông: cấu trúc (structure) hỗ trợ ý nghĩa.", caps: [[3.4, 10, "<b>structure</b> supports meaning"]],
+    { name: "Every day: a card", dur: 10, flow: true, en: "On this card, the lines get longer and make a fir tree. The structure supports the meaning.", vi: "Trên tấm thiệp, ba dòng thơ dài dần ra và tạo thành dáng cây thông: cấu trúc (structure) hỗ trợ ý nghĩa.", caps: [[3.4, 10, "<b>structure</b> supports meaning"]],
       cam: [[0, [-60.9, 1.9, 6.4], [-60.05, 1.12, 0]], [10, [-59.9, 1.75, 5.9], [-60.05, 1.08, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Chiếc xe trượt sẽ lao một mạch xuống chân đồi. Cách viết nào hợp với chuyển động đó?", caps: [[0.5, 10, "Which fits the <b>sledge</b>?"], [10.6, 14, "<b>commas</b> keep it moving"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "The sledge will race down the hill without stopping. Which way of writing fits that movement?", ans: "Right! The commas keep it moving.", vi: "Chiếc xe trượt sẽ lao một mạch xuống chân đồi. Cách viết nào hợp với chuyển động đó?", caps: [[0.5, 10, "Which fits the <b>sledge</b>?"], [10.6, 14, "<b>commas</b> keep it moving"]],
       cam: [[0, [-2.8, 4.8, 7.0], [-3.4, 3.4, -6.4]], [3.4, ...QZ], [14, ...QZ]] }
   ],
   async build(S) {

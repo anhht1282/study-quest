@@ -24,17 +24,17 @@ const PROFILE = {
 export default {
   id: "transform", title: { en: "How do you translate a shape?", vi: "Tịnh tiến một hình là làm gì?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Làm sao đưa miếng gỗ tam giác đến chỗ mới mà không xoay, không lật?", caps: [[0.8, 8, "How do you <b>translate</b> a shape?"]],
+    { name: "Question", dur: 8, en: "How can you move this triangle without turning it or flipping it?", vi: "Làm sao đưa miếng gỗ tam giác đến chỗ mới mà không xoay, không lật?", caps: [[0.8, 8, "How do you <b>translate</b> a shape?"]],
       cam: [[0, [-3.4, 5.0, 6.6], [-0.2, 0, 0.3]], [8, [0.4, 8.2, 5.4], [0, 0, 0.32]]] },
-    { name: "Slide it", dur: 14, flow: true, vi: "Tịnh tiến là trượt hình: 5 ô sang phải rồi 2 ô xuống dưới. Hình ban đầu ABC gọi là vật (object), hình mới A′B′C′ là ảnh (image).", caps: [[0.8, 9.2, "<b>Slide</b> it:"], [1.4, 9.2, "<b class='lo'>5 squares right</b>,"], [5.6, 9.2, "<b class='hi'>2 squares down</b>"], [9.4, 14, "<b>Object</b> ABC <i>→</i> <b class='hi'>image</b> A′B′C′"]],
+    { name: "Slide it", dur: 14, flow: true, en: "Slide it 5 squares right and 2 squares down. The first shape is the object, and the new one is the image.", vi: "Tịnh tiến là trượt hình: 5 ô sang phải rồi 2 ô xuống dưới. Hình ban đầu ABC gọi là vật (object), hình mới A′B′C′ là ảnh (image).", caps: [[0.8, 9.2, "<b>Slide</b> it:"], [1.4, 9.2, "<b class='lo'>5 squares right</b>,"], [5.6, 9.2, "<b class='hi'>2 squares down</b>"], [9.4, 14, "<b>Object</b> ABC <i>→</i> <b class='hi'>image</b> A′B′C′"]],
       cam: [[0, [0.4, 8.2, 5.4], [0, 0, 0.32]], [14, [0.7, 8.4, 5.0], [0, 0, 0.32]]] },
-    { name: "Coordinates", dur: 13, flow: true, vi: "Cộng 5 vào hoành độ x, bớt 2 ở tung độ y. Đỉnh A′ của ảnh tương ứng với đỉnh A của hình ban đầu.", caps: [[0.8, 8.8, "<b class='lo'>x + 5</b>, <b class='hi'>y − 2</b>:"], [3.4, 8.8, "A (1, 3) <i>→</i> <b>A′ (6, 1)</b>"], [9.0, 13, "A′ <b>corresponds</b> to A."]],
+    { name: "Coordinates", dur: 13, flow: true, en: "Add 5 to the x-coordinate and subtract 2 from the y-coordinate. Each vertex of the image corresponds to a vertex of the object.", vi: "Cộng 5 vào hoành độ x, bớt 2 ở tung độ y. Đỉnh A′ của ảnh tương ứng với đỉnh A của hình ban đầu.", caps: [[0.8, 8.8, "<b class='lo'>x + 5</b>, <b class='hi'>y − 2</b>:"], [3.4, 8.8, "A (1, 3) <i>→</i> <b>A′ (6, 1)</b>"], [9.0, 13, "A′ <b>corresponds</b> to A."]],
       cam: [[0, [-0.8, 8.2, 5.0], [0, 0, 0.32]], [13, [0.6, 8.6, 4.5], [0, 0, 0.32]]] },
-    { name: "Not a translation", dur: 13, vi: "Xoay là phép quay, lật là phép đối xứng. Chỉ trượt mới là tịnh tiến.", caps: [[0.8, 4.5, "Turning is a <b class='hi'>rotation</b>."], [4.7, 8.6, "Flipping is a <b class='hi'>reflection</b>."], [8.8, 13, "Sliding is a <b>translation</b>."]],
+    { name: "Not a translation", dur: 13, en: "Turning is a rotation, and flipping is a reflection. Only sliding is a translation.", vi: "Xoay là phép quay, lật là phép đối xứng. Chỉ trượt mới là tịnh tiến.", caps: [[0.8, 4.5, "Turning is a <b class='hi'>rotation</b>."], [4.7, 8.6, "Flipping is a <b class='hi'>reflection</b>."], [8.8, 13, "Sliding is a <b>translation</b>."]],
       cam: [[0, [0.6, 7.0, 6.8], [0, 0.35, 0.1]], [13, [-0.4, 7.4, 6.4], [0, 0.35, 0.1]]] },
-    { name: "Chess", dur: 11, vi: "Quân tượng đi chéo: 4 ô sang phải và 4 ô lên. Mọi điểm của nó đi cùng một quãng.", caps: [[0.8, 11, "Bishop: <b class='lo'>4 right</b>, <b class='hi'>4 up</b>."], [6.4, 11, "Every part moves the same."]],
+    { name: "Chess", dur: 11, en: "The bishop moves diagonally: 4 squares right and 4 squares up. Every point on it moves the same distance.", vi: "Quân tượng đi chéo: 4 ô sang phải và 4 ô lên. Mọi điểm của nó đi cùng một quãng.", caps: [[0.8, 11, "Bishop: <b class='lo'>4 right</b>, <b class='hi'>4 up</b>."], [6.4, 11, "Every part moves the same."]],
       cam: [[0, [-2.6, 5.0, 7.0], [0, 0.2, 0.2]], [11, [1.6, 6.8, 6.2], [0.1, 0.2, 0.15]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Điểm P (7, 1) đi 3 ô sang trái và 4 ô lên. Toạ độ mới là gì?", caps: [[0.6, 10, "P (7, 1): 3 left, 4 up."], [2.4, 10, "Where is <b>P′</b>?"], [10.5, 14, "(7 − 3, 1 + 4) = <b class='big'>(4, 5)</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Point P moves 3 squares left and 4 squares up. What are its new coordinates?", ans: "Right! The new point is 4, 5.", vi: "Điểm P (7, 1) đi 3 ô sang trái và 4 ô lên. Toạ độ mới là gì?", caps: [[0.6, 10, "P (7, 1): 3 left, 4 up."], [2.4, 10, "Where is <b>P′</b>?"], [10.5, 14, "(7 − 3, 1 + 4) = <b class='big'>(4, 5)</b>"]],
       cam: [[0, [0.8, 8.3, 5.3], [0, 0, 0.32]], [14, [-0.4, 8.5, 4.9], [0, 0, 0.32]]] }
   ],
   async build(S) {

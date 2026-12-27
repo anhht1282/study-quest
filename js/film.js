@@ -31,9 +31,22 @@ MQ.film = (function () {
   let live = null;                                            // the film playing inside a lesson: one at a time (memory of a phone)
   function stopLive() { if (live) { const l = live; live = null; l(); } }
 
+  // Sound: a phone allows it only when the audio is started inside a tap, so it is woken before the film loads.
+  const MUTE = "mathquest.filmMute"; let ears = null;
+  const muted = function () { try { return localStorage.getItem(MUTE) === "1"; } catch (e) { return false; } };
+  const setMuted = function (m) { try { localStorage.setItem(MUTE, m ? "1" : "0"); } catch (e) { /* private window: not remembered */ } };
+  const session = function (type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* older phone */ } };   // like a video: heard with the ring switch off
+  function wake() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    try { ears = ears || new A(); session("playback"); ears.resume(); } catch (e) { ears = null; }
+    return ears;
+  }
+  function sleep() { if (ears) { const e = ears; setTimeout(function () { if (!playing) { e.suspend(); session("auto"); } }, 300); } }
+  let playing = 0;
+
   /** builds a film inside root; returns a function that ends it */
   function run(id, root, onFilm) {
-    const t = MQ.t; let P = null, alive = true;
+    const t = MQ.t, audio = wake(); let P = null, alive = true; playing++;
     const drop = function () { const p = P; P = null; if (p) p.dispose(); };
     const fail = function () { drop(); root.textContent = ""; root.appendChild(MQ.ui.h("p.film-msg", t("film.fail"))); };
     root.textContent = ""; root.appendChild(MQ.ui.h("p.film-msg", "⏳ " + t("film.loading")));
@@ -42,11 +55,11 @@ MQ.film = (function () {
       const film = m[1].default, vi = MQ.i18n.uiLang() === "vi", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (onFilm) onFilm(vi ? film.title.vi : film.title.en);
       return m[0].play(root, film, {
-        vi: vi, autoplay: !still, onLost: fail,
-        words: { play: t("film.play"), pause: t("film.pause"), prev: t("film.prev"), next: t("film.next"), seek: t("film.seek") }
+        vi: vi, autoplay: !still, onLost: fail, audio: audio, muted: muted(), onMute: setMuted,
+        words: { play: t("film.play"), pause: t("film.pause"), prev: t("film.prev"), next: t("film.next"), seek: t("film.seek"), mute: t("film.mute"), sound: t("film.sound") }
       }).then(function (p) { if (alive) P = p; else p.dispose(); });
     }).catch(function (e) { console.error(e); if (alive) fail(); });
-    return function () { alive = false; drop(); };
+    return function () { if (alive) playing--; alive = false; drop(); if (!playing) sleep(); };
   }
 
   /** the film as a part of the lesson: a picture that starts the film in its place, in every reading mode */

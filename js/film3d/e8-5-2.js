@@ -155,17 +155,17 @@ const HI = "class='hi'", LO = "class='lo'";
 export default {
   id: "e8-5-2", book: "e8", sec: "5.2", poster: 3, title: { en: "How can words switch on a city?", vi: "Từ ngữ thắp sáng thành phố thế nào?" },
   scenes: [
-    { name: "Hook", dur: 10, flow: true, vi: "Câu này đúng, nhưng con phố vẫn xám và phẳng. Nhà văn phải làm gì để người đọc thấy một thành phố ban đêm?",
+    { name: "Hook", dur: 10, flow: true, en: "This sentence is correct, but the street stays grey. How can a writer show us a city at night?", vi: "Câu này đúng, nhưng con phố vẫn xám và phẳng. Nhà văn phải làm gì để người đọc thấy một thành phố ban đêm?",
       caps: [[5.9, 10, "How can <b>words</b> switch on a city?"]], cam: [[0, [0.45, 1.35, 10.2], [0.05, 1.95, -6]], [10, [0.4, 1.35, 9.6], [0.05, 2.0, -6]]] },
-    { name: "Minor sentences", dur: 13, flow: true, vi: "Minor sentence là câu không có động từ chính. Mỗi câu ngắn đứng riêng như một bức ảnh: đồng hồ điểm nửa đêm, mưa rơi, một ngọn đèn.",
+    { name: "Minor sentences", dur: 13, flow: true, en: "A minor sentence has no main verb. Each one stands alone, like a photo: midnight strikes, rain falls, one lamp shines.", vi: "Minor sentence là câu không có động từ chính. Mỗi câu ngắn đứng riêng như một bức ảnh: đồng hồ điểm nửa đêm, mưa rơi, một ngọn đèn.",
       caps: [[9, 13, "<b>Minor sentences</b>: no main verb"]], cam: [[0, [-0.35, 1.3, 8.6], [-0.05, 2.5, -8]], [12.5, [-0.25, 1.25, 7.7], [-0.05, 2.45, -8]]] },
-    { name: "A list with commas", dur: 12, flow: true, vi: "Phép liệt kê: cứ sau mỗi dấu phẩy, mắt người đọc lại chuyển sang một vật khác, đều đều như tiếng mưa gõ.",
+    { name: "A list with commas", dur: 12, flow: true, en: "After each comma, your eye moves to something new. The steady rhythm is like the tapping of rain.", vi: "Phép liệt kê: cứ sau mỗi dấu phẩy, mắt người đọc lại chuyển sang một vật khác, đều đều như tiếng mưa gõ.",
       caps: [[8.6, 12, "A <b>list</b> with <b>commas</b>"]], cam: [[0, [1.15, 1.95, 6.95], [2.4, 1.42, 4.9]], [3.09, [1.1, 1.9, 6.7], [2.4, 1.42, 4.7]], [3.1, [-0.92, 0.86, 3.6], [-1.82, 0.56, 2.2]], [5.39, [-0.92, 0.84, 3.4], [-1.82, 0.56, 2.0]], [5.4, [0.55, 0.92, 6.35], [1.45, 0.4, 4.95]], [7.69, [0.62, 0.9, 6.25], [1.45, 0.4, 4.95]], [7.7, [-0.1, 0.5, 9.4], [0, 0.32, 4.5]], [12, [-0.05, 0.46, 8.9], [0, 0.32, 4]]] },
-    { name: "Simile", dur: 11, flow: true, vi: "Phép so sánh (simile) đặt con phố ướt bên cạnh một dòng sông: từ like làm người đọc thấy cả hai cùng lúc.",
+    { name: "Simile", dur: 11, flow: true, en: "This simile puts the wet street next to a river. The word “like” lets us see both together.", vi: "Phép so sánh (simile) đặt con phố ướt bên cạnh một dòng sông: từ like làm người đọc thấy cả hai cùng lúc.",
       caps: [[7.4, 11, "<b class='lo'>Simile</b>: a comparison"]], cam: [[0, [0.4, 1.3, 9.4], [0.05, 1.6, -4]], [10.6, [0.35, 1.3, 8.9], [0.05, 1.55, -4]]] },
-    { name: "Ellipsis, then all together", dur: 19, flow: true, vi: "Dấu chấm lửng bắt người đọc dừng lại và chờ. Khi các kĩ thuật kết hợp, chúng tạo một hiệu quả tổng thể: ở đây là thành phố yên bình.",
+    { name: "Ellipsis, then all together", dur: 19, flow: true, en: "An ellipsis makes the reader stop and wait. When techniques work together, they create one overall effect. Here, the city feels calm and peaceful.", vi: "Dấu chấm lửng bắt người đọc dừng lại và chờ. Khi các kĩ thuật kết hợp, chúng tạo một hiệu quả tổng thể: ở đây là thành phố yên bình.",
       caps: [[6.2, 8.8, "<b>Ellipsis</b>: a pause"], [15.4, 19, "Techniques <b>combined</b> → one <b>overall effect</b>: calm"]], cam: [[0, [0.3, 1.25, 8.9], [0, 1.75, -5]], [8.8, [0.25, 1.25, 8.6], [0, 1.75, -5]], [11.6, [0.4, 1.75, 9.6], [0.05, 1.95, -4]], [19, [0.3, 1.8, 9.3], [0.05, 1.9, -4]]] },
-    { name: "Question", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Chuyện hằng ngày: một tin nhắn cũng có thể kết hợp nhiều kĩ thuật. Hãy tìm hai kĩ thuật trong tin nhắn này.",
+    { name: "Question", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Even a text message can combine techniques. Which two techniques can you find in this one?", ans: "Yes! Minor sentences and a simile.", vi: "Chuyện hằng ngày: một tin nhắn cũng có thể kết hợp nhiều kĩ thuật. Hãy tìm hai kĩ thuật trong tin nhắn này.",
       caps: [[0.8, 10, "Which <b>two</b> techniques?"], [10.5, 14, "<b>Minor sentences</b> + <b class='lo'>simile</b>"]], cam: [[0, [200.7, 2.9, 9.0], [200.6, 1.75, 0]], [14, [200.5, 2.85, 8.8], [200.57, 1.76, 0]]] }
   ],
   async build(S) {

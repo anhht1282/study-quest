@@ -23,17 +23,17 @@ const JU = 0.2, CX = 0.2, CU = 0.78;   // jar: units per cm; chart: left edge of
 export default {
   id: "linegraph", title: { en: "What does the graph of y = 2x − 1 look like?", vi: "Đồ thị của y = 2x − 1 trông như thế nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Hàm số này sẽ vẽ ra hình gì trên lưới toạ độ?", caps: [[0.8, 8, "What does the <b>graph</b> of y = 2x − 1 look like?"]],
+    { name: "Question", dur: 8, en: "What shape does this function make on a coordinate grid?", vi: "Hàm số này sẽ vẽ ra hình gì trên lưới toạ độ?", caps: [[0.8, 8, "What does the <b>graph</b> of y = 2x − 1 look like?"]],
       cam: [[0, [4.4, 1.8, 10.8], [0.3, 0.05, 0]], [8, [0.8, 0.6, 12.2], [0, 0.05, 0]]] },
-    { name: "Table of values", dur: 13, vi: "Chọn vài giá trị x rồi tính y: nhân 2, trừ 1.", caps: [[0.8, 13, "Choose <b class='lo'>x</b>."], [2.6, 13, "Work out <b class='hi'>y</b>: double it, subtract 1."]],
+    { name: "Table of values", dur: 13, en: "Choose some values of x. To find y, multiply x by 2, then subtract 1.", vi: "Chọn vài giá trị x rồi tính y: nhân 2, trừ 1.", caps: [[0.8, 13, "Choose <b class='lo'>x</b>."], [2.6, 13, "Work out <b class='hi'>y</b>: double it, subtract 1."]],
       cam: [[0, [1.6, 0.6, 9.4], [1.6, 0.25, 0]], [13, [2.8, 0.4, 8.4], [2.3, 0.3, 0]]] },
-    { name: "Plot points", dur: 13, vi: "Mỗi cặp (x, y) là toạ độ của một điểm: đi ngang 2, rồi đi lên 3.", caps: [[0.8, 13, "Plot each pair:"], [1.6, 13, "<b class='lo'>2 across</b>,"], [3.8, 13, "<b class='hi'>3 up</b>"]],
+    { name: "Plot points", dur: 13, en: "Each pair of values gives the coordinates of one point. For this one, go across 2, then up 3.", vi: "Mỗi cặp (x, y) là toạ độ của một điểm: đi ngang 2, rồi đi lên 3.", caps: [[0.8, 13, "Plot each pair:"], [1.6, 13, "<b class='lo'>2 across</b>,"], [3.8, 13, "<b class='hi'>3 up</b>"]],
       cam: [[0, [0.2, 0.8, 8.8], [-0.7, 0.5, 0]], [6.5, [-0.2, 0.7, 8.4], [-0.8, 0.5, 0]], [13, [0.6, 0.6, 11.8], [0, 0.1, 0]]] },
-    { name: "Straight line", dur: 11, vi: "Căng sợi chỉ qua các điểm: tất cả nằm trên một đường thẳng. Đường thẳng còn kéo dài mãi.", caps: [[0.8, 11, "All the points lie on a <b>straight line</b>."]],
+    { name: "Straight line", dur: 11, en: "Stretch a thread through the points. They all lie on one straight line, and it goes on forever.", vi: "Căng sợi chỉ qua các điểm: tất cả nằm trên một đường thẳng. Đường thẳng còn kéo dài mãi.", caps: [[0.8, 11, "All the points lie on a <b>straight line</b>."]],
       cam: [[0, [-3.4, 0.6, 9.6], [-0.9, 0.05, 0]], [7, [1.2, 0.7, 11.2], [-0.5, 0.05, 0]], [11, [1.2, 0.7, 11.2], [-0.5, 0.05, 0]]] },
-    { name: "Filling a jar", dur: 13, vi: "Nước dâng đều, nên đồ thị chiều cao theo thời gian cũng là đường thẳng: y = 3x + 2.", caps: [[0.8, 7.6, "Starts at 2 cm. Rises <b>3 cm</b> each minute."], [7.8, 13, "Water height: <b class='hi'>y = 3x + 2</b>"]],
+    { name: "Filling a jar", dur: 13, en: "The water rises steadily, so the graph of height against time is a straight line too.", vi: "Nước dâng đều, nên đồ thị chiều cao theo thời gian cũng là đường thẳng: y = 3x + 2.", caps: [[0.8, 7.6, "Starts at 2 cm. Rises <b>3 cm</b> each minute."], [7.8, 13, "Water height: <b class='hi'>y = 3x + 2</b>"]],
       cam: [[0, [-0.8, 2.9, 9.0], [0.3, 1.9, 0]], [13, [1.2, 2.7, 8.8], [0.4, 1.9, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Điểm này nằm ngoài tờ giấy. Hãy thay x = 10 vào hàm số.", caps: [[0.6, 10, "Is the point (10, 19) on this <b>line</b>?"], [10.5, 14, "2 × 10 − 1 = 19. <b class='big'>Yes!</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "This point is off the paper. Put 10 into the function. Is the point on the line?", ans: "Yes! Double 10, minus 1, is 19.", vi: "Điểm này nằm ngoài tờ giấy. Hãy thay x = 10 vào hàm số.", caps: [[0.6, 10, "Is the point (10, 19) on this <b>line</b>?"], [10.5, 14, "2 × 10 − 1 = 19. <b class='big'>Yes!</b>"]],
       cam: [[0, [-0.6, 0.6, 12.2], [0, 0.05, 0]], [14, [1.0, 0.6, 11.8], [0, 0.05, 0]]] }
   ],
   async build(S) {

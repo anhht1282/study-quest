@@ -93,17 +93,17 @@ const TY = 2.74, C0 = 22, C1 = 32;
 export default {
   id: "lab-candle", poster: 5, title: { en: "How can a flame warm cooking oil?", vi: "Ngọn lửa làm dầu ăn nóng lên thế nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Một ngọn nến nhỏ có thể làm nóng dầu ăn. Bằng cách nào?", caps: [[0.8, 8, "How can a flame <b>warm</b> cooking oil?"]],
+    { name: "Question", dur: 8, en: "One small candle can heat cooking oil. How does it do that?", vi: "Một ngọn nến nhỏ có thể làm nóng dầu ăn. Bằng cách nào?", caps: [[0.8, 8, "How can a flame <b>warm</b> cooking oil?"]],
       cam: [[0, [-3.0, 1.9, 6.6], [0, 1.45, 0]], [8, [2.6, 2.3, 9.6], [0, 2.15, 0]]] },
-    { name: "Measure first", dur: 11, vi: "Đo và ghi nhiệt độ dầu ăn lúc đầu. Số đo là ví dụ.", caps: [[0.8, 11, "Cooking oil in a beaker."], [5.6, 11, "Start: <b>22 °C</b>"]],
+    { name: "Measure first", dur: 11, en: "First measure the temperature of the oil and write it down. The readings here are only examples.", vi: "Đo và ghi nhiệt độ dầu ăn lúc đầu. Số đo là ví dụ.", caps: [[0.8, 11, "Cooking oil in a beaker."], [5.6, 11, "Start: <b>22 °C</b>"]],
       cam: [[0, [2.6, 4.2, 10.6], [0, 3.0, 0]], [3.6, [1.8, 4.2, 9.8], [0, 3.1, 0]], [6.6, [0.6, 5.0, 4.9], [0.2, 4.35, 0]], [11, [0.3, 5.0, 4.7], [0.2, 4.35, 0]]] },
-    { name: "Burning", dur: 13, vi: "Gỗ của que diêm dự trữ hóa năng. Đốt cháy là một quá trình: hóa năng chuyển thành nhiệt năng và ánh sáng.", caps: [[0.8, 13, "Burning wood changes energy:"], [4.6, 13, "chemical → <b class='hi'>thermal</b> + <b>light</b>"]],
+    { name: "Burning", dur: 13, en: "The wood of a match stores chemical energy. Burning is a process that changes it into thermal energy and light.", vi: "Gỗ của que diêm dự trữ hóa năng. Đốt cháy là một quá trình: hóa năng chuyển thành nhiệt năng và ánh sáng.", caps: [[0.8, 13, "Burning wood changes energy:"], [4.6, 13, "chemical → <b class='hi'>thermal</b> + <b>light</b>"]],
       cam: [[0, [2.6, 2.4, 7.0], [1.1, 0.8, 0.2]], [2.6, [2.0, 2.2, 6.2], [0.8, 1.0, 0.3]], [4.6, [1.2, 2.3, 5.2], [0.55, 1.55, 0.4]], [7.8, [0.8, 2.3, 5.2], [0.4, 1.55, 0.4]], [10.0, [-0.6, 2.4, 6.6], [-0.75, 1.35, 0]], [13, [-0.9, 2.4, 6.8], [-0.75, 1.35, 0]]] },
-    { name: "Heating", dur: 15, vi: "Khuấy bằng đũa thủy tinh, đọc nhiệt độ mỗi phút. Dừng lại khi dầu nóng thêm 10 °C.", caps: [[0.8, 15, "<b class='hi'>Thermal energy</b> goes into the oil."], [9.6, 15, "22 → <b>32 °C</b>"]],
+    { name: "Heating", dur: 15, en: "Stir with a glass rod, and read the temperature every minute. Stop when the oil is 10 degrees hotter than at the start.", vi: "Khuấy bằng đũa thủy tinh, đọc nhiệt độ mỗi phút. Dừng lại khi dầu nóng thêm 10 °C.", caps: [[0.8, 15, "<b class='hi'>Thermal energy</b> goes into the oil."], [9.6, 15, "22 → <b>32 °C</b>"]],
       cam: [[0, [3.4, 3.0, 11.0], [0.35, 2.45, 0]], [3.6, [1.8, 2.5, 8.4], [0.1, 2.4, 0]], [7.6, [0.8, 4.6, 5.6], [0.15, 4.1, 0]], [15, [0.2, 5.2, 5.9], [0.3, 4.62, 0]]] },
-    { name: "Gas cooker", dur: 11, vi: "Bếp ga cũng vậy: hóa năng trong khí ga chuyển thành nhiệt năng, rồi truyền sang nồi và thức ăn.", caps: [[0.8, 11, "Gas cooker: chemical → <b class='hi'>thermal</b>"], [5.4, 11, "The soup gets hot."]],
+    { name: "Gas cooker", dur: 11, en: "The gas stores chemical energy. It changes into thermal energy, which passes into the pan and the food.", vi: "Bếp ga cũng vậy: hóa năng trong khí ga chuyển thành nhiệt năng, rồi truyền sang nồi và thức ăn.", caps: [[0.8, 11, "Gas cooker: chemical → <b class='hi'>thermal</b>"], [5.4, 11, "The soup gets hot."]],
       cam: [[0, [-2.8, 1.7, 7.2], [0, 1.1, 0]], [4.6, [-0.6, 1.9, 6.8], [0, 1.25, 0]], [11, [2.0, 4.8, 6.6], [0, 1.45, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Gỗ đang cháy: hóa năng chuyển thành những dạng năng lượng nào?", caps: [[0.6, 10, "This wood stores <b>chemical energy</b>."], [2.6, 10, "What does it change into?"], [10.5, 14, "<b class='big'>Thermal energy and light!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, en: "This wood is burning. What kinds of energy does its chemical energy change into?", ans: "It changes into thermal energy and light.", vi: "Gỗ đang cháy: hóa năng chuyển thành những dạng năng lượng nào?", caps: [[0.6, 10, "This wood stores <b>chemical energy</b>."], [2.6, 10, "What does it change into?"], [10.5, 14, "<b class='big'>Thermal energy and light!</b>"]],
       cam: [[0, [-3.4, 2.4, 9.0], [0, 1.25, 0]], [14, [2.6, 2.2, 8.2], [0, 1.25, 0]]] }
   ],
   build(S) {

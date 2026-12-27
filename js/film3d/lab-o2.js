@@ -11,17 +11,17 @@ function forest() { return backdrop((c) => { const l = c.createLinearGradient(0,
 export default {
   id: "lab-o2", poster: 3, title: { en: "The glowing splint test", vi: "Thử khí bằng que đóm còn tàn đỏ" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Que đóm chỉ còn tàn đỏ có thể bùng cháy trở lại không?", caps: [[0.8, 8, "Can a <b>glowing</b> splint burn again?"]],
+    { name: "Question", dur: 8, en: "This splint has only a glowing tip. Can it burst into flame again?", vi: "Que đóm chỉ còn tàn đỏ có thể bùng cháy trở lại không?", caps: [[0.8, 8, "Can a <b>glowing</b> splint burn again?"]],
       cam: [[0, [-0.9, 2.3, 2.9], [0.32, 2.0, 0]], [8, [0.3, 2.2, 2.0], [0.24, 1.97, 0]]] },
-    { name: "Make a gas", dur: 13, vi: "Đeo kính bảo hộ. Cho một thìa manganese dioxide màu đen vào hydrogen peroxide: có khí thoát ra.", caps: [[0.8, 13, "hydrogen peroxide + <b>manganese dioxide</b>"], [7.0, 13, "A gas bubbles out."]],
+    { name: "Make a gas", dur: 13, en: "Wear safety glasses. Add a spoonful of black manganese dioxide to hydrogen peroxide, and a gas bubbles out.", vi: "Đeo kính bảo hộ. Cho một thìa manganese dioxide màu đen vào hydrogen peroxide: có khí thoát ra.", caps: [[0.8, 13, "hydrogen peroxide + <b>manganese dioxide</b>"], [7.0, 13, "A gas bubbles out."]],
       cam: [[0, [1.1, 2.6, 7.6], [0.7, 1.6, 0]], [4.4, [0.5, 2.8, 6.8], [0.45, 1.65, 0]], [6.2, [0.4, 2.5, 6.2], [0.35, 1.4, 0]], [10, [-0.2, 1.7, 4.2], [0.05, 1.0, 0]], [13, [-0.4, 1.7, 4.0], [0.05, 1.0, 0]]] },
-    { name: "Glowing splint", dur: 11, vi: "Châm que đóm rồi thổi tắt ngọn lửa, sao cho đầu que vẫn còn đỏ.", caps: [[0.8, 11, "Light a splint. Blow it out."], [5.8, 11, "Keep the tip <b class='hi'>glowing</b>."]],
+    { name: "Glowing splint", dur: 11, en: "Light the splint, then blow out the flame. The tip must still glow red.", vi: "Châm que đóm rồi thổi tắt ngọn lửa, sao cho đầu que vẫn còn đỏ.", caps: [[0.8, 11, "Light a splint. Blow it out."], [5.8, 11, "Keep the tip <b class='hi'>glowing</b>."]],
       cam: [[0, [-0.6, 3.1, 4.8], [0.5, 2.95, 0]], [5, [-0.2, 3.1, 4.0], [0.4, 2.9, 0]], [11, [0.2, 3.0, 2.7], [0.28, 2.75, 0]]] },
-    { name: "Relight", dur: 13, vi: "Đưa đầu que còn đỏ vào miệng ống: que bùng cháy trở lại. Khí đó là oxygen.", caps: [[0.8, 5.0, "Put it in the test tube."], [5.4, 13, "It <b class='hi'>relights</b>!"], [8.6, 13, "The gas is <b class='lo'>oxygen</b>."]],
+    { name: "Relight", dur: 13, en: "Put the glowing tip into the mouth of the tube. It bursts into flame again, so the gas is oxygen.", vi: "Đưa đầu que còn đỏ vào miệng ống: que bùng cháy trở lại. Khí đó là oxygen.", caps: [[0.8, 5.0, "Put it in the test tube."], [5.4, 13, "It <b class='hi'>relights</b>!"], [8.6, 13, "The gas is <b class='lo'>oxygen</b>."]],
       cam: [[0, [-0.4, 2.7, 6.2], [0.3, 2.2, 0]], [4.4, [-0.4, 2.8, 4.4], [0.1, 2.35, 0]], [8.4, [-0.3, 2.8, 4.4], [0.1, 2.35, 0]], [13, [0.6, 2.6, 5.4], [0.1, 2.0, 0]]] },
-    { name: "Campfire", dur: 13, vi: "Oxygen giúp các chất cháy. Thổi thêm không khí vào bếp lửa thì lửa bùng lên.", caps: [[0.8, 13, "<b>Oxygen</b> helps things burn."], [5.4, 13, "More air: bigger flames."]],
+    { name: "Campfire", dur: 13, en: "Oxygen helps substances burn. When you blow more air into a fire, the flames grow.", vi: "Oxygen giúp các chất cháy. Thổi thêm không khí vào bếp lửa thì lửa bùng lên.", caps: [[0.8, 13, "<b>Oxygen</b> helps things burn."], [5.4, 13, "More air: bigger flames."]],
       cam: [[0, [-2.0, 1.9, 6.6], [0, 1.0, 0]], [6, [-0.6, 1.7, 6.0], [0, 1.05, 0]], [13, [1.4, 1.8, 6.4], [0, 1.2, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], vi: "Hai que đóm đều chỉ còn tàn đỏ. Ống nào chứa oxygen?", caps: [[0.6, 10, "Two glowing splints."], [2.4, 10, "Which tube holds <b>oxygen</b>?"], [10.5, 14, "<b class='big'>A: the splint relit!</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], en: "Both splints had only a glowing tip. Which tube contains oxygen?", ans: "Tube A! Its splint burst into flame.", vi: "Hai que đóm đều chỉ còn tàn đỏ. Ống nào chứa oxygen?", caps: [[0.6, 10, "Two glowing splints."], [2.4, 10, "Which tube holds <b>oxygen</b>?"], [10.5, 14, "<b class='big'>A: the splint relit!</b>"]],
       cam: [[0, [-0.6, 2.3, 7.8], [0.1, 1.55, 0]], [10, [0.6, 2.3, 7.5], [0.1, 1.55, 0]], [10.01, [-0.9, 2.7, 4.6], [-0.65, 2.15, 0]], [14, [-0.6, 2.7, 4.2], [-0.7, 2.15, 0]]] }
   ],
   async build(S) {

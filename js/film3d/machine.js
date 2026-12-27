@@ -44,17 +44,17 @@ const io = (a, b) => "<b class='lo'>Input</b> " + a + " <i>→</i> " + b, out = 
 export default {
   id: "machine", title: { en: "What does a function machine do?", vi: "Máy hàm số làm gì với một số?" },
   scenes: [
-    { name: "Question", dur: 16, flow: true, stack: true, vi: "Máy hàm số một bước: số đưa vào gọi là input, số đi ra gọi là output. Máy này nhân mọi số với 4.", caps: [[0.8, 3.6, "What does a <b>function machine</b> do to a number?"], [3.8, 8.8, io(2, "× " + MUL)], [6.0, 8.8, out(2 * MUL)], [9.2, 16, io(5, "× " + MUL)], [13.4, 16, out(5 * MUL)]],
+    { name: "Question", dur: 16, flow: true, stack: true, en: "The number that goes in is the input. The number that comes out is the output. This one-step machine multiplies every number by 4.", vi: "Máy hàm số một bước: số đưa vào gọi là input, số đi ra gọi là output. Máy này nhân mọi số với 4.", caps: [[0.8, 3.6, "What does a <b>function machine</b> do to a number?"], [3.8, 8.8, io(2, "× " + MUL)], [6.0, 8.8, out(2 * MUL)], [9.2, 16, io(5, "× " + MUL)], [13.4, 16, out(5 * MUL)]],
       cam: [[0, [-4.6, 2.8, 7.2], [-1.0, 1.55, 0]], [4, [-0.6, 2.6, 8.4], [0, 1.6, 0]], [16, [0.6, 2.6, 8.4], [0, 1.6, 0]]] },
-    { name: "Mapping", dur: 13, flow: true, vi: "Biểu đồ ánh xạ: vẽ mũi tên từ mỗi input ở thước trên đến output của nó ở thước dưới. Vẫn là hàm số nhân 4.", caps: [[0.8, 4.0, "The same function in a <b>mapping diagram</b>"], ...MAPS.map((n, i) => [4.2 + i * 2.8, i < 2 ? 6.8 + i * 2.8 : 13, `${n} <b>maps</b> to <b class='hi'>${n * MUL}</b>`])],
+    { name: "Mapping", dur: 13, flow: true, en: "In a mapping diagram, an arrow goes from each input on the top line to its output below. The function still multiplies by 4.", vi: "Biểu đồ ánh xạ: vẽ mũi tên từ mỗi input ở thước trên đến output của nó ở thước dưới. Vẫn là hàm số nhân 4.", caps: [[0.8, 4.0, "The same function in a <b>mapping diagram</b>"], ...MAPS.map((n, i) => [4.2 + i * 2.8, i < 2 ? 6.8 + i * 2.8 : 13, `${n} <b>maps</b> to <b class='hi'>${n * MUL}</b>`])],
       cam: [[0, [-2.2, 6.6, 7.6], [0, 0, 0.2]], [4, [-0.3, 9.5, 5.2], [0, 0, 0.12]], [13, [0.25, 9.6, 5.0], [0, 0, 0.12]]] },
-    { name: "Two steps", dur: 12, vi: "Hai máy nối nhau: nhân 2 trước, rồi cộng 5.", caps: [[0.8, 12, "3 × 2 = <b class='lo'>6</b>"], [7.4, 12, "<i>→</i> 6 + 5 = <b class='hi'>11</b>"]],
+    { name: "Two steps", dur: 12, en: "Now two machines are joined together. First multiply by 2, then add 5.", vi: "Hai máy nối nhau: nhân 2 trước, rồi cộng 5.", caps: [[0.8, 12, "3 × 2 = <b class='lo'>6</b>"], [7.4, 12, "<i>→</i> 6 + 5 = <b class='hi'>11</b>"]],
       cam: [[0, [-1.6, 2.6, 8.8], [-0.5, 1.55, 0]], [12, [1.2, 2.6, 8.8], [0.2, 1.55, 0]]] },
-    { name: "Backwards", dur: 14, vi: "Muốn tìm input thì đi ngược lại, dùng phép tính ngược: trừ 5, rồi chia 2.", caps: [[0.8, 14, "<b>Inverse operations</b>:"], [6.0, 14, "17 − 5 = 12,"], [9.8, 14, "12 ÷ 2 = <b class='lo'>6</b>"]],
+    { name: "Backwards", dur: 14, en: "To find the input, go backwards and use inverse operations. Subtract 5 first, then divide by 2.", vi: "Muốn tìm input thì đi ngược lại, dùng phép tính ngược: trừ 5, rồi chia 2.", caps: [[0.8, 14, "<b>Inverse operations</b>:"], [6.0, 14, "17 − 5 = 12,"], [9.8, 14, "12 ÷ 2 = <b class='lo'>6</b>"]],
       cam: [[0, [1.6, 2.6, 8.8], [0.3, 1.55, 0]], [14, [-1.0, 2.6, 8.8], [-0.2, 1.55, 0]]] },
-    { name: "Egg trays", dur: 11, vi: "Mỗi khay 12 quả trứng. Số khay là input, số trứng là output.", caps: [[0.8, 11, "<b class='lo'>3 trays</b> <i>→</i> × 12"], [6.6, 11, "<i>→</i> <b class='hi'>36 eggs</b>"]],
+    { name: "Egg trays", dur: 11, en: "Each tray holds 12 eggs. The number of trays is the input, and the number of eggs is the output.", vi: "Mỗi khay 12 quả trứng. Số khay là input, số trứng là output.", caps: [[0.8, 11, "<b class='lo'>3 trays</b> <i>→</i> × 12"], [6.6, 11, "<i>→</i> <b class='hi'>36 eggs</b>"]],
       cam: [[0, [-2.2, 3.6, 5.6], [0, 0.1, 0.1]], [11, [1.4, 4.6, 5.0], [0, 0.1, 0.2]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Output là 19. Hãy đi ngược lại để tìm input.", caps: [[0.6, 10, "× 2, then + 5. Output: 19."], [2.4, 10, "Find the <b>input</b>."], [10.5, 14, "19 − 5 = 14, 14 ÷ 2 = <b class='big'>7</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "The output is 19. Work backwards through the machine. What was the input?", ans: "Right! The input was 7.", vi: "Output là 19. Hãy đi ngược lại để tìm input.", caps: [[0.6, 10, "× 2, then + 5. Output: 19."], [2.4, 10, "Find the <b>input</b>."], [10.5, 14, "19 − 5 = 14, 14 ÷ 2 = <b class='big'>7</b>"]],
       cam: [[0, [0.9, 2.6, 9.0], [0, 1.55, 0]], [14, [-0.9, 2.6, 9.0], [0, 1.55, 0]]] }
   ],
   async build(S) {

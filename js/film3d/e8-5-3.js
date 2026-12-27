@@ -83,17 +83,17 @@ const LO = "class='lo'", HI = "class='hi'";
 export default {
   id: "e8-5-3", book: "e8", sec: "5.3", poster: 2, title: { en: "Do people really talk like this?", vi: "Ngoài đời người ta có nói thế không?" },
   scenes: [
-    { name: "Hook", dur: 11, flow: true, vi: "Câu này đúng ngữ pháp từng chữ, nhưng nghe như máy nói. Người thật nói chuyện hiếm khi trôi chảy như vậy.",
+    { name: "Hook", dur: 11, flow: true, en: "Every word here is correct, but it sounds like a machine. Real people rarely speak so smoothly.", vi: "Câu này đúng ngữ pháp từng chữ, nhưng nghe như máy nói. Người thật nói chuyện hiếm khi trôi chảy như vậy.",
       caps: [[6.4, 11, "Do people really <b>talk</b> like this?"]], cam: [[0, [16, 47, 46], [1, 57.5, -20]], [11, [11, 48, 42], [0, 57.5, -20]]] },
-    { name: "Filler", dur: 13, flow: true, vi: "Filler là từ đệm lấp chỗ ngập ngừng, như er, um, you know. Ở đây người nói dừng lại vì sương còn che, chưa nhìn rõ.",
+    { name: "Filler", dur: 13, flow: true, en: "Fillers are words like “er”, “um” and “you know”. Here the speaker pauses, because the mist makes it hard to see clearly.", vi: "Filler là từ đệm lấp chỗ ngập ngừng, như er, um, you know. Ở đây người nói dừng lại vì sương còn che, chưa nhìn rõ.",
       caps: [[8.6, 13, "<b class='lo'>Filler</b>: fills a pause"]], cam: [[0, [0.95, 50.35, 4.3], [0.25, 49.05, -4]], [13, [0.8, 50.3, 3.8], [0.35, 49.0, -4]]] },
-    { name: "Discourse markers", dur: 13, flow: true, vi: "Discourse marker là từ mở ra một phần mới của lời nói, như right, so, well. Mỗi từ ở đây bắt đầu một việc mới.",
+    { name: "Discourse markers", dur: 13, flow: true, en: "Discourse markers, like “right”, “so” and “well”, open a new part of our speech. Here, each one starts a new job.", vi: "Discourse marker là từ mở ra một phần mới của lời nói, như right, so, well. Mỗi từ ở đây bắt đầu một việc mới.",
       caps: [[8.4, 13, "<b class='hi'>Discourse marker</b>: new section"]], cam: [[0, [4.6, 40.6, 9.6], [0, 41.35, 0]], [13, [3.6, 40.4, 10.2], [0, 41.05, 0]]] },
-    { name: "Phonetic spelling and elision", dur: 15, flow: true, vi: "Phonetic spelling: viết theo âm nghe được. Elision: bỏ bớt chữ, dấu nháy đứng vào chỗ thiếu. Chỉ dùng trong lời thoại, không dùng trong bài văn trang trọng.",
+    { name: "Phonetic spelling and elision", dur: 15, flow: true, en: "Phonetic spelling shows how a word sounds. In elision, an apostrophe replaces the missing letters. Use them in dialogue, but not in formal writing.", vi: "Phonetic spelling: viết theo âm nghe được. Elision: bỏ bớt chữ, dấu nháy đứng vào chỗ thiếu. Chỉ dùng trong lời thoại, không dùng trong bài văn trang trọng.",
       caps: [[4.4, 7.3, "<b>Phonetic spelling</b>: as it sounds"], [11.2, 15, "<b>Elision</b>: a letter left out"]], cam: [[0, [7.5, 1.7, 30], [0.5, 9.3, -6]], [15, [6, 1.6, 26.5], [0.5, 7.3, -6]]] },
-    { name: "Two voices", dur: 13, flow: true, vi: "Hai người, hai cách nói: người ở xe nói gần tiếng Anh chuẩn (standard English), phi công nói thoải mái. Lời thoại cho ta biết tính cách nhân vật.",
+    { name: "Two voices", dur: 13, flow: true, en: "The person at the van speaks almost standard English. The pilot sounds more relaxed. The way they speak shows their character.", vi: "Hai người, hai cách nói: người ở xe nói gần tiếng Anh chuẩn (standard English), phi công nói thoải mái. Lời thoại cho ta biết tính cách nhân vật.",
       caps: [[1.6, 4.9, "<b>Standard English</b>"], [8.6, 13, "How they speak shows <b>character</b>"]], cam: [[0, [1.2, 1.75, 12.2], [0.6, 2.05, -2]], [13, [0.6, 1.7, 11.2], [0.5, 2.0, -2]]] },
-    { name: "Question", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Chuyện hằng ngày: nghe lại tin nhắn thoại của mình, em sẽ thấy nhiều từ như thế. Từ nào ở đây là từ đệm?",
+    { name: "Question", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Listen to your own voice messages, and you will hear many fillers. Which word is the filler here?", ans: "That’s right! “Um” fills a pause.", vi: "Chuyện hằng ngày: nghe lại tin nhắn thoại của mình, em sẽ thấy nhiều từ như thế. Từ nào ở đây là từ đệm?",
       caps: [[0.8, 10, "Which word is a <b>filler</b>?"], [10.5, 14, "<b class='big'>um</b> fills a pause"]], cam: [[0, [2.6, 1.25, 5.2], [0.35, 0.86, 1.6]], [14, [2.2, 1.2, 4.7], [0.35, 0.86, 1.6]]] }
   ],
   async build(S) {

@@ -102,17 +102,17 @@ function buildSea(scene) {
 export default {
   id: "numberline", poster: 4, title: { en: "Adding and subtracting integers", vi: "Cộng và trừ số nguyên" },
   scenes: [
-    { name: "Question", dur: 11, stack: true, vi: "Trời đang 2 °C rồi lạnh thêm 5 độ. Nhiệt độ mới là số nào?", caps: [[0.8, 11, "2 °C, then 5 degrees colder"], [5.6, 11, "<b>2 + −5</b>"]],
+    { name: "Question", dur: 11, stack: true, en: "It is 2 degrees Celsius, and then it gets 5 degrees colder. What is the new temperature?", vi: "Trời đang 2 °C rồi lạnh thêm 5 độ. Nhiệt độ mới là số nào?", caps: [[0.8, 11, "2 °C, then 5 degrees colder"], [5.6, 11, "<b>2 + −5</b>"]],
       cam: [[0, [3.6, 0.2, 18.4], [0, 0.25, 0]], [4.6, [1.8, 0.1, 9.8], [0.25, -0.35, 0]], [11, [1.2, -0.1, 9.4], [0.25, -0.4, 0]]] },
-    { name: "Number line", dur: 11, stack: true, vi: "Xoay ngang nhiệt kế, em có một trục số. Bên trái số 0 là số âm, bên phải là số dương.", caps: [[0.8, 11, "Turn it: a <b>number line</b>."], [5.4, 11, "<b class='lo'>negative integers</b>  0  <b class='hi'>positive integers</b>"]],
+    { name: "Number line", dur: 11, stack: true, en: "Turn the thermometer sideways to make a number line. Negative numbers are left of zero, and positive numbers are right.", vi: "Xoay ngang nhiệt kế, em có một trục số. Bên trái số 0 là số âm, bên phải là số dương.", caps: [[0.8, 11, "Turn it: a <b>number line</b>."], [5.4, 11, "<b class='lo'>negative integers</b>  0  <b class='hi'>positive integers</b>"]],
       cam: [[0, [0.4, 0.2, 15.6], [0, -0.1, 0]], [4.6, [0, 0.4, 12], [0, -0.7, 0]], [11, [0, 0.8, 9.6], [0, -0.65, 0]]] },
-    { name: "Add a negative", dur: 13, stack: true, vi: "Cộng số âm thì đi sang trái. Từ 2 đi 5 bước sang trái.", caps: [[0.8, 13, "Add <b>−5</b>: move 5 to the <b>left</b>."], [8.6, 13, "2 + −5 = <b>−3</b>"]],
+    { name: "Add a negative", dur: 13, stack: true, en: "To add a negative number, move left. Start at 2 and take 5 steps to the left.", vi: "Cộng số âm thì đi sang trái. Từ 2 đi 5 bước sang trái.", caps: [[0.8, 13, "Add <b>−5</b>: move 5 to the <b>left</b>."], [8.6, 13, "2 + −5 = <b>−3</b>"]],
       cam: [[0, [0.9, 1.0, 9.6], [0.2, -0.55, 0]], [3, [0.5, 0.9, 8.0], [-0.2, -0.5, 0]], [8, [-0.8, 0.8, 7.6], [-0.3, -0.5, 0]], [13, [-1.0, 0.8, 7.2], [-0.4, -0.5, 0]]] },
-    { name: "Subtract a negative", dur: 14, stack: true, vi: "Trừ một số nguyên là cộng số đối (inverse) của nó. Số đối của −4 là 4, nên đi sang phải.", caps: [[0.8, 14, "Subtract: <b>add the inverse</b>."], [3.2, 14, "−3 − −4 = −3 + 4 "], [9.8, 14, "= <b>1</b>"]],
+    { name: "Subtract a negative", dur: 14, stack: true, en: "To subtract an integer, add its inverse. The inverse of −4 is 4, so you move right.", vi: "Trừ một số nguyên là cộng số đối (inverse) của nó. Số đối của −4 là 4, nên đi sang phải.", caps: [[0.8, 14, "Subtract: <b>add the inverse</b>."], [3.2, 14, "−3 − −4 = −3 + 4 "], [9.8, 14, "= <b>1</b>"]],
       cam: [[0, [-1.2, 0.8, 8.4], [-0.7, -0.6, 0]], [4.4, [-0.9, 0.8, 7.8], [-0.6, -0.6, 0]], [10, [0.2, 0.8, 7.8], [-0.4, -0.6, 0]], [14, [0.4, 0.8, 7.6], [-0.4, -0.6, 0]]] },
-    { name: "Submarine", dur: 12, stack: true, vi: "Tàu ngầm ở độ cao −40 m, nổi lên 30 m: cộng 30.", caps: [[0.8, 12, "Submarine: −40 m, rises 30 m"], [7.8, 12, "−40 + 30 = <b>−10</b>"]],
+    { name: "Submarine", dur: 12, stack: true, en: "The submarine is at −40 metres. It rises 30 metres, so add 30.", vi: "Tàu ngầm ở độ cao −40 m, nổi lên 30 m: cộng 30.", caps: [[0.8, 12, "Submarine: −40 m, rises 30 m"], [7.8, 12, "−40 + 30 = <b>−10</b>"]],
       cam: [[0, [0.6, 2.0, 11.4], [0.3, 0.0, 0]], [2.6, [0.6, 2.0, 10.2], [0.4, -0.05, 0]], [7.6, [0.2, 2.1, 10.2], [0.4, 0.7, 0]], [12, [0.0, 2.1, 9.8], [0.4, 0.75, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Đi sang trái hay sang phải? Dừng ở số nào?", caps: [[0.6, 10, "Start at −2."], [1.8, 10, "<b>−2 − −6 = ?</b>"], [10.5, 14, "−2 + 6 = <b class='big'>4</b>"]],
+    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], en: "Do you move left or right? Which number do you stop at?", ans: "Move right 6 steps. You stop at 4!", vi: "Đi sang trái hay sang phải? Dừng ở số nào?", caps: [[0.6, 10, "Start at −2."], [1.8, 10, "<b>−2 − −6 = ?</b>"], [10.5, 14, "−2 + 6 = <b class='big'>4</b>"]],
       cam: [[0, [-0.8, 0.8, 9.2], [0, -0.55, 0]], [10, [0.5, 0.8, 8.8], [0.2, -0.55, 0]], [14, [0.9, 0.8, 8.4], [0.4, -0.55, 0]]] }
   ],
   async build(S) {

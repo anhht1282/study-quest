@@ -77,21 +77,21 @@ const GATE = [[0, 1.72, 9.3], [0, 1.72, 0]], TRAIL = [[-0.1, 3.75, 6.3], [0, 1.1
 export default {
   id: "e8-4-5", book: "e8", sec: "4.5", poster: 1, title: { en: "Which word tells it best?", vi: "Nhiều từ gần nghĩa: chọn từ nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Câu trên cổng: “Ngọn đèn sáng suốt đêm.” Nếu chỉ đổi một từ, em có thấy cảnh khác đi không?", caps: [[4.4, 8, "Change <b>one word</b>. What happens?"]], flow: true,
+    { name: "Question", dur: 8, en: "The lantern shines all night. Change just one word. Does the scene look different?", vi: "Câu trên cổng: “Ngọn đèn sáng suốt đêm.” Nếu chỉ đổi một từ, em có thấy cảnh khác đi không?", caps: [[4.4, 8, "Change <b>one word</b>. What happens?"]], flow: true,
       cam: [[0, [0.9, 2.3, 12.4], [0.0, 1.85, 0]], [4, ...GATE], [8, ...GATE]] },
-    { name: "Shades of meaning", dur: 20.5, flow: true, vi: "glowed: tỏa sáng dịu và đều. flickered: chập chờn, lúc sáng lúc yếu. blazed: sáng rực, rất mạnh. Đó là các từ đồng nghĩa (synonym): nghĩa gần giống nhau, nhưng sắc thái khác nhau nên không khí (atmosphere) cũng khác.",
+    { name: "Shades of meaning", dur: 20.5, flow: true, en: "“Glowed” is soft and steady. “Flickered” is weak and unsteady. “Blazed” is strong and very bright. These synonyms have different shades of meaning, so each one creates a different atmosphere.", vi: "glowed: tỏa sáng dịu và đều. flickered: chập chờn, lúc sáng lúc yếu. blazed: sáng rực, rất mạnh. Đó là các từ đồng nghĩa (synonym): nghĩa gần giống nhau, nhưng sắc thái khác nhau nên không khí (atmosphere) cũng khác.",
       caps: [[3.4, 6.2, "soft, steady: <b>safe</b>"], [9.0, 11.8, "weak, unsteady: <b>uneasy</b>"], [14.4, 16.4, "strong, bright: <b>dramatic</b>"], [16.7, 20.5, "<b>Synonyms</b>: similar meaning, different <b>shades</b>"]],
       cam: [[0, ...GATE], [20.5, [0.25, 1.66, 9.0], [0.05, 1.7, 0]]] },
-    { name: "One trail, three verbs", dur: 14, flow: true, vi: "Đọc dấu chân: walked = đi bộ (bình thường). trudged = lê bước nặng nề, mệt mỏi: bước ngắn, chân kéo lê. dashed = lao nhanh, vội vã: bước dài, tuyết bắn ra sau. Từ chính xác cho người đọc thấy nhiều hơn.",
+    { name: "One trail, three verbs", dur: 14, flow: true, en: "“Walked” is normal. “Trudged” means slow, heavy, tired steps. “Dashed” means long, fast steps. An exact word shows the reader more.", vi: "Đọc dấu chân: walked = đi bộ (bình thường). trudged = lê bước nặng nề, mệt mỏi: bước ngắn, chân kéo lê. dashed = lao nhanh, vội vã: bước dài, tuyết bắn ra sau. Từ chính xác cho người đọc thấy nhiều hơn.",
       caps: [[7.0, 9.0, "slow, <b>tired</b> steps"], [11.8, 14, "in a great <b>hurry</b>"]],
       cam: [[0, ...TRAIL], [14, [0.25, 3.7, 6.2], [0.08, 1.1, 0]]] },
-    { name: "Simple words", dur: 13.5, flow: true, vi: "Hai câu cùng nghĩa: “Ngọn đèn tắt.” Mỗi bóng nhỏ là một âm tiết (syllable). Câu mười âm tiết đọc chậm; câu bốn âm tiết đọc nhanh, tạo cảm giác gấp gáp. Từ khó không phải lúc nào cũng hay hơn.",
+    { name: "Simple words", dur: 13.5, flow: true, en: "Both sentences mean the light goes out. Ten syllables are slow to read, but four are quick and urgent. Difficult words are not always better.", vi: "Hai câu cùng nghĩa: “Ngọn đèn tắt.” Mỗi bóng nhỏ là một âm tiết (syllable). Câu mười âm tiết đọc chậm; câu bốn âm tiết đọc nhanh, tạo cảm giác gấp gáp. Từ khó không phải lúc nào cũng hay hơn.",
       caps: [[4.9, 6.7, "Ten <b>syllables</b>: slow"], [10.0, 13.5, "Four <b>syllables</b>: fast, <b>urgent</b>"]],
       cam: [[0, [-0.25, 1.7, 9.1], [0, 1.72, 0]], [13.5, ...GATE]] },
-    { name: "Every day", dur: 9.5, flow: true, vi: "Bảng món ăn trong quán. warm = ấm nóng; lukewarm = chỉ hơi âm ấm. Hai từ gần nghĩa, nhưng người đọc (audience) đang lạnh và đói, còn mục đích (purpose) là bán được súp: phải chọn đúng từ.",
+    { name: "Every day", dur: 9.5, flow: true, en: "“Lukewarm” means only slightly warm. Would cold, hungry walkers buy that soup? Think of your audience and purpose.", vi: "Bảng món ăn trong quán. warm = ấm nóng; lukewarm = chỉ hơi âm ấm. Hai từ gần nghĩa, nhưng người đọc (audience) đang lạnh và đói, còn mục đích (purpose) là bán được súp: phải chọn đúng từ.",
       caps: [[2.6, 4.7, "<b>Audience</b>: cold, hungry walkers"], [6.9, 9.5, "<b>Purpose</b>: to sell. Wrong word!"]],
       cam: [[0, [1.0, 2.4, 6.4], [0.12, 0.66, 0]], [4, ...CAFE], [9.5, ...CAFE]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Nhìn cây và tuyết: gió đang thổi thế nào? Ba động từ đều có thể nói về gió. Từ nào hợp nhất với cảnh này?", caps: [[0.6, 10, "Choose the <b>verb</b>."], [10.9, 14, "<b class='big'>Loud and wild!</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Look at the trees and the snow. Which verb fits this wind best?", ans: "Right! “Roared” is loud and wild.", vi: "Nhìn cây và tuyết: gió đang thổi thế nào? Ba động từ đều có thể nói về gió. Từ nào hợp nhất với cảnh này?", caps: [[0.6, 10, "Choose the <b>verb</b>."], [10.9, 14, "<b class='big'>Loud and wild!</b>"]],
       cam: [[0, [-0.4, 1.8, 9.6], [0, 1.72, 0]], [4, ...GATE], [14, ...GATE]] }
   ],
   async build(S) {

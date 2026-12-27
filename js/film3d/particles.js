@@ -42,17 +42,17 @@ const OX = -1.75, BX = 0.75, BY = 0.06;
 export default {
   id: "particles", title: { en: "Solid, liquid, gas: what is different?", vi: "Chất rắn, chất lỏng, chất khí khác nhau thế nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Nước đá, nước, khí trong bóng bay: chúng khác nhau thế nào?", caps: [[0.8, 8, "<b>Solid, liquid, gas</b>: what is different?"]],
+    { name: "Question", dur: 8, en: "Ice, water, and the gas in a balloon. How are they different?", vi: "Nước đá, nước, khí trong bóng bay: chúng khác nhau thế nào?", caps: [[0.8, 8, "<b>Solid, liquid, gas</b>: what is different?"]],
       cam: [[0, [-1.2, 2.2, 7.6], [-0.3, 1.15, 0]], [8, [0.9, 1.9, 6.9], [0.1, 1.15, 0]]] },
-    { name: "Solid", dur: 11, vi: "Chất rắn: các hạt xếp khít theo trật tự cố định, chỉ dao động tại chỗ nên hình dạng không đổi. Hạt vẽ rất to so với thật.", caps: [[0.8, 11, "Solid: a <b>fixed pattern</b>."], [5.2, 11, "Particles only <b class='hi'>vibrate</b>."]],
+    { name: "Solid", dur: 11, en: "Solid particles are packed together in fixed places, so the shape stays the same. They are drawn far too big.", vi: "Chất rắn: các hạt xếp khít theo trật tự cố định, chỉ dao động tại chỗ nên hình dạng không đổi. Hạt vẽ rất to so với thật.", caps: [[0.8, 11, "Solid: a <b>fixed pattern</b>."], [5.2, 11, "Particles only <b class='hi'>vibrate</b>."]],
       cam: [[0, [-1.6, 1.8, 4.6], [-1.3, 0.75, 0]], [3.8, [0.3, 1.8, 5.6], [0.35, 0.95, 0]], [11, [1.5, 1.8, 5.0], [0.65, 0.95, 0]]] },
-    { name: "Liquid", dur: 11, vi: "Chất lỏng: các hạt vẫn chạm nhau nhưng trượt qua nhau, nên chất lỏng có hình dạng của vật chứa.", caps: [[0.8, 11, "Liquid: particles <b>touch</b>, but <b class='hi'>move past</b> each other."]],
+    { name: "Liquid", dur: 11, en: "Liquid particles slide past each other, so a liquid takes the shape of its container.", vi: "Chất lỏng: các hạt vẫn chạm nhau nhưng trượt qua nhau, nên chất lỏng có hình dạng của vật chứa.", caps: [[0.8, 11, "Liquid: particles <b>touch</b>, but <b class='hi'>move past</b> each other."]],
       cam: [[0, [-1.6, 1.9, 4.8], [-1.3, 0.85, 0]], [3.8, [0.3, 1.8, 5.6], [0.35, 0.95, 0]], [11, [1.5, 1.7, 5.0], [0.65, 0.9, 0]]] },
-    { name: "Gas", dur: 11, vi: "Chất khí: các hạt cách xa nhau, chuyển động tự do và lấp đầy vật chứa.", caps: [[0.8, 11, "Gas: particles <b>far apart</b>. They fill the space."]],
+    { name: "Gas", dur: 11, en: "Gas particles are far apart. They move freely and fill the whole container.", vi: "Chất khí: các hạt cách xa nhau, chuyển động tự do và lấp đầy vật chứa.", caps: [[0.8, 11, "Gas: particles <b>far apart</b>. They fill the space."]],
       cam: [[0, [-1.6, 2.2, 6.0], [-1.3, 1.3, 0]], [3.8, [0.3, 1.9, 5.8], [0.35, 1.05, 0]], [11, [1.5, 1.8, 5.2], [0.65, 1.05, 0]]] },
-    { name: "Syringes", dur: 13, vi: "Hai xi lanh bịt kín, hai quả cân như nhau. Khí nén lại được vì các hạt cách xa nhau; nước thì không.", caps: [[0.8, 13, "Air: easy to <b>compress</b>."], [6.6, 13, "Water: particles already <b class='lo'>touch</b>."]],
+    { name: "Syringes", dur: 13, en: "Both syringes are closed, with equal weights on top. Air can be compressed because its particles are far apart. Water cannot.", vi: "Hai xi lanh bịt kín, hai quả cân như nhau. Khí nén lại được vì các hạt cách xa nhau; nước thì không.", caps: [[0.8, 13, "Air: easy to <b>compress</b>."], [6.6, 13, "Water: particles already <b class='lo'>touch</b>."]],
       cam: [[0, [0.6, 3.0, 9.6], [0, 2.1, 0]], [5.2, [0.2, 2.6, 9.0], [0, 1.95, 0]], [9, [0.4, 2.4, 9.0], [0, 2.15, 0]], [13, [0.6, 2.3, 8.8], [0, 2.15, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Hình dạng thay đổi, thể tích thì không. Đó là trạng thái nào?", caps: [[0.6, 10, "New shape. Same volume."], [2.4, 10, "Which <b>state of matter</b>?"], [10.5, 14, "<b class='big'>Liquid!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], en: "The shape changes, but the volume does not. Which state of matter is this?", ans: "A liquid! Its shape changes, not its volume.", vi: "Hình dạng thay đổi, thể tích thì không. Đó là trạng thái nào?", caps: [[0.6, 10, "New shape. Same volume."], [2.4, 10, "Which <b>state of matter</b>?"], [10.5, 14, "<b class='big'>Liquid!</b>"]],
       cam: [[0, [0.4, 1.8, 6.6], [0, 1.05, 0]], [10, [-0.4, 1.7, 6.3], [0, 1.05, 0]], [10.01, [0.7, 1.8, 5.4], [0, 0.85, 0]], [14, [0.3, 1.7, 5.0], [0, 0.85, 0]]] }
   ],
   async build(S) {

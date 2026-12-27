@@ -84,17 +84,17 @@ const SIDE = [22, 1.0, 0], FRONT = [0, 1.0, 22], TOP = [0, 23, 0.05], MID = [0, 
 export default {
   id: "m7-8-4", book: "7", sec: "8.4", poster: 0, title: { en: "How do you describe a 3D shape?", vi: "Mô tả một hình khối thế nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Mỗi khối gỗ một kiểu. Tả thế nào để bạn em đoán đúng khối mà không cần nhìn?", caps: [[0.8, 8, "How do you describe a <b>3D shape</b>?"]],
+    { name: "Question", dur: 8, en: "How can you describe a block so a friend can guess it without looking?", vi: "Mỗi khối gỗ một kiểu. Tả thế nào để bạn em đoán đúng khối mà không cần nhìn?", caps: [[0.8, 8, "How do you describe a <b>3D shape</b>?"]],
       cam: [[0, [-2.4, 4.6, 8.6], [0, 0.45, 0]], [8, [1.2, 4.5, 8.2], [0, 0.45, 0]]] },
-    { name: "Faces", dur: 13, flow: true, vi: "Mặt (face) là phần phẳng. Phải xoay khối mới đếm đủ, vì luôn có mặt bị khuất.", caps: [[0.8, 6.0, "A <b>face</b> is flat. Turn, and count."], [10.4, 13, "<b class='lo'>2 triangles</b> + <b class='hi'>3 rectangles</b> = <b>5 faces</b>"]],
+    { name: "Faces", dur: 13, flow: true, en: "A face is a flat part. Turn the block to count every face, because some are always hidden.", vi: "Mặt (face) là phần phẳng. Phải xoay khối mới đếm đủ, vì luôn có mặt bị khuất.", caps: [[0.8, 6.0, "A <b>face</b> is flat. Turn, and count."], [10.4, 13, "<b class='lo'>2 triangles</b> + <b class='hi'>3 rectangles</b> = <b>5 faces</b>"]],
       cam: [[0, [0.6, 3.4, 6.6], [0, 1.75, 0]], [13, [-0.4, 3.3, 6.5], [0, 1.75, 0]]] },
-    { name: "Edges and vertices", dur: 14, flow: true, vi: "Cạnh (edge) là chỗ hai mặt gặp nhau. Đỉnh (vertex) là góc nhọn của khối.", caps: [[0.8, 5.0, "An <b>edge</b>: two faces meet."], [5.1, 8.2, "<b class='lo'>3 + 3</b> + <b class='hi'>3</b> = <b>9 edges</b>"], [8.4, 11.8, "<b>Vertices</b> are the corners."], [12, 14, "3 + 3 = <b>6 vertices</b>"]],
+    { name: "Edges and vertices", dur: 14, flow: true, en: "An edge is where two faces meet. A vertex is a corner. We say one vertex, but two vertices.", vi: "Cạnh (edge) là chỗ hai mặt gặp nhau. Đỉnh (vertex) là góc nhọn của khối.", caps: [[0.8, 5.0, "An <b>edge</b>: two faces meet."], [5.1, 8.2, "<b class='lo'>3 + 3</b> + <b class='hi'>3</b> = <b>9 edges</b>"], [8.4, 11.8, "<b>Vertices</b> are the corners."], [12, 14, "3 + 3 = <b>6 vertices</b>"]],
       cam: [[0, [-2.6, 3.5, 7.0], [0, 1.62, 0]], [14, [2.4, 3.7, 7.0], [0, 1.62, 0]]] },
-    { name: "Three views", dur: 15, flow: true, vi: "Cùng một khối, nhìn từ ba hướng cho ba hình khác nhau.", caps: [[0.8, 5.6, "From the <b>side</b>: a rectangle"], [5.8, 9.6, "From the <b>front</b>: a triangle"], [9.8, 15, "From the <b>top</b>: two rectangles"]],
+    { name: "Three views", dur: 15, flow: true, en: "This is one block, but it looks different from the side, from the front and from the top.", vi: "Cùng một khối, nhìn từ ba hướng cho ba hình khác nhau.", caps: [[0.8, 5.6, "From the <b>side</b>: a rectangle"], [5.8, 9.6, "From the <b>front</b>: a triangle"], [9.8, 15, "From the <b>top</b>: two rectangles"]],
       cam: [[0, [15, 9, 15], MID], [2.6, SIDE, MID], [5.4, SIDE, MID], [7.4, FRONT, MID], [9.6, FRONT, MID], [11.8, TOP, MID], [15, TOP, MID]] },
-    { name: "A mug", dur: 12, vi: "Đồ vật quanh em cũng vậy: chiếc cốc nhìn từ trên là hình tròn có quai.", caps: [[0.8, 12, "One mug, three <b>views</b>"]],
+    { name: "A mug", dur: 12, en: "Things around you are like this too. From above, a mug looks like a circle with a handle.", vi: "Đồ vật quanh em cũng vậy: chiếc cốc nhìn từ trên là hình tròn có quai.", caps: [[0.8, 12, "One mug, three <b>views</b>"]],
       cam: [[0, [15, 9, 15], MID], [2.2, SIDE, MID], [4.0, SIDE, MID], [5.8, FRONT, MID], [7.4, FRONT, MID], [9.4, TOP, MID], [12, TOP, MID]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Đếm cả những cạnh bị khuất ở phía sau nhé.", caps: [[0.6, 10, "How many <b>edges</b> has this pyramid?"], [10.5, 14, "<b class='lo'>5</b> + <b class='hi'>5</b> = <b class='big'>10 edges</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Count the edges of this pyramid. Do not forget the hidden ones at the back.", ans: "Right! The pyramid has 10 edges.", vi: "Đếm cả những cạnh bị khuất ở phía sau nhé.", caps: [[0.6, 10, "How many <b>edges</b> has this pyramid?"], [10.5, 14, "<b class='lo'>5</b> + <b class='hi'>5</b> = <b class='big'>10 edges</b>"]],
       cam: [[0, [-1.2, 4.0, 7.0], [0, 1.0, 0]], [14, [1.0, 4.2, 6.6], [0, 1.0, 0]]] }
   ],
   async build(S) {

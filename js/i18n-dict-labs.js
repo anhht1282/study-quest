@@ -24,6 +24,8 @@ window.MQ = window.MQ || {};
     "film.pause": ["Tạm dừng", "Pause"],
     "film.prev": ["Cảnh trước", "Previous scene"],
     "film.next": ["Cảnh sau", "Next scene"],
+    "film.mute": ["Tắt tiếng", "Turn the sound off"],
+    "film.sound": ["Bật tiếng", "Turn the sound on"],
     "film.seek": ["Vị trí trong phim", "Position in the film"],
     "exp.watch": ["Đang làm… hãy quan sát", "Working… watch closely"],
     "exp.again": ["Làm lại từ đầu", "Do it again"],

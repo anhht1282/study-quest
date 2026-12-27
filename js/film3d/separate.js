@@ -74,17 +74,17 @@ const pile = (n, size, color, r, h, seed) => { const c = crystals(n, size, color
 export default {
   id: "separate", poster: 3, title: { en: "How do you separate a mixture?", vi: "Tách một hỗn hợp bằng cách nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Cát, muối và nước trộn lẫn. Làm sao tách chúng ra?", caps: [[0.8, 8, "Sand, salt, water: how to <b>separate</b> them?"]],
+    { name: "Question", dur: 8, en: "Sand, salt and water are mixed together. How can you separate them?", vi: "Cát, muối và nước trộn lẫn. Làm sao tách chúng ra?", caps: [[0.8, 8, "Sand, salt, water: how to <b>separate</b> them?"]],
       cam: [[0, [0.6, 2.9, 6.6], [-0.35, 0.75, 0]], [8, [0.2, 2.2, 5.2], [-0.15, 0.75, 0]]] },
-    { name: "Filter", dur: 14, vi: "Rót từ từ qua giấy lọc: cát ở lại trên giấy, nước muối đi qua.", caps: [[0.8, 14, "<b>Filter</b>: sand stays."], [6.0, 14, "<b class='lo'>Salty water</b> passes through."]],
+    { name: "Filter", dur: 14, en: "Pour the mixture slowly through filter paper. The sand stays on the paper, but the salty water goes through.", vi: "Rót từ từ qua giấy lọc: cát ở lại trên giấy, nước muối đi qua.", caps: [[0.8, 14, "<b>Filter</b>: sand stays."], [6.0, 14, "<b class='lo'>Salty water</b> passes through."]],
       cam: [[0, [0.6, 3.4, 7.4], [-0.35, 1.75, 0]], [4, [0.5, 3.7, 6.8], [-0.3, 1.8, 0]], [10, [0.4, 3.3, 6.0], [0, 1.4, 0]], [14, [0.4, 4.6, 4.8], [0, 1.4, 0]]] },
-    { name: "Evaporate", dur: 12, vi: "Đun nhẹ nước muối: nước bay hơi, muối ở lại trong bát.", caps: [[0.8, 12, "<b>Evaporate</b>: water leaves,"], [6.4, 12, "<b class='hi'>salt</b> stays."]],
+    { name: "Evaporate", dur: 12, en: "Heat the salty water gently. The water evaporates, and the salt stays in the bowl.", vi: "Đun nhẹ nước muối: nước bay hơi, muối ở lại trong bát.", caps: [[0.8, 12, "<b>Evaporate</b>: water leaves,"], [6.4, 12, "<b class='hi'>salt</b> stays."]],
       cam: [[0, [1.0, 3.2, 6.6], [0, 1.4, 0]], [4.5, [0.6, 3.9, 4.4], [0, 1.72, 0]], [12, [0.2, 4.1, 3.4], [0, 1.72, 0]]] },
-    { name: "Condenser", dur: 14, vi: "Phẩm màu và nước: đun sôi, hơi nước đi vào ống sinh hàn lạnh và ngưng tụ thành nước tinh khiết. Phẩm màu ở lại trong bình.", caps: [[0.8, 14, "Water <b class='hi'>boils</b>."], [4.6, 14, "Steam <b class='lo'>condenses</b> in the <b>condenser</b>."], [9.4, 14, "Dye stays."]],
+    { name: "Condenser", dur: 14, en: "Boil the coloured water. The steam cools in the condenser and turns into pure water. The dye stays in the flask.", vi: "Phẩm màu và nước: đun sôi, hơi nước đi vào ống sinh hàn lạnh và ngưng tụ thành nước tinh khiết. Phẩm màu ở lại trong bình.", caps: [[0.8, 14, "Water <b class='hi'>boils</b>."], [4.6, 14, "Steam <b class='lo'>condenses</b> in the <b>condenser</b>."], [9.4, 14, "Dye stays."]],
       cam: [[0, [-1.4, 2.6, 6.0], [-1.7, 2.0, 0]], [3.8, [-0.6, 2.8, 6.8], [-0.9, 2.1, 0]], [8, [0.4, 2.7, 8.2], [0, 1.95, 0]], [14, [0.2, 2.7, 8.6], [-0.05, 1.95, 0]]] },
-    { name: "Magnet", dur: 11, vi: "Đinh sắt rơi vào cát: sắt có từ tính, cát thì không, nên dùng nam châm.", caps: [[0.8, 11, "Nails in sand:"], [3.6, 11, "iron is <b>magnetic</b>, sand is not."]],
+    { name: "Magnet", dur: 11, en: "Iron nails have fallen into the sand. Iron is magnetic and sand is not, so use a magnet.", vi: "Đinh sắt rơi vào cát: sắt có từ tính, cát thì không, nên dùng nam châm.", caps: [[0.8, 11, "Nails in sand:"], [3.6, 11, "iron is <b>magnetic</b>, sand is not."]],
       cam: [[0, [1.0, 3.6, 5.0], [0, 0.7, 0]], [4.6, [0.6, 2.7, 4.9], [0, 0.95, 0]], [8, [0.3, 2.6, 7.0], [0, 1.75, 0]], [11, [-0.2, 2.6, 6.9], [0, 1.75, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Bột phấn không tan trong nước. Dùng cách nào để tách?", caps: [[0.6, 10, "Chalk powder in water. It does not dissolve."], [2.4, 10, "Which <b>method</b>?"], [10.5, 14, "<b class='big'>Filter it!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], en: "Chalk powder does not dissolve in water. How can you separate them?", ans: "Filter it! The chalk stays on the paper.", vi: "Bột phấn không tan trong nước. Dùng cách nào để tách?", caps: [[0.6, 10, "Chalk powder in water. It does not dissolve."], [2.4, 10, "Which <b>method</b>?"], [10.5, 14, "<b class='big'>Filter it!</b>"]],
       cam: [[0, [0.7, 2.4, 5.8], [-0.1, 0.55, 0]], [10, [0, 2.2, 5.4], [-0.1, 0.55, 0]], [10.01, [0.5, 3.6, 7.0], [0, 1.4, 0]], [14, [0.4, 4.2, 6.0], [0, 1.4, 0]]] }
   ],
   async build(S) {

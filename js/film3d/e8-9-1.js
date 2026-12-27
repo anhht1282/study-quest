@@ -103,17 +103,17 @@ const FRONT = [[0.4, 2.6, 13.4], [0.1, 2.15, 0]], BUSV = [[0.25, 3.5, 5.6], [0.0
 export default {
   id: "e8-9-1", book: "e8", sec: "9.1", poster: 1, title: { en: "Can a sentence start with And?", vi: "Câu có thể bắt đầu bằng And không?" },
   scenes: [
-    { name: "Question", dur: 7, vi: "Tối cuối cùng của hội chợ. Nhiều người nói không được bắt đầu câu bằng ‘And’. Vậy sao các nhà văn vẫn làm thế?", caps: [[0.6, 7, "Can a sentence start with <b>And</b>?"]],
+    { name: "Question", dur: 7, en: "Many people say never start with “And”. So why do writers do it?", vi: "Tối cuối cùng của hội chợ. Nhiều người nói không được bắt đầu câu bằng ‘And’. Vậy sao các nhà văn vẫn làm thế?", caps: [[0.6, 7, "Can a sentence start with <b>And</b>?"]],
       cam: [[0, [4.6, 1.7, 12.6], [0.6, 2.3, 0]], [7, [1.6, 2.3, 12.4], [0.2, 2.1, 0]]] },
-    { name: "and inside one sentence", dur: 14, flow: true, vi: "‘and’ là liên từ kết hợp (coordinating conjunction): nó nối hai mệnh đề trong một câu. Ngựa dừng và đèn tắt liền một mạch, nghe tự nhiên, nhẹ nhàng.", caps: [[7.6, 14, "one <b>sentence</b>"]],
+    { name: "and inside one sentence", dur: 14, flow: true, en: "“And” is a coordinating conjunction. It joins two clauses in one sentence. The horses stop and the lights go out, in one smooth movement.", vi: "‘and’ là liên từ kết hợp (coordinating conjunction): nó nối hai mệnh đề trong một câu. Ngựa dừng và đèn tắt liền một mạch, nghe tự nhiên, nhẹ nhàng.", caps: [[7.6, 14, "one <b>sentence</b>"]],
       cam: [[0, ...FRONT], [14, [0.1, 2.5, 12.6], [0, 2.15, 0]]] },
-    { name: "And at the start", dur: 17, flow: true, vi: "Vẫn hai mệnh đề ấy, nhưng dấu chấm tạo một khoảng lặng. Rồi ‘And’ mở câu mới: kết thúc trở nên đột ngột và xúc động hơn.", caps: [[4.4, 8.2, "a <b class='hi'>pause</b>"], [12.4, 17, "more <b>dramatic</b>"]],
+    { name: "And at the start", dur: 17, flow: true, en: "We have the same two clauses, but the full stop makes a silence. Then “And” starts a new sentence, and the ending feels more sudden and more dramatic.", vi: "Vẫn hai mệnh đề ấy, nhưng dấu chấm tạo một khoảng lặng. Rồi ‘And’ mở câu mới: kết thúc trở nên đột ngột và xúc động hơn.", caps: [[4.4, 8.2, "a <b class='hi'>pause</b>"], [12.4, 17, "more <b>dramatic</b>"]],
       cam: [[0, ...FRONT], [17, [0.1, 2.5, 12.0], [0, 2.15, 0]]] },
-    { name: "so, or, but", dur: 17.4, flow: true, vi: "Mỗi liên từ nối hai mệnh đề theo một cách: ‘so’ nêu kết quả, ‘or’ nêu lựa chọn, ‘but’ nêu điều trái ngược.", caps: [[1.8, 5.8, "<b class='hi'>result</b>"], [7.6, 11.6, "<b class='hi'>choice</b>"], [13.4, 17.4, "<b class='hi'>contrast</b>"]],
+    { name: "so, or, but", dur: 17.4, flow: true, en: "Each conjunction joins two clauses in its own way. “So” gives a result, “or” gives a choice, and “but” shows a contrast.", vi: "Mỗi liên từ nối hai mệnh đề theo một cách: ‘so’ nêu kết quả, ‘or’ nêu lựa chọn, ‘but’ nêu điều trái ngược.", caps: [[1.8, 5.8, "<b class='hi'>result</b>"], [7.6, 11.6, "<b class='hi'>choice</b>"], [13.4, 17.4, "<b class='hi'>contrast</b>"]],
       cam: [[0, [-9.0, 1.8, 14.4], [-7.6, 6.4, -19]], [5.79, [-9.2, 1.8, 13.4], [-7.8, 6.5, -19]], [5.8, ...BUSV], [11.59, [0.25, 3.4, 6.1], [0.05, 1.5, 22]], [11.6, [3.2, 2.1, 13.8], [2.5, 2.25, 1.2]], [17.4, [3.5, 2.1, 13.1], [2.7, 2.25, 1.2]]] },
-    { name: "Every day: like a voice", dur: 9.6, flow: true, vi: "Bảng chào khách ở lối ra. ‘And’ đầu câu nghe như người thật đang nói. Trong bài viết trang trọng, em nên giữ ‘and’ ở giữa câu.", caps: [[3.0, 9.6, "like a <b>speaking voice</b>"]],
+    { name: "Every day: like a voice", dur: 9.6, flow: true, en: "Here, “And” sounds like a real speaking voice. In formal writing, keep it inside the sentence.", vi: "Bảng chào khách ở lối ra. ‘And’ đầu câu nghe như người thật đang nói. Trong bài viết trang trọng, em nên giữ ‘and’ ở giữa câu.", caps: [[3.0, 9.6, "like a <b>speaking voice</b>"]],
       cam: [[0, [1.2, 2.2, 13.8], [2.9, 2.0, 7.4]], [9.6, [1.8, 2.15, 12.5], [3.1, 1.95, 7.5]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Hai cách nối hai mệnh đề. Cách nào làm người đọc dừng lại một nhịp?", caps: [[0.5, 10, "Which makes a <b>pause</b>?"], [10.6, 14, "<b class='big'>full stop</b> + <b>And</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Here are two ways to join the same clauses. Which one makes the reader pause?", ans: "Yes! A full stop, and then “And”.", vi: "Hai cách nối hai mệnh đề. Cách nào làm người đọc dừng lại một nhịp?", caps: [[0.5, 10, "Which makes a <b>pause</b>?"], [10.6, 14, "<b class='big'>full stop</b> + <b>And</b>"]],
       cam: [[0, [0.6, 3.7, 4.8], [0.05, 1.6, 22]], [3.6, ...BUSV], [14, ...BUSV]] }
   ],
   async build(S) {

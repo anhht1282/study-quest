@@ -30,17 +30,17 @@ const X0 = -4, CS = 0.52, LANE = [-0.62, 0.62], RED = "#d8201c", BLU = "#1e63d6"
 export default {
   id: "s8-3-2", book: "s8", sec: "3.2", title: { en: "Which car is faster?", vi: "Xe nào nhanh hơn?" },
   scenes: [
-    { name: "Question", dur: 10, vi: "Xe đỏ đi 6 m trong 3 s. Xe xanh đi 8 m trong 5 s. Xe nào nhanh hơn?", caps: [[0.8, 10, "Which car is <b>faster</b>?"]],
+    { name: "Question", dur: 10, en: "Red goes 6 metres in 3 seconds. Blue goes 8 metres in 5 seconds. Which is faster?", vi: "Xe đỏ đi 6 m trong 3 s. Xe xanh đi 8 m trong 5 s. Xe nào nhanh hơn?", caps: [[0.8, 10, "Which car is <b>faster</b>?"]],
       cam: [[0, [-6.2, 1.9, 4.8], [-3.2, 0.35, 0]], [1.6, [-5.0, 2.2, 5.6], [-2.6, 0.35, 0]], [7, [0, 3.1, 10.6], [0, 0.65, 0]], [10, [0.2, 3.1, 10.6], [0, 0.65, 0]]] },
-    { name: "In each second", dur: 12, stack: true, vi: "Cứ mỗi giây xe đỏ đi được 2 mét: tốc độ là 2 mét trên giây, viết là 2 m/s. «Per» nghĩa là «trong mỗi».", caps: [[0.8, 12, "In <b>each</b> second: 2 metres."], [7.8, 12, "Speed: 2 metres <b>per</b> second"]],
+    { name: "In each second", dur: 12, stack: true, en: "Every second, the red car moves 2 metres. So its speed is 2 metres per second. Per means “in each”.", vi: "Cứ mỗi giây xe đỏ đi được 2 mét: tốc độ là 2 mét trên giây, viết là 2 m/s. «Per» nghĩa là «trong mỗi».", caps: [[0.8, 12, "In <b>each</b> second: 2 metres."], [7.8, 12, "Speed: 2 metres <b>per</b> second"]],
       cam: [[0, [-2.4, 2.3, 6.8], [-1.4, 0.45, 0]], [7.5, [-0.4, 2.5, 7.6], [-0.8, 0.4, 0]], [12, [-0.2, 2.5, 7.6], [-0.8, 0.4, 0]]] },
-    { name: "Calculate", dur: 14, flow: true, stack: true, vi: "Tốc độ = quãng đường : thời gian. Như vậy so sánh được hai xe, dù quãng đường và thời gian khác nhau.", caps: [[0.8, 14, "<b>Speed</b> = distance ÷ time"], [3.8, 8.2, "6 ÷ 3 = <b class='hi'>2 m/s</b>"], [8.6, 14, "8 ÷ 5 = <b class='lo'>1.6 m/s</b>"]],
+    { name: "Calculate", dur: 14, flow: true, stack: true, en: "Divide the distance by the time. Now we can compare the cars, even though their distances and times are different.", vi: "Tốc độ = quãng đường : thời gian. Như vậy so sánh được hai xe, dù quãng đường và thời gian khác nhau.", caps: [[0.8, 14, "<b>Speed</b> = distance ÷ time"], [3.8, 8.2, "6 ÷ 3 = <b class='hi'>2 m/s</b>"], [8.6, 14, "8 ÷ 5 = <b class='lo'>1.6 m/s</b>"]],
       cam: [[0, [-0.4, 3.1, 10.6], [0, 0.65, 0]], [14, [0.4, 3.1, 10.6], [0, 0.65, 0]]] },
-    { name: "Race", dur: 10, vi: "Cho hai xe xuất phát cùng lúc: sau 3 giây xe đỏ ở phía trước. Xe xanh đi xa hơn chỉ vì chạy lâu hơn.", caps: [[4.8, 10, "Same time: <b>red</b> goes further, so red is faster."]],
+    { name: "Race", dur: 10, en: "After 3 seconds, red is in front. Blue went further before only because it drove for longer.", vi: "Cho hai xe xuất phát cùng lúc: sau 3 giây xe đỏ ở phía trước. Xe xanh đi xa hơn chỉ vì chạy lâu hơn.", caps: [[4.8, 10, "Same time: <b>red</b> goes further, so red is faster."]],
       cam: [[0, [-4.0, 2.2, 6.8], [-2.4, 0.5, 0]], [4.4, [1.4, 2.7, 7.4], [0.2, 0.5, 0]], [10, [2.0, 2.8, 7.4], [0.2, 0.5, 0]]] },
-    { name: "Average speed", dur: 13, flow: true, stack: true, vi: "Trên đường thật, tốc độ thay đổi liên tục. Tốc độ trung bình = tổng quãng đường : tổng thời gian (tính cả lúc dừng).", caps: [[0.6, 7.4, "On a real journey, <b>speed</b> changes."], [7.8, 13, "90 ÷ 30 = 3 m/s"], [9.6, 13, "This is the <b>average speed</b>."]],
+    { name: "Average speed", dur: 13, flow: true, stack: true, en: "On a real journey, the speed keeps changing. Average speed is the total distance divided by the total time, and stops count too.", vi: "Trên đường thật, tốc độ thay đổi liên tục. Tốc độ trung bình = tổng quãng đường : tổng thời gian (tính cả lúc dừng).", caps: [[0.6, 7.4, "On a real journey, <b>speed</b> changes."], [7.8, 13, "90 ÷ 30 = 3 m/s"], [9.6, 13, "This is the <b>average speed</b>."]],
       cam: [[0, [5.4, 1.3, 0.5], [0, 0.62, 0]], [13, [5.4, 1.3, -0.5], [0, 0.62, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], vi: "Xe chạy 2.5 m/s trong 2 s. Xe đi được bao xa?", caps: [[0.6, 10, "2.5 m/s for 2 s. How <b>far</b>?"], [10.5, 14, "<b class='big'>5 m</b> 2.5 × 2 = 5"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], en: "The car moves at 2.5 metres per second for 2 seconds. How far does it go?", ans: "Right! It goes 5 metres.", vi: "Xe chạy 2.5 m/s trong 2 s. Xe đi được bao xa?", caps: [[0.6, 10, "2.5 m/s for 2 s. How <b>far</b>?"], [10.5, 14, "<b class='big'>5 m</b> 2.5 × 2 = 5"]],
       cam: [[0, [-3.4, 2.2, 6.8], [-2.2, 0.5, 0]], [10, [-2.4, 2.5, 8.0], [-1.8, 0.5, 0]], [10.01, [-0.8, 2.5, 7.8], [-1.0, 0.5, 0]], [14, [-0.4, 2.5, 7.8], [-0.8, 0.5, 0]]] }
   ],
   async build(S) {

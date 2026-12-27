@@ -60,17 +60,17 @@ const ROOM = 25, HOT = 80, teaAt = (m) => ROOM + (HOT - ROOM) * Math.exp(-m / 14
 export default {
   id: "lab-tea", title: { en: "Hot tea never stays hot. Why?", vi: "Vì sao trà nóng không nóng mãi?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Cốc trà nóng để trên bàn. Chuyện gì xảy ra với nhiệt năng của nó?", caps: [[0.8, 8, "Hot tea never stays hot. <b>Why?</b>"]],
+    { name: "Question", dur: 8, en: "A cup of hot tea is on the table. What happens to its thermal energy?", vi: "Cốc trà nóng để trên bàn. Chuyện gì xảy ra với nhiệt năng của nó?", caps: [[0.8, 8, "Hot tea never stays hot. <b>Why?</b>"]],
       cam: [[0, [-3.4, 3.9, 7.2], [0.1, 1.5, 0]], [8, [1.6, 3.7, 6.6], [0.1, 1.5, 0]]] },
-    { name: "Measure", dur: 14, vi: "Khuấy bằng thìa trước, rồi mới đọc nhiệt kế; làm lại mỗi phút. Cẩn thận kẻo bỏng.", caps: [[0.8, 14, "<b>Stir</b> with a spoon."], [3.4, 14, "Then read the thermometer every <b>minute</b>."]],
+    { name: "Measure", dur: 14, en: "Stir the tea first, then read the thermometer. Do this again every minute. Be careful: hot tea can burn you.", vi: "Khuấy bằng thìa trước, rồi mới đọc nhiệt kế; làm lại mỗi phút. Cẩn thận kẻo bỏng.", caps: [[0.8, 14, "<b>Stir</b> with a spoon."], [3.4, 14, "Then read the thermometer every <b>minute</b>."]],
       cam: [[0, [1.8, 4.6, 9.0], [0.5, 2.3, 0]], [4.4, [1.0, 5.2, 8.4], [0.5, 2.75, 0]], [8.0, [0.8, 4.9, 7.4], [0.95, 2.95, 0]], [14, [0.4, 4.8, 7.2], [0.95, 2.95, 0]]] },
-    { name: "Thermal camera", dur: 14, vi: "Chảo nóng vừa rời bếp, nhìn qua máy ảnh nhiệt: vàng và trắng là nóng, tím là nguội.", caps: [[0.8, 14, "A <b>thermal camera</b> shows a hot pan."], [6.6, 14, "Its energy spreads."]],
+    { name: "Thermal camera", dur: 14, en: "This pan has just left the cooker. The thermal camera shows hot places in yellow and white, and cool places in purple.", vi: "Chảo nóng vừa rời bếp, nhìn qua máy ảnh nhiệt: vàng và trắng là nóng, tím là nguội.", caps: [[0.8, 14, "A <b>thermal camera</b> shows a hot pan."], [6.6, 14, "Its energy spreads."]],
       cam: [[0, [-1.4, 5.6, 6.2], [0.4, 0.2, 0.25]], [14, [1.2, 6.4, 6.0], [0.35, 0.2, 0.3]]] },
-    { name: "Dissipated", dur: 10, vi: "Năng lượng không mất đi mà tản ra xung quanh: nó bị tiêu tán và không thể thu hồi.", caps: [[0.8, 10, "<b class='hi'>Dissipated</b> energy spreads out."], [4.4, 10, "It cannot be <b>recovered</b>."]],
+    { name: "Dissipated", dur: 10, en: "The energy is not lost. It is dissipated: it spreads into the surroundings, and we cannot get it back.", vi: "Năng lượng không mất đi mà tản ra xung quanh: nó bị tiêu tán và không thể thu hồi.", caps: [[0.8, 10, "<b class='hi'>Dissipated</b> energy spreads out."], [4.4, 10, "It cannot be <b>recovered</b>."]],
       cam: [[0, [1.2, 6.4, 6.0], [0.35, 0.2, 0.3]], [10, [-1.0, 6.4, 8.0], [0.2, 0.45, 0.3]]] },
-    { name: "Phone", dur: 11, vi: "Điện thoại đang dùng cũng ấm lên: một phần năng lượng bị hao phí thành nhiệt.", caps: [[0.8, 11, "A phone gets warm too."], [5.4, 11, "This is <b class='hi'>wasted energy</b>."]],
+    { name: "Phone", dur: 11, en: "A phone gets warm when you use it. Some of its energy is wasted as heat.", vi: "Điện thoại đang dùng cũng ấm lên: một phần năng lượng bị hao phí thành nhiệt.", caps: [[0.8, 11, "A phone gets warm too."], [5.4, 11, "This is <b class='hi'>wasted energy</b>."]],
       cam: [[0, [-1.8, 5.0, 5.6], [0.15, 0, 0.45]], [11, [1.4, 5.6, 5.0], [0.1, 0, 0.45]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Chiếc bánh vừa ra lò đang nguội dần. Nhiệt năng của nó có mất hẳn không?", caps: [[0.6, 10, "A hot pie cools down."], [2.6, 10, "Is its thermal energy <b>destroyed</b>?"], [10.5, 14, "<b class='big'>No. It is dissipated!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, en: "This pie has just left the oven. As it cools, is its thermal energy destroyed?", ans: "No! It is dissipated into the surroundings.", vi: "Chiếc bánh vừa ra lò đang nguội dần. Nhiệt năng của nó có mất hẳn không?", caps: [[0.6, 10, "A hot pie cools down."], [2.6, 10, "Is its thermal energy <b>destroyed</b>?"], [10.5, 14, "<b class='big'>No. It is dissipated!</b>"]],
       cam: [[0, [-2.6, 4.0, 6.4], [0, 0.75, 0]], [14, [1.8, 4.2, 6.0], [0, 0.75, 0]]] }
   ],
   build(S) {

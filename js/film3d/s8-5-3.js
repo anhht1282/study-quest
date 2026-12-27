@@ -64,17 +64,17 @@ function clothes(scene) {
 export default {
   id: "s8-5-3", book: "s8", sec: "5.3", title: { en: "Weather or climate?", vi: "Thời tiết hay khí hậu?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Hôm nay trời mưa. Vậy khí hậu đã thay đổi chưa?", caps: [[0.8, 8, "It is raining today. Has the <b>climate</b> changed?"]],
+    { name: "Question", dur: 8, en: "It is raining today. Does that mean the climate has changed?", vi: "Hôm nay trời mưa. Vậy khí hậu đã thay đổi chưa?", caps: [[0.8, 8, "It is raining today. Has the <b>climate</b> changed?"]],
       cam: [[0, [0.6, 1.9, 9.6], [-0.9, 1.35, 0]], [8, [0.1, 1.6, 7.6], [-0.8, 1.2, 0]]] },
-    { name: "One day", dur: 14, stack: true, vi: "Thời tiết là trạng thái của khí quyển lúc này, ở đây. Nó có thể đổi trong vài giờ.", caps: [[0.8, 14, "<b>Weather</b> can change in a few hours."]],
+    { name: "One day", dur: 14, stack: true, en: "Weather is what the atmosphere is like here and now. It can change in just a few hours.", vi: "Thời tiết là trạng thái của khí quyển lúc này, ở đây. Nó có thể đổi trong vài giờ.", caps: [[0.8, 14, "<b>Weather</b> can change in a few hours."]],
       cam: [[0, [0.5, 2.0, 9.8], [-0.4, 1.35, 0]], [14, [-0.5, 1.9, 9.2], [-0.6, 1.35, 0]]] },
-    { name: "Measure it", dur: 12, stack: true, vi: "Người ta đo thời tiết hằng ngày: nhiệt độ (trong hộp trắng có bóng râm), lượng mưa, gió. Ngành học về thời tiết là khí tượng học.", caps: [[0.8, 12, "Scientists <b>measure</b> the weather every day."], [7.6, 12, "This is <b>meteorology</b>."]],
+    { name: "Measure it", dur: 12, stack: true, en: "People measure the temperature, the rainfall and the wind every day. The study of the weather is called meteorology.", vi: "Người ta đo thời tiết hằng ngày: nhiệt độ (trong hộp trắng có bóng râm), lượng mưa, gió. Ngành học về thời tiết là khí tượng học.", caps: [[0.8, 12, "Scientists <b>measure</b> the weather every day."], [7.6, 12, "This is <b>meteorology</b>."]],
       cam: [[0, [-0.6, 2.2, 8.4], [-0.5, 1.5, 0]], [5, [0.6, 2.2, 9.6], [0.3, 1.42, 0]], [12, [1.0, 2.2, 9.5], [0.35, 1.42, 0]]] },
-    { name: "Thirty years", dur: 14, flow: true, vi: "Mỗi ống là lượng mưa của một năm (số liệu ví dụ, vẽ thu nhỏ). Năm nhiều, năm ít. Khí hậu là mức trung bình qua nhiều năm, thường hơn 30 năm.", caps: [[0.8, 7.4, "Each tube: the <b class='lo'>rain</b> of one year."], [7.8, 14, "The average of many years: <b class='hi'>climate</b>."]],
+    { name: "Thirty years", dur: 14, flow: true, en: "Some years are wet and some are dry. Climate is the average over many years, usually more than 30. These are example numbers.", vi: "Mỗi ống là lượng mưa của một năm (số liệu ví dụ, vẽ thu nhỏ). Năm nhiều, năm ít. Khí hậu là mức trung bình qua nhiều năm, thường hơn 30 năm.", caps: [[0.8, 7.4, "Each tube: the <b class='lo'>rain</b> of one year."], [7.8, 14, "The average of many years: <b class='hi'>climate</b>."]],
       cam: [[0, [-3.0, 2.2, 5.4], [-2.3, 1.0, 0]], [6.6, [0.6, 2.4, 9.2], [0, 1.05, 0]], [14, [0.2, 2.2, 9.2], [0, 1.05, 0]]] },
-    { name: "Your clothes", dur: 12, stack: true, vi: "Ở nơi có khí hậu nóng ẩm, tủ đồ có nhiều áo mỏng. Còn hôm nay mặc gì thì phải xem thời tiết.", caps: [[0.8, 12, "<b class='hi'>Climate</b>: the clothes you own."], [5.4, 12, "<b class='lo'>Weather</b>: what you wear today."]],
+    { name: "Your clothes", dur: 12, stack: true, en: "In a hot, humid climate, you own many thin clothes. But what you wear today depends on the weather.", vi: "Ở nơi có khí hậu nóng ẩm, tủ đồ có nhiều áo mỏng. Còn hôm nay mặc gì thì phải xem thời tiết.", caps: [[0.8, 12, "<b class='hi'>Climate</b>: the clothes you own."], [5.4, 12, "<b class='lo'>Weather</b>: what you wear today."]],
       cam: [[0, [-1.6, 2.4, 8.6], [-0.1, 1.65, 0]], [5.4, [0, 2.3, 8.2], [0.1, 1.6, 0]], [9, [0.7, 2.2, 7.7], [0.45, 1.45, 0]], [12, [0.7, 2.2, 7.7], [0.45, 1.45, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "“Sáng nay gió rất mạnh.” Đó là nói về thời tiết hay khí hậu?", caps: [[0.6, 10, "This morning is very windy."], [2.4, 10, "<b>Weather</b> or <b>climate</b>?"], [10.5, 14, "<b class='big'>Weather!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, en: "This morning, the wind is very strong. Is that weather or climate?", ans: "Weather! It is only one morning.", vi: "“Sáng nay gió rất mạnh.” Đó là nói về thời tiết hay khí hậu?", caps: [[0.6, 10, "This morning is very windy."], [2.4, 10, "<b>Weather</b> or <b>climate</b>?"], [10.5, 14, "<b class='big'>Weather!</b>"]],
       cam: [[0, [1.3, 2.7, 4.6], [2.2, 2.65, 0]], [14, [2.6, 2.6, 4.3], [2.25, 2.62, 0]]] }
   ],
   async build(S) {

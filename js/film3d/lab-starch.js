@@ -112,17 +112,17 @@ const TOP = 0.16, P3 = [V(-0.3, 0, 0.12), V(0.32, 0, 0.2), V(0.02, 0, -0.26)];
 export default {
   id: "lab-starch", title: { en: "Which foods contain starch?", vi: "Thức ăn nào có tinh bột?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Tinh bột là một loại carbohydrate. Làm sao biết thức ăn nào có tinh bột?", caps: [[0.8, 8, "Which foods contain <b>starch</b>?"]],
+    { name: "Question", dur: 8, en: "Starch is a carbohydrate. How can you find out which foods contain it?", vi: "Tinh bột là một loại carbohydrate. Làm sao biết thức ăn nào có tinh bột?", caps: [[0.8, 8, "Which foods contain <b>starch</b>?"]],
       cam: [[0, [-2.6, 3.6, 6.6], [-0.3, 0.2, 0]], [8, [1.8, 3.3, 6.3], [0.15, 0.2, 0.1]]] },
-    { name: "Test", dur: 15, vi: "Nhỏ dung dịch iodine màu nâu cam lên lát khoai tây. Màu xanh đen cho biết có tinh bột.", caps: [[0.8, 15, "Add <b class='hi'>iodine solution</b>: orange-brown."], [8.2, 15, "<b class='lo'>Blue-black</b> means starch."]],
+    { name: "Test", dur: 15, en: "Put a few drops of orange-brown iodine solution on a slice of potato. If it turns blue-black, there is starch.", vi: "Nhỏ dung dịch iodine màu nâu cam lên lát khoai tây. Màu xanh đen cho biết có tinh bột.", caps: [[0.8, 15, "Add <b class='hi'>iodine solution</b>: orange-brown."], [8.2, 15, "<b class='lo'>Blue-black</b> means starch."]],
       cam: [[0, [2.6, 2.5, 5.6], [0.15, 0.75, 0]], [5.6, [1.2, 2.9, 5.0], [0.05, 0.55, 0]], [8.4, [0.5, 3.3, 3.6], [0, 0.2, 0]], [15, [-0.5, 3.1, 3.5], [0, 0.2, 0]]] },
-    { name: "No starch", dur: 12, vi: "Dưa chuột: iodine vẫn màu nâu cam, vậy không thấy tinh bột.", caps: [[0.8, 12, "Cucumber: iodine <b class='hi'>stays</b> orange-brown."], [7.6, 12, "<b>No starch</b> found."]],
+    { name: "No starch", dur: 12, en: "Now try cucumber. The iodine stays orange-brown, so the test finds no starch.", vi: "Dưa chuột: iodine vẫn màu nâu cam, vậy không thấy tinh bột.", caps: [[0.8, 12, "Cucumber: iodine <b class='hi'>stays</b> orange-brown."], [7.6, 12, "<b>No starch</b> found."]],
       cam: [[0, [-2.4, 2.5, 5.4], [0, 0.7, 0]], [5.4, [-1.0, 2.9, 4.8], [0, 0.5, 0]], [7.8, [0, 3.3, 3.5], [0, 0.2, 0]], [12, [0.6, 3.1, 3.5], [0, 0.2, 0]]] },
-    { name: "Close up", dur: 12, vi: "Phóng to rất nhiều lần: tế bào khoai tây chứa đầy hạt tinh bột. Hình là mô hình.", caps: [[0.8, 12, "Potato cells store <b>starch grains</b>."], [4.0, 12, "Iodine turns them <b class='lo'>blue-black</b>."]],
+    { name: "Close up", dur: 12, en: "This is a model of potato cells, magnified many times. They are full of starch grains.", vi: "Phóng to rất nhiều lần: tế bào khoai tây chứa đầy hạt tinh bột. Hình là mô hình.", caps: [[0.8, 12, "Potato cells store <b>starch grains</b>."], [4.0, 12, "Iodine turns them <b class='lo'>blue-black</b>."]],
       cam: [[0, [0.4, 0.5, 9.4], [0, 0.0, 0]], [4.0, [-1.0, 0.4, 6.0], [-0.2, -0.05, 0]], [12, [1.3, 0.5, 6.4], [0.1, -0.05, 0]]] },
-    { name: "Meals", dur: 10, vi: "Cơm có nhiều tinh bột. Cơ thể phân giải tinh bột thành glucose để có năng lượng.", caps: [[0.8, 10, "Rice has lots of starch."], [3.8, 10, "It gives you <b>energy</b>."]],
+    { name: "Meals", dur: 10, en: "Rice has lots of starch. Your body breaks it down into glucose to get energy.", vi: "Cơm có nhiều tinh bột. Cơ thể phân giải tinh bột thành glucose để có năng lượng.", caps: [[0.8, 10, "Rice has lots of starch."], [3.8, 10, "It gives you <b>energy</b>."]],
       cam: [[0, [-2.6, 3.0, 6.2], [0.1, 0.72, 0]], [10, [1.6, 2.7, 5.4], [0.05, 0.75, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Nhìn màu của iodine trên miếng phô mai.", caps: [[0.6, 10, "Iodine on cheese stays orange-brown."], [2.6, 10, "Does cheese contain <b>starch</b>?"], [10.5, 14, "<b class='big'>No starch!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, en: "Look at the colour of the iodine on the cheese. Is there starch in it?", ans: "No starch! The iodine did not change colour.", vi: "Nhìn màu của iodine trên miếng phô mai.", caps: [[0.6, 10, "Iodine on cheese stays orange-brown."], [2.6, 10, "Does cheese contain <b>starch</b>?"], [10.5, 14, "<b class='big'>No starch!</b>"]],
       cam: [[0, [2.6, 2.6, 5.4], [0, 0.6, 0]], [10, [0.8, 3.0, 4.5], [0, 0.45, 0]], [14, [-0.2, 3.0, 4.1], [0, 0.45, 0]]] }
   ],
   build(S) {

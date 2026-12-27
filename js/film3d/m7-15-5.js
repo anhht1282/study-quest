@@ -51,17 +51,17 @@ const sup = " cm²";
 export default {
   id: "m7-15-5", book: "7", sec: "15.5", poster: 2, title: { en: "How much card makes a gift box?", vi: "Cần bao nhiêu bìa để làm hộp quà?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Muốn biết cần bao nhiêu bìa, ta phải tính diện tích của tất cả các mặt hộp.", caps: [[0.8, 8, "How much card makes this <b>gift box</b>?"]],
+    { name: "Question", dur: 8, en: "How much card do we need? We must find the area of every face.", vi: "Muốn biết cần bao nhiêu bìa, ta phải tính diện tích của tất cả các mặt hộp.", caps: [[0.8, 8, "How much card makes this <b>gift box</b>?"]],
       cam: [[0, [-3.0, 2.7, 6.0], [0, 0.72, 0]], [8, [2.6, 2.9, 5.7], [0, 0.72, 0]]] },
-    { name: "The net", dur: 13, flow: true, vi: "Nhìn hộp chỉ thấy 3 mặt, còn 3 mặt bị khuất. Mở phẳng hộp ra (net) thì thấy đủ.", caps: [[0.8, 4.0, "You see only <b>3 faces</b>."], [4.4, 13, "The <b>net</b> shows all <b>6 faces</b>."]],
+    { name: "The net", dur: 13, flow: true, en: "You can see only 3 faces, because the other 3 are hidden. Open the box flat to make a net, and you see them all.", vi: "Nhìn hộp chỉ thấy 3 mặt, còn 3 mặt bị khuất. Mở phẳng hộp ra (net) thì thấy đủ.", caps: [[0.8, 4.0, "You see only <b>3 faces</b>."], [4.4, 13, "The <b>net</b> shows all <b>6 faces</b>."]],
       cam: [[0, [2.8, 3.0, 5.9], [0, 0.55, 0]], [3.6, [2.7, 3.1, 5.8], [0, 0.55, 0]], [8.6, [0, 10.4, 3.7], [0, 0, 0.18]], [13, [0, 10.5, 3.4], [0, 0, 0.18]]] },
-    { name: "Equal pairs", dur: 15, flow: true, vi: "Hai mặt đối diện luôn bằng nhau: đặt chồng lên nhau là vừa khít.", caps: [[0.8, 5.2, "<b>Length × width</b>, twice"], [5.4, 9.8, "<b class='lo'>Length × height</b>, twice"], [10.0, 15, "<b>Width × height</b>, twice"]],
+    { name: "Equal pairs", dur: 15, flow: true, en: "Opposite faces are always equal. Put one on top of the other, and they match exactly. So we find each area once, then double it.", vi: "Hai mặt đối diện luôn bằng nhau: đặt chồng lên nhau là vừa khít.", caps: [[0.8, 5.2, "<b>Length × width</b>, twice"], [5.4, 9.8, "<b class='lo'>Length × height</b>, twice"], [10.0, 15, "<b>Width × height</b>, twice"]],
       cam: [[0, [0, 10.5, 3.4], [0, 0, 0.18]], [15, [0, 10.6, 3.0], [0, 0, 0.18]]] },
-    { name: "Add them", dur: 11, flow: true, vi: "Cộng cả sáu mặt. Kết quả là diện tích nên đơn vị là cm².", caps: [[0.8, 5.2, "<b>Surface area</b> = 2 × 70 + 2 × 40 + 2 × 28"], [5.4, 11, "140 + 80 + 56 = <b>276 cm²</b>"]],
+    { name: "Add them", dur: 11, flow: true, en: "Add the areas of all six faces. This is an area, so the unit is square centimetres.", vi: "Cộng cả sáu mặt. Kết quả là diện tích nên đơn vị là cm².", caps: [[0.8, 5.2, "<b>Surface area</b> = 2 × 70 + 2 × 40 + 2 × 28"], [5.4, 11, "140 + 80 + 56 = <b>276 cm²</b>"]],
       cam: [[0, [0, 10.6, 3.0], [0, 0, 0.18]], [11, [0, 10.4, 3.6], [0, 0, 0.18]]] },
-    { name: "A cube", dur: 12, vi: "Khối lập phương có 6 mặt bằng nhau, chỉ cần tính một mặt. Ví dụ: cạnh 6 cm.", flow: true, caps: [[0.8, 6.6, "A <b>cube</b> has 6 equal faces."], [6.8, 12, "6 × 36 = <b>216 cm²</b>"]],
+    { name: "A cube", dur: 12, en: "All 6 faces of a cube are equal, so you only need the area of one. Here each edge is 6 centimetres.", vi: "Khối lập phương có 6 mặt bằng nhau, chỉ cần tính một mặt. Ví dụ: cạnh 6 cm.", flow: true, caps: [[0.8, 6.6, "A <b>cube</b> has 6 equal faces."], [6.8, 12, "6 × 36 = <b>216 cm²</b>"]],
       cam: [[0, [2.6, 3.8, 5.6], [0, 0.95, 0]], [2.0, [2.0, 4.6, 6.8], [0, 1.25, 0]], [4.6, [0.3, 8.6, 7.6], [0, 1.0, 0]], [6.8, [0, 9.8, 3.6], [0, 0, 0.13]], [12, [0, 9.9, 3.3], [0, 0, 0.13]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Hộp nước cam dài 5 cm, rộng 3 cm, cao 10 cm. Đừng quên mặt nào nhé! (Không tính ống hút.)", caps: [[0.6, 10, "What is its <b>surface area</b>?"], [10.5, 14, "2 × 50 + 2 × 30 + 2 × 15 = <b class='big'>190 cm²</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Find the surface area of this juice box. Count every face, but not the straw.", ans: "Right! It is 190 square centimetres.", vi: "Hộp nước cam dài 5 cm, rộng 3 cm, cao 10 cm. Đừng quên mặt nào nhé! (Không tính ống hút.)", caps: [[0.6, 10, "What is its <b>surface area</b>?"], [10.5, 14, "2 × 50 + 2 × 30 + 2 × 15 = <b class='big'>190 cm²</b>"]],
       cam: [[0, [3.2, 3.2, 6.3], [0.05, 1.34, 0]], [14, [4.0, 3.2, 5.7], [0.05, 1.34, 0]]] }
   ],
   async build(S) {

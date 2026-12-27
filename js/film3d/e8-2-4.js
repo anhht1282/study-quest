@@ -73,17 +73,17 @@ const WIDE = [[1.65, 1.62, 4.0], [0.0, 1.02, -0.35]], MID = [[1.45, 1.22, 2.35],
 export default {
   id: "e8-2-4", book: "e8", sec: "2.4", poster: 3, title: { en: "How do you know someone was here?", vi: "Làm sao biết vừa có người ở đây?" },
   scenes: [
-    { name: "Question", dur: 7.5, vi: "Căn phòng không có ai. Nhưng hãy nhìn thật kỹ: có dấu hiệu gì cho em biết chuyện vừa xảy ra?", caps: [[0.6, 7.5, "Nobody is here. How do you know someone <b>just left</b>?"]],
+    { name: "Question", dur: 7.5, en: "This room is empty. Which signs tell you what has just happened?", vi: "Căn phòng không có ai. Nhưng hãy nhìn thật kỹ: có dấu hiệu gì cho em biết chuyện vừa xảy ra?", caps: [[0.6, 7.5, "Nobody is here. How do you know someone <b>just left</b>?"]],
       cam: [[0, [2.2, 1.7, 4.4], [0.1, 1.02, -0.4]], [7.5, [1.5, 1.45, 3.4], [0.15, 0.92, -0.35]]] },
-    { name: "Explicit", dur: 11.5, flow: true, vi: "Thông tin tường minh (explicit information): người viết nói thẳng ra. Em chỉ cần tìm và đọc.", caps: [[4.6, 11.5, "<b class='lo'>Explicit information</b>: stated directly"]],
+    { name: "Explicit", dur: 11.5, flow: true, en: "This is explicit information. The writer says it directly, so you only need to find it and read it.", vi: "Thông tin tường minh (explicit information): người viết nói thẳng ra. Em chỉ cần tìm và đọc.", caps: [[4.6, 11.5, "<b class='lo'>Explicit information</b>: stated directly"]],
       cam: [[0, ...WIDE], [11.5, [1.45, 1.55, 3.7], [0.0, 1.0, -0.35]]] },
-    { name: "Clues", dur: 17, flow: true, vi: "Trà vẫn còn nóng, ghế vẫn còn đung đưa. Người viết không giải thích gì thêm. Mỗi chi tiết là một manh mối (clue).", caps: [[3.4, 8, "What does this <b class='hi'>clue</b> suggest?"], [12, 17, "And this <b class='hi'>clue</b>?"]],
+    { name: "Clues", dur: 17, flow: true, en: "The tea is still hot, and the chair is still rocking. The writer does not explain why. Each detail is a clue for you.", vi: "Trà vẫn còn nóng, ghế vẫn còn đung đưa. Người viết không giải thích gì thêm. Mỗi chi tiết là một manh mối (clue).", caps: [[3.4, 8, "What does this <b class='hi'>clue</b> suggest?"], [12, 17, "And this <b class='hi'>clue</b>?"]],
       cam: [[0, [1.62, 0.98, 0.98], [1.0, 0.685, 0.06]], [7.99, [1.52, 0.90, 0.88], [1.0, 0.685, 0.06]], [8, [1.55, 1.05, 2.45], [0.22, 0.78, -0.2]], [17, [1.35, 1.05, 2.4], [0.22, 0.78, -0.2]]] },
-    { name: "Implicit", dur: 15, flow: true, vi: "Ghép các manh mối lại, em tự suy ra điều người viết không nói thẳng. Đó là thông tin hàm ẩn (implicit information).", caps: [[5.4, 9.2, "<b class='big'>Implicit information</b>"], [9.9, 15, "<b class='big'>Implicit</b>: the reader works it out from clues."]],
+    { name: "Implicit", dur: 15, flow: true, en: "Put the clues together, and you can work out what the writer does not say directly. This is called implicit information.", vi: "Ghép các manh mối lại, em tự suy ra điều người viết không nói thẳng. Đó là thông tin hàm ẩn (implicit information).", caps: [[5.4, 9.2, "<b class='big'>Implicit information</b>"], [9.9, 15, "<b class='big'>Implicit</b>: the reader works it out from clues."]],
       cam: [[0, ...MID], [15, [1.3, 1.2, 2.25], [0.40, 0.86, -0.15]]] },
-    { name: "Change the clues", dur: 15, flow: true, vi: "Vẫn căn phòng trống ấy, chỉ đổi hai chi tiết. Manh mối mới dẫn tới một suy luận khác hẳn.", caps: [[10.4, 15, "New clues, new meaning: they left <b>long ago</b>."]],
+    { name: "Change the clues", dur: 15, flow: true, en: "The room is still empty, but two details are different. These new clues lead you to a very different idea.", vi: "Vẫn căn phòng trống ấy, chỉ đổi hai chi tiết. Manh mối mới dẫn tới một suy luận khác hẳn.", caps: [[10.4, 15, "New clues, new meaning: they left <b>long ago</b>."]],
       cam: [[0, [1.3, 1.2, 2.25], [0.40, 0.86, -0.15]], [15, [1.2, 1.2, 2.1], [0.40, 0.84, -0.15]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Điều nào câu văn đã nói thẳng, điều nào em phải tự suy ra?", caps: [[0.4, 3.5, "“Muddy <b>paw prints</b> crossed the floor.”"], [3.6, 10, "Which is <b>implicit</b>?"], [10.5, 14, "The text never says <b class='big'>an animal came in</b>."]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "What does the sentence tell you directly, and what must you work out yourself?", ans: "Right! “An animal came in” is implicit.", vi: "Điều nào câu văn đã nói thẳng, điều nào em phải tự suy ra?", caps: [[0.4, 3.5, "“Muddy <b>paw prints</b> crossed the floor.”"], [3.6, 10, "Which is <b>implicit</b>?"], [10.5, 14, "The text never says <b class='big'>an animal came in</b>."]],
       cam: [[0, [0.95, 1.15, 3.6], [-0.05, 0.15, 1.7]], [3.4, ...QZ], [14, ...QZ]] }
   ],
   async build(S) {

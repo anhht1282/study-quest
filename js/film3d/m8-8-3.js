@@ -27,17 +27,17 @@ export function grass(parent, n, R = 7.5, h0 = 0.3, cols = ["#5d9a35", "#6fae3f"
 export default {
   id: "m8-8-3", book: "8", sec: "8.3", poster: 2, title: { en: "How many edges has a football?", vi: "Quả bóng đá có bao nhiêu cạnh?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Đếm từng cạnh trên quả bóng rất dễ nhầm. Có cách nào tính ra không?", caps: [[0.8, 8, "How many <b>edges</b> has a football?"]],
+    { name: "Question", dur: 8, en: "Counting every edge on a football is tricky. Can we work it out instead?", vi: "Đếm từng cạnh trên quả bóng rất dễ nhầm. Có cách nào tính ra không?", caps: [[0.8, 8, "How many <b>edges</b> has a football?"]],
       cam: [[0, [-2.4, 1.7, 5.4], [0, 0.98, 0]], [8, [1.6, 2.0, 4.9], [0, 0.98, 0]]] },
-    { name: "Count a cuboid", dur: 13, flow: true, vi: "Khối phô mai hình hộp: lấy số mặt cộng số đỉnh rồi trừ số cạnh.", caps: [[0.8, 3.4, "Cheese cuboid: <b class='hi'>6 faces</b>"], [3.6, 6.2, "<b>8 vertices</b>"], [6.4, 9.2, "<b class='lo'>12 edges</b>"], [9.4, 13, "<b class='hi'>6</b> + <b>8</b> − <b class='lo'>12</b> = <b>2</b>"]],
+    { name: "Count a cuboid", dur: 13, flow: true, en: "Here is a cuboid of cheese. Add the faces and the vertices, then subtract the edges. The answer is two.", vi: "Khối phô mai hình hộp: lấy số mặt cộng số đỉnh rồi trừ số cạnh.", caps: [[0.8, 3.4, "Cheese cuboid: <b class='hi'>6 faces</b>"], [3.6, 6.2, "<b>8 vertices</b>"], [6.4, 9.2, "<b class='lo'>12 edges</b>"], [9.4, 13, "<b class='hi'>6</b> + <b>8</b> − <b class='lo'>12</b> = <b>2</b>"]],
       cam: [[0, [2.6, 3.3, 5.6], [0, 0.72, 0]], [13, [1.4, 3.5, 5.6], [0, 0.72, 0]]] },
-    { name: "Cut a corner", dur: 15, flow: true, vi: "Cắt một góc: thêm 1 mặt; mất 1 đỉnh nhưng thêm 3 đỉnh mới; thêm 3 cạnh. Kết quả vẫn là 2.", caps: [[0.8, 5.4, "<b>Cut</b> off one corner."], [6.0, 10.6, "<b class='hi'>+1 face</b>, <b>+2 vertices</b>, <b class='lo'>+3 edges</b>"], [10.8, 15, "<b class='hi'>7</b> + <b>10</b> − <b class='lo'>15</b> = <b>2</b>"]],
+    { name: "Cut a corner", dur: 15, flow: true, en: "Cut off a corner. You get one new face and three new edges. You lose one vertex but gain three. The answer is still two.", vi: "Cắt một góc: thêm 1 mặt; mất 1 đỉnh nhưng thêm 3 đỉnh mới; thêm 3 cạnh. Kết quả vẫn là 2.", caps: [[0.8, 5.4, "<b>Cut</b> off one corner."], [6.0, 10.6, "<b class='hi'>+1 face</b>, <b>+2 vertices</b>, <b class='lo'>+3 edges</b>"], [10.8, 15, "<b class='hi'>7</b> + <b>10</b> − <b class='lo'>15</b> = <b>2</b>"]],
       cam: [[0, [2.6, 3.4, 5.8], [0.1, 0.62, 0]], [5.6, [2.8, 3.3, 5.5], [0.2, 0.6, 0.1]], [15, [3.2, 3.2, 5.3], [0.2, 0.6, 0.1]]] },
-    { name: "Crystals", dur: 12, vi: "Đúng với mọi khối mặt phẳng không có lỗ. F: số mặt, V: số đỉnh, E: số cạnh.", caps: [[0.8, 12, "Real crystals: <b>F + V − E = 2</b>"]],
+    { name: "Crystals", dur: 12, en: "This works for every solid with flat faces and no holes. Faces plus vertices minus edges always makes two.", vi: "Đúng với mọi khối mặt phẳng không có lỗ. F: số mặt, V: số đỉnh, E: số cạnh.", caps: [[0.8, 12, "Real crystals: <b>F + V − E = 2</b>"]],
       cam: [[0, [-0.9, 2.7, 8.3], [0, 1.25, 0]], [12, [0.9, 2.8, 8.1], [0, 1.25, 0]]] },
-    { name: "Football", dur: 14, flow: true, vi: "Coi các miếng da là mặt phẳng: 12 ngũ giác và 20 lục giác. Số cạnh E = F + V − 2.", caps: [[0.8, 6.4, "<b class='hi'>32 faces</b>, <b>60 vertices</b>"], [6.6, 14, "<b class='lo'>E</b> = 32 + 60 − 2 = <b>90 edges</b>"]],
+    { name: "Football", dur: 14, flow: true, en: "Imagine the pieces are flat: 12 pentagons and 20 hexagons. Add the faces and the vertices, then subtract two. The football has ninety edges.", vi: "Coi các miếng da là mặt phẳng: 12 ngũ giác và 20 lục giác. Số cạnh E = F + V − 2.", caps: [[0.8, 6.4, "<b class='hi'>32 faces</b>, <b>60 vertices</b>"], [6.6, 14, "<b class='lo'>E</b> = 32 + 60 − 2 = <b>90 edges</b>"]],
       cam: [[0, [1.8, 2.0, 5.0], [0, 0.98, 0]], [14, [-1.8, 2.1, 4.8], [0, 0.98, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Dùng công thức để tính, rồi đếm lại trên khối thuỷ tinh.", caps: [[0.6, 10, "9 faces, 9 vertices. How many <b>edges</b>?"], [10.5, 14, "9 + 9 − 2 = <b class='big'>16 edges</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Use the formula to find the number of edges. Then count them on the glass solid.", ans: "Right! The solid has sixteen edges.", vi: "Dùng công thức để tính, rồi đếm lại trên khối thuỷ tinh.", caps: [[0.6, 10, "9 faces, 9 vertices. How many <b>edges</b>?"], [10.5, 14, "9 + 9 − 2 = <b class='big'>16 edges</b>"]],
       cam: [[0, [-1.4, 3.6, 5.6], [0, 0.92, 0]], [14, [1.2, 3.7, 5.3], [0, 0.92, 0]]] }
   ],
   async build(S) {

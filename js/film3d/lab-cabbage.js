@@ -102,17 +102,17 @@ const POUR = seg;
 export default {
   id: "lab-cabbage", poster: 0, title: { en: "How can a cabbage find acids?", vi: "Bắp cải tím nhận ra acid bằng cách nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Bắp cải tím có thể giúp em nhận ra acid. Bằng cách nào?", caps: [[0.8, 8, "How can a cabbage find <b>acids</b>?"]],
+    { name: "Question", dur: 8, en: "Red cabbage can help us to find acids. How does it work?", vi: "Bắp cải tím có thể giúp em nhận ra acid. Bằng cách nào?", caps: [[0.8, 8, "How can a cabbage find <b>acids</b>?"]],
       cam: [[0, [3.2, 2.7, 6.2], [0.1, 0.95, 0]], [8, [-0.8, 2.3, 5.2], [0, 0.95, 0]]] },
-    { name: "Make the indicator", dur: 15, stack: true, vi: "Nghiền lá bắp cải tím với một ít ethanol, màu tím sẽ tiết ra. Ethanol dễ cháy: tránh xa ngọn lửa và đeo kính bảo hộ.", caps: [[0.8, 15, "Crush the leaves with a little <b>ethanol</b>."], [9.6, 15, "Colour comes out."]],
+    { name: "Make the indicator", dur: 15, stack: true, en: "Crush the leaves with a little ethanol, and the purple colour comes out. Ethanol burns easily, so keep it away from flames and wear safety glasses.", vi: "Nghiền lá bắp cải tím với một ít ethanol, màu tím sẽ tiết ra. Ethanol dễ cháy: tránh xa ngọn lửa và đeo kính bảo hộ.", caps: [[0.8, 15, "Crush the leaves with a little <b>ethanol</b>."], [9.6, 15, "Colour comes out."]],
       cam: [[0, [-1.6, 3.9, 4.6], [0, 0.95, 0]], [5, [0, 3.7, 4.2], [0, 0.9, 0]], [15, [1.2, 3.8, 3.5], [0, 0.6, 0]]] },
-    { name: "Indicator", dur: 9, vi: "Chất lỏng này là chất chỉ thị: nó có một màu trong acid và màu khác trong kiềm.", caps: [[0.8, 9, "This is an <b>indicator</b>: it changes colour."]],
+    { name: "Indicator", dur: 9, en: "An indicator has one colour in an acid and a different colour in an alkali.", vi: "Chất lỏng này là chất chỉ thị: nó có một màu trong acid và màu khác trong kiềm.", caps: [[0.8, 9, "This is an <b>indicator</b>: it changes colour."]],
       cam: [[0, [-2.6, 2.5, 7.0], [0, 1.75, 0]], [9, [0.4, 2.3, 6.4], [0, 1.65, 0]]] },
-    { name: "Test", dur: 17, vi: "Thêm giấm (acid): đỏ. Thêm nước (trung tính): vẫn xanh tím. Thêm sodium hydroxide (kiềm mạnh): vàng. Kiềm yếu như xà phòng thì cho màu xanh lá.", caps: [[0.8, 17, "<b class='hi'>Acid</b>: red."], [5.8, 17, "<b>Water</b>: stays blue."], [10.8, 17, "<b class='lo'>Alkali</b>: yellow."]],
+    { name: "Test", dur: 17, en: "Vinegar is an acid, and it gives red. Water is neutral, so the colour stays blue-purple. Sodium hydroxide is a strong alkali and gives yellow. A weak alkali, like soap, gives green.", vi: "Thêm giấm (acid): đỏ. Thêm nước (trung tính): vẫn xanh tím. Thêm sodium hydroxide (kiềm mạnh): vàng. Kiềm yếu như xà phòng thì cho màu xanh lá.", caps: [[0.8, 17, "<b class='hi'>Acid</b>: red."], [5.8, 17, "<b>Water</b>: stays blue."], [10.8, 17, "<b class='lo'>Alkali</b>: yellow."]],
       cam: [[0, [-2.6, 2.4, 6.4], [-0.6, 1.75, 0]], [5, [-0.8, 2.3, 6.3], [-0.2, 1.75, 0]], [11, [1.8, 2.3, 6.4], [0.4, 1.75, 0]], [15, [0, 2.1, 6.2], [0, 1.6, 0]]] },
-    { name: "Kitchen", dur: 11, vi: "Trong bếp cũng vậy: giấm là acid nên làm món bắp cải tím chuyển sang đỏ tươi.", caps: [[0.8, 11, "Vinegar turns cabbage salad <b class='hi'>bright red</b>."]],
+    { name: "Kitchen", dur: 11, en: "It works in the kitchen too. Vinegar is an acid, so the red cabbage changes colour.", vi: "Trong bếp cũng vậy: giấm là acid nên làm món bắp cải tím chuyển sang đỏ tươi.", caps: [[0.8, 11, "Vinegar turns cabbage salad <b class='hi'>bright red</b>."]],
       cam: [[0, [-2.6, 3.2, 5.6], [0.1, 1.05, 0]], [6, [0, 3.4, 5.2], [0.1, 1.0, 0]], [11, [1.0, 3.0, 4.3], [0, 0.75, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Nhớ lại ba ống nghiệm: màu vàng xuất hiện khi thêm chất nào?", caps: [[0.6, 10, "The indicator turns <b>yellow</b>."], [2.6, 10, "Acid or alkali?"], [10.5, 14, "<b class='big'>Alkali!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], en: "The indicator turns yellow. Did we add an acid or an alkali? Remember the three test tubes.", ans: "An alkali! Strong alkalis turn it yellow.", vi: "Nhớ lại ba ống nghiệm: màu vàng xuất hiện khi thêm chất nào?", caps: [[0.6, 10, "The indicator turns <b>yellow</b>."], [2.6, 10, "Acid or alkali?"], [10.5, 14, "<b class='big'>Alkali!</b>"]],
       cam: [[0, [-1.4, 2.2, 6.4], [0, 1.2, 0]], [10, [1.2, 2.0, 6.0], [0, 1.15, 0]], [10.01, [1.6, 2.2, 6.6], [0, 1.6, 0]], [14, [-0.6, 2.1, 6.0], [0, 1.6, 0]]] }
   ],
   async build(S) {

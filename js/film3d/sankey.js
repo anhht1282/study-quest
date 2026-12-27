@@ -82,15 +82,15 @@ const CX = [-0.05, 2.15, 0];
 export default {
   id: "sankey", title: { en: "Where does the energy go?", vi: "Năng lượng đi đâu?" },
   scenes: [
-    { name: "Question", dur: 9, vi: "Bóng đèn sợi đốt và bóng đèn LED sáng như nhau. Đèn nào lãng phí ít năng lượng hơn?", caps: [[0.8, 9, "Same brightness."], [2.4, 9, "Which lamp <b>wastes</b> less energy?"]],
+    { name: "Question", dur: 9, en: "A filament lamp and an LED lamp are equally bright. Which one wastes less energy?", vi: "Bóng đèn sợi đốt và bóng đèn LED sáng như nhau. Đèn nào lãng phí ít năng lượng hơn?", caps: [[0.8, 9, "Same brightness."], [2.4, 9, "Which lamp <b>wastes</b> less energy?"]],
       cam: [[0, [-2.6, 2.7, 9.4], [0, 1.5, 0]], [9, [1.8, 2.4, 8.0], [0, 1.5, 0]]] },
-    { name: "Filament lamp", dur: 15, vi: "Đèn sợi đốt: mũi tên càng rộng thì năng lượng càng nhiều. Chỉ 15 J thành ánh sáng, 85 J hao phí thành nhiệt.", caps: [[0.8, 5.6, "Electrical energy goes <b class='lo'>in</b>."], [6.0, 15, "<b>Light</b>: useful."], [9.6, 15, "<b class='hi'>Thermal</b>: wasted."]],
+    { name: "Filament lamp", dur: 15, en: "A wider arrow means more energy. In the filament lamp, only 15 joules become light, and 85 joules are wasted as heat.", vi: "Đèn sợi đốt: mũi tên càng rộng thì năng lượng càng nhiều. Chỉ 15 J thành ánh sáng, 85 J hao phí thành nhiệt.", caps: [[0.8, 5.6, "Electrical energy goes <b class='lo'>in</b>."], [6.0, 15, "<b>Light</b>: useful."], [9.6, 15, "<b class='hi'>Thermal</b>: wasted."]],
       cam: [[0, [-3.2, 2.3, 8.4], [-1.8, 1.7, 0]], [5.2, [-1.2, 2.5, 10.4], [-0.4, 2.05, 0]], [8.4, [0.2, 2.5, 10.9], CX], [15, [1.0, 2.6, 10.7], CX]] },
-    { name: "LED lamp", dur: 12, vi: "Đèn LED: một nửa điện năng thành ánh sáng, nên ít lãng phí hơn.", caps: [[0.8, 12, "<b>Half</b> is useful light."]],
+    { name: "LED lamp", dur: 12, en: "In the LED lamp, half of the electrical energy becomes light, so less is wasted.", vi: "Đèn LED: một nửa điện năng thành ánh sáng, nên ít lãng phí hơn.", caps: [[0.8, 12, "<b>Half</b> is useful light."]],
       cam: [[0, [-1.6, 2.4, 9.6], [-0.4, 2.0, 0]], [6, [0.2, 2.5, 10.9], CX], [12, [1.0, 2.6, 10.7], CX]] },
-    { name: "Motorcycle", dur: 14, vi: "Xe máy: chỉ khoảng 1/4 hóa năng của xăng dùng cho chuyển động; phần còn lại hao phí thành nhiệt và âm thanh.", caps: [[0.8, 5.2, "Petrol: <b class='lo'>chemical energy</b> in."], [5.6, 14, "A quarter: useful <b>movement</b>."]],
+    { name: "Motorcycle", dur: 14, en: "Only about a quarter of the chemical energy in petrol moves the motorcycle. The rest is wasted as heat and sound.", vi: "Xe máy: chỉ khoảng 1/4 hóa năng của xăng dùng cho chuyển động; phần còn lại hao phí thành nhiệt và âm thanh.", caps: [[0.8, 5.2, "Petrol: <b class='lo'>chemical energy</b> in."], [5.6, 14, "A quarter: useful <b>movement</b>."]],
       cam: [[0, [-1.8, 1.7, 6.0], [-0.5, 1.0, 0]], [3.4, [-0.8, 1.8, 7.4], [-0.5, 1.35, 0]], [7.4, [0.2, 2.3, 10.9], CX], [14, [1.0, 2.5, 10.7], CX]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Năng lượng vào = năng lượng có ích + năng lượng hao phí.", caps: [[0.6, 10, "100 J in. 60 J useful."], [2.6, 10, "How much is <b>wasted</b>?"], [10.5, 14, "<b class='big'>40 J wasted!</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, en: "The energy going in is the useful energy plus the wasted energy. How much is wasted?", ans: "Right! 40 joules are wasted.", vi: "Năng lượng vào = năng lượng có ích + năng lượng hao phí.", caps: [[0.6, 10, "100 J in. 60 J useful."], [2.6, 10, "How much is <b>wasted</b>?"], [10.5, 14, "<b class='big'>40 J wasted!</b>"]],
       cam: [[0, [-1.2, 2.3, 9.4], [-0.4, 1.75, 0]], [9.9, [0.2, 2.4, 10.6], [0, 1.85, 0]], [12, [0.6, 2.5, 10.8], [0, 1.95, 0]], [14, [0.8, 2.5, 10.8], [0, 1.95, 0]]] }
   ],
   build(S) {

@@ -77,21 +77,21 @@ const ON = [[0, 4.4, 9], [0, 2.86, 0]], STO = [[SX - 0.1, 2.35, -1.0], [SX - 0.1
 export default {
   id: "e8-5-4", book: "e8", sec: "5.4", poster: 1, title: { en: "Could, should or must?", vi: "Lời khuyên: could, should hay must?" },
   scenes: [
-    { name: "Question", dur: 8, flow: true, vi: "Biển bên suối khuyên: “Bạn có thể đi cầu.” Nước cạn, đá khô. Vậy có bắt buộc phải đi cầu không?", caps: [[4.4, 8, "Do you <b>have to</b>?"]],
+    { name: "Question", dur: 8, flow: true, en: "The sign says you could use the bridge. But do you have to use it?", vi: "Biển bên suối khuyên: “Bạn có thể đi cầu.” Nước cạn, đá khô. Vậy có bắt buộc phải đi cầu không?", caps: [[4.4, 8, "Do you <b>have to</b>?"]],
       cam: [[0, [1.4, 5.3, 12.2], [0.4, 2.7, -1]], [4, ...ON], [8, ...ON]] },
-    { name: "Modal verbs", dur: 21, flow: true, vi: "could: có thể, một lựa chọn. should: nên, một lời nhắc, tốt hơn nếu làm theo. must: phải, bắt buộc làm theo. Động từ khuyết thiếu (modal verb) cho biết lời khuyên mạnh đến mức nào.",
+    { name: "Modal verbs", dur: 21, flow: true, en: "“Could” gives you a choice. “Should” is a reminder that something is a good idea. “Must” means you have no choice. The modal verb shows how strong the advice is.", vi: "could: có thể, một lựa chọn. should: nên, một lời nhắc, tốt hơn nếu làm theo. must: phải, bắt buộc làm theo. Động từ khuyết thiếu (modal verb) cho biết lời khuyên mạnh đến mức nào.",
       caps: [[2.0, 4.8, "one <b>option</b> of two"], [8.6, 11.4, "a reminder: <b>preferable</b>"], [14.8, 16.9, "<b>essential</b>: no choice"], [17.3, 21, "<b>Modal verbs</b> show the strength."]],
       cam: [[0, ...ON], [21, [-0.25, 4.35, 8.8], [0, 2.86, 0]]] },
-    { name: "Imperative", dur: 14, flow: true, vi: "Bỏ “You must”, câu bắt đầu ngay bằng động từ: đó là câu mệnh lệnh (imperative sentence). Ngắn, rõ, không để người đọc nghi ngờ phải làm gì.",
+    { name: "Imperative", dur: 14, flow: true, en: "Take away “You must”, and the sentence starts with the verb. This is an imperative sentence. It is short, clear and leaves no doubt.", vi: "Bỏ “You must”, câu bắt đầu ngay bằng động từ: đó là câu mệnh lệnh (imperative sentence). Ngắn, rõ, không để người đọc nghi ngờ phải làm gì.",
       caps: [[6.4, 9.2, "<b>Imperative</b>: the <b class='hi'>verb</b> comes first"], [10.4, 14, "clear <b>instruction</b>, no doubt"]],
       cam: [[0, [-0.25, 4.35, 8.8], [0, 2.86, 0]], [9.3, ...ON], [11.4, [2.2, 2.7, 1.6], [3.9, 0.9, -7]], [14, [BX, 2.35, -3.6], [BX, 0.95, -11]]] },
-    { name: "May", dur: 10.5, flow: true, vi: "may be: có thể (chưa chắc): hòn ướt, hòn khô, hãy cẩn thận. are: chắc chắn, hòn nào cũng trơn. may cho biết một khả năng, không phải điều chắc chắn.",
+    { name: "May", dur: 10.5, flow: true, en: "“May” shows a possibility: some stones are wet, some are dry. “Are” is certain: every stone is slippery.", vi: "may be: có thể (chưa chắc): hòn ướt, hòn khô, hãy cẩn thận. are: chắc chắn, hòn nào cũng trơn. may cho biết một khả năng, không phải điều chắc chắn.",
       caps: [[2.8, 5.2, "<b>may</b>: possible, not certain"], [7.6, 10.5, "now certain: a <b>fact</b>"]],
       cam: [[0, [SX + 0.5, 2.5, -0.6], [SX - 0.05, -0.45, -9]], [3, ...STO], [10.5, ...STO]] },
-    { name: "Every day", dur: 10.5, flow: true, vi: "Lời nhắn cạnh chậu cây ở nhà. Đất còn ướt: could (tưới cũng được). Vài ngày sau đất khô, lá rũ: must (phải tưới). Chọn động từ khuyết thiếu theo mức cần thiết.",
+    { name: "Every day", dur: 10.5, flow: true, en: "The soil is wet, so you could water the plant. Days later it is dry, so you must!", vi: "Lời nhắn cạnh chậu cây ở nhà. Đất còn ướt: could (tưới cũng được). Vài ngày sau đất khô, lá rũ: must (phải tưới). Chọn động từ khuyết thiếu theo mức cần thiết.",
       caps: [[2.6, 4.4, "wet soil: just an <b>option</b>"], [4.6, 6.6, "a few days <b>later</b>"], [8.2, 10.5, "dry soil: <b>essential</b>"]],
       cam: [[0, [0.9, 2.45, 8.2], [0, 1.62, 0]], [2.6, ...ROOM], [10.5, ...ROOM]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Sắp rời trại, lửa vẫn cháy. Đây là việc bắt buộc. Chọn động từ khuyết thiếu nào?", caps: [[0.6, 10, "<b>Essential</b> advice!"], [11.4, 14, "<b class='big'>must: no choice</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "You are leaving the camp, but the fire is still burning. Which modal verb do you need?", ans: "Right! “Must” means there is no choice.", vi: "Sắp rời trại, lửa vẫn cháy. Đây là việc bắt buộc. Chọn động từ khuyết thiếu nào?", caps: [[0.6, 10, "<b>Essential</b> advice!"], [11.4, 14, "<b class='big'>must: no choice</b>"]],
       cam: [[0, [CX + 0.5, 4.6, 9.8], [CX, 2.86, 0]], [4, ...CAMP], [14, ...CAMP]] }
   ],
   async build(S) {

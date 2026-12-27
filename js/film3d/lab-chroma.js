@@ -70,17 +70,17 @@ const FLAT = V(0, 0.012, 0);
 export default {
   id: "lab-chroma", title: { en: "Is black ink just black?", vi: "Mực đen có chỉ là màu đen?" },
   scenes: [
-    { name: "Question", dur: 9, vi: "Mực đen trông chỉ có một màu. Có đúng vậy không?", caps: [[0.8, 9, "Is <b>black ink</b> just black?"]],
+    { name: "Question", dur: 9, en: "Black ink looks like only one colour. Do you think that is true?", vi: "Mực đen trông chỉ có một màu. Có đúng vậy không?", caps: [[0.8, 9, "Is <b>black ink</b> just black?"]],
       cam: [[0, [-0.6, 3.0, 4.0], [-0.35, 0.25, 0]], [5, [0.5, 2.6, 3.9], [0.15, 0.3, 0]], [9, [0.9, 2.4, 3.6], [0.35, 0.28, 0.02]]] },
-    { name: "Set up", dur: 14, vi: "Kẻ vạch bút chì, chấm mực lên vạch rồi treo giấy vào nước. Chấm mực phải ở trên mặt nước.", caps: [[0.8, 14, "Pencil line. Ink <b class='hi'>spot</b>."], [9.6, 14, "The spot stays <b>above</b> the water."]],
+    { name: "Set up", dur: 14, en: "Draw a pencil line, put a spot of ink on it, and hang the paper in water. Keep the ink spot above the water.", vi: "Kẻ vạch bút chì, chấm mực lên vạch rồi treo giấy vào nước. Chấm mực phải ở trên mặt nước.", caps: [[0.8, 14, "Pencil line. Ink <b class='hi'>spot</b>."], [9.6, 14, "The spot stays <b>above</b> the water."]],
       cam: [[0, [0.7, 1.9, 3.1], [0.05, 0.12, 0.55]], [7.0, [0.4, 1.7, 2.9], [0.05, 0.12, 0.6]], [7.01, [0.7, 1.9, 5.6], [0, 1.15, 0]], [10.4, [0.4, 1.4, 4.2], [0, 0.85, 0]], [14, [0.2, 1.2, 3.6], [0, 0.72, 0]]] },
-    { name: "Separate", dur: 14, vi: "Nước (dung môi) thấm lên giấy, mang các hạt mực theo. Các màu tách ra khỏi nhau.", caps: [[0.8, 14, "Water moves up and carries the <b>ink</b>."], [7.4, 14, "Colours <b>separate</b>."]],
+    { name: "Separate", dur: 14, en: "Water is the solvent. It moves up the paper and carries the ink particles with it. The colours move apart from each other.", vi: "Nước (dung môi) thấm lên giấy, mang các hạt mực theo. Các màu tách ra khỏi nhau.", caps: [[0.8, 14, "Water moves up and carries the <b>ink</b>."], [7.4, 14, "Colours <b>separate</b>."]],
       cam: [[0, [0.2, 1.2, 3.6], [0, 0.72, 0]], [5, [0.1, 1.3, 3.7], [0, 0.85, 0]], [10.5, [-0.4, 1.4, 3.9], [0, 0.98, 0]], [14, [-0.5, 1.4, 3.8], [0, 0.98, 0]]] },
-    { name: "Chromatogram", dur: 12, vi: "Giấy khô là một sắc ký đồ. Mực càng dễ tan thì được mang đi càng xa.", caps: [[0.8, 12, "A <b>chromatogram</b>."], [4.0, 12, "More <b class='hi'>soluble</b> ink is carried <b class='hi'>further</b>."]],
+    { name: "Chromatogram", dur: 12, en: "The dry paper is called a chromatogram. Ink that dissolves more easily is carried further up the paper.", vi: "Giấy khô là một sắc ký đồ. Mực càng dễ tan thì được mang đi càng xa.", caps: [[0.8, 12, "A <b>chromatogram</b>."], [4.0, 12, "More <b class='hi'>soluble</b> ink is carried <b class='hi'>further</b>."]],
       cam: [[0, [0.9, 3.4, 2.9], [0.12, 0, 0.22]], [4, [0.3, 3.7, 2.1], [0.15, 0, 0.2]], [12, [-0.1, 3.7, 2.0], [0.15, 0, 0.2]]] },
-    { name: "Sweets", dur: 11, vi: "Màu xanh lá của viên kẹo là hỗn hợp hai phẩm màu thực phẩm.", caps: [[0.8, 11, "Green sweets:"], [5.4, 11, "<b class='lo'>blue</b> and <b>yellow</b> food dyes."]],
+    { name: "Sweets", dur: 11, en: "The green colour of these sweets is a mixture of two different food dyes.", vi: "Màu xanh lá của viên kẹo là hỗn hợp hai phẩm màu thực phẩm.", caps: [[0.8, 11, "Green sweets:"], [5.4, 11, "<b class='lo'>blue</b> and <b>yellow</b> food dyes."]],
       cam: [[0, [-1.1, 2.4, 5.0], [-0.8, 0.6, 0]], [4.6, [0, 1.9, 5.2], [-0.35, 0.85, 0]], [11, [0.4, 1.7, 4.7], [-0.15, 0.88, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, vi: "Mực tím tách thành hai màu. Màu nào dễ tan trong nước hơn?", caps: [[0.6, 10, "Purple ink."], [2.4, 10, "Which colour is <b>more soluble</b>?"], [10.5, 14, "<b class='big'>Blue</b> moved further."]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], cutAtAnswer: false, en: "This purple ink has separated into two colours. Which colour dissolves more easily in water?", ans: "Blue! The water carried it further.", vi: "Mực tím tách thành hai màu. Màu nào dễ tan trong nước hơn?", caps: [[0.6, 10, "Purple ink."], [2.4, 10, "Which colour is <b>more soluble</b>?"], [10.5, 14, "<b class='big'>Blue</b> moved further."]],
       cam: [[0, [0.9, 1.7, 5.0], [0.35, 0.78, 0]], [4, [0.4, 1.5, 4.6], [0.3, 0.8, 0]], [10, [0.2, 1.5, 4.5], [0.3, 0.8, 0]], [12, [0, 1.4, 4.1], [0.2, 0.8, 0]]] }
   ],
   async build(S) {

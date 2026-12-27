@@ -39,17 +39,17 @@ function buildFence(parent) {   // pieces in order: panel 0 = post, post, rail, 
 export default {
   id: "matchsticks", title: { en: "How does a pattern of matchsticks grow?", vi: "Hình xếp bằng que diêm lớn lên theo quy luật nào?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Hai hình đầu xếp bằng que diêm. Hình tiếp theo cần bao nhiêu que?", caps: [[0.8, 8, "How many matchsticks make the <b>next pattern</b>?"]],
+    { name: "Question", dur: 8, en: "These patterns are made of matchsticks. How many do you need for the next one?", vi: "Hai hình đầu xếp bằng que diêm. Hình tiếp theo cần bao nhiêu que?", caps: [[0.8, 8, "How many matchsticks make the <b>next pattern</b>?"]],
       cam: [[0, [2.6, 3.8, 4.7], [0.4, 0.1, -0.5]], [8, [1.0, 5.8, 3.7], [0.55, 0, -0.55]]] },
-    { name: "Count", dur: 13, vi: "Đếm số que ở mỗi hình, ta được một dãy số.", caps: [[0.8, 13, "A <b>sequence of patterns</b>:"], [2.6, 13, "<b class='hi'>6, 11, 16, …</b>"]],
+    { name: "Count", dur: 13, en: "Count the matchsticks in each pattern. The numbers make a sequence: 6, 11, 16, and so on.", vi: "Đếm số que ở mỗi hình, ta được một dãy số.", caps: [[0.8, 13, "A <b>sequence of patterns</b>:"], [2.6, 13, "<b class='hi'>6, 11, 16, …</b>"]],
       cam: [[0, [0.8, 7.7, 4.2], [0.5, 0, -0.35]], [13, [0.4, 7.9, 4.0], [0.5, 0, -0.35]]] },
-    { name: "Why add 5?", dur: 11, stack: true, vi: "Hình lục giác mới dùng chung một cạnh với hình trước, nên chỉ thêm 5 que.", caps: [[0.8, 11, "The new hexagon <b class='lo'>shares</b> one side."], [5.2, 11, "So <b>add 5</b>."]],
+    { name: "Why add 5?", dur: 11, stack: true, en: "Each new hexagon shares one side with the last one, so it needs only 5 more matchsticks.", vi: "Hình lục giác mới dùng chung một cạnh với hình trước, nên chỉ thêm 5 que.", caps: [[0.8, 11, "The new hexagon <b class='lo'>shares</b> one side."], [5.2, 11, "So <b>add 5</b>."]],
       cam: [[0, [-0.4, 5.6, 3.0], [-0.75, 0, -0.55]], [11, [-1.4, 4.8, 3.0], [-0.8, 0, -0.5]]] },
-    { name: "Next term", dur: 11, vi: "Quy luật từ số hạng này sang số hạng sau: cộng 5. Vậy 16 + 5 = 21.", caps: [[0.8, 11, "<b>Term-to-term rule</b>: add 5."], [6.0, 11, "16 + 5 = <b class='hi'>21</b>"]],
+    { name: "Next term", dur: 11, en: "The rule takes you from one term to the next: add 5. So 16 plus 5 is 21.", vi: "Quy luật từ số hạng này sang số hạng sau: cộng 5. Vậy 16 + 5 = 21.", caps: [[0.8, 11, "<b>Term-to-term rule</b>: add 5."], [6.0, 11, "16 + 5 = <b class='hi'>21</b>"]],
       cam: [[0, [0.4, 7.7, 4.7], [0.5, 0, 0.2]], [4, [0.6, 7.6, 5.8], [0.5, 0, 1.45]], [11, [0.9, 7.4, 5.6], [0.5, 0, 1.45]]] },
-    { name: "Fence", dur: 13, vi: "Hàng rào cũng vậy: mỗi khoang mới thêm 1 cọc và 2 thanh ngang, tức là 3 thanh gỗ.", caps: [[0.8, 7.4, "Each new panel: <b>1 post and 2 rails</b>."], [7.6, 13, "4, 7, 10 pieces: <b class='hi'>add 3</b>."]],
+    { name: "Fence", dur: 13, en: "The fence grows in the same way. Each new panel needs 1 post and 2 rails, so add 3 pieces of wood.", vi: "Hàng rào cũng vậy: mỗi khoang mới thêm 1 cọc và 2 thanh ngang, tức là 3 thanh gỗ.", caps: [[0.8, 7.4, "Each new panel: <b>1 post and 2 rails</b>."], [7.6, 13, "4, 7, 10 pieces: <b class='hi'>add 3</b>."]],
       cam: [[0, [-2.4, 1.9, 6.6], [-1.6, 0.75, 0]], [8, [-0.6, 2.0, 7.2], [0, 0.6, 0]], [13, [0.8, 2.0, 7.0], [0, 0.6, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], vi: "Mỗi ngôi nhà mới dùng chung một bức tường. Hình thứ tư cần bao nhiêu que?", caps: [[0.6, 10, "Houses: 5, 9, 13 matchsticks."], [2.4, 10, "How many in <b>pattern 4</b>?"], [10.5, 14, "13 + 4 = <b class='big'>17</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], en: "Each new house shares one wall. How many matchsticks are in the fourth pattern?", ans: "Right! 13 plus 4 is 17.", vi: "Mỗi ngôi nhà mới dùng chung một bức tường. Hình thứ tư cần bao nhiêu que?", caps: [[0.6, 10, "Houses: 5, 9, 13 matchsticks."], [2.4, 10, "How many in <b>pattern 4</b>?"], [10.5, 14, "13 + 4 = <b class='big'>17</b>"]],
       cam: [[0, [0.8, 7.7, 4.3], [0.5, 0, -0.2]], [10, [0.2, 7.7, 4.3], [0.5, 0, -0.2]], [10.01, [0.9, 6.0, 5.6], [0.2, 0, 1.75]], [14, [0.4, 6.0, 5.4], [0.2, 0, 1.75]]] }
   ],
   async build(S) {

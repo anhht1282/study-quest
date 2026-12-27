@@ -62,17 +62,17 @@ const TOP = [0.35, 7.6, 7.0], LOOK = [0.35, 0, 0.5];
 export default {
   id: "counters", poster: 4, title: { en: "Zero pairs", vi: "Cặp số 0: quân + và quân −" },
   scenes: [
-    { name: "Question", dur: 9, stack: true, vi: "Có 2 quân +1. Làm sao bớt đi −3 khi không có quân − nào?", caps: [[0.8, 9, "<b>2 − −3 = ?</b>"], [3.6, 9, "No −1 counters to take away!"]],
+    { name: "Question", dur: 9, stack: true, en: "We have two positive counters. How can we take away negative three, with no negative counters?", vi: "Có 2 quân +1. Làm sao bớt đi −3 khi không có quân − nào?", caps: [[0.8, 9, "<b>2 − −3 = ?</b>"], [3.6, 9, "No −1 counters to take away!"]],
       cam: [[0, [-2.2, 3.0, 6.4], [-0.7, 0, 0.2]], [5, [-0.9, 4.2, 4.8], [-0.8, 0, 0.35]], [9, [-0.7, 4.2, 4.6], [-0.8, 0, 0.35]]] },
-    { name: "Zero pair", dur: 10, stack: true, vi: "Một quân +1 và một quân −1 cộng lại bằng 0: gọi là một cặp số 0.", caps: [[0.8, 10, "1 + −1 = 0"], [4.4, 10, "a <b>zero pair</b>"]],
+    { name: "Zero pair", dur: 10, stack: true, en: "One positive counter and one negative counter add up to zero. Together they are a zero pair.", vi: "Một quân +1 và một quân −1 cộng lại bằng 0: gọi là một cặp số 0.", caps: [[0.8, 10, "1 + −1 = 0"], [4.4, 10, "a <b>zero pair</b>"]],
       cam: [[0, [-0.7, 4.6, 5.4], [-0.8, 0, 0.25]], [4, [-0.4, 4.6, 5.4], [-0.6, 0, 0.3]], [8, [1.9, 5.6, 6.6], [1.6, 0, 0.4]], [10, [2.0, 5.6, 6.5], [1.7, 0, 0.4]]] },
-    { name: "Add a negative", dur: 13, stack: true, vi: "5 quân +1 và 3 quân −1: mỗi cặp số 0 được lấy ra. Còn lại bao nhiêu?", caps: [[0.8, 13, "5 + −3"], [3.4, 13, "Take out the <b>zero pairs</b>."], [9.8, 13, "= <b>2</b>"]],
+    { name: "Add a negative", dur: 13, stack: true, en: "Here are five positive and three negative counters. Each zero pair is worth nothing, so we take it out. How many are left?", vi: "5 quân +1 và 3 quân −1: mỗi cặp số 0 được lấy ra. Còn lại bao nhiêu?", caps: [[0.8, 13, "5 + −3"], [3.4, 13, "Take out the <b>zero pairs</b>."], [9.8, 13, "= <b>2</b>"]],
       cam: [[0, TOP, LOOK], [13, [0.7, 7.3, 6.8], LOOK]] },
-    { name: "Subtract a negative", dur: 15, stack: true, vi: "Thêm 3 cặp số 0: giá trị không đổi. Giờ bớt được ba quân −1.", caps: [[0.8, 6.8, "Add 3 zero pairs: still <b>2</b>."], [6.8, 15, "Now take away <b>−3</b>."], [11.0, 15, "2 − −3 = 2 + 3 = <b>5</b>"]],
+    { name: "Subtract a negative", dur: 15, stack: true, en: "Three zero pairs do not change the value. Now we can take away three negatives. So subtracting negative three is the same as adding three.", vi: "Thêm 3 cặp số 0: giá trị không đổi. Giờ bớt được ba quân −1.", caps: [[0.8, 6.8, "Add 3 zero pairs: still <b>2</b>."], [6.8, 15, "Now take away <b>−3</b>."], [11.0, 15, "2 − −3 = 2 + 3 = <b>5</b>"]],
       cam: [[0, TOP, LOOK], [15, [0.0, 7.3, 6.8], LOOK]] },
-    { name: "Balloons and sandbags", dur: 13, stack: true, vi: "Mỗi quả bóng kéo lên 1 nấc (+1), mỗi túi cát kéo xuống 1 nấc (−1). Bỏ bớt túi cát thì giỏ đi lên.", caps: [[0.8, 4.6, "3 balloons, 3 sandbags: height 0"], [4.6, 13, "Take away 2 sandbags."], [8.8, 13, "0 − −2 = <b>2</b>"]],
+    { name: "Balloons and sandbags", dur: 13, stack: true, en: "Each balloon pulls the basket up one step. Each sandbag pulls it down one step. Take away sandbags, and the basket goes up.", vi: "Mỗi quả bóng kéo lên 1 nấc (+1), mỗi túi cát kéo xuống 1 nấc (−1). Bỏ bớt túi cát thì giỏ đi lên.", caps: [[0.8, 4.6, "3 balloons, 3 sandbags: height 0"], [4.6, 13, "Take away 2 sandbags."], [8.8, 13, "0 − −2 = <b>2</b>"]],
       cam: [[0, [1.6, 1.2, 11.6], [0.9, 0.75, 0]], [4.4, [0.7, 1.0, 11.2], [0.9, 0.42, 0]], [9, [0.2, 1.9, 12.6], [0.9, 1.6, 0]], [13, [0.0, 1.9, 12.2], [0.9, 1.6, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Ghép các cặp số 0 rồi đếm quân còn lại.", caps: [[0.6, 10, "What is the <b>value</b> of these counters?"], [10.5, 14, "2 + −7 = <b class='big'>−5</b>"]],
+    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], en: "What are these counters worth? Make zero pairs first, then count what is left.", ans: "The answer is negative five.", vi: "Ghép các cặp số 0 rồi đếm quân còn lại.", caps: [[0.6, 10, "What is the <b>value</b> of these counters?"], [10.5, 14, "2 + −7 = <b class='big'>−5</b>"]],
       cam: [[0, [-0.2, 7.7, 7.2], [0.35, 0, 0.5]], [14, [0.6, 7.5, 7.0], [0.35, 0, 0.5]]] }
   ],
   async build(S) {

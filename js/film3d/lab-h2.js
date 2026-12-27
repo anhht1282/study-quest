@@ -48,17 +48,17 @@ function buildRocket(scene) {
 export default {
   id: "lab-h2", poster: 4, title: { en: "Which gas is it?", vi: "Đó là khí gì?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Có bọt khí nghĩa là có chất khí được tạo ra. Nhưng đó là khí gì?", caps: [[0.8, 8, "Bubbles! But <b>which gas</b> is it?"]],
+    { name: "Question", dur: 8, en: "Bubbles show that a gas is being made. But which gas is it?", vi: "Có bọt khí nghĩa là có chất khí được tạo ra. Nhưng đó là khí gì?", caps: [[0.8, 8, "Bubbles! But <b>which gas</b> is it?"]],
       cam: [[0, [-1.1, 1.5, 3.4], [0, 0.9, 0]], [8, [0.8, 1.3, 2.7], [0, 0.8, 0]]] },
-    { name: "Reaction", dur: 12, vi: "Đeo kính bảo hộ. Thả dải magnesium vào hydrochloric acid loãng: kim loại phản ứng, khí thoát ra.", caps: [[0.8, 12, "Drop <b>magnesium</b> into acid."], [5.6, 12, "They react: gas forms."]],
+    { name: "Reaction", dur: 12, en: "Wear safety glasses. Drop a magnesium strip into dilute hydrochloric acid. The metal reacts, and gas bubbles out.", vi: "Đeo kính bảo hộ. Thả dải magnesium vào hydrochloric acid loãng: kim loại phản ứng, khí thoát ra.", caps: [[0.8, 12, "Drop <b>magnesium</b> into acid."], [5.6, 12, "They react: gas forms."]],
       cam: [[0, [1.3, 2.3, 6.8], [0.75, 1.35, 0]], [4.4, [0.9, 2.1, 6.2], [0.6, 1.3, 0]], [9, [0.1, 1.6, 4.4], [0.1, 0.95, 0]], [12, [-0.3, 1.6, 4.2], [0.05, 0.95, 0]]] },
-    { name: "Keep the gas", dur: 13, vi: "Hydrogen nhẹ hơn không khí nên bay lên. Bịt ngón tay để giữ khí trong ống. Các hạt khí chỉ là mô hình.", caps: [[0.8, 13, "Keep a finger on top."], [6.2, 13, "<b>Hydrogen</b> is lighter than air."]],
+    { name: "Keep the gas", dur: 13, en: "Hydrogen is lighter than air, so it floats up. Your finger keeps it in the tube. The gas particles are only a model.", vi: "Hydrogen nhẹ hơn không khí nên bay lên. Bịt ngón tay để giữ khí trong ống. Các hạt khí chỉ là mô hình.", caps: [[0.8, 13, "Keep a finger on top."], [6.2, 13, "<b>Hydrogen</b> is lighter than air."]],
       cam: [[0, [-0.4, 2.3, 7.0], [0.45, 1.85, 0]], [4.6, [-0.6, 2.5, 6.4], [0.45, 2.1, 0]], [8.6, [-0.7, 2.4, 5.4], [0.35, 2.1, 0]], [13, [-0.2, 2.3, 5.2], [0.35, 2.1, 0]]] },
-    { name: "Pop test", dur: 14, stack: true, vi: "Bỏ tay ra, đưa ngay que đóm đang cháy tới miệng ống: tiếng nổ “pốp” nhỏ. Hydrogen phản ứng với oxygen tạo thành nước.", caps: [[0.8, 4.4, "Quick! Bring a lit <b>splint</b>."], [4.9, 14, "Squeaky <b>pop</b>!"], [8.2, 14, "hydrogen + oxygen <i>→</i> <b class='lo'>water</b>"]],
+    { name: "Pop test", dur: 14, stack: true, en: "Take your finger away and bring a burning splint at once. Pop! Hydrogen reacts with oxygen and makes water.", vi: "Bỏ tay ra, đưa ngay que đóm đang cháy tới miệng ống: tiếng nổ “pốp” nhỏ. Hydrogen phản ứng với oxygen tạo thành nước.", caps: [[0.8, 4.4, "Quick! Bring a lit <b>splint</b>."], [4.9, 14, "Squeaky <b>pop</b>!"], [8.2, 14, "hydrogen + oxygen <i>→</i> <b class='lo'>water</b>"]],
       cam: [[0, [-0.2, 2.3, 6.4], [0.1, 2.1, 0]], [4.0, [0.2, 2.5, 5.2], [-0.1, 2.25, 0]], [7.4, [0.2, 2.5, 5.2], [-0.1, 2.15, 0]], [14, [0.5, 2.3, 4.8], [-0.05, 1.85, 0]]] },
-    { name: "Rocket", dur: 12, vi: "Có tên lửa dùng hydrogen làm nhiên liệu. Hydrogen cháy tạo ra nước, thoát ra dưới dạng hơi nước.", caps: [[0.8, 12, "Some rockets burn <b>hydrogen</b> as fuel."], [6.4, 12, "It makes water."]],
+    { name: "Rocket", dur: 12, en: "Some rockets use hydrogen as fuel. When it burns, it makes water, which comes out as water vapour.", vi: "Có tên lửa dùng hydrogen làm nhiên liệu. Hydrogen cháy tạo ra nước, thoát ra dưới dạng hơi nước.", caps: [[0.8, 12, "Some rockets burn <b>hydrogen</b> as fuel."], [6.4, 12, "It makes water."]],
       cam: [[0, [3.4, 1.0, 14.2], [-0.3, 2.9, 0]], [4.4, [2.4, 1.2, 14.0], [-0.2, 3.0, 0]], [12, [1.8, 1.6, 15.0], [0, 6.0, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Không ai bịt miệng ống, một lúc sau mới thử. Có nghe tiếng “pốp” không?", caps: [[0.6, 10, "Nobody covered the tube."], [2.4, 10, "Later: will it <b>pop</b>?"], [10.5, 14, "<b class='big'>No! The hydrogen floated away.</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], en: "Nobody covered this tube, and we test it some time later. Will you hear a pop?", ans: "No pop! The hydrogen has floated away.", vi: "Không ai bịt miệng ống, một lúc sau mới thử. Có nghe tiếng “pốp” không?", caps: [[0.6, 10, "Nobody covered the tube."], [2.4, 10, "Later: will it <b>pop</b>?"], [10.5, 14, "<b class='big'>No! The hydrogen floated away.</b>"]],
       cam: [[0, [-0.8, 2.3, 5.8], [0, 1.7, 0]], [10, [0.7, 2.3, 5.6], [0, 1.7, 0]], [10.01, [0.4, 2.5, 5.0], [-0.1, 2.0, 0]], [14, [0.1, 2.5, 4.7], [-0.1, 2.0, 0]]] }
   ],
   async build(S) {

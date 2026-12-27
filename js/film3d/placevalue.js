@@ -57,17 +57,17 @@ function buildPaper(scene) {
 export default {
   id: "placevalue", title: { en: "Multiplying and dividing by powers of 10", vi: "Nhân và chia với luỹ thừa của 10" },
   scenes: [
-    { name: "Question", dur: 9, stack: true, vi: "Một tờ giấy dày khoảng 0.1 mm. Vậy 10³ tờ dày bao nhiêu?", caps: [[0.8, 9, "One sheet: 0.1 mm thick"], [4.0, 9, "How thick are <b>10³</b> sheets?"]],
+    { name: "Question", dur: 9, stack: true, en: "One sheet is about 0.1 millimetres thick. How thick are 10 cubed sheets?", vi: "Một tờ giấy dày khoảng 0.1 mm. Vậy 10³ tờ dày bao nhiêu?", caps: [[0.8, 9, "One sheet: 0.1 mm thick"], [4.0, 9, "How thick are <b>10³</b> sheets?"]],
       cam: [[0, [2.6, 3.6, 6.8], [0.1, 0, 0.2]], [9, [1.4, 1.9, 5.2], [0.2, 0, 0.15]]] },
-    { name: "Powers of 10", dur: 12, stack: true, vi: "Số mũ (index) cho biết nhân mấy số 10 với nhau: 10³ = 10 × 10 × 10 = 1000.", caps: [[0.8, 12, "<b>10³</b> = 10 × 10 × 10 = 1000"], [6.4, 12, "3 is the <b>index</b>."]],
+    { name: "Powers of 10", dur: 12, stack: true, en: "The index tells you how many tens to multiply together. So 10 cubed is 10 times 10 times 10, which is 1000.", vi: "Số mũ (index) cho biết nhân mấy số 10 với nhau: 10³ = 10 × 10 × 10 = 1000.", caps: [[0.8, 12, "<b>10³</b> = 10 × 10 × 10 = 1000"], [6.4, 12, "3 is the <b>index</b>."]],
       cam: [[0, [-3.2, 2.2, 5.6], [-3.0, 0.2, 0.2]], [4, [0, 3.0, 9.0], [-0.6, 0.55, 0]], [8, [0.6, 3.0, 11.0], [0, 0.6, 0]], [12, [1.2, 2.9, 10.6], [0.1, 0.6, 0]]] },
-    { name: "Multiply", dur: 14, stack: true, vi: "Nhân với 10³: mỗi chữ số dời sang trái 3 cột. Chỗ trống điền số 0.", caps: [[0.8, 14, "× 10³: digits move 3 places <b>left</b>."], [10.6, 14, "4.62 × 10³ = <b>4620</b>"]],
+    { name: "Multiply", dur: 14, stack: true, en: "When you multiply by 10 cubed, each digit moves 3 columns left. Put 0 in the empty place.", vi: "Nhân với 10³: mỗi chữ số dời sang trái 3 cột. Chỗ trống điền số 0.", caps: [[0.8, 14, "× 10³: digits move 3 places <b>left</b>."], [10.6, 14, "4.62 × 10³ = <b>4620</b>"]],
       cam: [[0, [1.6, 2.6, 9.4], [0.1, 1.15, 0]], [3, [0.8, 2.4, 9.6], [0, 1.2, 0]], [14, [-0.9, 2.3, 9.5], [0, 1.2, 0]]] },
-    { name: "Divide", dur: 13, stack: true, vi: "Chia cho 10²: mỗi chữ số dời sang phải 2 cột. Chỗ trống điền số 0.", caps: [[0.8, 13, "÷ 10²: digits move 2 places <b>right</b>."], [9.6, 13, "4.62 ÷ 10² = <b>0.0462</b>"]],
+    { name: "Divide", dur: 13, stack: true, en: "When you divide by 10 squared, each digit moves 2 columns right. Put 0 in the empty places.", vi: "Chia cho 10²: mỗi chữ số dời sang phải 2 cột. Chỗ trống điền số 0.", caps: [[0.8, 13, "÷ 10²: digits move 2 places <b>right</b>."], [9.6, 13, "4.62 ÷ 10² = <b>0.0462</b>"]],
       cam: [[0, [-0.9, 2.3, 9.5], [0, 1.2, 0]], [13, [1.0, 2.4, 9.5], [0, 1.2, 0]]] },
-    { name: "Paper", dur: 11, stack: true, vi: "1000 tờ giấy: 0.1 mm × 10³. Đọc chiều cao trên thước.", caps: [[0.8, 11, "1000 sheets of 0.1 mm"], [5.2, 11, "0.1 × 10³ = <b>100</b> mm"]],
+    { name: "Paper", dur: 11, stack: true, en: "Now 1000 sheets: multiply 0.1 millimetres by 10 cubed. Read the height on the ruler.", vi: "1000 tờ giấy: 0.1 mm × 10³. Đọc chiều cao trên thước.", caps: [[0.8, 11, "1000 sheets of 0.1 mm"], [5.2, 11, "0.1 × 10³ = <b>100</b> mm"]],
       cam: [[0, [1.6, 2.6, 8.6], [0.5, 1.1, 0]], [4.6, [2.3, 2.6, 6.6], [0.8, 1.25, 0.3]], [11, [2.7, 2.7, 5.9], [1.0, 1.35, 0.4]]] },
-    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "Các chữ số dời sang phía nào, mấy cột?", caps: [[0.6, 10, "<b>0.36 × 10³ = ?</b>"], [2.4, 10, "Which way do the digits move?"], [10.5, 14, "<b class='big'>360</b>"]],
+    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], en: "Which way do the digits move, and how many columns?", ans: "Right! The answer is 360.", vi: "Các chữ số dời sang phía nào, mấy cột?", caps: [[0.6, 10, "<b>0.36 × 10³ = ?</b>"], [2.4, 10, "Which way do the digits move?"], [10.5, 14, "<b class='big'>360</b>"]],
       cam: [[0, [1.0, 2.4, 9.8], [0, 1.2, 0]], [14, [-0.8, 2.3, 9.5], [0, 1.2, 0]]] }
   ],
   async build(S) {

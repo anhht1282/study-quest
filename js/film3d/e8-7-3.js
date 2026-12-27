@@ -86,17 +86,17 @@ const SPLIT = [[-0.9, 0.07, 13.2], [-0.8, 0.45, 0]], QZ = [[0.6, 1.25, 10.4], [1
 export default {
   id: "e8-7-3", book: "e8", sec: "7.3", poster: 3, title: { en: "Ravi looks calm. Is he?", vi: "Trông Ravi bình thản. Có thật vậy không?" },
   scenes: [
-    { name: "Question", dur: 7, vi: "Nhìn từ bên ngoài, mọi thứ đều yên bình. Nhưng bên trong thì sao?", caps: [[0.6, 7, "Ravi looks <b>calm</b>. Is he?"]],
+    { name: "Question", dur: 7, en: "From the outside, everything looks peaceful. But what is happening inside?", vi: "Nhìn từ bên ngoài, mọi thứ đều yên bình. Nhưng bên trong thì sao?", caps: [[0.6, 7, "Ravi looks <b>calm</b>. Is he?"]],
       cam: [[0, [4.6, 1.5, 9.6], [0.2, 1.55, 0]], [7, [2.6, 1.3, 8.6], [0.1, 1.5, 0]]] },
-    { name: "Outside", dur: 13, flow: true, vi: "Ravi nhặt được một chiếc đồng hồ vàng và giữ lại. Bên ngoài (outside), lời nói và hành động của anh rất bình thản.", caps: [[8.6, 13, "<b class='lo'>Outside</b>: words and actions"]],
+    { name: "Outside", dur: 13, flow: true, en: "Ravi finds a gold watch, and he keeps it. On the outside, his words and actions are very calm.", vi: "Ravi nhặt được một chiếc đồng hồ vàng và giữ lại. Bên ngoài (outside), lời nói và hành động của anh rất bình thản.", caps: [[8.6, 13, "<b class='lo'>Outside</b>: words and actions"]],
       cam: [[0, [-0.12, 0.74, 0.78], [-0.55, 0.27, 0.13]], [5.99, [-0.26, 0.60, 0.56], [-0.51, 0.262, 0.16]], [6, [2.2, 1.25, 8.4], [0.0, 1.5, 0]], [13, [1.2, 1.15, 8.0], [-0.1, 1.5, 0]]] },
-    { name: "Inside", dur: 14.5, flow: true, vi: "Bên trong (inside), suy nghĩ và cảm xúc của Ravi lại dữ dội. Chỉ người viết mới cho ta thấy phần này.", caps: [[8.6, 14.5, "<b style='color:#c08bea'>Inside</b>: thoughts and feelings"]],
+    { name: "Inside", dur: 14.5, flow: true, en: "But on the inside, Ravi’s thoughts and feelings are like a storm. Only the writer can show us this part of him.", vi: "Bên trong (inside), suy nghĩ và cảm xúc của Ravi lại dữ dội. Chỉ người viết mới cho ta thấy phần này.", caps: [[8.6, 14.5, "<b style='color:#c08bea'>Inside</b>: thoughts and feelings"]],
       cam: [[0, [-0.6, 0.95, 8.4], [-0.6, 1.0, 0]], [2.6, [-1.6, 0.10, 7.6], [-1.8, 0.1, 0]], [6.4, [-2.9, -1.15, 5.4], [-3.2, -1.38, 0]], [14.5, [-3.2, -1.25, 4.6], [-3.45, -1.50, 0]]] },
-    { name: "Conflicted", dur: 14, flow: true, vi: "Hai phần trong con người Ravi kéo về hai hướng ngược nhau, giống như cánh buồm và mỏ neo. Đó là nhân vật mâu thuẫn nội tâm (conflicted character).", caps: [[6.0, 14, "<b>Conflicted character</b>: pulled two ways"]],
+    { name: "Conflicted", dur: 14, flow: true, en: "Two parts of Ravi pull in opposite directions, like a sail and an anchor. We call him a conflicted character.", vi: "Hai phần trong con người Ravi kéo về hai hướng ngược nhau, giống như cánh buồm và mỏ neo. Đó là nhân vật mâu thuẫn nội tâm (conflicted character).", caps: [[6.0, 14, "<b>Conflicted character</b>: pulled two ways"]],
       cam: [[0, [-1.4, 0.07, 12.8], [-1.2, 0.45, 0]], [14, ...SPLIT]] },
-    { name: "Both sides", dur: 15, flow: true, vi: "Anh vẫn làm điều mình biết là không đúng, nhưng lòng nặng trĩu. Từ “but” giúp một câu văn cho thấy cả hai phía.", caps: [[9.2, 15, "One sentence shows <b>both</b> sides."]],
+    { name: "Both sides", dur: 15, flow: true, en: "He still does what he knows is wrong, but his heart is heavy. The word “but” shows both sides in one sentence.", vi: "Anh vẫn làm điều mình biết là không đúng, nhưng lòng nặng trĩu. Từ “but” giúp một câu văn cho thấy cả hai phía.", caps: [[9.2, 15, "One sentence shows <b>both</b> sides."]],
       cam: [[0, ...SPLIT], [2.2, ...SPLIT], [11, [0.9, 0.07, 13.0], [1.0, 0.45, 0]], [15, [1.2, 0.07, 12.8], [1.3, 0.45, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Nhân vật nào có hai cảm xúc trái ngược nhau cùng một lúc?", caps: [[0.4, 3.4, "Two new <b>characters</b>, both smiling."], [3.6, 10, "Which character is <b>conflicted</b>?"], [10.5, 14, "<b class='big'>But</b> shows two feelings that pull apart."]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "Both characters are smiling. Which one has two opposite feelings at the same time?", ans: "Yes! “But” shows two feelings pulling apart.", vi: "Nhân vật nào có hai cảm xúc trái ngược nhau cùng một lúc?", caps: [[0.4, 3.4, "Two new <b>characters</b>, both smiling."], [3.6, 10, "Which character is <b>conflicted</b>?"], [10.5, 14, "<b class='big'>But</b> shows two feelings that pull apart."]],
       cam: [[0, [0.9, 1.3, 10.8], [1.4, 1.55, 0]], [3.4, ...QZ], [10.2, ...QZ], [13.0, [-1.0, 0.07, 12.4], [-1.0, 0.22, 0]], [14, [-1.0, 0.07, 12.4], [-1.0, 0.22, 0]]] }
   ],
   async build(S) {

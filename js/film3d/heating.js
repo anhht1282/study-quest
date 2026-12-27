@@ -80,17 +80,17 @@ const BB = TOP + LIFT, LV = 1.0;
 export default {
   id: "heating", title: { en: "What happens at 100 °C?", vi: "Điều gì xảy ra ở 100 °C?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Đun nước tới 100 °C thì điều gì xảy ra?", caps: [[0.8, 8, "What happens to water at <b>100 °C</b>?"]],
+    { name: "Question", dur: 8, en: "We heat water to 100 degrees Celsius. What do you think happens?", vi: "Đun nước tới 100 °C thì điều gì xảy ra?", caps: [[0.8, 8, "What happens to water at <b>100 °C</b>?"]],
       cam: [[0, [2.6, 2.9, 9.8], [-0.2, 2.2, 0]], [8, [1.0, 2.7, 9.0], [-0.15, 2.2, 0]]] },
-    { name: "Heating", dur: 13, vi: "Nhiệt kế đo nhiệt độ của nước. Nước nóng dần, nhiệt độ tăng (thời gian được rút ngắn).", caps: [[0.8, 13, "The <b class='hi'>temperature</b> rises."], [6.8, 13, "Small bubbles appear."]],
+    { name: "Heating", dur: 13, en: "The thermometer measures the temperature of the water. The water slowly gets hotter. We made the time shorter in this film.", vi: "Nhiệt kế đo nhiệt độ của nước. Nước nóng dần, nhiệt độ tăng (thời gian được rút ngắn).", caps: [[0.8, 13, "The <b class='hi'>temperature</b> rises."], [6.8, 13, "Small bubbles appear."]],
       cam: [[0, [1.0, 2.7, 8.0], [0, 2.2, 0]], [4, [0.5, 3.0, 5.2], [0, 2.85, 0]], [9.5, [0.4, 3.0, 5.0], [0, 2.9, 0]], [13, [0.7, 2.9, 5.0], [0, 2.8, 0]]] },
-    { name: "Boiling", dur: 13, vi: "Ở 100 °C nước sôi, nước lỏng chuyển nhanh thành hơi nước. Đun tiếp, nhiệt độ vẫn là 100 °C.", caps: [[0.8, 13, "<b class='hi'>100 °C</b>: water <b>boils</b>."], [7.0, 13, "It stays at 100 °C."]],
+    { name: "Boiling", dur: 13, en: "At 100 degrees, liquid water quickly turns into steam. We keep heating, but the temperature stays the same.", vi: "Ở 100 °C nước sôi, nước lỏng chuyển nhanh thành hơi nước. Đun tiếp, nhiệt độ vẫn là 100 °C.", caps: [[0.8, 13, "<b class='hi'>100 °C</b>: water <b>boils</b>."], [7.0, 13, "It stays at 100 °C."]],
       cam: [[0, [0.9, 2.3, 4.4], [0, 2.1, 0]], [5.4, [0.4, 2.3, 4.3], [0, 2.15, 0]], [8.6, [0.25, 4.0, 2.4], [0, 3.86, 0]], [13, [0.2, 4.0, 2.3], [0, 3.88, 0]]] },
-    { name: "Graph", dur: 12, vi: "Đường đi lên: nước nóng dần. Đường nằm ngang: nước đang sôi, nhiệt độ không đổi (tốc độ nóng lên chỉ là ví dụ).", caps: [[0.8, 12, "Line rises: hotter."], [7.0, 12, "<b class='hi'>Flat line</b>: boiling."]],
+    { name: "Graph", dur: 12, en: "When the line goes up, the water is getting hotter. When it is flat, the water is boiling. The speed is an example.", vi: "Đường đi lên: nước nóng dần. Đường nằm ngang: nước đang sôi, nhiệt độ không đổi (tốc độ nóng lên chỉ là ví dụ).", caps: [[0.8, 12, "Line rises: hotter."], [7.0, 12, "<b class='hi'>Flat line</b>: boiling."]],
       cam: [[0, [0.6, 2.2, 8.0], [0.55, 1.6, 0]], [4, [1.0, 2.0, 7.0], [0.85, 1.35, 0]], [12, [1.5, 1.9, 6.4], [1.15, 1.2, 0]]] },
-    { name: "Lid", dur: 12, vi: "Trong bếp: hơi nước chạm vào nắp vung lạnh thì ngưng tụ thành giọt nước lỏng.", caps: [[0.8, 12, "Steam meets a cold lid."], [5.2, 12, "It <b class='lo'>condenses</b> to liquid water."]],
+    { name: "Lid", dur: 12, en: "In the kitchen, steam touches the cold lid of a pan. It turns back into drops of liquid water.", vi: "Trong bếp: hơi nước chạm vào nắp vung lạnh thì ngưng tụ thành giọt nước lỏng.", caps: [[0.8, 12, "Steam meets a cold lid."], [5.2, 12, "It <b class='lo'>condenses</b> to liquid water."]],
       cam: [[0, [1.0, 2.7, 6.6], [0, 1.25, 0]], [4, [0.7, 2.0, 7.4], [0, 1.7, 0]], [12, [0.2, 1.7, 6.6], [0, 1.75, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], vi: "Nước đang sôi, đun thêm 5 phút nữa. Nhiệt độ của nước là bao nhiêu?", caps: [[0.6, 10, "Water boils for 5 more minutes."], [2.4, 10, "What <b>temperature</b>?"], [10.5, 14, "Still <b class='big'>100 °C</b>"]],
+    { name: "Quiz", dur: 14, stack: true, quiz: [4, 10], en: "The water is already boiling. We heat it for five more minutes. What is its temperature?", ans: "Still 100 degrees, because it is boiling.", vi: "Nước đang sôi, đun thêm 5 phút nữa. Nhiệt độ của nước là bao nhiêu?", caps: [[0.6, 10, "Water boils for 5 more minutes."], [2.4, 10, "What <b>temperature</b>?"], [10.5, 14, "Still <b class='big'>100 °C</b>"]],
       cam: [[0, [1.6, 2.3, 6.2], [0, 1.45, 0]], [10, [0.6, 2.2, 5.6], [0, 1.45, 0]], [10.01, [0.35, 3.9, 3.0], [0, 3.72, 0]], [14, [0.2, 4.0, 2.5], [0, 3.8, 0]]] }
   ],
   async build(S) {

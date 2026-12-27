@@ -84,17 +84,17 @@ function pinwheel() {
 export default {
   id: "reflectgrid", title: { en: "What makes a shape symmetrical?", vi: "Thế nào là một hình có tính đối xứng?" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Đường nào chia con bướm thành hai nửa giống hệt nhau?", caps: [[0.8, 8, "Where is this butterfly's <b>line of symmetry</b>?"]],
+    { name: "Question", dur: 8, en: "Which line cuts this butterfly into two matching halves?", vi: "Đường nào chia con bướm thành hai nửa giống hệt nhau?", caps: [[0.8, 8, "Where is this butterfly's <b>line of symmetry</b>?"]],
       cam: [[0, [2.8, 4.6, 5.6], [0, 0, 0]], [8, [0.6, 6.4, 4.2], [0, 0, 0.05]]] },
-    { name: "Fold", dur: 12, vi: "Gấp theo trục đối xứng: hai nửa chồng khít lên nhau.", caps: [[0.8, 12, "<b>Fold</b> along the line:"], [5.4, 12, "both halves fit exactly."]],
+    { name: "Fold", dur: 12, en: "Fold the shape along its line of symmetry. One half fits exactly on top of the other.", vi: "Gấp theo trục đối xứng: hai nửa chồng khít lên nhau.", caps: [[0.8, 12, "<b>Fold</b> along the line:"], [5.4, 12, "both halves fit exactly."]],
       cam: [[0, [0.4, 6.4, 4.2], [0, 0, 0.05]], [2.6, [0.4, 6.4, 4.2], [0, 0, 0.05]], [6.2, [3.3, 4.0, 6.6], [0, 0.95, 0]], [12, [4.6, 3.6, 5.9], [0, 0.95, 0]]] },
-    { name: "Mirror image", dur: 13, vi: "Mỗi viên gạch có một ảnh ở bên kia, cách trục đối xứng đúng bằng như vậy.", caps: [[0.8, 13, "<b>Mirror image</b>: same distance from the line."]],
+    { name: "Mirror image", dur: 13, en: "Every tile has an image on the other side. Both are the same distance from the line of symmetry.", vi: "Mỗi viên gạch có một ảnh ở bên kia, cách trục đối xứng đúng bằng như vậy.", caps: [[0.8, 13, "<b>Mirror image</b>: same distance from the line."]],
       cam: [[0, [-2.2, 5.6, 5.8], [0, 0, 0.25]], [9, [0.5, 8.2, 5.0], [0, 0, 0.2]], [13, [0.5, 8.2, 5.0], [0, 0, 0.2]]] },
-    { name: "Rotational symmetry", dur: 14, vi: "Đối xứng quay: đếm số lần hình trùng với chính nó khi quay một vòng. Sao biển này có bậc 5.", caps: [[0.8, 14, "Fits 5 times in one <b>full turn</b>:"], [9.8, 14, "<b class='hi'>order 5</b>"]],
+    { name: "Rotational symmetry", dur: 14, en: "For rotational symmetry, count how many times the shape fits onto itself in one full turn. This starfish has order 5.", vi: "Đối xứng quay: đếm số lần hình trùng với chính nó khi quay một vòng. Sao biển này có bậc 5.", caps: [[0.8, 14, "Fits 5 times in one <b>full turn</b>:"], [9.8, 14, "<b class='hi'>order 5</b>"]],
       cam: [[0, [1.6, 5.8, 5.4], [0, 0, 0.3]], [14, [-0.6, 7.2, 4.6], [0, 0, 0.35]]] },
-    { name: "Snowflake", dur: 10, vi: "Bông tuyết sáu cánh: 6 trục đối xứng và bậc đối xứng quay 6 (hình lí tưởng).", caps: [[0.8, 10, "Snowflake: <b>6 lines</b> of symmetry,"], [6.0, 10, "<b class='hi'>order 6</b>"]],
+    { name: "Snowflake", dur: 10, en: "This perfect snowflake has 6 lines of symmetry and rotational symmetry of order 6.", vi: "Bông tuyết sáu cánh: 6 trục đối xứng và bậc đối xứng quay 6 (hình lí tưởng).", caps: [[0.8, 10, "Snowflake: <b>6 lines</b> of symmetry,"], [6.0, 10, "<b class='hi'>order 6</b>"]],
       cam: [[0, [-1.8, 5.6, 5.0], [0, 0, 0.25]], [10, [0.5, 7.2, 4.4], [0, 0, 0.35]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, vi: "Chong chóng này có mấy trục đối xứng? Bậc đối xứng quay là mấy?", caps: [[0.6, 10, "How many <b>lines of symmetry</b>?"], [2.4, 10, "What <b class='hi'>order</b>?"], [10.5, 14, "No lines of symmetry. <b class='big'>Order 4!</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], cutAtAnswer: false, en: "How many lines of symmetry does this windmill have? What is its order of rotational symmetry?", ans: "No lines of symmetry, but order 4!", vi: "Chong chóng này có mấy trục đối xứng? Bậc đối xứng quay là mấy?", caps: [[0.6, 10, "How many <b>lines of symmetry</b>?"], [2.4, 10, "What <b class='hi'>order</b>?"], [10.5, 14, "No lines of symmetry. <b class='big'>Order 4!</b>"]],
       cam: [[0, [0.9, 9.0, 4.2], [0, 0.2, 0.05]], [14, [0, 9.6, 2.4], [0, 0.2, 0.05]]] }
   ],
   async build(S) {

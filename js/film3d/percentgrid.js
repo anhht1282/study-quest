@@ -63,17 +63,17 @@ const TOP = [0.0, 9.4, 6.4], LK = [0, 0.4, 0.42], fr = (x) => `<span style='font
 export default {
   id: "percentgrid", title: { en: "Fractions, decimals and percentages", vi: "Phân số, số thập phân và phần trăm" },
   scenes: [
-    { name: "Question", dur: 9, stack: true, vi: "Khay có 100 hạt giống. Bao nhiêu phần trăm sẽ nảy mầm?", caps: [[0.8, 9, "There are 100 seeds."], [3.6, 9, "What <b>percentage</b> will grow?"]],
+    { name: "Question", dur: 9, stack: true, en: "This tray holds 100 seeds. What percentage of them will grow?", vi: "Khay có 100 hạt giống. Bao nhiêu phần trăm sẽ nảy mầm?", caps: [[0.8, 9, "There are 100 seeds."], [3.6, 9, "What <b>percentage</b> will grow?"]],
       cam: [[0, [-3.4, 3.4, 8.4], [0, 0.5, 0]], [5, [-1.4, 6.0, 8.0], [0, 0.4, 0.5]], [9, [-0.7, 6.2, 7.6], [0, 0.4, 0.55]]] },
-    { name: "One in 100", dur: 11, stack: true, vi: "Phần trăm nghĩa là “trên 100”: 1 cây trong 100 ô là 1%.", caps: [[0.8, 11, "1 out of 100"], [4.4, 11, `= ${fr("¹⁄₁₀₀")} = <b>1%</b>`]],
+    { name: "One in 100", dur: 11, stack: true, en: "Per cent means “out of 100”. So 1 plant in 100 squares is 1 per cent.", vi: "Phần trăm nghĩa là “trên 100”: 1 cây trong 100 ô là 1%.", caps: [[0.8, 11, "1 out of 100"], [4.4, 11, `= ${fr("¹⁄₁₀₀")} = <b>1%</b>`]],
       cam: [[0, [-3.4, 2.7, 1.0], [-2.3, 0.6, -2.4]], [4.6, [-2.9, 2.2, 0.3], [-2.3, 0.45, -2.3]], [8.4, TOP, LK], [11, TOP, LK]] },
-    { name: "Grow", dur: 14, stack: true, vi: "36 trong 100 hạt nảy mầm. Viết được bằng ba cách: phần trăm, phân số, số thập phân.", caps: [[0.8, 14, "36 out of 100 grow."], [8.2, 14, `<b>36%</b> = ${F36} = <b class='hi'>0.36</b>`]],
+    { name: "Grow", dur: 14, stack: true, en: "36 of the 100 seeds grow. You can write this as a percentage, a fraction or a decimal.", vi: "36 trong 100 hạt nảy mầm. Viết được bằng ba cách: phần trăm, phân số, số thập phân.", caps: [[0.8, 14, "36 out of 100 grow."], [8.2, 14, `<b>36%</b> = ${F36} = <b class='hi'>0.36</b>`]],
       cam: [[0, TOP, LK], [14, [0.9, 9.0, 6.8], LK]] },
-    { name: "Simplest form", dur: 13, stack: true, vi: "Chia tử và mẫu cho 4: mỗi nhóm có 4 ô, có 25 nhóm và 9 nhóm xanh.", caps: [[0.8, 13, "Make groups of 4."], [5.0, 13, `${F36} = <b>${fr("⁹⁄₂₅")}</b>`]],
+    { name: "Simplest form", dur: 13, stack: true, en: "Divide the top and bottom by 4. Make groups of 4 squares: there are 25 groups, and 9 are green.", vi: "Chia tử và mẫu cho 4: mỗi nhóm có 4 ô, có 25 nhóm và 9 nhóm xanh.", caps: [[0.8, 13, "Make groups of 4."], [5.0, 13, `${F36} = <b>${fr("⁹⁄₂₅")}</b>`]],
       cam: [[0, [0.9, 9.0, 6.8], LK], [13, [-0.8, 9.2, 6.4], LK]] },
-    { name: "Phone battery", dur: 18, stack: true, flow: true, vi: "Pin 80%: 4 trong 5 vạch đầy. Pin đầy dùng được 15 giờ (số liệu ví dụ), nên mỗi vạch là 3 giờ. Tính 80% của 15 bằng phân số hoặc bằng số thập phân.", caps: [[0.8, 5.0, `Battery: 80% = <b class='hi'>0.8</b> = <b>${fr("⁴⁄₅")}</b>`], [5.2, 9.6, "A full battery lasts <b class='lo'>15 hours</b>."], [9.8, 12.8, "What is <b>80% of 15 hours</b>?"], [13.0, 18, `${fr("⁴⁄₅")} × 15 = <b>12 hours</b>`], [14.8, 18, "<b class='hi'>0.8</b> × 15 = <b>12 hours</b>"]],
+    { name: "Phone battery", dur: 18, stack: true, flow: true, en: "The battery is 80 per cent full: 4 of its 5 bars. In this example, a full battery lasts 15 hours, so each bar gives 3 hours. Fractions and decimals give the same answer.", vi: "Pin 80%: 4 trong 5 vạch đầy. Pin đầy dùng được 15 giờ (số liệu ví dụ), nên mỗi vạch là 3 giờ. Tính 80% của 15 bằng phân số hoặc bằng số thập phân.", caps: [[0.8, 5.0, `Battery: 80% = <b class='hi'>0.8</b> = <b>${fr("⁴⁄₅")}</b>`], [5.2, 9.6, "A full battery lasts <b class='lo'>15 hours</b>."], [9.8, 12.8, "What is <b>80% of 15 hours</b>?"], [13.0, 18, `${fr("⁴⁄₅")} × 15 = <b>12 hours</b>`], [14.8, 18, "<b class='hi'>0.8</b> × 15 = <b>12 hours</b>"]],
       cam: [[0, [-3.6, 3.6, 10.6], [0, 2.4, 0]], [5, [-1.2, 3.2, 9.9], [0, 2.2, 0]], [18, [1.0, 3.1, 9.9], [0, 2.2, 0]]] },
-    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], vi: "0.07 là mấy phần trăm? Nghĩ xem mấy ô trong 100 ô.", caps: [[0.6, 10, "<b>0.07</b> of the seeds grow."], [2.4, 10, "Is it 7% or 70%?"], [10.5, 14, `0.07 = ${fr("⁷⁄₁₀₀")} = <b class='big'>7%</b>`]],
+    { name: "Quiz", dur: 14, stack: true, cutAtAnswer: false, quiz: [4, 10], en: "What percentage is 0.07? How many squares out of 100 is that?", ans: "It’s 7 per cent! Only 7 squares.", vi: "0.07 là mấy phần trăm? Nghĩ xem mấy ô trong 100 ô.", caps: [[0.6, 10, "<b>0.07</b> of the seeds grow."], [2.4, 10, "Is it 7% or 70%?"], [10.5, 14, `0.07 = ${fr("⁷⁄₁₀₀")} = <b class='big'>7%</b>`]],
       cam: [[0, [-0.9, 9.2, 6.6], LK], [10, TOP, LK], [14, [0.3, 8.8, 6.0], [0, 0.4, 0.25]]] }
   ],
   async build(S) {

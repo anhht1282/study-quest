@@ -12,17 +12,17 @@ function kitchen() { return backdrop((c) => { const l = c.createLinearGradient(0
 export default {
   id: "lab-co2", title: { en: "The limewater test", vi: "Thử khí bằng nước vôi trong" },
   scenes: [
-    { name: "Question", dur: 8, vi: "Khí nào làm cho đồ uống có ga sủi bọt?", caps: [[0.8, 8, "Which gas makes a drink <b>fizzy</b>?"]],
+    { name: "Question", dur: 8, en: "Fizzy drinks are full of bubbles. Which gas is in them?", vi: "Khí nào làm cho đồ uống có ga sủi bọt?", caps: [[0.8, 8, "Which gas makes a drink <b>fizzy</b>?"]],
       cam: [[0, [-1.6, 2.1, 5.7], [0, 1.14, 0]], [8, [0.9, 1.9, 5.2], [0, 1.12, 0]]] },
-    { name: "Make a gas", dur: 13, vi: "Đeo kính bảo hộ. Cho hydrochloric acid loãng vào calcium carbonate: hỗn hợp sủi bọt, có khí thoát ra.", caps: [[0.8, 5.0, "White chips: <b>calcium carbonate</b>."], [5.4, 13, "Add acid: a <b>gas</b> forms!"]],
+    { name: "Make a gas", dur: 13, en: "Wear safety glasses. Add dilute hydrochloric acid to calcium carbonate. The mixture fizzes, because the reaction gives off a gas.", vi: "Đeo kính bảo hộ. Cho hydrochloric acid loãng vào calcium carbonate: hỗn hợp sủi bọt, có khí thoát ra.", caps: [[0.8, 5.0, "White chips: <b>calcium carbonate</b>."], [5.4, 13, "Add acid: a <b>gas</b> forms!"]],
       cam: [[0, [-0.9, 1.9, 5.8], [0.0, 1.2, 0]], [4.4, [-0.6, 2.4, 8.1], [0.0, 1.95, 0]], [7.4, [-0.6, 2.4, 8.0], [0.0, 1.95, 0]], [13, [-0.9, 1.5, 4.4], [-0.55, 0.95, 0]]] },
-    { name: "Limewater", dur: 13, vi: "Nhanh tay đậy nút cao su có ống dẫn. Khí không thoát ra ngoài mà sục vào nước vôi trong.", caps: [[0.8, 13, "Fit the bung quickly."], [5.6, 13, "Gas bubbles through <b>limewater</b>."]],
+    { name: "Limewater", dur: 13, en: "Push the rubber bung in quickly. Now the gas can’t escape, so it goes through the tube and into the limewater.", vi: "Nhanh tay đậy nút cao su có ống dẫn. Khí không thoát ra ngoài mà sục vào nước vôi trong.", caps: [[0.8, 13, "Fit the bung quickly."], [5.6, 13, "Gas bubbles through <b>limewater</b>."]],
       cam: [[0, [-0.3, 2.2, 8.0], [0, 1.95, 0]], [4.6, [0, 2.2, 7.2], [0, 1.7, 0]], [9.4, [1.2, 1.8, 5.2], [0.35, 1.2, 0]], [13, [1.3, 1.6, 4.4], [0.6, 1.0, 0]]] },
-    { name: "Cloudy", dur: 13, vi: "Nước vôi trong từ trong suốt chuyển sang vẩn đục: khí đó là carbon dioxide.", caps: [[0.8, 13, "The limewater turns <b>cloudy</b>."], [7.4, 13, "The gas is <b class='lo'>carbon dioxide</b>."]],
+    { name: "Cloudy", dur: 13, en: "The limewater was clear at first, but now it is cloudy. That tells us the gas is carbon dioxide.", vi: "Nước vôi trong từ trong suốt chuyển sang vẩn đục: khí đó là carbon dioxide.", caps: [[0.8, 13, "The limewater turns <b>cloudy</b>."], [7.4, 13, "The gas is <b class='lo'>carbon dioxide</b>."]],
       cam: [[0, [1.3, 1.6, 4.3], [0.6, 1.0, 0]], [7, [0.8, 1.5, 3.8], [0.62, 0.92, 0]], [13, [0.1, 1.9, 5.6], [0.1, 1.3, 0]]] },
-    { name: "Fizzy drink", dur: 12, vi: "Bọt trong nước ngọt có ga cũng là carbon dioxide, được nén vào nước.", caps: [[0.8, 12, "Fizzy drinks: bubbles of <b>carbon dioxide</b>."]],
+    { name: "Fizzy drink", dur: 12, en: "The bubbles in a fizzy drink are carbon dioxide too. The gas is pushed into the water under pressure.", vi: "Bọt trong nước ngọt có ga cũng là carbon dioxide, được nén vào nước.", caps: [[0.8, 12, "Fizzy drinks: bubbles of <b>carbon dioxide</b>."]],
       cam: [[0, [0.5, 1.5, 3.6], [0.05, 1.15, 0]], [12, [-0.6, 1.2, 2.9], [0, 1.0, 0]]] },
-    { name: "Quiz", dur: 14, quiz: [4, 10], vi: "Sục hai khí khác nhau vào nước vôi trong. Ống nào nhận carbon dioxide?", caps: [[0.6, 10, "Two gases in limewater."], [2.4, 10, "Which is <b>carbon dioxide</b>?"], [10.5, 14, "<b class='big'>B: it went cloudy!</b>"]],
+    { name: "Quiz", dur: 14, quiz: [4, 10], en: "We bubble two different gases through limewater. Which tube gets carbon dioxide, A or B?", ans: "Tube B! Its limewater went cloudy.", vi: "Sục hai khí khác nhau vào nước vôi trong. Ống nào nhận carbon dioxide?", caps: [[0.6, 10, "Two gases in limewater."], [2.4, 10, "Which is <b>carbon dioxide</b>?"], [10.5, 14, "<b class='big'>B: it went cloudy!</b>"]],
       cam: [[0, [-0.8, 1.9, 6.3], [0, 1.2, 0]], [10, [0.8, 1.9, 6.1], [0, 1.2, 0]], [10.01, [1.1, 1.5, 4.2], [0.45, 0.72, 0]], [14, [0.8, 1.5, 3.9], [0.5, 0.72, 0]]] }
   ],
   async build(S) {
