@@ -47,7 +47,7 @@
   MQ.loadScript = loadScript;
 
   function boot() {
-    document.title = MQ.BOOKS[MQ.book].title;
+    document.title = "Study Quest";
     loadScript("data/book" + MQ.book + "/manifest.js").then(function () {
       // units first so the order of GAME_DATA is stable, then the optional extras
       const files = dataFiles();
@@ -65,7 +65,7 @@
       const to = MQ.compass ? MQ.compass.pending() : null;    // 🧭 a jump into this part from another one
       if (!MQ.state.get().profile) MQ.ui.go("welcome");
       else if (to && MQ.bookChosen) MQ.ui.go(to.route, to.params);
-      else MQ.ui.go(MQ.bookChosen ? "map" : "books");
+      else MQ.ui.go("books");
     });
   }
 
@@ -73,5 +73,6 @@
     if (MQ.ui && MQ.ui.toast) MQ.ui.toast("⚠ " + e.message, "warn");
   });
 
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";   // changing the book reloads the page: start at its top
   document.addEventListener("DOMContentLoaded", boot);
 })();

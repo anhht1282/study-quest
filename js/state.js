@@ -50,6 +50,7 @@ MQ.state = (function () {
       review: {},             // 🔁 "u1#1.1" card -> { box: 0..5, due: day, n }; "u1:1.1-03" first-solve seed (js/review.js)
       reviewDay: { day: 0, n: 0 },  // 🔁 review answers counted today (daily cap across runs)
       world: { seen: {}, secrets: {}, shown: {} },   // 🗺️ 3D map: unit level already played, secrets opened (time), secrets revealed (js/world-logic.js)
+      last: null,             // 🏠 the lesson opened last: { u, s, at } ("go on" on the home screen)
       settings: { sessionMin: 25, sound: false, timer: true }
     };
   };
@@ -104,6 +105,9 @@ MQ.state = (function () {
     sanitizeSpark(src, d);
     sanitizeReview(src, d);
     sanitizeWorld(src, d);
+    if (isObj(src.last) && Number(src.last.u) > 0 && typeof src.last.s === "string") {
+      d.last = { u: Math.floor(Number(src.last.u)), s: str(src.last.s, 8), at: Math.max(0, Number(src.last.at) || 0) };
+    }
     if (isObj(src.settings)) {
       d.settings.sessionMin = Math.min(90, Math.max(10, Number(src.settings.sessionMin) || 25));
       d.settings.timer = src.settings.timer !== false;
@@ -440,8 +444,13 @@ MQ.state = (function () {
     return true;
   }
 
+  // 🏠 a lesson was opened: the home screen offers to go on with it
+  function opened(unitId, secId) {
+    update(function (d) { d.last = { u: Number(unitId), s: String(secId), at: Date.now() }; });
+  }
+
   return {
-    get: get, update: update, recordAnswer: recordAnswer, addXp: addXp, answerOf: answerOf,
+    opened: opened, get: get, update: update, recordAnswer: recordAnswer, addXp: addXp, answerOf: answerOf,
     sectionMastery: sectionMastery, starsFor: starsFor, challengeMastery: challengeMastery,
     unitProgress: unitProgress, skillStats: skillStats, award: award, addMinutes: addMinutes,
     exportJson: exportJson, importJson: importJson, reset: reset, claimWhy: claimWhy,

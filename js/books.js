@@ -4,11 +4,11 @@
 window.MQ = window.MQ || {};
 
 MQ.BOOKS = {
-  "7": { subject: "math", stage: "Stage 7", emoji: "🏝️", book: "Learner's Book 7", short: "Book 7", title: "Math Quest 7" },
-  "8": { subject: "math", stage: "Stage 8", emoji: "🏔️", book: "Learner's Book 8", short: "Book 8", title: "Math Quest 8" },
-  "s7": { subject: "sci", stage: "Stage 7", emoji: "🔬", book: "Science Learner's Book 7", short: "Science 7", title: "Science Quest 7" },
-  "s8": { subject: "sci", stage: "Stage 8", emoji: "🔭", book: "Science Learner's Book 8", short: "Science 8", title: "Science Quest 8" },
-  "e8": { subject: "eng", stage: "Stage 8", emoji: "📚", book: "English Learner's Book 8", short: "English 8", title: "English Quest 8" }
+  "7": { name: { en: "Maths 7", vi: "Toán 7" }, subject: "math", stage: "Stage 7", emoji: "🏝️", book: "Learner's Book 7", short: "Book 7", title: "Math Quest 7" },
+  "8": { name: { en: "Maths 8", vi: "Toán 8" }, subject: "math", stage: "Stage 8", emoji: "🏔️", book: "Learner's Book 8", short: "Book 8", title: "Math Quest 8" },
+  "s7": { name: { en: "Science 7", vi: "Khoa học 7" }, subject: "sci", stage: "Stage 7", emoji: "🔬", book: "Science Learner's Book 7", short: "Science 7", title: "Science Quest 7" },
+  "s8": { name: { en: "Science 8", vi: "Khoa học 8" }, subject: "sci", stage: "Stage 8", emoji: "🔭", book: "Science Learner's Book 8", short: "Science 8", title: "Science Quest 8" },
+  "e8": { name: { en: "English 8", vi: "Tiếng Anh 8" }, subject: "eng", stage: "Stage 8", emoji: "📚", book: "English Learner's Book 8", short: "English 8", title: "English Quest 8" }
 };
 
 // Map strands per subject: unit.strand (English, as in the data) -> UI label key and colour class.

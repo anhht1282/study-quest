@@ -10,17 +10,17 @@ MQ.DICT = (function () {
     "ui.stars": ["{n} sao", "{n} stars"],
     "rank.0": ["Tân binh", "Rookie"], "rank.1": ["Nhà thám hiểm", "Explorer"], "rank.2": ["Người dẫn đường", "Pathfinder"],
     "rank.3": ["Thuyền trưởng", "Captain"], "rank.4": ["Nhà toán học trẻ", "Young Mathematician"], "rank.5": ["Huyền thoại", "Legend"],
-    "hud.map": ["Bản đồ", "Map"], "hud.books.title": ["Chọn phần: Toán 7, Toán 8, Khoa học 7 hoặc Tiếng Anh 8", "Choose a part: Maths 7, Maths 8, Science 7 or English 8"],
+    "hud.map": ["Trang sách", "Book page"], 
     "hud.creator": ["Xưởng ra đề", "Question Lab"], "hud.journey": ["Hành trình", "My Journey"], "hud.lang": ["Ngôn ngữ", "Language"],
     "lang.vi": ["Tiếng Việt", "Vietnamese"], "lang.en": ["Tiếng Anh", "English"],
     "lang.both": ["Song ngữ: tiếng Anh kèm phụ đề tiếng Việt", "Bilingual: English with Vietnamese subtitles"],
-    "book.7.part": ["Phần 1", "Part 1"], "book.8.part": ["Phần 2", "Part 2"],
-    "book.7.title": ["Quần đảo Khởi Nguyên", "Origin Archipelago"], "book.8.title": ["Lục địa Viễn Chinh", "Frontier Continent"],
+
+
     "book.7.blurb": ["Số nguyên, biểu thức, phân số, đối xứng, xác suất… 16 chương nền móng.", "Integers, expressions, fractions, symmetry, probability… 16 foundation units."],
-    "book.s7.part": ["Khoa học 7", "Science 7"], "book.s7.title": ["Phòng thí nghiệm Rừng Xanh", "Greenwood Laboratory"],
-    "book.s8.part": ["Khoa học 8", "Science 8"], "book.s8.title": ["Đài Thiên Văn Sao Băng", "Shooting Star Observatory"],
+
+
     "book.s8.blurb": ["Hô hấp, dung dịch, lực và áp suất, hệ sinh thái, khí hậu, ánh sáng, dinh dưỡng, phản ứng hóa học, từ tính… 9 chương khám phá.", "Respiration, solutions, forces and pressure, ecosystems, climate, light, diet, chemical reactions, magnetism… 9 discovery units."],
-    "book.e8.part": ["Tiếng Anh 8", "English 8"], "book.e8.title": ["Thư viện Ngàn Câu Chuyện", "Library of a Thousand Stories"],
+
     "book.e8.blurb": ["Thiên nhiên, đảo bí ẩn, anh hùng, quái vật, những lựa chọn… 9 chương đọc – viết – phân tích văn bản.", "Nature, strange islands, heroes, monsters, choices… 9 units of reading, writing and text analysis."],
     "book.s7.blurb": ["Tế bào, chất và cấu trúc, lực và năng lượng, vi sinh vật, điện… 9 chương khám phá.", "Cells, materials, forces and energy, microorganisms, electricity… 9 discovery units."],
     "book.8.blurb": ["Lũy thừa, phân tích nhân tử, đường song song, hệ số góc, lăng trụ… 16 chương nâng cao.", "Indices, factorising, parallel lines, gradients, prisms… 16 next-level units."],
@@ -52,12 +52,24 @@ MQ.DICT = (function () {
     "char.locked": ["Mở khóa khi em có huy hiệu “{badge}”", "Unlocks with the “{badge}” badge"],
     "welcome.name": ["Em tên là gì?", "What's your name?"], "welcome.name.ph": ["Tên của em", "Your name"],
     "welcome.name.need": ["Em nhập tên trước nhé!", "Please type your name first!"],
-    "welcome.lead": ["5 phần phiêu lưu theo 5 cuốn sách: Toán 7, Toán 8, Khoa học 7, Khoa học 8 và Tiếng Anh 8. Mỗi chương là một vùng đất. Cú Mèo sẽ hỏi gợi mở — nhưng lời giải là của em.", "Five adventures for five books: Maths 7, Maths 8, Science 7, Science 8 and English 8. Every unit is a land to explore. Owl will ask guiding questions — but the answers are yours."],
-    "welcome.char": ["Tạo nhân vật của em", "Create your character"], "welcome.start": ["Bắt đầu hành trình →", "Start the adventure →"],
-    "books.kicker": ["Thư viện phiêu lưu", "Adventure library"], "books.title": ["{name} ơi, hôm nay mình vào phần nào?", "{name}, which part shall we explore today?"],
-    "books.sub": ["Mỗi phần tương ứng một cuốn Learner's Book, có bản đồ, cấp độ và tiến trình riêng.", "Each part follows one Learner's Book, with its own map, levels and progress."],
+
+
+    "books.title": ["{name} ơi, hôm nay mình vào phần nào?", "{name}, which part shall we explore today?"],
+
     "books.stats": ["✔ {n} câu đã giải · {xp} XP", "✔ {n} solved · {xp} XP"], "books.new": ["Chưa bắt đầu — mở cửa nào!", "Not started yet — open the door!"],
-    "books.enter": ["Vào {part}", "Enter {part}"],
+
+    // 🏠 opening screens (js/view-home.js)
+    "welcome.lead": ["Toán, Khoa học và Tiếng Anh theo sách Cambridge.", "Maths, Science and English with the Cambridge books."],
+    "welcome.char": ["Chọn bạn đồng hành", "Choose your companion"], "welcome.start": ["Bắt đầu", "Start"],
+    "home.home": ["Trang chủ", "Home"], "home.menu": ["Menu", "Menu"],
+    "home.hello": ["Chào {name}! Chọn một cuốn sách để bắt đầu.", "Hi {name}! Choose a book to start."],
+    "home.books": ["Sách của em", "Your books"], "home.unit": ["Unit {n}", "Unit {n}"], "home.lesson": ["Bài {n}", "Lesson {n}"],
+    "home.continue": ["Học tiếp", "Continue"], "home.begin": ["Bắt đầu", "Start"],
+    "home.new": ["Chưa bắt đầu", "Not started"], "home.begun": ["Đang học", "In progress"], "home.done": ["{n}/{all} bài xong", "{n}/{all} lessons done"], "home.finished": ["Đã xong cả cuốn", "Whole book done"],
+    "home.count": ["{n}/{all} bài", "{n}/{all} lessons"], "home.units": ["Các unit trong sách", "Units in this book"],
+    "home.review": ["{n} mục đến lúc ôn lại", "{n} ideas to review"], "home.map3d": ["Bản đồ 3D", "3D map"],
+    "home.films": ["{n} phim có thuyết minh", "{n} narrated films"], "home.journey": ["Huy hiệu, nhân vật, tiến bộ", "Badges, character, progress"],
+    "profile.book": ["đang mở", "open now"],
     // 🗺️ 3D world map (js/view-world.js)
     "world.toggle.list": ["📋 Danh sách", "📋 List"], "world.toggle.map": ["🗺️ Bản đồ 3D", "🗺️ 3D map"],
     "world.hint": ["Kéo để xoay · chụm hoặc lăn chuột để phóng to · chạm một địa danh", "Drag to turn · pinch or scroll to zoom · tap a place"],
@@ -70,7 +82,7 @@ MQ.DICT = (function () {
     "search.none": ["Không thấy. Thử từ khác, gõ không dấu cũng được.", "Nothing found. Try another word."],
     "search.kind.u": ["chương", "unit"], "search.kind.s": ["bài học", "lesson"], "search.kind.k": ["từ khoá", "key word"],
     "search.kind.g": ["thuật ngữ", "glossary"], "search.kind.i": ["ý chính", "key idea"],
-    "book.7.real": ["Toán 7", "Maths 7"], "book.8.real": ["Toán 8", "Maths 8"], "book.s7.real": ["Khoa học 7", "Science 7"], "book.s8.real": ["Khoa học 8", "Science 8"], "book.e8.real": ["Tiếng Anh 8", "English 8"],
+
     "place.exam": ["Trong đề thi: {n} câu hỏi về phần này", "In the papers: {n} questions on this"], "place.open": ["Mở chương", "Open the unit"],
     "place.openBook": ["Mở sách", "Open the book"], "place.books": ["Năm cuốn sách", "The five books"],
     "place.next": ["Học tiếp: Chương {n} · {title}", "Next: Unit {n} · {title}"], "place.words": ["{n} thuật ngữ", "{n} terms"],
@@ -111,10 +123,10 @@ MQ.DICT = (function () {
     "world.event.fog": ["Em đã bắt đầu {realm}", "You have started {realm}"],
     "world.event.level": ["{realm}: em vừa lên thêm một bậc", "{realm}: you have moved up a level"],
     "world.event.secret": ["Một bí mật vừa xuất hiện!", "A secret has appeared!"],
-    "map.unit": ["Chương {n}", "Unit {n}"], "map.suggest": ["Gợi ý", "Suggested"], "map.all": ["Tất cả", "All"],
+    "map.unit": ["Chương {n}", "Unit {n}"], "map.all": ["Tất cả", "All"],
     "map.empty": ["Chưa có dữ liệu chương nào. Kiểm tra thư mục data/.", "No unit data found. Check the data/ folder."],
-    "map.hello": ["Chào {name}! Hôm nay em muốn khám phá vùng nào?", "Hi {name}! Where shall we explore today?"],
-    "map.next": ["Gợi ý: “{realm}” — nhưng em hoàn toàn có thể tự chọn đường đi.", "Suggestion: “{realm}” — but you are free to choose your own path."],
+
+
     "map.allDone": ["Em đã khám phá gần hết bản đồ. Thử tự ra đề trong Xưởng ra đề nhé!", "You've explored almost the whole map. Try making questions in the Question Lab!"],
     "unit.glossary": ["Sổ tay từ vựng ({n} từ)", "Word book ({n} words)"],
     "unit.sec.meta": ["{n} câu · làm chủ {pct}%", "{n} questions · {pct}% mastered"],
@@ -623,11 +635,11 @@ MQ.DICT = (function () {
     "quest.type.ways": ["Nhiều cách giải", "Many methods"],
     "quest.type.pattern": ["Tìm quy luật", "Find the pattern"],
     "review.title": ["🔁 Ôn rải hôm nay", "🔁 Today's spaced review"],
-    "review.due": ["{n} mục em đã học đến lúc ôn lại, trộn từ nhiều chặng — mỗi mục hỏi một câu KHÁC lần trước để em nhớ cách làm, không chỉ nhớ đáp số. Mỗi câu đúng +{xp} XP.", "{n} sections you've learned are due for review, mixed from several stages — each asks a DIFFERENT question from last time, so you remember the method, not just the answer. +{xp} XP for each right answer."],
-    "review.none": ["Hôm nay chưa có mục cần ôn. Mục em đã học sẽ quay lại sau 1, 3, 7, 14… ngày bằng một câu khác — nhớ lại đúng lúc sắp quên giúp nhớ lâu nhất.", "Nothing to review today. Sections you've learned come back after 1, 3, 7, 14… days with a different question — remembering just before you forget makes it last."],
-    "review.kept": ["🧠 {n} mục đã nhớ lâu (đúng qua ít nhất 3 lần ôn cách nhau).", "🧠 {n} sections remembered long-term (right in at least 3 spaced reviews)."],
+
+
+
     "review.go": ["Ôn ngay", "Review now"],
-    "review.doneToday": ["Em đã ôn đủ phần hôm nay — mai các mục còn lại sẽ chờ em. Không cần vội!", "You've done today's review — the rest will wait for you tomorrow. No rush!"],
+
     "quest.type.odd": ["Cái nào khác loại?", "Which one doesn't belong?"],
     "quest.type.fair": ["Thiết kế thí nghiệm", "Design a fair test"],
     "quest.type.predict": ["Dự đoán → Quan sát → Giải thích", "Predict → Observe → Explain"],
@@ -688,8 +700,8 @@ MQ.DICT = (function () {
   add({
     "exam.title": ["Đề ôn thi", "Exam review"],
     "exam.intro": ["Làm đề trên giấy, rồi mở từng câu ở đây: game chỉ gợi ý CÁCH NGHĨ và chỉ chỗ bài học cần xem lại — không cho sẵn đáp án.", "Do the paper first, then open each question here: the game only suggests HOW TO THINK and where to revise — it never gives the answer."],
-    "exam.entry": ["Ôn đề kiểm tra của lớp: gợi ý cách nghĩ + link tới đúng bài học.", "Revise your class test: thinking hints + links to the right lesson."],
-    "exam.go": ["Mở đề ôn", "Open exam review"], "exam.open": ["Ôn đề này", "Review this paper"],
+
+    "exam.open": ["Ôn đề này", "Review this paper"],
     "exam.none": ["Phần này chưa có đề ôn.", "This part has no exam papers yet."],
     "exam.progress": ["Đã xong {done}/{total} ý", "{done}/{total} parts done"],
     "exam.how": ["Cách ôn", "How to revise"],
@@ -782,8 +794,9 @@ MQ.DICT = (function () {
   // 🧠 Mind maps (js/view-mindmap.js)
   add({
     "mm.title": ["Sơ đồ tư duy", "Mind maps"],
-    "mm.entry": ["Mỗi chương là một mạng kiến thức: từ khoá, hình và các mũi tên nối ý này với ý kia. Chạm một ô để xem giải thích.", "Each unit as a web of ideas: keywords, icons and arrows joining one idea to another. Tap a box to read about it."],
     "mm.go": ["Mở sơ đồ tư duy", "Open the mind maps"],
+    "mm.entry": ["Mỗi chương là một mạng kiến thức: từ khoá, hình và các mũi tên nối ý này với ý kia. Chạm một ô để xem giải thích.", "Each unit as a web of ideas: keywords, icons and arrows joining one idea to another. Tap a box to read about it."],
+
     "mm.intro": ["Chọn một chương. Mỗi nhánh màu là một bài; mũi tên nét đứt nối các ý liên quan giữa các bài.", "Choose a unit. Each coloured branch is a lesson; dashed arrows join related ideas across lessons."],
     "mm.unit": ["Sơ đồ tư duy chương {n}", "Unit {n} mind map"],
     "mm.unitEntry": ["Nhìn cả chương trong một sơ đồ — xem trước khi học, ôn lại sau khi học.", "The whole unit in one map — look before the lessons, revise after them."],

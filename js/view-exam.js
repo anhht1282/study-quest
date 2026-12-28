@@ -269,14 +269,4 @@
     if (p.q) setTimeout(function () { const el = document.getElementById("exq-" + p.q); if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" }); }, 30);
     return view;
   });
-
-  // Entry card on the map of a book that has exam papers.
-  MQ.examCard = function () {
-    if (!E.available()) return null;
-    return h("div.card.exam-entry", [
-      h("h3", "📝 " + t("exam.title")),
-      h("p.tiny", t("exam.entry")),
-      h("button.btn", { "data-act": "exams", onclick: function () { MQ.ui.go("exams"); } }, t("exam.go") + " ▸")
-    ]);
-  };
 })();

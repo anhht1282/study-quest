@@ -239,6 +239,7 @@
   MQ.ui.route("learn", function (p) {
     const u = MQ.unit(p.id);
     const sec = u.sections.find(function (x) { return x.id === p.sec; });
+    MQ.state.opened(u.id, sec.id);
     const ex = sec.example;
     const title = I.pick(sec.title, sec.titleVi);
     const learn = MQ.ui.biItems(I.pair(u, "s." + sec.id + ".learn", sec.learn || []));

@@ -27,7 +27,7 @@
         h("div.pc-stats", [
           h("span", [h("b", String(solved)), t("profile.solved")]),
           h("span", [h("b", String(badges)), t("profile.badges")]),
-          h("span", [h("b", t("book." + MQ.book + ".part")), MQ.BOOKS[MQ.book].short])
+          h("span", [h("b", MQ.bookName(MQ.book)), t("profile.book")])
         ])
       ])
     ]);

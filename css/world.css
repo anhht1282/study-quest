@@ -1,6 +1,6 @@
 /* 🗺️ 3D world map (js/view-world.js): a full-bleed canvas under the HUD with HTML floating over it. */
-html:has(#app[data-view="books"] .world), body:has(#app[data-view="books"] .world),
-html:has(#app[data-view="map"] .world), body:has(#app[data-view="map"] .world) { overflow: hidden; overscroll-behavior: none; }
+html:has(#app[data-view="islands"]), body:has(#app[data-view="islands"]),
+html:has(#app[data-view="map3d"]), body:has(#app[data-view="map3d"]) { overflow: hidden; overscroll-behavior: none; }
 
 .world {
   position: fixed; left: 0; right: 0; bottom: 0; top: var(--hud-h, 0px); overflow: hidden;
@@ -119,7 +119,6 @@ button.world-log-row { cursor: pointer; }
 .compass-ico { font-size: 1.4rem; }
 @media (max-width: 720px) {
   .compass-lands { grid-template-columns: 1fr; }
-  .hud-compass { padding-inline: 10px; }
 }
 
 /* 🏕️ A unit as a place, and the 🧊 concept model */

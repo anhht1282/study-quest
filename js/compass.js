@@ -82,7 +82,7 @@
     const lands = Object.keys(MQ.BOOKS).map(function (b) {
       const c = offers(b), here = b === MQ.book && !!MQ.bookChosen;
       return h("section.compass-land" + (here ? ".here" : ""), { "data-book": b }, [
-        h("h3", [MQ.BOOKS[b].emoji + " " + t("book." + b + ".real"), here ? h("span.compass-here", t("compass.here")) : null]),
+        h("h3", [MQ.BOOKS[b].emoji + " " + MQ.bookName(b), here ? h("span.compass-here", t("compass.here")) : null]),
         h("p.tiny", MQ.BOOKS[b].book),
         h("div.compass-items", ITEMS.map(function (it) {
           const on = !!it.has(c);

@@ -1,5 +1,5 @@
-// 🗺️ The way in: a 3D world of four lands ("books") and, inside each land, a 3D map of its units ("map").
-// This file decides between 3D and the flat screens (MQ.flat, view-map.js), builds the HTML around the
+// 🗺️ The 3D map of a book ("map3d", opened from its page) and the 3D world of the five books ("islands").
+// This file decides between 3D and the flat screens (MQ.flat, view-home.js), builds the HTML around the
 // canvas (cards, labels, logbook) and turns progress into a scene description for js/world3d/*.
 // The 3D code is loaded only when needed; if it cannot run, the flat screens are shown. Guide: WORLD_GUIDE.md
 (function () {
@@ -96,7 +96,7 @@
   // The map shows what the Learner's Books call things: the real name of each part, unit and lesson, the pages,
   // and the paper questions that test them (data/exam-links.js). Story names are not used on the map.
   const BOOK_COLOR = { "7": 0xe2674f, "8": 0x7a5cc7, "s7": 0x3f9142, "s8": 0x3a5fc4, "e8": 0x2a8a8a };
-  const bookName = function (b) { return t("book." + b + ".real"); };
+  const bookName = MQ.bookName;
   const titleOf = function (u) { return I.pick(u.title, u.titleVi); };
   const pagesOf = function (u) { return (u.pages || []).length ? t("unit.pages", { p: u.pages.join("–") }) : ""; };
   const calm = function (a) { return { time: a.time, weather: "clear", visitor: "none" }; };   // the sky follows the clock, nothing else
@@ -131,19 +131,21 @@
     return ["📖 " + t("compass.units", { n: c.units }), c.mindmap ? "🧠 " + t("mm.title") : null, c.exams ? "📝 " + t("compass.papers", { n: c.exams }) : null,
       c.cram ? "⚡ " + t("cram.title") : null].filter(Boolean).join(" · ");
   }
-  MQ.ui.route("books", function () {
-    if (!use3d()) return flat(MQ.flat.books());
+  // No 3D on this device: the page of the book instead.
+  function noMap() { setTimeout(function () { MQ.ui.go("map"); }, 0); return h("div"); }
+  MQ.ui.route("islands", function () {
+    if (!possible()) return noMap();
     const name = MQ.state.get().profile.name;
     const sh = shell([
       h("div.world-title", [h("h1", t("books.title", { name: name }))]),
-      h("div.world-tools", [toggle("list")])
+      h("div.world-tools", [h("button.btn.ghost", { "data-act": "home", onclick: function () { MQ.ui.go("books"); } }, "← " + t("home.home"))])
     ]);
     let scene = null, busy = false;
 
     function enter(b) {
       if (busy) return;
       busy = true;
-      const go = function () { if (b === MQ.book && MQ.bookChosen) MQ.ui.go("map"); else MQ.switchBook(b); };
+      const go = function () { MQ.compass.jump(b, "map3d"); };
       if (scene) scene.enter(b).then(function (ok) { if (ok) go(); }); else go();
     }
     function pick(b) {
@@ -269,8 +271,8 @@
     }
   }
 
-  MQ.ui.route("map", function (params) {
-    if (!use3d() || !MQ.units().length) return flat(MQ.flat.map(params));
+  MQ.ui.route("map3d", function (params) {
+    if (!possible() || !MQ.units().length) return noMap();
     const d = MQ.state.get();
     const sv = survey();
     const units = sv.units;
@@ -310,11 +312,12 @@
         h("p.tiny", next ? t("place.next", { n: next.id, title: titleOf(next).main }) : t("map.allDone"))
       ]),
       h("div.world-tools", [
-        h("button.btn.ghost", { "data-act": "world", onclick: function () { MQ.ui.go("books"); } }, "← " + t("place.books")),
+        h("button.btn.ghost", { "data-act": "book", onclick: function () { MQ.ui.go("map"); } }, "← " + bookName(MQ.book)),
+        h("button.btn.ghost", { "data-act": "world", onclick: function () { MQ.ui.go("islands"); } }, "🌍 " + t("place.books")),
         // the two places a learner goes back to most: always one tap away, never hidden inside the scene
         MQ.mindmap && MQ.mindmap.all().length ? h("button.btn.world-quick.world-mm", { "data-act": "mindmaps", onclick: function () { MQ.ui.go("mindmaps"); } }, "🧠 " + t("dock.mm")) : null,
         MQ.compass.offers(MQ.book).exams ? h("button.btn.world-quick.world-ex", { "data-act": "exams", onclick: function () { MQ.ui.go("exams"); } }, "📝 " + t("dock.exams")) : null,
-        logBtn, toggle("list")
+        logBtn
       ]),
       chips
     ]);
@@ -380,7 +383,7 @@
             h("button.btn.big", {
               onclick: function (e) {
                 e.currentTarget.disabled = true;
-                (scene ? scene.leave() : Promise.resolve(true)).then(function (ok) { if (ok) MQ.ui.go("books"); });
+                (scene ? scene.leave() : Promise.resolve(true)).then(function (ok) { if (ok) MQ.ui.go("islands"); });
               }
             }, t("world.portal.go") + " →")
           ]);

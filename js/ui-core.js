@@ -106,32 +106,54 @@ MQ.ui = (function () {
     if (!d.profile) return;
     const r = rank(d.xp);
     const pct = r.next ? Math.round(100 * (d.xp - r.from) / (r.next - r.from)) : 100;
-    hud.appendChild(h("button.hud-home", { onclick: function () { go("map"); }, title: t("hud.map") }, [
-      avatarEl("span.hud-avatar", "calm", d.profile), h("span.hud-name", d.profile.name)
-    ]));
-    hud.appendChild(h("div.hud-xp", [
-      h("div.hud-rank", [r.name + " · " + d.xp + " XP · ", h("span.hud-spark", { title: t("hud.spark") }, "💡 " + (d.spark || 0))]),
-      h("div.bar", [h("i", { style: { width: pct + "%" } })])
-    ]));
+    const view = MQ.ui.current ? MQ.ui.current.name : "";
+    hud.classList.toggle("on-cover", view === "map");          // the page of a book: back button over the cover picture
+    if (view === "map") {
+      hud.appendChild(h("button.hud-btn.hud-back", { onclick: function () { go("books"); }, "aria-label": t("home.home"), svg: ICON.back }));
+    } else {
+      hud.appendChild(h("button.hud-home", { onclick: function () { go("books"); }, title: t("home.home") }, [
+        avatarEl("span.hud-avatar", "calm", d.profile),
+        h("span.hud-who", [
+          h("span.hud-name", d.profile.name),
+          h("span.hud-rank", [d.xp + " XP · ", h("span.hud-spark", { title: t("hud.spark") }, "💡 " + (d.spark || 0))]),
+          h("span.bar", { title: r.name }, [h("i", { style: { width: pct + "%" } })])
+        ])
+      ]));
+    }
     hud.appendChild(h("nav.hud-nav", [
-      langSwitch(),
-      MQ.film ? h("button.btn.hud-film", { onclick: function () { MQ.film.gallery(); } }, "🎬 " + t("film.hud")) : null,
-      h("button.btn.ghost.hud-compass", { "data-act": "compass", onclick: function () { if (MQ.compass) MQ.compass.open(); }, title: t("compass.title") }, "🧭 " + t("compass.short")),
-      h("button.btn.ghost.book-switch", { onclick: function () { go("books"); }, title: t("hud.books.title") },
-        MQ.BOOKS[MQ.book].emoji + " " + t("book." + MQ.book + ".part") + " · " + MQ.BOOKS[MQ.book].short),
-      h("button.btn.ghost", { onclick: function () { go("creator"); } }, "✏️ " + t("hud.creator")),
-      h("button.btn.ghost", { onclick: function () { go("profile"); } }, "📒 " + t("hud.journey"))
+      h("button.hud-btn.hud-compass", { "data-act": "compass", onclick: function () { if (MQ.compass) MQ.compass.open(); }, "aria-label": t("compass.title"), title: t("compass.title"), svg: ICON.search }),
+      h("button.hud-btn.hud-menu", { "data-act": "menu", onclick: menu, "aria-label": t("home.menu"), title: t("home.menu"), svg: ICON.menu })
     ]));
     if (lastRank !== null && r.index > lastRank) levelUp(r);
     lastRank = r.index;
   }
 
-  function langSwitch() {
+  const svg = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  const ICON = { back: svg("M15 5l-7 7 7 7"), menu: svg("M4 7h16M4 12h16M4 17h16"), search: svg("M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M16.5 16.5L21 21") };
+
+  // ☰ everything that is not needed on every screen
+  function menu() {
+    let close = null;
+    const item = function (icon, label, act) {
+      return h("button.menu-item", { onclick: function () { close(); act(); } }, [h("span", { "aria-hidden": "true" }, icon), label]);
+    };
+    close = modal(h("div.menu", [
+      h("h2", t("home.menu")),
+      item("🏠", t("home.home"), function () { go("books"); }),
+      MQ.bookChosen ? item(MQ.BOOKS[MQ.book].emoji, MQ.bookName(MQ.book), function () { go("map"); }) : null,
+      MQ.film ? item("🎬", t("film.hud"), function () { MQ.film.gallery(); }) : null,
+      item("✏️", t("hud.creator"), function () { go("creator"); }),
+      item("📒", t("hud.journey"), function () { go("profile"); }),
+      h("p.lbl", t("hud.lang")), langSwitch(function () { close(); })
+    ]));
+  }
+
+  function langSwitch(after) {
     const labels = { vi: "Tiếng Việt", en: "English", both: "VI + EN" };   // no flag emoji: Windows renders them as letters
     return h("div.lang-switch", { role: "group", "aria-label": t("hud.lang") }, MQ.i18n.MODES.map(function (m) {
       return h("button" + (MQ.i18n.mode === m ? ".on" : ""), {
         title: t("lang." + m), "aria-pressed": MQ.i18n.mode === m ? "true" : "false",
-        onclick: function () { MQ.i18n.setMode(m); refresh(); }
+        onclick: function () { if (after) after(); MQ.i18n.setMode(m); refresh(); }
       }, labels[m]);
     }));
   }

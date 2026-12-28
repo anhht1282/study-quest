@@ -89,7 +89,7 @@ MQ.film = (function () {
     const books = all.map(function (f) { return f.b; }).filter(function (b, i, a) { return a.indexOf(b) === i; }).sort(function (a, b) { return (b === MQ.book) - (a === MQ.book); });
     const x = h("button.film-x", { "aria-label": t("ui.close"), onclick: function () { win.close(); } }, "✕");
     const win = h("dialog.film-win.film-gallery", [h("div.film-in", [h("div.film-top", [h("h2", "🎬 " + t("film.all")), x]), http() ? null : h("p.film-msg", t("film.disk"))].concat(books.map(function (b) {
-      return h("section", [h("h3", t("book." + b + ".real")), h("div.film-grid", all.filter(function (f) { return f.b === b; }).map(function (f) {
+      return h("section", [h("h3", MQ.bookName(b)), h("div.film-grid", all.filter(function (f) { return f.b === b; }).map(function (f) {
         return h("button.film-card", { "data-film": f.id, disabled: !http(), onclick: function () { open(f.id); } }, [poster(f.id), h("span.film-sec", f.s), h("span", name(f))]);
       }))]);
     })))]);
