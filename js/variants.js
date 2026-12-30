@@ -94,9 +94,12 @@ MQ.variants = (function () {
     const s = spec(q);
     if (!s) return null;
     const v = F[s.name](rng(q.id + "|" + seed), s.opts || {});
-    if (String(v.answer) === String(q.answer)) {   // avoid the book's own numbers: try another seed once
-      const w = F[s.name](rng(q.id + "|" + seed + "|b"), s.opts || {});
-      if (String(w.answer) !== String(q.answer)) return build(q, w);
+    // never the book's own numbers: other seeds until the numbers of the text differ too (same answer is a second best)
+    const nums = function (x) { return (String(x).match(/\d+/g) || []).join(" "); }, book = nums(q.q);
+    const ok = function (x) { return String(x.answer) !== String(q.answer) && nums(x.vi.q) !== book && nums(x.en.q) !== book; };
+    for (let i = 0; i < 8; i++) {
+      const w = i ? F[s.name](rng(q.id + "|" + seed + "|b" + (i > 1 ? i : "")), s.opts || {}) : v;
+      if (ok(w)) return build(q, w);
     }
     return build(q, v);
   }

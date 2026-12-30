@@ -48,6 +48,8 @@ MQ.state = (function () {
       quests: {},             // "u1:1.1-x1" -> { best, keys: [found results], runs }
       sparkLog: [],           // last SPARK_LOG entries: { at, k, p, why: { key, vars } }
       review: {},             // 🔁 "u1#1.1" card -> { box: 0..5, due: day, n }; "u1:1.1-03" first-solve seed (js/review.js)
+      mistakes: {},           // 🧩 "u1:1.1-03" -> { ok, due, at, why, given } (js/mistakes.js)
+      sorted: 0,              // 🧩 questions sorted out so far
       reviewDay: { day: 0, n: 0 },  // 🔁 review answers counted today (daily cap across runs)
       world: { seen: {}, secrets: {}, shown: {} },   // 🗺️ 3D map: unit level already played, secrets opened (time), secrets revealed (js/world-logic.js)
       last: null,             // 🏠 the lesson opened last: { u, s, at } ("go on" on the home screen)
@@ -104,6 +106,8 @@ MQ.state = (function () {
     }
     sanitizeSpark(src, d);
     sanitizeReview(src, d);
+    if (MQ.mistakes) d.mistakes = MQ.mistakes.clean(src.mistakes); else if (isObj(src.mistakes)) d.mistakes = src.mistakes;
+    d.sorted = Math.max(0, Math.floor(Number(src.sorted) || 0));
     sanitizeWorld(src, d);
     if (isObj(src.last) && Number(src.last.u) > 0 && typeof src.last.s === "string") {
       d.last = { u: Math.floor(Number(src.last.u)), s: str(src.last.s, 8), at: Math.max(0, Number(src.last.at) || 0) };
@@ -284,6 +288,23 @@ MQ.state = (function () {
     });
     return gained;
   }
+  // 🧩 One finished question for the notebook; call it before recordAnswer (which marks the question as solved).
+  // o = { wrong: a wrong try was made, clean: right at once without a hint, given: the last wrong answer }.
+  // Returns "in" (went in or stays), "step" (first clean answer), "out" (sorted out) or null (nothing changed).
+  function mistakeAnswer(unitId, qid, o) {
+    const M = MQ.mistakes;
+    if (!M || !unitId) return null;
+    const key = qKey(unitId, qid), today = MQ.review.dayIndex(Date.now());
+    const old = M.entries({ mistakes: data.mistakes, answers: data.answers }).find(function (e) { return e.key === key; });
+    if (!o.wrong && (!old || !o.clean || !M.isDue(old, today))) return null;
+    const next = o.wrong ? M.wrong(old, today, Date.now(), o.given) : M.right({ ok: old.ok, due: old.due, at: old.at, why: old.why, given: old.given }, today);
+    update(function (d) { if (next) d.mistakes[key] = next; else { delete d.mistakes[key]; d.sorted += 1; } });
+    return o.wrong ? "in" : next ? "step" : "out";
+  }
+  function mistakeWhy(unitId, qid, why) {
+    update(function (d) { const e = d.mistakes[qKey(unitId, qid)]; if (e) e.why = why; });
+  }
+
   // the daily cap counts every review answer of the day, across runs and reloads
   function reviewDoneToday(d, today) { return d.reviewDay && d.reviewDay.day === today ? d.reviewDay.n : 0; }
   function reviewLeft() {
@@ -450,7 +471,7 @@ MQ.state = (function () {
   }
 
   return {
-    opened: opened, get: get, update: update, recordAnswer: recordAnswer, addXp: addXp, answerOf: answerOf,
+    mistakeAnswer: mistakeAnswer, mistakeWhy: mistakeWhy, opened: opened, get: get, update: update, recordAnswer: recordAnswer, addXp: addXp, answerOf: answerOf,
     sectionMastery: sectionMastery, starsFor: starsFor, challengeMastery: challengeMastery,
     unitProgress: unitProgress, skillStats: skillStats, award: award, addMinutes: addMinutes,
     exportJson: exportJson, importJson: importJson, reset: reset, claimWhy: claimWhy,

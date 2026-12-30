@@ -17,6 +17,10 @@
       });
       return { unit: items.length ? items[0].unit : MQ.units()[0], items: items, questions: items.map(function (x) { return x.q; }), title: t("review.title") };
     }
+    if (p.fix) {      // 🧩 questions to sort out (js/view-mistakes.js)
+      const items = MQ.mistakes.run();
+      return { unit: items.length ? items[0].unit : MQ.units()[0], items: items, questions: items.map(function (x) { return x.q; }), title: t("fix.title") };
+    }
     if (p.mine) return { unit: { id: 0 }, questions: MQ.state.get().myQuestions, title: t("play.mine") };
     const u = MQ.unit(p.id);
     if (p.boss) return { unit: u, questions: u.challenge.questions, title: I.c(u, "u.challenge.title", u.challenge.title || t("boss.title")) };
@@ -50,23 +54,28 @@
     return Array.isArray(q.answer) ? q.answer.join(" / ") : String(q.answer);
   }
 
-  MQ.ui.route("play", function (p) {
-    const pool = poolFor(p);
+  // p.embed = { done(result), max }: the run is one step of another screen (js/view-session.js). No header, clock or
+  // challenge offers; when it is over, done gets { ok, of } instead of the result card.
+  function playView(p) {
+    const pool = poolFor(p), embed = p.embed || null;
+    if (embed && p.review && embed.max) pool.items = pool.items.slice(0, embed.max);
     if (p.review && !pool.items.length) { setTimeout(function () { MQ.ui.go("map"); }, 0); return h("div"); }
+    if (p.fix && !pool.items.length) { setTimeout(function () { MQ.ui.go("mistakes"); }, 0); return h("div"); }
+    const queue = p.review || p.fix;       // the questions are given, in order, each with its own unit
     let U = pool.unit;   // in review mode it switches to each question's own unit (see ask)
     let curItem = null;  // 🔁 review mode: the section card being asked ({ unit, sec, q })
     // 🔥 climb: the learner chose "harder" after a good run — start above their level, no warm-up
-    const climb = !!p.climb && !p.review && !p.mine;
+    const climb = !!p.climb && !queue && !p.mine;
     const start = MQ.adaptive.startLevelFor(U, pool.questions);
     const run = MQ.adaptive.createRun(U, pool.questions, climb ? Math.min(3, start + 0.5) : start, { climb: climb });
     if (p.boss || p.mine) run.length = Math.min(p.mine ? 10 : 8, pool.questions.length);
     if (climb) run.length = Math.min(4, pool.questions.length);
-    if (p.review) run.length = pool.items.length;
-    const summary = { ok: 0, xp: 0, hints: 0, fixed: 0, combo: 0, bestCombo: 0, perfect: true, challenges: 0, levelUps: 0 };
+    if (queue) run.length = pool.items.length;
+    const summary = { ok: 0, xp: 0, hints: 0, fixed: 0, combo: 0, bestCombo: 0, perfect: true, challenges: 0, levelUps: 0, sorted: 0 };
     const starsBefore = pool.sec ? MQ.state.starsFor(MQ.state.sectionMastery(U, pool.sec)) : 0;
     const bossBefore = p.boss ? MQ.state.challengeMastery(U) : 0;
     // review pays a fixed +2 XP, so a countdown promising "full 10 XP" would mislead
-    const useTimer = MQ.state.get().settings.timer !== false && !p.mine && !p.review;
+    const useTimer = MQ.state.get().settings.timer !== false && !p.mine && !queue && !embed;
     let stopTick = function () {};
 
     const root = h("section.play" + (p.boss ? ".boss-mode" : "") + (climb ? ".climb-mode" : ""));
@@ -77,14 +86,14 @@
 
     function exit() {
       stopTick();
-      if (p.mine) MQ.ui.go("creator"); else if (p.review) MQ.ui.go("map"); else MQ.ui.go("unit", { id: U.id });
+      if (p.mine) MQ.ui.go("creator"); else if (p.review) MQ.ui.go("map"); else if (p.fix) MQ.ui.go("mistakes"); else MQ.ui.go("unit", { id: U.id });
     }
 
     function renderHead() {
       const lv = MQ.adaptive.levelLabel(run.level);
       head.innerHTML = "";
-      head.appendChild(h("button.btn.ghost", { onclick: exit }, "✕ " + t("play.exit")));
-      head.appendChild(h("div.play-title", (climb ? "🔥 " : "") + pool.title));
+      if (!embed) head.appendChild(h("button.btn.ghost", { onclick: exit }, "✕ " + t("play.exit")));
+      if (!embed) head.appendChild(h("div.play-title", (climb ? "🔥 " : "") + pool.title));
       head.appendChild(h("div.dots", Array.from({ length: run.length }, function (_, i) {
         return h("i" + (i < run.done.length ? ".done" : i === run.done.length ? ".cur" : ""));
       })));
@@ -153,16 +162,18 @@
 
     function ask() {
       stopTick();
-      if (!p.review && !p.mine && MQ.adaptive.offerChallenge(run)) {
+      if (!embed && !queue && !p.mine && MQ.adaptive.offerChallenge(run)) {
         MQ.adaptive.markOffered(run);
         show(offerCard());
         return;
       }
-      const item = p.review ? pool.items[run.done.length] : null;
-      const q = p.review ? (item ? item.q : null) : MQ.adaptive.next(run);
+      const item = queue ? pool.items[run.done.length] : null;
+      const q = queue ? (item ? item.q : null) : MQ.adaptive.next(run);
       curItem = item;
       if (item) U = item.unit;
+      if (!q && embed) { embed.done({ ok: summary.ok, of: run.done.length }); return; }
       show(q ? questionCard(q, false) : finish());
+      if (embed && run.done.length) stage.scrollIntoView({ block: "start" });
     }
     function show(el) {
       renderHead();
@@ -202,6 +213,7 @@
       const choiceItems = q.choices ? MQ.ui.biItems(I.pair(U, k + ".choices", q.choices)) : [];
       const hintItems = MQ.ui.biItems(tx("hints", q.hints || []));
       const explain = tx("explain", q.explain || "");
+      let given = null;                     // the last wrong answer, for the notebook
       let tries = 0, hints = 0, closed = false, selected = q.type === "multi" ? [] : null;
       const tm = timerWidget(q);
 
@@ -293,6 +305,7 @@
         if (res.invalid || v === null || v === "") { say(t("play.empty")); return; }
         tries += 1;
         if (res.ok) return win();
+        given = q.variant ? null : q.type === "mc" ? [v] : q.type === "multi" ? v.slice() : String(v);
         if (q.type === "mc" && btnByIndex[v]) btnByIndex[v].classList.add("wrong");
         MQ.fx.pop(root, "shake");
         MQ.ui.mood("think");
@@ -316,7 +329,10 @@
         tm.stop();
         // review first: recordAnswer moves "last answered" to today, which would make the question look not due
         const reviewed = p.review && curItem ? MQ.state.reviewAnswer(curItem.unit, curItem.sec, true) : 0;
-        const gained = MQ.state.recordAnswer(U.id, q, true, hints, f) + reviewed;
+        const note = MQ.state.mistakeAnswer(U.id, q.id, { wrong: tries > 1, clean: tries === 1 && hints === 0, given: given });
+        let gained = MQ.state.recordAnswer(U.id, q, true, hints, f) + reviewed;
+        if (p.fix && !gained && (note === "step" || note === "out")) { gained = MQ.review.XP; MQ.state.addXp(gained); }
+        if (note === "out") summary.sorted += 1;
         praise(q, tries, hints, tm);
         const bonus = challenge && gained ? gained : 0;     // ×2: the same again on top, first solve only
         if (bonus) MQ.state.addXp(bonus);
@@ -340,7 +356,7 @@
         }
         say(MQ.tutor.onRight(q, hints, tries), "good");
         if (q.type === "mc") btnByIndex[q.answer].classList.add("right");
-        reveal(true, gained);
+        reveal(true, gained, note);
       }
 
       function lose() {
@@ -349,12 +365,13 @@
         summary.combo = 0;
         summary.perfect = false;
         if (p.review && curItem) MQ.state.reviewAnswer(curItem.unit, curItem.sec, false);
+        const note = MQ.state.mistakeAnswer(U.id, q.id, { wrong: true, given: given });
         MQ.state.recordAnswer(U.id, q, false, hints);
         MQ.adaptive.report(run, q, false, hints, tries);
-        reveal(false, 0);
+        reveal(false, 0, note);
       }
 
-      function reveal(ok, gained) {
+      function reveal(ok, gained, note) {
         checkBtn.remove(); hintBtn.remove();
         const shown = choiceItems.map(function (c) { return c.main; });
         feedback.appendChild(h("div.card.fb" + (ok ? ".ok" : ".no"), [
@@ -362,9 +379,12 @@
           !ok ? h("p.answer-key", t("play.answer") + ": " + answerText(q, shown)) : null,
           explain.main ? MQ.ui.bi("p.explain", explain) : null
         ]));
+        if (note === "in") feedback.appendChild(MQ.mistakes.whyBox(U.id, q));
+        else if (note) feedback.appendChild(h("p.fix-told", "🧩 " + t("fix.told." + note)));
+        else if (p.fix && ok) feedback.appendChild(h("p.fix-told", t("fix.told.hint")));
         if (ok && q.why) feedback.appendChild(whyBlock(q));
         if (!ok) feedback.appendChild(h("p.tiny", t("play.retryLater")));
-        feedback.appendChild(h("div.row.end", [h("button.btn.big", { onclick: ask }, run.done.length >= run.length ? t("play.results") + " ▸" : t("play.next") + " ▸")]));
+        feedback.appendChild(h("div.row.end", [h("button.btn.big", { onclick: ask }, run.done.length >= run.length && !embed ? t("play.results") + " ▸" : t("play.next") + " ▸")]));
       }
 
       const guide = howtoGuide(q, k, tm, function () { return closed; });
@@ -450,6 +470,7 @@
     }
 
     function finishMessage() {
+      if (p.fix && summary.sorted) return t("fix.finish", { n: summary.sorted });
       if (summary.fixed) return t("finish.fixed", { n: summary.fixed });
       if (summary.ok < run.done.length / 2) return t("finish.hard");
       return t("finish.good");
@@ -493,7 +514,7 @@
               exit();
             }
           }, t("finish.save")),
-          p.review ? null : h("button.btn.ghost", { onclick: function () { MQ.ui.go("play", Object.assign({}, p, { climb: false })); } }, t("finish.again"))
+          queue ? null : h("button.btn.ghost", { onclick: function () { MQ.ui.go("play", Object.assign({}, p, { climb: false })); } }, t("finish.again"))
         ])
       ]);
       setTimeout(function () {
@@ -513,7 +534,7 @@
     // 🔥 After a good run, invite the next step: a short run that starts higher. Shown only when harder unsolved
     // questions exist, so "harder" is always real.
     function climbOffer(great) {
-      if (!great || p.review || p.mine) return null;
+      if (!great || queue || p.mine) return null;
       if (!MQ.adaptive.hasHarder(U, pool.questions, run.level - 0.2)) return null;
       return h("div.climb-offer", [
         h("p", [h("b", "🔥 " + t("climb.title")), " " + t("climb.sub")]),
@@ -525,5 +546,7 @@
 
     ask();
     return root;
-  });
+  }
+  MQ.playView = playView;
+  MQ.ui.route("play", playView);
 })();

@@ -1,0 +1,40 @@
+/* 📅 Today's session (js/view-session.js): one thing per screen, the app header is hidden so nothing pulls away. */
+body:has(#app[data-view="session"]) .hud { display: none; }
+.session { max-width: 620px; margin: 0 auto; padding-top: env(safe-area-inset-top); }
+.session h1 { font: 800 1.6rem/1.15 var(--font-head); margin: 0; text-wrap: balance; }
+.session h2 { font: 800 1.2rem/1.2 var(--font-head); margin: 0 0 6px; }
+.session :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.ss-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 0; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
+.ss-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font-size: 1.1rem; }
+.ss-where { flex: 1; min-width: 0; }
+.ss-where p { margin: 5px 0 0; font-size: .9rem; color: var(--ink-soft); }
+.ss-bar { display: flex; gap: 5px; }
+.ss-bar i { flex: 1; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 16%, transparent); overflow: hidden; }
+.ss-bar i.cur { box-shadow: 0 0 0 2px var(--sun); }
+.ss-bar b { display: block; height: 100%; background: var(--sun); }
+.ss-kicker { margin: 4px 0; font-size: .9rem; color: var(--ink-soft); }
+.ss-sub { margin: 2px 0 0; color: var(--ink-soft); }
+.ss-lead { margin: 8px 0 12px; }
+.ss-fig { margin: 0 0 10px; }
+.ss-fig svg { display: block; width: 100%; max-width: 480px; max-height: 34vh; margin: 0 auto; }
+.ss-text { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.45; }
+.ss-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ss-more ul { margin: 0 0 8px; padding-left: 20px; }
+.ss-check { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ss-q { margin: 0 0 10px; font-weight: 700; }
+.ss-say { scroll-margin-bottom: 20px; }
+.ss-say p { margin: 10px 0 0; }
+.session .pill.skill, .session .play-head .level { display: none; }   /* codes and levels mean nothing to the learner here */
+.session .howto-btn { min-height: 44px; }
+.ss-foot { display: grid; gap: 10px; margin: 16px 0 calc(16px + env(safe-area-inset-bottom)); }
+.ss-foot [hidden] { display: none; }
+.session button { cursor: pointer; }
+.session .play-head { justify-content: center; }
+.ss-end { display: grid; gap: 10px; justify-items: center; text-align: center; padding-top: 12px; }
+.ss-end > .card, .ss-end > .ss-foot { width: 100%; }
+.ss-today { text-align: left; }
+.ss-today ul { margin: 0; padding-left: 20px; }
+.ss-score { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.ss-next { white-space: normal; min-height: 48px; }
+.hp-session { margin-bottom: 14px; }
+.hp-session + .hp-now img { height: 110px; }

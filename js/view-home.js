@@ -109,6 +109,22 @@
     ]);
   });
 
+  // 📅 Trial of "Today's session" (js/view-session.js): one lesson, always offered on top of the home screen.
+  const TRIAL = { book: "s8", unit: 1, sec: "1.1" };
+  function sessionCard() {
+    if (!MQ.session || !MQ.session.has(TRIAL.book, TRIAL.sec)) return null;
+    const x = H.lessonOf(TRIAL.book, TRIAL.unit, TRIAL.sec), title = titleOf(x), open = MQ.session.open(TRIAL.book, TRIAL.sec);
+    return h("button.hp-now.hp-session", { "data-act": "session", onclick: function () { MQ.compass.jump(TRIAL.book, "session", { id: TRIAL.unit, sec: TRIAL.sec }); } }, [
+      pic(H.lessonPic(TRIAL.book, TRIAL.unit, TRIAL.sec), true),
+      h("span.hp-now-body", [
+        h("span.hp-where", t("ss.kicker") + " · " + bookName(TRIAL.book).main + " · " + t("home.lesson", { n: TRIAL.sec })),
+        h("span.hp-now-title", title.main), sub(title, "hp-now-sub"),
+        h("span.hp-where", open ? t("ss.open", open) : t("ss.about", { n: MQ.session.minutes(TRIAL.book, TRIAL.sec) })),
+        h("span.hp-go", open ? t("home.continue") : t("ss.start"))
+      ])
+    ]);
+  }
+
   // Home: the lesson to go on with, then the five books.
   MQ.ui.route("books", function () {
     const all = H.all(), cur = H.current(all), name = MQ.state.get().profile.name;
@@ -126,7 +142,9 @@
     }
     return h("section.home", [
       h("h1" + (cur ? ".hp-sr" : ""), t("home.hello", { name: name })),
+      sessionCard(),
       lead,
+      MQ.mistakes.row(),
       h("div.hp-shelf", [
         h("h2", t("home.books")),
         h("div.hp-books", Object.keys(MQ.BOOKS).map(function (b) {
@@ -210,6 +228,7 @@
       ])]),
       go,
       due ? h("button.hp-review", { "data-act": "review", onclick: function () { MQ.ui.go("play", { review: 1 }); } }, [h("span", t("home.review", { n: due })), h("b", t("review.go"))]) : null,
+      MQ.mistakes.row(b),
       h("div.hp-tools", [
         MQ.film ? tool("films", "🎬", t("film.hud"), function () { MQ.film.gallery(); }) : null,
         has.mindmap ? tool("mindmaps", "🧠", t("mm.title"), to("mindmaps")) : null,

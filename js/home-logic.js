@@ -99,5 +99,8 @@ MQ.home = (function () {
       .sort(function (a, b) { return books[b].at - books[a].at; })[0] || null;
   }
 
-  return { PICS: PICS, coverPic: coverPic, unitPic: unitPic, lessonPic: lessonPic, mastery: mastery, book: book, all: all, current: current, LESSON_DONE: LESSON_DONE };
+  /** the outline entry of one lesson */
+  function lessonOf(b, u, s) { const x = find((window.GAME_OUTLINE || {})[b] || [], u, s); return x && x.lesson; }
+
+  return { lessonOf: lessonOf, PICS: PICS, coverPic: coverPic, unitPic: unitPic, lessonPic: lessonPic, mastery: mastery, book: book, all: all, current: current, LESSON_DONE: LESSON_DONE };
 })();

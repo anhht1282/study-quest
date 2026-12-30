@@ -142,6 +142,7 @@ MQ.ui = (function () {
       item("🏠", t("home.home"), function () { go("books"); }),
       MQ.bookChosen ? item(MQ.BOOKS[MQ.book].emoji, MQ.bookName(MQ.book), function () { go("map"); }) : null,
       MQ.film ? item("🎬", t("film.hud"), function () { MQ.film.gallery(); }) : null,
+      MQ.bookChosen ? item("🧩", t("fix.title"), function () { go("mistakes"); }) : null,
       item("✏️", t("hud.creator"), function () { go("creator"); }),
       item("📒", t("hud.journey"), function () { go("profile"); }),
       h("p.lbl", t("hud.lang")), langSwitch(function () { close(); })

@@ -21,7 +21,7 @@
     if (!raw) return null;
     try {
       const g = JSON.parse(raw);
-      const ok = g && g.book === MQ.book && ["map", "mindmaps", "exams", "cram", "unit", "learn"].indexOf(g.route) !== -1;
+      const ok = g && g.book === MQ.book && ["map", "mindmaps", "exams", "cram", "unit", "learn", "session", "mistakes"].indexOf(g.route) !== -1;
       return ok ? { route: g.route, params: g.params && typeof g.params === "object" ? g.params : {} } : null;
     } catch (e) { return null; }
   }
