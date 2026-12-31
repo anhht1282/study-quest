@@ -1,0 +1,36 @@
+/* 🏮 The village that remembers (js/view-lamp.js) */
+.film-guess { padding: 14px 16px 16px; background: #fffdf6; color: #1f2a44; border-radius: 0 0 14px 14px; }
+.film-guess[hidden] { display: none; }
+.film-guess .choice { color: #1f2a44; background: #fff; }
+.film-guess .sub { display: block; font-size: .86em; color: #56607a; font-weight: 400; }
+.film-asking .film-bar, .film-asking .film-en, .film-asking .film-vi, .film-asking .film-credit, .film-asking .film-start { display: none; }
+.lamp-kicker { margin: 0 0 6px; font: 700 .92rem/1.3 var(--font-body); color: #a14a12; }
+.lamp-q { margin: 0 0 12px; font: 700 1.12rem/1.35 var(--font-body); text-wrap: pretty; }
+.lamp-q .sub { display: block; margin-top: 3px; font-size: .86em; font-weight: 400; }
+.lamp-note { margin: 10px 0 0; font-size: .92rem; color: var(--ink-soft); }
+.film-guess .lamp-note { color: #56607a; }
+.lamp-compare, .lamp-riddle, .lamp-model, .lamp-result { margin: 14px 0; padding: 14px 16px; border-radius: 14px; background: #fff1d6; color: #2b2440; }
+.lamp-compare.ok, .lamp-result.ok { background: #e2f4dd; }
+.lamp-compare p, .lamp-model p, .lamp-result p { margin: 0 0 6px; }
+.lamp-compare .sub, .lamp-riddle .sub, .lamp-model .sub { display: block; font-size: .88em; color: #5b5470; }
+.lamp-verdict { font-weight: 700; }
+.lamp-riddle .lamp-note, .lamp-model .lamp-note { color: #5b5470; }
+.lamp-answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e3c48c; }
+.lamp-answer p { margin: 0; }
+.lamp-text { display: block; width: 100%; box-sizing: border-box; margin: 0 0 14px; padding: 12px 14px; border: 2px solid var(--line, #cfc6b4); border-radius: 14px; background: #fff; color: #1f2a44; font: 400 1.05rem/1.45 var(--font-body); resize: vertical; }
+.lamp-parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.lamp-parts span { padding: 4px 10px; border-radius: 999px; background: #fff; color: #5b5470; font-size: .95rem; }
+.lamp-parts .on { background: #2f7d4f; color: #fff; font-weight: 700; }
+.lamp-card { margin: 8px 0 10px; }
+.lamp-card .btn.big { width: 100%; }
+.lamp-line { font-weight: 700; }
+.lamp-mark { margin-left: 4px; }
+.lamp-hub { margin: 8px 0; }
+.lamp-hub p { margin: 0 0 4px; }
+.world-label.ask { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #ffd43b; color: #1f2a44; font: 800 1.25rem/1 var(--font-head); box-shadow: 0 3px 10px rgba(10, 20, 40, .35); }
+.world-label.ask.off { visibility: hidden; }
+.world-label.ask { z-index: 4; }
+.lamp-dot { display: inline-block; width: 13px; height: 16px; margin-right: 3px; vertical-align: -2px; border-radius: 48%; background: #a9adb2; box-shadow: inset 0 2px 0 #6d7278, inset 0 -2px 0 #6d7278; }
+.lamp-dot.soft { background: #e2603f; box-shadow: inset 0 2px 0 #9c6a14, inset 0 -2px 0 #9c6a14; }
+.lamp-dot.lit { background: #ffb02e; box-shadow: inset 0 2px 0 #9c6a14, inset 0 -2px 0 #9c6a14, 0 0 7px 2px #ffb02e99; }
+.lamp-dot.long { background: #ffcf3f; box-shadow: inset 0 2px 0 #9c6a14, inset 0 -2px 0 #9c6a14, 0 0 9px 4px #ffb02ecc; }

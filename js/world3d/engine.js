@@ -130,6 +130,7 @@ export function createEngine(canvas, labelsEl, opts) {
     while (ob && !ob.userData.pickId) ob = ob.parent;
     return ob ? ob.userData.pickId : null;
   }
+  let touches = 0;                                     // how often the learner took the camera in hand (a walk stops following then)
   function onDown(e) {
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is already gone (very fast tap) */ }
     down.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -145,6 +146,7 @@ export function createEngine(canvas, labelsEl, opts) {
     p.x = e.clientX; p.y = e.clientY;
     if (down.size === 1) {
       if (fly && tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 8) return;   // a tap must not cancel a flight
+      if (!tap || Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= 8) touches += 1;
       cancelFly();
       cam.azimuth -= dx * 0.006;
       cam.polar = clamp(cam.polar - dy * 0.005, cam.minPolar, cam.maxPolar);
@@ -165,6 +167,7 @@ export function createEngine(canvas, labelsEl, opts) {
     tap = null;
   }
   function onWheel(e) {
+    touches += 1;
     e.preventDefault();
     idle = 0;
     cancelFly();
@@ -294,6 +297,7 @@ export function createEngine(canvas, labelsEl, opts) {
   placeCamera();
   const api = {
     THREE: THREE, renderer: renderer, scene: scene, camera: camera, cam: cam, quality: quality, add: add, register: register, bring: bring, open: open,
+    touched: function () { return touches; }, still: function () { idle = 0; }, stopFlight: cancelFly,
     pickable: pickable, onPick: function (fn) { pickFn = fn; }, label: label, setLabelAlways: setLabelAlways, setLabelLift: setLabelLift,
     onTick: function (fn) { ticks.push(fn); }, onHover: function (fn) { hoverFn = fn; }, flyTo: flyTo, start: start, dispose: dispose,
     get disposed() { return disposed; }

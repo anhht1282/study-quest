@@ -9,7 +9,10 @@
     if (p.review) {   // 🔁 today's due questions, interleaved across units; each item carries its own unit
       const d = MQ.state.get(), R = MQ.review;
       const today = R.dayIndex(Date.now());
-      const items = R.due(MQ.units(), d.answers, d.review, today, MQ.state.reviewLeft()).map(function (x) {
+      // p.only = { u, s }: just the question of this lesson (a friend at the door of its house, js/view-place.js)
+      const list = p.only ? (MQ.state.reviewLeft() ? R.due([MQ.unit(p.only.u)], d.answers, d.review, today, 99).filter(function (x) { return x.sec.id === p.only.s; }) : [])
+        : R.due(MQ.units(), d.answers, d.review, today, MQ.state.reviewLeft());
+      const items = list.map(function (x) {
         // 🎲 fresh numbers when the question has a variant family (js/variants.js); same seed all day
         const rec = d.review[x.key], seed = x.key + "|" + ((rec && rec.n) || 0) + "|" + today;
         const v = MQ.variants ? MQ.variants.make(x.q, seed) : null;
@@ -58,8 +61,9 @@
   // challenge offers; when it is over, done gets { ok, of } instead of the result card.
   function playView(p) {
     const pool = poolFor(p), embed = p.embed || null;
-    if (embed && p.review && embed.max) pool.items = pool.items.slice(0, embed.max);
+    if (embed && (p.review || p.fix) && embed.max) pool.items = pool.items.slice(0, embed.max);
     if (p.review && !pool.items.length) { setTimeout(function () { MQ.ui.go("map"); }, 0); return h("div"); }
+    if (embed && pool.items) pool.questions = pool.items.map(function (x) { return x.q; });
     if (p.fix && !pool.items.length) { setTimeout(function () { MQ.ui.go("mistakes"); }, 0); return h("div"); }
     const queue = p.review || p.fix;       // the questions are given, in order, each with its own unit
     let U = pool.unit;   // in review mode it switches to each question's own unit (see ask)
@@ -70,7 +74,7 @@
     const run = MQ.adaptive.createRun(U, pool.questions, climb ? Math.min(3, start + 0.5) : start, { climb: climb });
     if (p.boss || p.mine) run.length = Math.min(p.mine ? 10 : 8, pool.questions.length);
     if (climb) run.length = Math.min(4, pool.questions.length);
-    if (queue) run.length = pool.items.length;
+    if (queue) run.length = pool.items.length; else if (embed && embed.max) run.length = Math.min(run.length, embed.max);
     const summary = { ok: 0, xp: 0, hints: 0, fixed: 0, combo: 0, bestCombo: 0, perfect: true, challenges: 0, levelUps: 0, sorted: 0 };
     const starsBefore = pool.sec ? MQ.state.starsFor(MQ.state.sectionMastery(U, pool.sec)) : 0;
     const bossBefore = p.boss ? MQ.state.challengeMastery(U) : 0;
@@ -349,7 +353,7 @@
         if (q.diff === 3 && hints === 0 && tries === 1) MQ.ui.badge("selfmade");
         const moved = MQ.adaptive.report(run, q, true, hints, tries);
         // ⬆️ the climb is visible: a short level-up moment (unless a challenge offer is next — that is the moment)
-        if (moved.up && !challenge && !MQ.adaptive.offerChallenge(run)) {
+        if (!(embed && run.done.length >= run.length) && moved.up && !challenge && !MQ.adaptive.offerChallenge(run)) {
           summary.levelUps += 1;
           const lv = MQ.adaptive.levelLabel(run.level);
           setTimeout(function () { MQ.fx.banner(t("band.up", { lv: t(lv.key) }), t("band.up.sub"), "cool"); }, 900);

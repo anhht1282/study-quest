@@ -1,0 +1,18 @@
+/* 🎙️ Say it (js/say.js): in the dark film window */
+.film-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.say-open { min-height: 44px; }
+.say-body { display: grid; gap: 12px; max-width: 560px; margin: 0 auto; padding: 4px 4px 12px; color: #fff; }
+.say-body p { margin: 0; }
+.say-n, .say-note { color: #c9d6e6; font-size: .95rem; }
+.say-text { font-size: 1.5rem; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+.say-pics { display: grid; gap: 8px; }
+.say-wave span { font-size: .9rem; color: #c9d6e6; }
+.say-wave div { display: flex; align-items: center; gap: 2px; height: 52px; padding: 4px 8px; border-radius: 12px; background: #10243a; }
+.say-wave i { flex: 1; border-radius: 2px; background: #7cc4ff; }
+.say-wave.me i { background: #ffd43b; }
+.say-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.say-body button { min-height: 50px; padding: 8px 12px; border: 0; border-radius: 14px; background: #24507e; color: #fff; font: 700 1.05rem var(--font-body); cursor: pointer; }
+.say-body button.on { background: #c92a2a; }
+.say-body button:disabled { opacity: .45; cursor: default; }
+.say-body .say-next { background: #e0a526; color: #1f2a44; }
+.say-body button:focus-visible { outline: 3px solid #ffd43b; outline-offset: 2px; }

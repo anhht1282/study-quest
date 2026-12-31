@@ -18,6 +18,17 @@
     const title = V.titleOf(u), info = W.unitInfo(u, S);
     const next = u.sections.find(function (x) { return S.starsFor(S.sectionMastery(u, x)) < 3; }) || null;
     let scene = null;
+    const soft = MQ.lamp.waiting(u), lit = p.lit ? u.sections.find(function (x) { return x.id === p.lit; }) : null;
+
+    // 🚶 the character visits every lesson, one after the other; a second tap (or a tap on any place) stops it
+    let walking = false, picked = 0;
+    const walkBtn = h("button.btn.ghost", { "data-act": "walk", "aria-pressed": "false", onclick: function () {
+      if (!scene) return;
+      if (walking) { scene.stop(); walkState(false); return; }
+      picked++; V.showCard(sh.card, null); walkState(true);
+      scene.tour().then(function (done) { if (!sh.el.isConnected || !done) return; walkState(false); pick(next ? "sec:" + next.id : "hub"); });
+    } }, "🚶 " + t("place.walk"));
+    function walkState(on) { walking = on; walkBtn.textContent = on ? "⏹ " + t("place.stop") : "🚶 " + t("place.walk"); walkBtn.setAttribute("aria-pressed", String(on)); }
 
     const sh = V.shell([
       h("div.world-title", [
@@ -27,6 +38,7 @@
       h("div.world-tools", [
         h("button.btn.ghost", { "data-act": "land", onclick: function () { MQ.ui.go("map"); } }, "← " + V.bookName(MQ.book)),
         MQ.mindmap && MQ.mindmap.find(u.id) ? h("button.btn.ghost.world-mm", { "data-act": "mindmap", onclick: function () { MQ.ui.go("mindmap", { id: u.id }); } }, "🧠 " + t("mm.title")) : null,
+        walkBtn,
         V.toggle("list")
       ])
     ]);
@@ -42,6 +54,7 @@
         h("h2", st.main),
         st.sub ? h("p.muted", st.sub) : null,
         MQ.ui.stars(stars),
+        MQ.lamp.card(u, sec, { back: function () { pick("sec:" + sec.id); }, ask: function (q) { V.showCard(sh.card, q); sh.card.scrollTop = 0; }, answered: function (ok, l) { answered(sec, ok, l); } }),
         h("p.tiny", t("unit.sec.meta", { n: sec.questions.length, pct: Math.round(m * 100) })),
         sec.keywords && sec.keywords.length ? h("div.kw-strip.world-kw", sec.keywords.slice(0, 6).map(function (k) { return h("span.kw-chip", [h("b", k.en), k.vi && k.vi !== k.en ? " · " + k.vi : null]); })) : null,
         (sec.learn || []).length ? h("div.world-learn", [h("p.kicker", "💡 " + t("learn.key")),
@@ -49,23 +62,39 @@
         V.examBlock(u.id, sec.id),
         MQ.unitParts.questLine(u, sec),
         h("button.btn.big", { "data-act": "enter-lesson", onclick: function () { MQ.ui.go("learn", { id: u.id, sec: sec.id }); } },
-          (m > 0 ? t("unit.sec.continue") : t("unit.sec.start")) + " →")
+          (m > 0 ? t("unit.sec.continue") : t("unit.sec.start")) + " →"),
+        h("div.world-steps", [step(sec, -1), step(sec, 1)])
       ];
+    }
+    // 🏮 the friend's question was answered: on a phone the card steps aside, so that the lanterns can be seen
+    function answered(sec, ok, l) {
+      const id = "sec:" + sec.id, mine = ++picked, kids = function () { V.showCard(sh.card, [MQ.lamp.answered(ok, l)].concat(lessonCard(sec))); sh.card.scrollTop = 0; };
+      if (!scene) { kids(); return; }
+      V.showCard(sh.card, null); scene.focus(id); scene.light(id, l.v, false);
+      setTimeout(function () { if (mine === picked && sh.el.isConnected) kids(); }, ok ? 2600 : 900);
+    }
+    // the house before or after this one: the character walks there
+    function step(sec, by) {
+      const to = u.sections[u.sections.indexOf(sec) + by];
+      return to ? h("button.btn.ghost", { "data-act": by < 0 ? "prev" : "next", onclick: function () { pick("sec:" + to.id); } }, by < 0 ? "← " + t("place.lesson", { id: to.id }) : t("place.lesson", { id: to.id }) + " →") : h("span");
     }
     function hubCard() {
       return [
         h("p.kicker", t("map.unit", { n: u.id }) + " · " + s.name + (V.pagesOf(u) ? " · " + V.pagesOf(u) : "")),
         MQ.ui.bi("h2", title),
         h("p.world-stat", "★ " + info.stars + "/" + info.maxStars + " · " + Math.round(info.progress * 100) + "%"),
+        MQ.lamp.hub(u),
         h("p.kicker.world-lessons-k", t("place.lessons")),
         h("div.world-lessons", u.sections.map(function (sec) {
-          return h("button.world-lesson", { onclick: function () { pick("sec:" + sec.id); } }, [h("b", sec.id), " " + I.pick(sec.title, sec.titleVi).main + " ", MQ.film ? MQ.film.mark(MQ.book, sec.id) : null]);
+          return h("button.world-lesson", { onclick: function () { pick("sec:" + sec.id); } }, [h("b", sec.id), " " + I.pick(sec.title, sec.titleVi).main + " ", MQ.film ? MQ.film.mark(MQ.book, sec.id) : null, MQ.lamp.mark(u, sec)]);
         })),
-        next ? h("button.btn.big", { onclick: function () { pick("sec:" + next.id); } }, t("place.lesson", { id: next.id }) + " →") : null
+        soft.length ? h("button.btn.big", { "data-act": "visit", onclick: function () { pick("sec:" + soft[0].id); } }, "🏮 " + t("lamp.visit", { n: soft[0].id }) + " →") :
+          next ? h("button.btn.big", { onclick: function () { pick("sec:" + next.id); } }, t("place.lesson", { id: next.id }) + " →") : null
       ];
     }
     function pick(id) {
-      if (!id) { V.showCard(sh.card, null); if (scene) scene.focus(null); return; }
+      if (walking) walkState(false);
+      if (!id) { picked++; V.showCard(sh.card, null); if (scene) scene.focus(null); return; }
       let kids = null;
       if (id.indexOf("sec:") === 0) {
         const sec = u.sections.find(function (x) { return x.id === id.slice(4); });
@@ -80,8 +109,12 @@
           h("button.btn.big", { onclick: function () { MQ.ui.go("project", { id: u.id }); } }, t("project.open") + " →")];
       }
       if (!kids) return;
-      V.showCard(sh.card, kids);
-      if (scene) scene.focus(id);
+      const way = scene ? scene.focus(id) : null, mine = ++picked;
+      // on a phone the card hides the village: first the walk, then the card (a picture that stands still must not keep it back)
+      if (way && id.indexOf("sec:") === 0 && window.innerWidth < 720) {
+        V.showCard(sh.card, null);
+        Promise.race([way, new Promise(function (r) { setTimeout(r, 3600, true); })]).then(function () { setTimeout(function () { if (mine === picked && sh.el.isConnected) V.showCard(sh.card, kids); }, 450); });
+      } else V.showCard(sh.card, kids);
     }
 
     // ---- what belongs to this unit ----
@@ -113,16 +146,22 @@
           const fig = (sec.figures || []).find(function (f) { return f.svg; });
           return {
             id: "sec:" + sec.id, sign: sec.id, title: st.main, sub: st.sub || "", foot: t("compass.questions", { n: sec.questions.length }),
-            stars: S.starsFor(m), started: m > 0, next: !!(next && next.id === sec.id), svg: fig ? fig.svg : null, label: st.main
+            stars: S.starsFor(m), started: m > 0, next: !!(next && next.id === sec.id), svg: fig ? fig.svg : null, label: st.main,
+            lamp: !MQ.lamp.on(sec) ? null : p.lit === sec.id ? 0 : MQ.lamp.of(u, sec).v, ask: soft.indexOf(sec) >= 0
           };
         }),
-        boss: boss, extras: extras,
+        boss: boss, extras: extras, at: p.lit || p.at ? "sec:" + (p.lit || p.at) : null,
         ambience: W.ambience(new Date()),
-        avatarSvg: MQ.avatar.svg(MQ.ui.charOf(d.profile), "happy"),
+        char: MQ.ui.charOf(d.profile),
         onPick: pick, onLost: onLost
       };
-    }, function (sc) { scene = sc; });
-    V.showCard(sh.card, hubCard());
+    }, function (sc) {
+      scene = sc;
+      if (!lit) return;                                        // back from a lesson: its lanterns are lit before the learner's eyes
+      const mine = picked; scene.focus("sec:" + lit.id);
+      setTimeout(function () { if (!sh.el.isConnected) return; scene.light("sec:" + lit.id, MQ.lamp.of(u, lit).v, false); setTimeout(function () { if (mine === picked && sh.el.isConnected) V.showCard(sh.card, lessonCard(lit)); }, 3200); }, 2600);
+    });
+    if (!lit) V.showCard(sh.card, hubCard());
     return sh.el;
   });
 })();

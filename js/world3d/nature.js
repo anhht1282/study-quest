@@ -121,10 +121,10 @@ function fir() {
 /** leaves without their green, so that a tree can take any colour (autumn, blossom) */
 function pale(G) { const c = G.attributes.color; for (let i = 0; i < c.count; i++) { const r = c.getX(i), g = c.getY(i), b = c.getZ(i); if (g > r && g > b) { const v = Math.min(1, 0.35 + 2.6 * g); c.setXYZ(i, v, v, v); } } }
 /** woods: leafy trees on the meadows, conifers towards the mountains, small bushes */
-export function woods(engine, S, { count = 260, seed = 41, leaf = "#ffffff", colours = null, conifers = 0, at = [0, 0], edge = 5.2, size = 1, reach = S.R + 20 } = {}) {
+export function woods(engine, S, { count = 260, seed = 41, leaf = "#ffffff", colours = null, conifers = 0, at = [0, 0], edge = 5.2, size = 1, reach = S.R + 20, free = null } = {}) {
   const R = rng(seed * 7919 + 11), A = [], B = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), Sc = new THREE.Vector3();
   for (let k = 0; k < count * 14 && A.length + B.length < count; k++) {
-    const a = R() * 6.2832, r = Math.sqrt(R()) * reach, x = at[0] + Math.cos(a) * r, z = at[1] + Math.sin(a) * r, d = S.shore(x, z); if (d < edge || S.near(x, z) < 2.3 || S.squares.some((q) => Math.hypot(x - q[0], z - q[1]) < q[2] + 1.5 * size)) continue;
+    const a = R() * 6.2832, r = Math.sqrt(R()) * reach, x = at[0] + Math.cos(a) * r, z = at[1] + Math.sin(a) * r, d = S.shore(x, z); if (free && free(x, z)) continue; if (d < edge || S.near(x, z) < 2.3 || S.squares.some((q) => Math.hypot(x - q[0], z - q[1]) < q[2] + 1.5 * size)) continue;
     const grove = noise(x * 0.14 + 5, z * 0.14 + 2), h = S.height(x, z); if (grove < 0.42 + 0.2 * R() || h > 5.6) continue; if (A.concat(B).some((q) => Math.hypot(q[0] - x, q[2] - z) < 1.15 * size)) continue;
     (h > 1.5 || noise(x * 0.09 + 3, z * 0.09) > 0.60 - conifers ? B : A).push([x, h - 0.05, z, (1.9 + 1.5 * R()) * size, R() * 6.28]);
   }

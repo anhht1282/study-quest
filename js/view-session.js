@@ -8,7 +8,9 @@
   const read = function () { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   const write = function (s) { try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) { /* private window: not remembered */ } };
 
+  const fixCount = function () { return Math.min(L.REVIEW_MAX, MQ.mistakes.run().length); };     // 🧩 questions once wrong come first
   function dueCount() {
+    if (fixCount()) return fixCount();
     const d = MQ.state.get();
     return Math.min(L.REVIEW_MAX, MQ.review.due(MQ.units(), d.answers, d.review, today(), MQ.state.reviewLeft()).length);
   }
@@ -58,8 +60,8 @@
 
     const VIEW = {
       review: function () {
-        return h("div", [h("h1", t("ss.review.title")), h("p.ss-lead", t("ss.review.lead")),
-          MQ.playView({ review: 1, embed: { max: L.REVIEW_MAX, done: forward } })]);
+        return h("div", [h("h1", t("ss.review.title")), h("p.ss-lead", t(fixCount() ? "ss.review.fix" : "ss.review.lead")),
+          MQ.playView({ fix: fixCount() ? 1 : 0, review: fixCount() ? 0 : 1, embed: { max: L.REVIEW_MAX, done: forward } })]);
       },
       film: function () {
         return h("div", [lessonName(), h("p.ss-lead", t("ss.film.lead")), MQ.film.lesson(MQ.book, sec.id), h("div.ss-foot", [button(t("ss.film.next"), forward)])]);

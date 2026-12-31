@@ -193,3 +193,9 @@ button.world-log-row { cursor: pointer; }
 .gloss-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .gloss-chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 4px 11px; font: 600 .86rem var(--font-body); cursor: pointer; }
 .gloss-chip.on { background: var(--sea); border-color: var(--sea); color: #fff; }
+
+/* 🚶 the learner's character in a unit's village: what it says at each house, and the way to the next one */
+.world-label.say { padding: 8px 14px; border-radius: 16px; background: #fffdf6; color: #1f2a44; font: 700 1rem var(--font-body); max-width: min(74vw, 340px); white-space: normal; text-align: center; box-shadow: 0 4px 14px rgba(10, 20, 40, .3); z-index: 3; }
+.world-label.say.off { visibility: hidden; }
+.world-steps { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.world-steps .btn { min-height: 44px; }

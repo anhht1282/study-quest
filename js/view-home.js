@@ -229,6 +229,7 @@
       go,
       due ? h("button.hp-review", { "data-act": "review", onclick: function () { MQ.ui.go("play", { review: 1 }); } }, [h("span", t("home.review", { n: due })), h("b", t("review.go"))]) : null,
       MQ.mistakes.row(b),
+      MQ.lamp ? MQ.lamp.row(units) : null,
       h("div.hp-tools", [
         MQ.film ? tool("films", "🎬", t("film.hud"), function () { MQ.film.gallery(); }) : null,
         has.mindmap ? tool("mindmaps", "🧠", t("mm.title"), to("mindmaps")) : null,

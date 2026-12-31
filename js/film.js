@@ -45,17 +45,18 @@ MQ.film = (function () {
   let playing = 0;
 
   /** builds a film inside root; returns a function that ends it */
-  function run(id, root, onFilm) {
+  function run(id, root, onFilm, onEnd) {
     const t = MQ.t, audio = wake(); let P = null, alive = true; playing++;
     const drop = function () { const p = P; P = null; if (p) p.dispose(); };
     const fail = function () { drop(); root.textContent = ""; root.appendChild(MQ.ui.h("p.film-msg", t("film.fail"))); };
     root.textContent = ""; root.appendChild(MQ.ui.h("p.film-msg", "⏳ " + t("film.loading")));
     Promise.all([import("./film3d/player.js"), import("./film3d/" + id + ".js")]).then(function (m) {
       if (!alive) return null;
-      const film = m[1].default, vi = MQ.i18n.uiLang() === "vi", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const film = m[1].default, vi = MQ.i18n.uiLang() === "vi";
       if (onFilm) onFilm(vi ? film.title.vi : film.title.en);
+      // autoplay: a film opens only by a tap on it, so it starts at once, also with "less motion" switched on
       return m[0].play(root, film, {
-        vi: vi, autoplay: !still, onLost: fail, audio: audio, muted: muted(), onMute: setMuted,
+        vi: vi, autoplay: true, guess: MQ.lamp ? MQ.lamp.guess(id) : null, onEnd: onEnd, onLost: fail, audio: audio, muted: muted(), onMute: setMuted,
         words: { play: t("film.play"), pause: t("film.pause"), prev: t("film.prev"), next: t("film.next"), seek: t("film.seek"), mute: t("film.mute"), sound: t("film.sound") }
       }).then(function (p) { if (alive) P = p; else p.dispose(); });
     }).catch(function (e) { console.error(e); if (alive) fail(); });
@@ -63,8 +64,8 @@ MQ.film = (function () {
   }
 
   /** the film as a part of the lesson: a picture that starts the film in its place, in every reading mode */
-  function lesson(book, sec) {
-    const h = MQ.ui.h, t = MQ.t, L = http() ? listed(book, sec) : [];
+  function lesson(book, sec, o) {                             // o = { only: film id, onEnd() }
+    const h = MQ.ui.h, t = MQ.t, L = http() ? listed(book, sec).filter(function (f) { return !o || f.id === o.only; }) : [];
     if (!L.length) return null;
     return h("section.film-inline", [h("h3", "🎬 " + t("film.lesson"))].concat(L.map(function (f) {
       const box = h("div.film-box"), big = h("button.film-big", { type: "button", onclick: function () { stopLive(); open(f.id); } }, "⛶ " + t("film.big"));
@@ -74,12 +75,12 @@ MQ.film = (function () {
       };
       const start = function () {
         stopLive(); const root = h("div.film-root"); box.textContent = ""; box.appendChild(root); big.hidden = false;
-        const end = run(f.id, root), ro = new ResizeObserver(function () { if (!root.isConnected && live === stop) stopLive(); });
+        const end = run(f.id, root, null, o && o.onEnd), ro = new ResizeObserver(function () { if (!root.isConnected && live === stop) stopLive(); });
         const stop = function () { ro.disconnect(); end(); if (box.isConnected) rest(); };
         live = stop; ro.observe(root);                        // leaving the lesson takes the film off the page: end it
       };
       rest();
-      return h("div.film-item", [box, big]);
+      return h("div.film-item", [box, h("div.film-more", [big, MQ.say ? MQ.say.button(f.id) : null])]);
     })));
   }
 
@@ -102,7 +103,7 @@ MQ.film = (function () {
   function open(id) {
     const h = MQ.ui.h, t = MQ.t, from = document.activeElement; stopLive();
     const title = h("h3", "🎬"), root = h("div"), x = h("button.film-x", { "aria-label": t("ui.close"), onclick: function () { win.close(); } }, "✕");
-    const win = h("dialog.film-win", [h("div.film-in", [h("div.film-top", [title, x]), root])]), gone = function () { win.close(); };
+    const win = h("dialog.film-win", [h("div.film-in", [h("div.film-top", [title, x]), root, MQ.say ? MQ.say.button(id) : null])]), gone = function () { win.close(); };
     const end = run(id, root, function (n) { title.textContent = "🎬 " + n; });
     win.addEventListener("close", function () {
       end(); win.remove(); window.removeEventListener("hashchange", gone);
@@ -112,6 +113,6 @@ MQ.film = (function () {
     document.body.appendChild(win);
     win.showModal();
   }
-  return { IDS: IDS, has: has, button: button, lesson: lesson, mark: mark, gallery: gallery, open: open };
+  return { wake: wake, session: session, stop: stopLive, IDS: IDS, has: has, button: button, lesson: lesson, mark: mark, gallery: gallery, open: open };
 })();
 if (typeof module !== "undefined") module.exports = MQ.film;

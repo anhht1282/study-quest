@@ -49,6 +49,25 @@ export function lanterns(r) {
   return g;
 }
 
+/** two silk lanterns at the front of a lesson's house: how well the lesson is remembered. userData.light(v): brightness 0..1 (0: not lit yet) */
+export function silk(v, panes) {
+  const g = new THREE.Group(), iron = [], body = [], lit = std("#ffffff", { roughness: 0.55, emissive: "#ff8a2a", emissiveIntensity: 0 }), glow = [], X = 1.18, Y = 2.12, Z = 1.62;
+  const COLD = new THREE.Color("#8b8f94"), WARM = new THREE.Color("#e8432c"), DAY = new THREE.Color("#4a5a68"), EVE = new THREE.Color("#ffe2a2");
+  [-X, X].forEach((x) => {
+    iron.push([box(0.06, 0.06, 0.62), IRON, x, Y + 0.52, Z - 0.28], [tube(0.012, 0.012, 0.16, 6), IRON, x, Y + 0.44, Z], [tube(0.13, 0.13, 0.07, 14), GOLD, x, Y + 0.33, Z], [tube(0.13, 0.13, 0.07, 14), GOLD, x, Y - 0.33, Z], [tube(0.02, 0.05, 0.26, 8), GOLD, x, Y - 0.49, Z]);
+    body.push([lathe([[0.1, -0.31], [0.27, -0.2], [0.36, 0], [0.27, 0.2], [0.1, 0.31]], 14), "#ffffff", x, Y, Z]);
+    const s = puff("#ffb04a", 0, 1.9, true); s.position.set(x, Y, Z + 0.1); g.add(s); glow.push(s);
+  });
+  g.add(build(iron)); const m = build(body); m.material = lit; m.castShadow = false; g.add(m);
+  let now = v, goal = v;
+  const show = (k, f) => {
+    lit.color.copy(COLD).lerp(WARM, Math.min(1, k * 2.2)); lit.emissiveIntensity = 1.5 * k * f; glow.forEach((s) => { s.material.opacity = 0.75 * k * f; s.scale.setScalar(1.3 + 1.5 * k); });
+    if (panes) { panes.color.copy(DAY).lerp(EVE, Math.min(1, k * 1.6)); panes.emissive.set("#ffb347"); panes.emissiveIntensity = 1.4 * k; }
+  };
+  show(v, 1); g.userData.light = (x) => { goal = x; };
+  return moving(g, (t, dt) => { now += (goal - now) * Math.min(1, dt * 1.6); show(now, now > 0.02 && now < 0.35 ? 0.82 + 0.18 * Math.sin(t * 2.1) : 1); });
+}
+
 /** a flag on a pole; the cloth waves */
 export function flag(color, h = 3) {
   const g = new THREE.Group(); g.add(build([[tube(0.03, 0.045, h, 10), "#d8d3c8", 0, h / 2, 0], [ball(0.07), GOLD, 0, h, 0]]));
@@ -196,6 +215,17 @@ const SITE = { cram: temple, exams: school, review: fountain, project: spyglass 
 export const site = (kind) => (SITE[kind] || spyglass)();
 
 // ================= the places of a unit =================
+/** what every lesson's house has: the sign with its number, a golden star for every star won, a flag for three; returns its height */
+export function dress(g, i, css, st, y) {
+  let top = y;
+  if (st.sign) {                                       // a wooden sign with the number of the lesson, on a post at the door
+    const map = picture(256, 128, (x) => { x.fillStyle = "#7b532f"; x.fillRect(0, 0, 256, 128); const R = rng(5 + i); for (let k = 0; k < 26; k++) { x.fillStyle = `rgba(${R() > 0.5 ? "40,22,8" : "190,140,90"},.16)`; x.fillRect(0, R() * 128, 256, 1 + 3 * R()); } x.strokeStyle = "#3f2814"; x.lineWidth = 10; x.strokeRect(5, 5, 246, 118); x.fillStyle = "#fff6e2"; x.font = "800 78px 'Segoe UI',Arial,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(st.sign, 128, 68, 226); });
+    const b = mesh(box(1.25, 0.62, 0.08), [WOOD, WOOD, WOOD, WOOD, 0, 0].map((m) => m ? std(m, { roughness: 0.9 }) : std("#ffffff", { map, roughness: 0.8 })), g, 1.75, 1.45, 1.55); b.rotation.y = -0.12; g.add(build([[box(0.1, 1.6, 0.1), WOOD, 1.75, 0.75, 1.47]]));
+  }
+  for (let s = 0; s < st.stars; s++) { const o = goldStar(0.3), x = (s - (st.stars - 1) / 2) * 0.75; o.position.set(x, (y + 0.7), 0); o.userData.tick = (t) => { o.rotation.y = 0.5 * Math.sin(t * 1.1 + s); o.position.y = (y + 0.7) + 0.07 * Math.sin(t * 2 + s); }; g.add(o); top = y + 1; }
+  if (st.stars >= 3) { const f = flag(css, 3.2); f.position.set(-1.85, 0, 0.9); g.add(f); }
+  return top;
+}
 /** a lesson's house. st: { stars: 0..3, started, next, sign }. Dark and quiet until the lesson is started; then light in the windows and smoke */
 export function house(i, color, st) {
   const g = new THREE.Group(), css = "#" + ("000000" + color.toString(16)).slice(-6), c = new THREE.Color(css).lerp(new THREE.Color(["#a2492f", "#8a4a34", "#6f4a3c"][i % 3]), 0.45).getStyle(), wall = ["#f1e7d2", "#e6d3b2", "#f4efe6"][i % 3], P = [], W = [], w = 2.7, d = 2.1, h = 1.55, H = 1.2;
@@ -208,13 +238,8 @@ export function house(i, color, st) {
   for (const s of [-1, 1]) for (let k = 0; k < 5; k++) P.push([ball(0.075, 8, 6), ["#d8456b", "#f2c33c", "#e8e4f2"][(k + i) % 3], s * 0.88 + (k - 2) * 0.12, 1.02, d / 2 + 0.13], [ball(0.07, 6, 5), "#4f7a35", s * 0.88 + (k - 2) * 0.12, 0.95, d / 2 + 0.12]);
   g.add(build(P)); const glass = build(W); glass.material = st.started ? std("#ffe2a2", { emissive: "#ffb347", emissiveIntensity: 1.3, roughness: 0.3 }) : std("#3b4854", { roughness: 0.12, metalness: 0.3 }); g.add(glass);
   const r = gable(w, d, H, roofMat(c)); r.position.y = 0.3 + h; g.add(r); let top = 3.3;
-  if (st.sign) {                                       // a wooden sign with the number of the lesson, on a post at the door
-    const map = picture(256, 128, (x) => { x.fillStyle = "#7b532f"; x.fillRect(0, 0, 256, 128); const R = rng(5 + i); for (let k = 0; k < 26; k++) { x.fillStyle = `rgba(${R() > 0.5 ? "40,22,8" : "190,140,90"},.16)`; x.fillRect(0, R() * 128, 256, 1 + 3 * R()); } x.strokeStyle = "#3f2814"; x.lineWidth = 10; x.strokeRect(5, 5, 246, 118); x.fillStyle = "#fff6e2"; x.font = "800 78px 'Segoe UI',Arial,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(st.sign, 128, 68, 226); });
-    const b = mesh(box(1.25, 0.62, 0.08), [WOOD, WOOD, WOOD, WOOD, 0, 0].map((m) => m ? std(m, { roughness: 0.9 }) : std("#ffffff", { map, roughness: 0.8 })), g, 1.75, 1.45, 1.55); b.rotation.y = -0.12; g.add(build([[box(0.1, 1.6, 0.1), WOOD, 1.75, 0.75, 1.47]]));
-  }
   if (st.started) { const m = smoke(cx, 3.5, -0.42); m.userData.optional = true; g.add(m); }
-  for (let s = 0; s < st.stars; s++) { const o = goldStar(0.3), x = (s - (st.stars - 1) / 2) * 0.75; o.position.set(x, 4.0, 0); o.userData.tick = (t) => { o.rotation.y = 0.5 * Math.sin(t * 1.1 + s); o.position.y = 4.0 + 0.07 * Math.sin(t * 2 + s); }; g.add(o); top = 4.3; }
-  if (st.stars >= 3) { const f = flag(css, 3.2); f.position.set(-1.85, 0, 0.9); g.add(f); }
+  top = dress(g, i, css, st, top);
   g.userData.top = top; return g;
 }
 
