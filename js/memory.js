@@ -41,18 +41,30 @@ MQ.memory = (function () {
     return { animal: animal, color: COAT[animal] };
   }
 
-  const blank = function () { return { guess: {}, riddle: {}, told: {}, taught: {} }; };
+  // 🎁 presents of a house, known beforehand and never taken away: 1 lanterns lit, 2 riddle answered, 4 friend taught, 8 remembered for long
+  const GIFTS = [1, 2, 4, 8];
+  function gifts(state, v, sec) {
+    return ((v.gift[sec] || 0) & 15) | (state !== "dark" ? 1 : 0) | (v.told[sec] ? 2 : 0) | (v.taught[sec] ? 4 : 0) | (state === "long" ? 8 : 0);
+  }
+  const count = function (bits) { return GIFTS.filter(function (b) { return bits & b; }).length; };
+  /** the dragon egg of a village with n houses: hatches at half of the presents; with all of them there is a feast */
+  function pet(have, n) { const all = n * GIFTS.length, hatch = all / 2; return { have: have, all: all, hatch: hatch, state: have >= all ? "feast" : have >= hatch ? "dragon" : "egg" }; }
+  const petName = function (x) { return typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 14) : ""; };
+
+  const blank = function () { return { guess: {}, riddle: {}, told: {}, taught: {}, gift: {}, pet: "" }; };
   /** saved or imported data: small numbers under lesson numbers, nothing else */
   function clean(src) {
     const out = blank();
     if (!src || typeof src !== "object") return out;
+    out.pet = petName(src.pet);
     Object.keys(out).forEach(function (k) {
+      if (k === "pet") return;
       const m = src[k];
       if (!m || typeof m !== "object" || Array.isArray(m)) return;
       Object.keys(m).slice(0, 200).forEach(function (s) { const n = Number(m[s]); if (/^\d{1,2}\.\d{1,2}$/.test(s) && Number.isInteger(n) && n >= 0) out[k][s] = n; });
     });
     return out;
   }
-  return { lamp: lamp, found: found, riddle: riddle, friend: friend, clean: clean, blank: blank, GAPS: GAPS };
+  return { lamp: lamp, found: found, riddle: riddle, friend: friend, gifts: gifts, count: count, pet: pet, petName: petName, GIFTS: GIFTS, clean: clean, blank: blank, GAPS: GAPS };
 })();
 if (typeof module !== "undefined") module.exports = MQ.memory;

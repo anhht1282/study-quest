@@ -14,7 +14,7 @@ const shade = (hex, k) => new THREE.Color(hex).multiplyScalar(k).getHex();
 const tint = (hex, k) => new THREE.Color(hex).lerp(new THREE.Color(WHITE), k).getHex();
 
 /** parts [geometry, colour, [x, y, z], [rx, ry, rz], scale] → one mesh */
-function join(parts, m) {
+export function join(parts, m) {
   const pos = [], nor = [], col = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), one = new THREE.Vector3();
   parts.forEach(([g, c, p = [0, 0, 0], r = [0, 0, 0], s = 1]) => {
     const k = Array.isArray(s) ? s : [s, s, s];
@@ -104,8 +104,8 @@ export function friend(ch, m, seed) {
 }
 
 /** the dragon of the end-of-unit challenge: sits by the castle, flaps its wings, breathes smoke rings when it is awake */
-export function dragon(m, asleep) {
-  const c = 0x2f9e44, g = new THREE.Group(), y = 0xf5d547, belly = 0xf3e29a, all = new THREE.Group();
+export function dragon(m, asleep, colour) {
+  const c = colour || 0x2f9e44, g = new THREE.Group(), y = 0xf5d547, belly = 0xf3e29a, all = new THREE.Group();
   const body = join([[S(0.95), c, [0, 1.05, 0], [0, 0, 0], [0.95, 1.1, 0.95]], [S(0.72), belly, [0, 0.98, 0.32], [0, 0, 0], [0.9, 1.1, 0.8]], [cone(0.45, 2.1), c, [0.75, 0.32, -1], [-1.75, -0.7, 0]], ...both((k) => [[S(0.42), c, [k * 0.72, 0.4, 0.35], [0, 0, 0], [0.8, 0.9, 1.2]], [S(0.26), shade(c, 0.75), [k * 0.75, 0.16, 0.85], [0, 0, 0], [1, 0.6, 1.4]], [pill(0.15, 0.4), c, [k * 0.72, 1.25, 0.55], [-0.9, 0, k * 0.2]]]), ...[0, 1, 2].map((i) => [cone(0.17, 0.4, 4), y, [0, 1.95 - i * 0.5, -0.62 - i * 0.3], [-0.9, 0, 0]])], m);
   const head = join([[S(0.7), c, [0, 0, 0], [0, 0, 0], [1, 0.9, 0.95]], [S(0.48), tint(c, 0.2), [0, -0.16, 0.6], [0, 0, 0], [1, 0.68, 1]], ...both((k) => [[S(0.06, 8), INK, [k * 0.16, 0.02, 1.02]], [cone(0.12, 0.5), y, [k * 0.32, 0.72, -0.15], [-0.35, 0, -k * 0.25]], ...(asleep ? [[box(0.24, 0.05, 0.05), INK, [k * 0.3, 0.2, 0.6], [0, k * 0.4, k * 0.15]]] : [[S(0.17, 14), 0xffffff, [k * 0.3, 0.22, 0.52]], [S(0.09, 12), INK, [k * 0.31, 0.22, 0.65]]])])], m); head.position.set(0, 2.35, 0.25);
   const wing = [-1, 1].map((k) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.9, 1.5, 2, 1.35); s.quadraticCurveTo(1.55, 0.9, 1.6, 0.35); s.quadraticCurveTo(1.15, 0.5, 0.95, 0); s.quadraticCurveTo(0.5, 0.2, 0, -0.25); const w = join([[new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: false }), 0xe8590c, [0, 0, 0], [0, k > 0 ? 0 : Math.PI, 0]]], m); w.position.set(k * 0.4, 1.5, -0.5); return w; });

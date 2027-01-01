@@ -3,7 +3,7 @@
 // lesson number on a sign; the end-of-unit challenge (the castle gate), the word book, the mind-map tree, the
 // project's telescope and the board of exam questions stand at the back.
 // desc: { book, unitId, color, hub: { tag, kicker, title, sub, foot, right },
-//         stations: [{ id, sign, label, stars, started, next, lamp: brightness of its lanterns or null, ask: a friend waits with a question }], at: the station to start from, boss: { id, state, label } | null,
+//         stations: [{ id, sign, label, stars, started, next, lamp: brightness of its lanterns or null, ask: a friend waits with a question, gifts: presents of the house (bits) }], pet: { egg: "3/10" } | { name } | null, at: the station to start from, boss: { id, state, label } | null,
 //         extras: [{ id, kind: "glossary" | "mindmap" | "project" | "exams", label, board }],
 //         ambience, char: { animal, color, acc }, onPick(id|null), onLost() }
 import { createEngine, THREE } from "./engine.js";
@@ -13,6 +13,7 @@ import { shape, ground, sky, sea, woods, boulders, square, oldTree, SEA } from "
 import { thing, fit } from "./things.js";
 import * as P from "./places.js";
 import { lot } from "./lots.js";
+import { presents, egg, pet, feast } from "./bonus.js";
 import { resetEmblems } from "./emblems.js";
 import { panel } from "./boards.js";
 import { theme } from "./themes.js";
@@ -50,7 +51,7 @@ export function mount(canvas, labelsEl, desc) {
   }
   rest.add(P.gulls(9, 8, desc.unitId));
 
-  const things = {}, lamps = {}, asks = {};
+  const things = {}, lamps = {}, asks = {}, gifts = {}, cloth = skin();
   const place = (o, id, d, r, label, opt) => {
     const g = new THREE.Group(), p = spot(d, r); g.add(o); g.position.set(p[0], 0, p[1]); g.rotation.y = rad(d) + (opt.out ? 0 : Math.PI);   // the back row looks at the middle; houses show their doors to the visitor
     const top = (o.userData.top || 3) * o.scale.y, hit = new THREE.Mesh(new THREE.CylinderGeometry(opt.wide || 2.2, opt.wide || 2.2, top, 10), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = top / 2; g.add(hit);
@@ -62,6 +63,7 @@ export function mount(canvas, labelsEl, desc) {
     const g = place(lot(desc.book, s.sign, i, desc.color, s), s.id, deg(i), HOUSES, s.label, { cls: (s.next ? "next" : "") + " quiet", always: !!s.next, out: true });
     if (s.next) { const b = beam(0xffe27a, 11); g.add(b); }
     if (s.lamp != null) { const l = P.silk(s.lamp, g.children[0].userData.panes); g.add(l); lamps[s.id] = l.userData.light; }
+    if (s.gifts != null) { gifts[s.id] = presents(cloth, s.gifts); g.add(gifts[s.id]); }
   });
 
   // ---- the back row: the challenge, the words, the mind map, the project, the exam questions ----
@@ -77,7 +79,7 @@ export function mount(canvas, labelsEl, desc) {
   const sq = square(2.9); sq.position.set(3.3, 0, -0.4); hub.add(sq);
   const hit = new THREE.Mesh(new THREE.BoxGeometry(12.6, 5, 2.4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, 2.5, -0.5); hub.add(hit); engine.pickable(hit, "hub"); rest.add(hub); things.hub = { g: hub, el: null };
   // ---- people: the learner's character, a friend at every door, the dragon at the castle ----
-  const cloth = skin(), here = desc.stations.findIndex((s) => desc.at ? s.id === desc.at : s.next), me = desc.char || { animal: "fox", color: "#f28c38" }, DOOR = ROAD + 0.5, SIDE = -0.02;             // in front of the door: the number on the sign stays free
+  const here = desc.stations.findIndex((s) => desc.at ? s.id === desc.at : s.next), me = desc.char || { animal: "fox", color: "#f28c38" }, DOOR = ROAD + 0.5, SIDE = -0.02;             // in front of the door: the number on the sign stays free
   const friends = desc.stations.map((s, i) => {
     const f = friend(s.friend, cloth, i), a = rad(deg(i)) - 0.25, r = HOUSES + 2.4;
     f.g.position.set(Math.sin(a) * r, S.height(Math.sin(a) * r, Math.cos(a) * r), Math.cos(a) * r); f.g.rotation.y = a + 0.25; f.g.userData.tick = f.tick; rest.add(f.g);
@@ -124,9 +126,21 @@ export function mount(canvas, labelsEl, desc) {
   };
   stand(); yaw = at.a + Math.PI / 2; rest.add(H0.g);
 
+  // ---- the dragon egg on the grass in the middle, later the young dragon that flies along ----
+  let nest = null, baby = null, open = false;           // open: what is added now must tell the engine that it moves
+  const tap = (o, r, y) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y, 8), new THREE.MeshBasicMaterial({ visible: false })); c.position.y = y / 2; o.add(c); engine.pickable(c, "pet"); };
+  if (desc.pet && desc.pet.egg) { const q = spot(20, 5.6), g = egg(cloth); g.position.set(q[0], S.height(q[0], q[1]), q[1]); tap(g, 1.2, 2.4); rest.add(g); nest = { g, el: engine.label(g, "🥚 " + desc.pet.egg, { lift: 2.7, range: 90, cls: "site", always: true }) }; }
+  function hatch(name) {
+    if (baby) { baby.el.textContent = name; return; }
+    if (nest) { nest.el.remove(); nest.g.traverse((x) => { x.visible = false; }); nest.g.removeFromParent(); nest = null; }
+    const g = pet(cloth, () => ({ x: H0.g.position.x, z: H0.g.position.z, yaw }), (x, z) => S.height(x, z)); tap(g, 0.9, 1.6); rest.add(g); g.userData.cheer(); if (open) engine.register(g);
+    baby = { g, el: engine.label(g, name, { lift: 1.7, range: 26, cls: "quiet", always: true }) };
+  }
+  if (desc.pet && !desc.pet.egg) hatch(desc.pet.name);
+
   engine.onPick((id) => { tour = null; desc.onPick(id); });
   engine.onHover((id) => { Object.keys(things).forEach((k) => { if (things[k].el) things[k].el.classList.toggle("hover", k === id); }); });
-  const ready = engine.open(); engine.bring(engine.scene, () => rest, () => { again(); if (here >= 0 && !walk && !tour) walkTo(desc.stations[here].id); }); again();
+  const ready = engine.open(); engine.bring(engine.scene, () => rest, () => { open = true; again(); if (here >= 0 && !walk && !tour) walkTo(desc.stations[here].id); }); again();
   engine.bring(hub, () => thing(desc.book, desc.unitId, u).then((o) => {
     if (!o) return null; o.g.position.y += o.y || 0.2; o.g.traverse((m) => { if (m.isMesh && !m.material.transparent) m.receiveShadow = true; });
     const g = new THREE.Group(); g.position.set(3.3, 0, -0.4); g.add(o.g); if (o.tick) g.userData.tick = o.tick; return g;
@@ -160,6 +174,11 @@ export function mount(canvas, labelsEl, desc) {
     },
     /** the lanterns of a lesson change to brightness v; ask: the friend still has a question */
     light(id, v, ask, teach) { if (!lamps[id]) return; lamps[id](v); asks[id](!!ask, !!teach); if (v > 0.3) { H0.cheer(); const i = desc.stations.findIndex((s) => s.id === id); friends[i].hello = true; setTimeout(() => { friends[i].hello = false; }, 2600); } },
+    /** 🎁 a present grows by the house; the counter on the egg; the egg hatches (or the dragon gets a new name); sky lanterns */
+    gift(id, bit) { if (gifts[id]) { const o = gifts[id].userData.give(bit, true); if (o) engine.register(o); H0.cheer(); setTimeout(again, 1000); } },
+    egg(text) { if (nest) nest.el.textContent = "🥚 " + text; },
+    hatch(name) { hatch(name); H0.cheer(); again(); },
+    feast() { if (baby) baby.g.userData.cheer(); H0.cheer(); friends.forEach((f) => { f.hello = true; setTimeout(() => { f.hello = false; }, 9000); }); const o = feast(low ? 60 : 110, () => {}); rest.add(o); engine.register(o); },
     stop() { tour = null; tell(""); if (walk) { const w = walk; walk = null; w.done(false); } },
     dispose: engine.dispose
   };
