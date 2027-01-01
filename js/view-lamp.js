@@ -16,6 +16,16 @@
   function waiting(u) { return MQ.state.reviewLeft() ? u.sections.filter(function (s) { return dataOf(s.id) && of(u, s).state === "soft"; }) : []; }
   function setVillage(k, sec, v) { MQ.state.update(function (d) { d.village[k][sec] = v; }); }
 
+  // ---- a friend who got something wrong (js/view-teach.js) ----
+  const taught = function (sec) { return MQ.state.get().village.taught[sec.id] != null; };
+  function canTeach(u, sec) { const d = dataOf(sec.id); return !!(d && d.teach) && !taught(sec) && of(u, sec).state !== "dark"; }
+  /** the friend at the door of a lesson, as js/avatar.js and hero.js draw it: a graduation cap once the learner has taught it */
+  function friend(u, sec) {
+    const f = M.friend(MQ.ui.charOf(MQ.state.get().profile).animal, u.id, u.sections.indexOf(sec));
+    f.acc = dataOf(sec.id) && taught(sec) ? "gradcap" : MQ.state.starsFor(MQ.state.sectionMastery(u, sec)) >= 3 ? "party" : "none";
+    return f;
+  }
+
   // ---- the guess before the film ----
   /** for the film player: asks once per lesson, or null */
   function guess(film) {
@@ -49,8 +59,8 @@
   function mark(u, sec) { if (!dataOf(sec.id)) return null; const s = of(u, sec).state; return h("span.lamp-mark", { role: "img", title: t("lamp.short." + s), "aria-label": t("lamp.short." + s) }, [dot(s)]); }
   function hub(u) {
     if (!has(u)) return null;
-    const n = waiting(u).length, lit = u.sections.filter(function (s) { return of(u, s).state !== "dark"; }).length;
-    return h("div.lamp-hub", [h("p", [h("b", t("lamp.count", { n: lit, of: u.sections.length })), n ? " · " + t("lamp.waiting", { n: n }) : ""]), h("p.tiny", t("lamp.about"))]);
+    const n = waiting(u).length, lit = u.sections.filter(function (s) { return of(u, s).state !== "dark"; }).length, cap = u.sections.filter(taught).length;
+    return h("div.lamp-hub", [h("p", [h("b", t("lamp.count", { n: lit, of: u.sections.length })), n ? " · " + t("lamp.waiting", { n: n }) : ""]), cap ? h("p", "🎓 " + t("teach.count", { n: cap, of: u.sections.length })) : null, h("p.tiny", t("lamp.about"))]);
   }
   /** the top of a lesson's card. o = { ask(node): shows the question in the card, back(): the card again } */
   function card(u, sec, o) {
@@ -59,6 +69,8 @@
     const l = of(u, sec), v = MQ.state.get().village, r = M.riddle(v, sec.id, today()), out = [line(l)];
     if (r === "ready") out.push(riddleBox(u, sec, o.back));
     if (l.state === "soft" && MQ.state.reviewLeft()) out.push(h("button.btn.big.lamp-ask", { "data-act": "ask", onclick: function () { o.ask(door(u, sec, o)); } }, "🏮 " + t("lamp.ask")));
+    if (canTeach(u, sec)) out.push(h("button.btn" + (out.length > 1 ? "" : ".big") + ".lamp-teach", { "data-act": "teach", onclick: function () { MQ.ui.go("teach", { id: u.id, sec: sec.id }); } }, [h("span.teach-mini", { svg: MQ.avatar.svg(friend(u, sec), "think"), "aria-hidden": "true" }), h("span", t("teach.open", { who: t("teach.who." + friend(u, sec).animal) }))]));
+    else if (data.teach && taught(sec)) out.push(h("p.lamp-note", ["🎓 " + t("teach.done", { who: t("teach.who." + friend(u, sec).animal) }) + " ", h("button.teach-again", { type: "button", "data-act": "teach", onclick: function () { MQ.ui.go("teach", { id: u.id, sec: sec.id }); } }, t("teach.again"))]));
     if (r === "wait") out.push(h("p.lamp-note", "🧩 " + t("lamp.riddle.wait")));
     if (l.state === "dark" || r === null) out.push(h("button.btn.big.lamp-learn", { "data-act": "light", onclick: function () { MQ.ui.go("lamp", { id: u.id, sec: sec.id }); } }, "🎬 " + t(l.state === "dark" ? "lamp.light" : "lamp.film")));
     return h("div.lamp-card", out);
@@ -152,5 +164,5 @@
     return h("button.hp-review.lamp-row", { "data-act": "village", onclick: function () { MQ.ui.go("unit", { id: u.id }); } }, [h("span", "🏮 " + t("lamp.row", { u: u.id }) + (n ? " · " + t("lamp.waiting", { n: n }) : "")), h("b", t("lamp.row.go"))]);
   }
 
-  MQ.lamp = { guess: guess, of: of, has: has, on: function (sec) { return !!dataOf(sec.id); }, waiting: waiting, card: card, answered: answered, mark: mark, hub: hub, row: row };
+  MQ.lamp = { data: dataOf, today: today, canTeach: canTeach, friend: friend, guess: guess, of: of, has: has, on: function (sec) { return !!dataOf(sec.id); }, waiting: waiting, card: card, answered: answered, mark: mark, hub: hub, row: row };
 })();

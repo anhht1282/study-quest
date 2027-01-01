@@ -78,13 +78,13 @@ export function mount(canvas, labelsEl, desc) {
   const hit = new THREE.Mesh(new THREE.BoxGeometry(12.6, 5, 2.4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, 2.5, -0.5); hub.add(hit); engine.pickable(hit, "hub"); rest.add(hub); things.hub = { g: hub, el: null };
   // ---- people: the learner's character, a friend at every door, the dragon at the castle ----
   const cloth = skin(), here = desc.stations.findIndex((s) => desc.at ? s.id === desc.at : s.next), me = desc.char || { animal: "fox", color: "#f28c38" }, DOOR = ROAD + 0.5, SIDE = -0.02;             // in front of the door: the number on the sign stays free
-  const others = ["bear", "bunny", "panda", "cat", "penguin", "fox", "dino", "robot"].filter((a) => a !== me.animal), COAT = { bear: "#b07a52", bunny: "#f49ac1", panda: "#5ccfb0", cat: "#f5d547", penguin: "#5aa9e6", fox: "#f28c38", dino: "#5ccfb0", robot: "#8f9bab" };
   const friends = desc.stations.map((s, i) => {
-    const f = friend({ animal: others[(i + desc.unitId) % others.length], color: COAT[others[(i + desc.unitId) % others.length]], acc: s.stars >= 3 ? "party" : "none" }, cloth, i), a = rad(deg(i)) - 0.25, r = HOUSES + 2.4;
+    const f = friend(s.friend, cloth, i), a = rad(deg(i)) - 0.25, r = HOUSES + 2.4;
     f.g.position.set(Math.sin(a) * r, S.height(Math.sin(a) * r, Math.cos(a) * r), Math.cos(a) * r); f.g.rotation.y = a + 0.25; f.g.userData.tick = f.tick; rest.add(f.g);
     if (s.lamp != null) {                                    // a friend with a question waves until it is answered; a tap on the friend is a tap on the house
       const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 3, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1.5; f.g.add(hit); engine.pickable(hit, s.id);
-      const q = engine.label(f.g, "?", { lift: 3.5, range: 90, cls: "ask" + (s.ask ? "" : " off"), always: true }); asks[s.id] = (on) => q.classList.toggle("off", !on);
+      const q = engine.label(f.g, s.ask ? "?" : "💬", { lift: s.friend.acc === "none" ? 3.5 : 4.1, range: 90, cls: "ask" + (s.ask ? "" : s.teach ? " teach" : " off"), always: true });
+      asks[s.id] = (on, teach) => { q.textContent = on ? "?" : "💬"; q.classList.toggle("teach", !on && !!teach); q.classList.toggle("off", !on && !teach); };
     }
     return f;
   });
@@ -159,7 +159,7 @@ export function mount(canvas, labelsEl, desc) {
       tour = null; tell(""); return true;
     },
     /** the lanterns of a lesson change to brightness v; ask: the friend still has a question */
-    light(id, v, ask) { if (!lamps[id]) return; lamps[id](v); asks[id](!!ask); if (v > 0.3) { H0.cheer(); const i = desc.stations.findIndex((s) => s.id === id); friends[i].hello = true; setTimeout(() => { friends[i].hello = false; }, 2600); } },
+    light(id, v, ask, teach) { if (!lamps[id]) return; lamps[id](v); asks[id](!!ask, !!teach); if (v > 0.3) { H0.cheer(); const i = desc.stations.findIndex((s) => s.id === id); friends[i].hello = true; setTimeout(() => { friends[i].hello = false; }, 2600); } },
     stop() { tour = null; tell(""); if (walk) { const w = walk; walk = null; w.done(false); } },
     dispose: engine.dispose
   };

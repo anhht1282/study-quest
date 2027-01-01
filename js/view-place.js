@@ -18,7 +18,7 @@
     const title = V.titleOf(u), info = W.unitInfo(u, S);
     const next = u.sections.find(function (x) { return S.starsFor(S.sectionMastery(u, x)) < 3; }) || null;
     let scene = null;
-    const soft = MQ.lamp.waiting(u), lit = p.lit ? u.sections.find(function (x) { return x.id === p.lit; }) : null;
+    const soft = MQ.lamp.waiting(u), seen = p.lit || p.taught, lit = seen ? u.sections.find(function (x) { return x.id === seen; }) : null;
 
     // 🚶 the character visits every lesson, one after the other; a second tap (or a tap on any place) stops it
     let walking = false, picked = 0;
@@ -70,7 +70,7 @@
     function answered(sec, ok, l) {
       const id = "sec:" + sec.id, mine = ++picked, kids = function () { V.showCard(sh.card, [MQ.lamp.answered(ok, l)].concat(lessonCard(sec))); sh.card.scrollTop = 0; };
       if (!scene) { kids(); return; }
-      V.showCard(sh.card, null); scene.focus(id); scene.light(id, l.v, false);
+      V.showCard(sh.card, null); scene.focus(id); scene.light(id, l.v, false, MQ.lamp.canTeach(u, sec));
       setTimeout(function () { if (mine === picked && sh.el.isConnected) kids(); }, ok ? 2600 : 900);
     }
     // the house before or after this one: the character walks there
@@ -147,19 +147,20 @@
           return {
             id: "sec:" + sec.id, sign: sec.id, title: st.main, sub: st.sub || "", foot: t("compass.questions", { n: sec.questions.length }),
             stars: S.starsFor(m), started: m > 0, next: !!(next && next.id === sec.id), svg: fig ? fig.svg : null, label: st.main,
-            lamp: !MQ.lamp.on(sec) ? null : p.lit === sec.id ? 0 : MQ.lamp.of(u, sec).v, ask: soft.indexOf(sec) >= 0
+            lamp: !MQ.lamp.on(sec) ? null : p.lit === sec.id ? 0 : MQ.lamp.of(u, sec).v, ask: soft.indexOf(sec) >= 0, teach: MQ.lamp.canTeach(u, sec),
+            friend: MQ.lamp.friend(u, sec)
           };
         }),
-        boss: boss, extras: extras, at: p.lit || p.at ? "sec:" + (p.lit || p.at) : null,
+        boss: boss, extras: extras, at: seen || p.at ? "sec:" + (seen || p.at) : null,
         ambience: W.ambience(new Date()),
         char: MQ.ui.charOf(d.profile),
         onPick: pick, onLost: onLost
       };
     }, function (sc) {
       scene = sc;
-      if (!lit) return;                                        // back from a lesson: its lanterns are lit before the learner's eyes
+      if (!lit) return;                                        // back from a lesson: its lanterns are lit before the learner's eyes; or its friend waves in a graduation cap
       const mine = picked; scene.focus("sec:" + lit.id);
-      setTimeout(function () { if (!sh.el.isConnected) return; scene.light("sec:" + lit.id, MQ.lamp.of(u, lit).v, false); setTimeout(function () { if (mine === picked && sh.el.isConnected) V.showCard(sh.card, lessonCard(lit)); }, 3200); }, 2600);
+      setTimeout(function () { if (!sh.el.isConnected) return; scene.light("sec:" + lit.id, MQ.lamp.of(u, lit).v, soft.indexOf(lit) >= 0, MQ.lamp.canTeach(u, lit)); setTimeout(function () { if (mine === picked && sh.el.isConnected) V.showCard(sh.card, lessonCard(lit)); }, 3200); }, 2600);
     });
     if (!lit) V.showCard(sh.card, hubCard());
     return sh.el;

@@ -52,7 +52,7 @@ MQ.state = (function () {
       sorted: 0,              // 🧩 questions sorted out so far
       reviewDay: { day: 0, n: 0 },  // 🔁 review answers counted today (daily cap across runs)
       world: { seen: {}, secrets: {}, shown: {} },   // 🗺️ 3D map: unit level already played, secrets opened (time), secrets revealed (js/world-logic.js)
-      village: { guess: {}, riddle: {}, told: {} },  // 🏮 lesson -> choice made before the film, day its riddle was told, day it was solved (js/memory.js)
+      village: { guess: {}, riddle: {}, told: {}, taught: {} },  // 🏮 lesson -> choice made before the film, day its riddle was told, day it was solved (js/memory.js)
       last: null,             // 🏠 the lesson opened last: { u, s, at } ("go on" on the home screen)
       settings: { sessionMin: 25, sound: false, timer: true }
     };
@@ -110,7 +110,7 @@ MQ.state = (function () {
     if (MQ.mistakes) d.mistakes = MQ.mistakes.clean(src.mistakes); else if (isObj(src.mistakes)) d.mistakes = src.mistakes;
     d.sorted = Math.max(0, Math.floor(Number(src.sorted) || 0));
     sanitizeWorld(src, d);
-    if (MQ.memory) d.village = MQ.memory.clean(src.village); else if (isObj(src.village) && isObj(src.village.guess) && isObj(src.village.riddle) && isObj(src.village.told)) d.village = src.village;
+    if (MQ.memory) d.village = MQ.memory.clean(src.village); else if (isObj(src.village) && isObj(src.village.guess) && isObj(src.village.riddle) && isObj(src.village.told)) d.village = Object.assign({ taught: {} }, src.village);
     if (isObj(src.last) && Number(src.last.u) > 0 && typeof src.last.s === "string") {
       d.last = { u: Math.floor(Number(src.last.u)), s: str(src.last.s, 8), at: Math.max(0, Number(src.last.at) || 0) };
     }

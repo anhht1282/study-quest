@@ -34,3 +34,31 @@
 .lamp-dot.soft { background: #e2603f; box-shadow: inset 0 2px 0 #9c6a14, inset 0 -2px 0 #9c6a14; }
 .lamp-dot.lit { background: #ffb02e; box-shadow: inset 0 2px 0 #9c6a14, inset 0 -2px 0 #9c6a14, 0 0 7px 2px #ffb02e99; }
 .lamp-dot.long { background: #ffcf3f; box-shadow: inset 0 2px 0 #9c6a14, inset 0 -2px 0 #9c6a14, 0 0 9px 4px #ffb02ecc; }
+
+/* 🎓 Teach a friend (js/view-teach.js) */
+.world-label.ask.teach { background: #fff; }
+.lamp-teach { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; text-align: left; }
+.teach-mini { flex: none; width: 44px; height: 44px; }
+.teach-mini svg, .teach-face svg { display: block; width: 100%; height: 100%; }
+.teach-again { min-height: 44px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.teach-friend { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start; margin: 12px 0 16px; scroll-margin-top: 90px; }
+.teach-face { width: 84px; height: 84px; }
+.teach-bubble { position: relative; padding: 14px 16px; border-radius: 4px 18px 18px; background: #fffdf6; color: #1f2a44; box-shadow: 0 2px 8px #0002; }
+.teach-bubble .lamp-q { margin: 0; }
+.teach-bubble .sub { color: #56607a; }
+.teach-says { display: grid; gap: 8px; }
+.teach-part { min-height: 48px; padding: 10px 12px; border: 2px solid #d8cfbd; border-radius: 12px; background: #fff; color: #1f2a44; font: 600 1.05rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.teach-part .sub, .teach .choice .sub { display: block; margin-top: 2px; font-size: .86em; font-weight: 400; }
+.teach-part.fine { border-color: #7fb890; background: #eef8ec; }
+.teach-part.bad { border-color: #c2571a; background: #fff1d6; text-decoration: underline wavy #c2571a 2px; text-underline-offset: 4px; }
+.teach-part.bad .sub { display: inline-block; margin-top: 8px; }
+.teach .choice.teach-ok { border-color: #2f7d4f; background: #e2f4dd; color: #1f2a44; opacity: 1; }
+.teach .choice.teach-no { opacity: .6; }
+.teach-note { min-height: 1.4em; margin: 8px 0; font-weight: 700; }
+.teach-start { margin: 0 0 8px; }
+.teach-recs { display: flex; flex-wrap: wrap; gap: 8px; }
+.teach-recs .lamp-note { width: 100%; margin: 0; }
+.teach-rec { min-height: 48px; padding: 0 18px; border: 2px solid var(--line, #cfc6b4); border-radius: 14px; background: #fff; color: #1f2a44; font: 700 1rem var(--font-body); cursor: pointer; }
+.teach-rec.on { border-color: #c92a2a; background: #c92a2a; color: #fff; }
+.teach-mine { font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .teach-friend { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; } .teach-face { width: 60px; height: 60px; } }

@@ -34,7 +34,14 @@ MQ.memory = (function () {
     return v.told[sec] ? "done" : today > day ? "ready" : "wait";
   }
 
-  const blank = function () { return { guess: {}, riddle: {}, told: {} }; };
+  const COAT = { bear: "#b07a52", bunny: "#f49ac1", panda: "#5ccfb0", cat: "#f5d547", penguin: "#5aa9e6", fox: "#f28c38", dino: "#5ccfb0", robot: "#8f9bab" };
+  /** the friend at door i of a unit: never the learner's own animal; the same one in the village and in the lesson */
+  function friend(mine, unit, i) {
+    const others = Object.keys(COAT).filter(function (a) { return a !== mine; }), animal = others[(i + unit) % others.length];
+    return { animal: animal, color: COAT[animal] };
+  }
+
+  const blank = function () { return { guess: {}, riddle: {}, told: {}, taught: {} }; };
   /** saved or imported data: small numbers under lesson numbers, nothing else */
   function clean(src) {
     const out = blank();
@@ -46,6 +53,6 @@ MQ.memory = (function () {
     });
     return out;
   }
-  return { lamp: lamp, found: found, riddle: riddle, clean: clean, blank: blank, GAPS: GAPS };
+  return { lamp: lamp, found: found, riddle: riddle, friend: friend, clean: clean, blank: blank, GAPS: GAPS };
 })();
 if (typeof module !== "undefined") module.exports = MQ.memory;
