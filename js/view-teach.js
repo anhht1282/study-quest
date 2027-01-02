@@ -45,7 +45,7 @@
     if (!data) { setTimeout(function () { MQ.ui.go("map"); }, 0); return h("div"); }
     const who = MQ.lamp.friend(u, sec), name = t("teach.who." + who.animal);
     const head = h("header.ss-head"), stage = h("div.ss-stage"), root = h("section.session.lamp.teach", [head, stage]);
-    let step = 0, mic = null, words = "";
+    let step = 0, mic = null, words = "", told = false;
     const button = function (label, fn) { return h("button.hp-go", { type: "button", onclick: fn }, label); };
     const leave = function () { if (mic) { mic.off(); mic = null; } };
     const village = function (done) { leave(); MQ.ui.go("unit", done === true ? { id: u.id, taught: sec.id } : { id: u.id, at: sec.id }); };
@@ -92,14 +92,17 @@
       tell: function () {
         const d = data.tell, note = h("p.teach-note", { role: "status" }), recs = h("div.teach-recs");
         const text = h("textarea.lamp-text", { rows: 4, lang: "en", placeholder: t("teach.tell.type"), "aria-label": t("teach.tell.type") });
-        let asked = false;
+        let asked = false; told = false;
         mic = recorder(recs, function (s) { note.textContent = s; });
         return h("div", [
           h("h1", t("teach.step.tell")), h("p.ss-lead", t("teach.tell")), friend("calm", [MQ.ui.bi("p.lamp-q", two(d.q))]),
           h("p.teach-start", [t("teach.tell.start") + " ", h("i", { lang: "en" }, d.start)]), text, recs, note,
           h("div.ss-foot", [button(t("teach.tell.done"), function () {
-            if (!text.value.trim() && !mic.has() && !asked) { asked = true; note.textContent = t("teach.tell.empty"); return; }
-            words = text.value.trim(); MQ.state.update(function (s) { s.village.taught[sec.id] = MQ.lamp.today(); }); who.acc = "gradcap"; next();
+            const C = MQ.coins; told = mic.has() || (C.count(text.value) >= 8 && !C.junk(text.value));        // real teaching: the friend is taught and the parents get to see it
+            if (!told && !asked) { asked = true; note.textContent = t("teach.tell.empty"); return; }
+            words = text.value.trim();
+            if (told) { MQ.state.update(function (s) { s.village.taught[sec.id] = MQ.lamp.today(); C.send(s, "teach:" + sec.id, { text: words, voice: mic.has(), max: window.GAME_COINS.rates.teach }, Date.now()); }); who.acc = "gradcap"; }
+            next();
           })])
         ]);
       },
@@ -112,9 +115,9 @@
             h("p", h("b", words ? t("teach.end.got", { n: n, of: got.length }) : t("teach.end.parts"))),
             h("div.lamp-parts", d.parts.map(function (x, i) { return h("span" + (got[i] ? ".on" : ""), (got[i] ? "✔ " : "") + x[0]); })),
             words ? h("p.teach-mine", "“" + words + "”") : null,
-            h("p.lamp-note", t("teach.end.why"))
+            h("p.lamp-note", t("teach.end.why")), h("p", h("b", told ? "📬 " + t("coin.sent") : t("teach.end.skip")))
           ]),
-          h("div.ss-foot", [button("🎓 " + t("teach.end.see"), function () { village(true); })])
+          h("div.ss-foot", [button("🎓 " + t("teach.end.see"), function () { village(told); })])
         ]);
       }
     };

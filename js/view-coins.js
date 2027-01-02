@@ -3,7 +3,7 @@
 (function () {
   const h = MQ.ui.h, t = MQ.t, I = MQ.i18n, C = MQ.coins, G = window.GAME_COINS, LINKS = window.GAME_LINK || {}, NEED = 3;     // NEED: houses lit before the lessons are connected
   const two = function (p) { return I.pick(p[0], p[1]); };
-  const KINDS = [["link", "🧩", 1], ["quest", "🚀", 1], ["project", "🔭", 1], ["boss", "🐉", 0], ["teach", "🎓", 1], ["own", "✏️", 1], ["long", "🌟", 0], ["lit", "🏮", 0]];
+  const KINDS = [["link", "🧩", 1], ["write", "✍️", 1], ["quest", "🚀", 1], ["project", "🔭", 1], ["boss", "🐉", 0], ["teach", "🎓", 1], ["own", "✏️", 1], ["long", "🌟", 0], ["lit", "🏮", 0]];
   const iconOf = function (kind) { return KINDS.find(function (k) { return k[0] === kind; })[1]; };
   let timer = 0;
 
@@ -25,19 +25,36 @@
     MQ.ui.renderHud();
   }
   const later = function () { if (!timer) timer = setTimeout(settle, 900); };
+  /** "🪙 30/50", and whether the parents still have to look */
+  function status(id, most) {
+    const d = MQ.state.get(), s = d.coins.stars[id], w = d.sent[id], wait = w && (!s || w.at > s.at);
+    return "🪙 " + (d.coins.paid[id] || 0) + "/" + most + (wait ? " · ⏳ " + t("coin.wait") : s ? " · " + (s.n ? "⭐".repeat(s.n) : "✏️ " + t("coin.redo")) : "");
+  }
+  /** what the parents wrote about it */
+  const said = function (id) { const s = MQ.state.get().coins.stars[id]; return s && s.note ? h("p.par-said", "👪 “" + s.note + "”") : null; };
   const text = function (n) { return t("coin.n", { n: n }); };
   const row = function () { return h("button.hp-review.coin-row", { "data-act": "coins", onclick: function () { MQ.ui.go("coins"); } }, [h("span", "🪙 " + text(total())), h("b", t("coin.more"))]); };
 
   MQ.ui.route("coins", function () {
     const c = MQ.state.get().coins, r = G.rates, labs = MQ.units().filter(linkOf), lab = labs.find(function (u) { return litOf(u) >= needs(u); }) || labs[0];
-    const most = { link: labs.reduce(function (n, u) { const D = linkOf(u); return Math.max(n, top(D, { own: true })); }, 0), quest: r.quest * 20, project: r.project, boss: r.boss, teach: r.teach, own: r.own, long: r.long, lit: r.lit };
-    const go = { link: lab ? function () { MQ.ui.go("link", { id: lab.id }); } : null, own: function () { MQ.ui.go("creator"); } };
+    const wait = MQ.parent.count(), stars = Object.keys(c.stars).sort(function (a, b) { return c.stars[b].at - c.stars[a].at; }).slice(0, 6), writes = MQ.units().some(function (u) { return u.sections.some(function (s) { return MQ.writing.has(s.id); }); });
+    const redo = function (id) {                               // the way back to a piece of work
+      const k = id.split(":")[0], x = id.slice(k.length + 1);
+      if (k === "link") return function () { const p = x.split("/"); MQ.ui.go("link", { id: Number(p[0]), task: p[1] }); };
+      if (k === "write") return function () { MQ.ui.go("write", { sec: x }); };
+      return k === "teach" ? function () { MQ.ui.go("teach", { id: Number(x.split(".")[0]), sec: x }); } : null;
+    };
+    const most = { write: r.write, link: labs.reduce(function (n, u) { const D = linkOf(u); return Math.max(n, top(D, { own: true })); }, 0), quest: r.quest * 20, project: r.project, boss: r.boss, teach: r.teach, own: r.own, long: r.long, lit: r.lit };
+    const go = { link: lab ? function () { MQ.ui.go("link", { id: lab.id }); } : null, write: function () { MQ.ui.go("write"); }, own: function () { MQ.ui.go("creator"); } };
     return h("section.coins", [
       h("h1", "🪙 " + text(total())), h("p.muted", t("coin.about")),
-      h("div.card", [h("h3", t("coin.ways")), h("ul.coin-ways", KINDS.filter(function (k) { return k[0] !== "link" || lab; }).filter(function (k) { return MQ.units().some(MQ.lamp.has) || ["teach", "long", "lit"].indexOf(k[0]) < 0; }).map(function (k) {
-        return h("li" + (k[2] ? ".big" : ""), [h("i", { "aria-hidden": "true" }, k[1]), h("span", [h("b", t("coin.k." + k[0])), h("small", t("coin.how." + k[0]))]), h("em", (["link", "quest"].indexOf(k[0]) >= 0 ? t("coin.upto") + " " : "+") + most[k[0]]),
+      h("button.hp-review.coin-row", { "data-act": "parent", onclick: function () { MQ.ui.go("parent"); } }, [h("span", "👪 " + t("coin.forparents") + (wait ? " · ⏳ " + wait : "")), h("b", t("coin.show"))]),
+      stars.length ? h("div.card", [h("h3", "⭐ " + t("coin.stars")), h("ul.coin-stars", stars.map(function (id) { const s = c.stars[id], a = MQ.parent.about(id), again = s.n < 3 && redo(id);
+        return h("li", [h("b", (s.n ? "⭐".repeat(s.n) : "✏️ " + t("coin.redo"))), h("span", iconOf(id.split(":")[0]) + " " + (a ? two(a).main : t("coin.k." + id.split(":")[0]))), said(id), again ? h("button.btn.ghost", { type: "button", "data-act": "redo", onclick: again }, t("coin.better")) : null]); }))]) : null,
+      h("div.card", [h("h3", t("coin.ways")), h("ul.coin-ways", KINDS.filter(function (k) { return (k[0] !== "link" || lab) && (k[0] !== "write" || writes) && (k[0] !== "quest" || MQ.units().some(function (u) { return u.sections.some(function (s) { return (s.quests || []).length; }); })) && (k[0] !== "project" || MQ.units().some(function (u) { return u.project; })) && (k[0] !== "own" || !writes); }).filter(function (k) { return MQ.units().some(MQ.lamp.has) || ["teach", "long", "lit"].indexOf(k[0]) < 0; }).map(function (k) {
+        return h("li" + (k[2] ? ".big" : ""), [h("i", { "aria-hidden": "true" }, k[1]), h("span", [h("b", t("coin.k." + k[0])), h("small", t("coin.how." + k[0]))]), h("em", (k[2] ? t("coin.upto") + " " : "+") + most[k[0]]),
           go[k[0]] ? h("button.btn.ghost", { "data-act": "go-" + k[0], onclick: go[k[0]] }, t("coin.go")) : null]);
-      })), h("p.tiny", t("coin.once"))]),
+      })), h("p.tiny", t("coin.once") + " " + t("coin.judge"))]),
       h("div.card", [h("h3", "🎁 " + t("coin.gifts")), G.gifts.length
         ? h("ul.coin-gifts", G.gifts.map(function (g) { return h("li", [h("span", g.icon + " " + two(g.name).main), h("b", text(g.price))]); }))
         : h("p.muted", t("coin.gifts.none"))]),
@@ -52,6 +69,7 @@
   const needs = function (u) { return Math.min(NEED, u.sections.length); };
   const litOf = function (u) { return u.sections.filter(function (s) { return MQ.lamp.of(u, s).state !== "dark"; }).length; };
   const saved = function (u, k) { return MQ.state.get().links[u.id + "/" + k.id] || { pay: 0, text: "", ask: "", seen: false }; };
+  const key = function (u, k) { return "link:" + u.id + "/" + k.id; };
   const top = function (D, k) { const r = G.rates; return D.parts.length * r.link + r.linkAll + r.linkChain + (k.own ? r.linkOwn : 0); };
   /** the button in the village */
   function village(u) {
@@ -71,8 +89,7 @@
     if (!task) return page([
       h("h1", t("link.title")), h("p.ss-lead", t("link.lead")),
       h("div.link-tasks", D.tasks.map(function (k) {
-        const s = saved(u, k);
-        return h("button.link-task", { type: "button", "data-task": k.id, onclick: function () { MQ.ui.go("link", { id: u.id, task: k.id }); } }, [h("i", { "aria-hidden": "true" }, k.icon), MQ.ui.bi("span", two(k.q)), h("b", "🪙 " + s.pay + "/" + top(D, k))]);
+        return h("button.link-task", { type: "button", "data-task": k.id, onclick: function () { MQ.ui.go("link", { id: u.id, task: k.id }); } }, [h("i", { "aria-hidden": "true" }, k.icon), MQ.ui.bi("span", two(k.q)), h("b", status(key(u, k), top(D, k)))]);
       }))
     ]);
     const old = saved(u, task), out = h("div", { "aria-live": "polite" }), foot = h("div.ss-foot");
@@ -80,27 +97,30 @@
     const area = h("textarea.lamp-text", { rows: 8, maxLength: 2000, placeholder: task.own ? t("link.answer") : task.start, "aria-label": t("link.answer") }, old.text);
     const save = function (pay, seen) { MQ.state.update(function (d) { const s = d.links[u.id + "/" + task.id] || { pay: 0, seen: false }; d.links[u.id + "/" + task.id] = { pay: Math.max(s.pay, pay), text: area.value.trim(), ask: ask ? ask.value.trim() : "", seen: s.seen || !!seen }; }); };
     function check() {
-      const own = !!task.own, r = C.link(area.value, D.parts), askOk = !own || ask.value.trim().split(/\s+/).length >= 4, now = saved(u, task), worth = askOk ? C.linkPay(r, D.parts.length, own, G.rates) : 0;
-      save(now.seen ? 0 : worth);
-      const miss = D.parts.filter(function (_, i) { return !r.got[i]; }), best = saved(u, task).pay, full = top(D, task);
+      const own = !!task.own, junk = C.junk(area.value), r = C.link(area.value, D.parts), askOk = !own || ask.value.trim().split(/\s+/).length >= 4, now = saved(u, task), ok = askOk && !junk && r.linked >= 2;
+      let fresh = false; save(0);
+      if (ok && !now.seen) MQ.state.update(function (d) { fresh = C.send(d, key(u, task), { text: area.value, ask: ask ? ask.value : "", max: top(D, task) }, Date.now()); });
+      const miss = D.parts.filter(function (_, i) { return !r.got[i]; }), full = top(D, task);
       out.textContent = "";
       out.appendChild(h("div.lamp-model", [
-        h("p", h("b", t("link.got", { n: r.linked, of: D.parts.length }) + " · 🪙 " + best + "/" + full)),
+        h("p", h("b", t("link.got", { n: r.linked, of: D.parts.length }) + " · " + status(key(u, task), full))),
+        junk ? h("p", "✏️ " + t("coin.junk")) : null,
         h("div.lamp-parts", D.parts.map(function (x, i) { return h("span" + (r.got[i] ? ".on" : ""), (r.got[i] ? "✔ " : "") + x.sec + " " + two(x.name).main); })),
         !askOk ? h("p", "✏️ " + t("link.need.ask")) : null,
         r.got.filter(Boolean).length > r.linked ? h("p", "✏️ " + t("link.need.words")) : null,
         !r.chain ? h("p", "🔗 " + t("link.need.chain")) : null,
         miss.length && !own ? h("div", [h("p", h("b", t("link.think")))].concat(miss.slice(0, 2).map(function (x) { return MQ.ui.bi("p.link-hint", two(x.ask)); }))) : null,
-        worth >= full ? h("p", h("b", "🎉 " + t("link.full"))) : h("p.lamp-note", t(now.seen ? "link.seen" : "link.again")),
+        now.seen ? h("p.lamp-note", t("link.seen")) : h("p", h("b", ok ? "📬 " + t(fresh ? "coin.sent" : "coin.same") : t("link.notyet"))),
+        r.linked >= D.parts.length && ok ? h("p", "🎉 " + t("link.full")) : null,
         h("p.lamp-note", t("link.honest"))
       ]));
-      if (task.model && !out.querySelector("[data-act=model]")) out.appendChild(h("button.btn.ghost", { type: "button", "data-act": "model", onclick: function (e) { e.currentTarget.remove(); save(0, true); out.appendChild(h("div.lamp-riddle", [h("p.lamp-kicker", t("link.model"))].concat(MQ.ui.bi("p", two(task.model))))); } }, t(best >= full || now.seen ? "link.model.show" : "link.model.end")));
+      if (task.model && !out.querySelector("[data-act=model]")) out.appendChild(h("button.btn.ghost", { type: "button", "data-act": "model", onclick: function (e) { e.currentTarget.remove(); save(0, true); out.appendChild(h("div.lamp-riddle", [h("p.lamp-kicker", t("link.model"))].concat(MQ.ui.bi("p", two(task.model))))); } }, t(now.seen ? "link.model.show" : "link.model.end")));
       out.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     foot.appendChild(h("button.hp-go", { type: "button", "data-act": "check", onclick: check }, t("link.check")));
-    return page([h("h1", task.icon + " " + t("link.title")), MQ.ui.bi("p.lamp-q", two(task.q)), ask, h("p.teach-start", [t("teach.tell.start") + " ", h("i", { lang: "en" }, task.start)]), area, foot, out]);
+    return page([h("h1", task.icon + " " + t("link.title")), MQ.ui.bi("p.lamp-q", two(task.q)), said(key(u, task)), ask, h("p.teach-start", [t("teach.tell.start") + " ", h("i", { lang: "en" }, task.start)]), area, foot, out]);
   });
 
-  MQ.purse = { total: total, later: later, row: row, village: village };
+  MQ.purse = { icon: iconOf, status: status, said: said, total: total, later: later, row: row, village: village };
   later();                                                     // work done before coins existed is paid too
 })();

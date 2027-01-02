@@ -53,7 +53,8 @@ MQ.state = (function () {
       reviewDay: { day: 0, n: 0 },  // 🔁 review answers counted today (daily cap across runs)
       world: { seen: {}, secrets: {}, shown: {} },   // 🗺️ 3D map: unit level already played, secrets opened (time), secrets revealed (js/world-logic.js)
       village: { guess: {}, riddle: {}, told: {}, taught: {}, gift: {}, pet: {} },  // 🏮 lesson -> choice made before the film, day its riddle was told, day it was solved (js/memory.js)
-      coins: { paid: {}, log: [] },  // 🪙 work -> coins paid for it, latest payments (js/coins.js)
+      sent: {},               // work handed in for the parents to look at (js/coins.js)
+      coins: { paid: {}, log: [], stars: {}, weeks: {} },  // 🪙 work -> coins paid for it, latest payments (js/coins.js)
       links: {},              // 🧩 "1/run" -> { pay, text, ask, seen }: explanations that connect lessons (js/view-coins.js)
       last: null,             // 🏠 the lesson opened last: { u, s, at } ("go on" on the home screen)
       settings: { sessionMin: 25, sound: false, timer: true }
@@ -112,7 +113,7 @@ MQ.state = (function () {
     if (MQ.mistakes) d.mistakes = MQ.mistakes.clean(src.mistakes); else if (isObj(src.mistakes)) d.mistakes = src.mistakes;
     d.sorted = Math.max(0, Math.floor(Number(src.sorted) || 0));
     sanitizeWorld(src, d);
-    if (MQ.coins) { d.coins = MQ.coins.clean(src.coins); d.links = MQ.coins.cleanLinks(src.links); }
+    if (MQ.coins) { d.coins = MQ.coins.clean(src.coins); d.links = MQ.coins.cleanLinks(src.links); d.sent = MQ.coins.cleanSent(src.sent); }
     if (MQ.memory) d.village = MQ.memory.clean(src.village); else if (isObj(src.village) && isObj(src.village.guess) && isObj(src.village.riddle) && isObj(src.village.told)) d.village = Object.assign({ taught: {}, gift: {}, pet: {} }, src.village);
     if (isObj(src.last) && Number(src.last.u) > 0 && typeof src.last.s === "string") {
       d.last = { u: Math.floor(Number(src.last.u)), s: str(src.last.s, 8), at: Math.max(0, Number(src.last.at) || 0) };

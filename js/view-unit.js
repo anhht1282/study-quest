@@ -78,7 +78,7 @@
       title.sub ? h("p.muted.en", title.sub) : null,
       h("div.bar.small", [h("i", { style: { width: Math.round(m * 100) + "%" } })]),
       h("p.tiny", t("unit.sec.meta", { n: s.questions.length, pct: Math.round(m * 100) })),
-      questLine(u, s),
+      questLine(u, s), MQ.writing ? MQ.writing.line(s.id) : null,
       h("div.row", [
         h("button.btn", { onclick: function () { MQ.ui.go("learn", { id: u.id, sec: s.id }); } }, m > 0 ? t("unit.sec.continue") : t("unit.sec.start"))
       ])

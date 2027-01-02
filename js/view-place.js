@@ -60,7 +60,7 @@
         (sec.learn || []).length ? h("div.world-learn", [h("p.kicker", "💡 " + t("learn.key")),
           h("ul", MQ.ui.biItems(I.pair(u, "s." + sec.id + ".learn", sec.learn)).slice(0, 3).map(function (x) { return MQ.learnSteps.biRich("li", x); }))]) : null,
         V.examBlock(u.id, sec.id),
-        MQ.unitParts.questLine(u, sec),
+        MQ.unitParts.questLine(u, sec), MQ.writing ? MQ.writing.line(sec.id) : null,
         h("button.btn.big", { "data-act": "enter-lesson", onclick: function () { MQ.ui.go("learn", { id: u.id, sec: sec.id }); } },
           (m > 0 ? t("unit.sec.continue") : t("unit.sec.start")) + " →"),
         h("div.world-steps", [step(sec, -1), step(sec, 1)])
