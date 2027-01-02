@@ -115,7 +115,7 @@ MQ.ui = (function () {
         avatarEl("span.hud-avatar", "calm", d.profile),
         h("span.hud-who", [
           h("span.hud-name", d.profile.name),
-          h("span.hud-rank", [d.xp + " XP · ", h("span.hud-spark", { title: t("hud.spark") }, "💡 " + (d.spark || 0))]),
+          h("span.hud-rank", [d.xp + " XP · ", h("span.hud-spark", { title: t("hud.spark") }, "💡 " + (d.spark || 0)), MQ.purse ? " · 🪙 " + MQ.purse.total() : ""]),
           h("span.bar", { title: r.name }, [h("i", { style: { width: pct + "%" } })])
         ])
       ]));
@@ -143,6 +143,7 @@ MQ.ui = (function () {
       MQ.bookChosen ? item(MQ.BOOKS[MQ.book].emoji, MQ.bookName(MQ.book), function () { go("map"); }) : null,
       MQ.film ? item("🎬", t("film.hud"), function () { MQ.film.gallery(); }) : null,
       MQ.bookChosen ? item("🧩", t("fix.title"), function () { go("mistakes"); }) : null,
+      MQ.purse ? item("🪙", t("coin.title"), function () { go("coins"); }) : null,
       item("✏️", t("hud.creator"), function () { go("creator"); }),
       item("📒", t("hud.journey"), function () { go("profile"); }),
       h("p.lbl", t("hud.lang")), langSwitch(function () { close(); })

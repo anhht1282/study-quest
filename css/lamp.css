@@ -52,7 +52,7 @@
 .teach-part.fine { border-color: #7fb890; background: #eef8ec; }
 .teach-part.bad { border-color: #c2571a; background: #fff1d6; text-decoration: underline wavy #c2571a 2px; text-underline-offset: 4px; }
 .teach-part.bad .sub { display: inline-block; margin-top: 8px; }
-.teach .choice.teach-ok { border-color: #2f7d4f; background: #e2f4dd; color: #1f2a44; opacity: 1; }
+.lamp .choice.teach-ok { border-color: #2f7d4f; background: #e2f4dd; color: #1f2a44; opacity: 1; }
 .teach .choice.teach-no { opacity: .6; }
 .teach-note { min-height: 1.4em; margin: 8px 0; font-weight: 700; }
 .teach-start { margin: 0 0 8px; }

@@ -62,8 +62,8 @@ export function egg(m) {
 }
 
 /** the young dragon: flies a little behind the learner's character. lead(): { x, z, y, yaw, go } */
-export function pet(m, lead, ground) {
-  const g = new THREE.Group(), d = dragon(m, false, 0xf0883a), at = { x: 0, z: 0, yaw: 0, set: false }; d.scale.setScalar(0.4); g.add(d);
+export function pet(m, colour, lead, ground) {
+  const g = new THREE.Group(), d = dragon(m, false, colour), at = { x: 0, z: 0, yaw: 0, set: false }; d.scale.setScalar(0.4); g.add(d);
   let joy = 0; g.userData.cheer = () => { joy = 2.5; };
   g.userData.tick = (t, dt) => {
     const l = lead(), side = l.yaw - 1.9, tx = l.x + 1.75 * Math.sin(side), tz = l.z + 1.75 * Math.cos(side), k = at.set ? Math.min(1, dt * 3.4) : 1;

@@ -49,20 +49,20 @@
       return h("span.gift" + (on ? ".on" : ""), { role: "listitem", "aria-label": t("gift.how." + b) + (on ? " ✔" : "") }, [h("i", { "aria-hidden": "true" }, ICON[b]), h("small", (on ? "✔ " : "") + t("gift.how." + b))]);
     }));
   }
-  const called = function () { return MQ.state.get().village.pet || t("pet.name"); };
+  const called = function (u) { return MQ.state.get().village.pet[u.id] || t("pet.name"); };        // every village has its own dragon
   function petLine(u, go) {
     const p = pet(u);
     return h((go ? "button" : "div") + ".pet-line", go ? { type: "button", "data-act": "pet", onclick: go } : {}, [
-      h("span", p.state === "egg" ? "🥚 " + t("pet.egg", { n: p.have, of: p.hatch }) : p.state === "dragon" ? "🐲 " + t("pet.next", { who: called(), n: p.have, of: p.all }) : "🏮 " + t("pet.all")),
+      h("span", p.state === "egg" ? "🥚 " + t("pet.egg", { n: p.have, of: p.hatch }) : p.state === "dragon" ? "🐲 " + t("pet.next", { who: called(u), n: p.have, of: p.all }) : "🏮 " + t("pet.all")),
       h("span.pet-bar", { "aria-hidden": "true" }, [h("b", { style: "width:" + Math.round(100 * (p.state === "egg" ? p.have / p.hatch : p.have / p.all)) + "%" })])
     ]);
   }
   /** the card of the egg or the young dragon. o = { named(), feast() } */
   function petCard(u, o) {
-    const p = pet(u), egg = p.state === "egg", name = h("input.pet-name", { type: "text", maxLength: 14, value: MQ.state.get().village.pet || "", placeholder: t("pet.name.ask"), "aria-label": t("pet.name.ask") });
-    const save = function () { const v = M.petName(name.value); MQ.state.update(function (d) { d.village.pet = v; }); o.named(); };
+    const p = pet(u), egg = p.state === "egg", name = h("input.pet-name", { type: "text", maxLength: 14, value: MQ.state.get().village.pet[u.id] || "", placeholder: t("pet.name.ask"), "aria-label": t("pet.name.ask") });
+    const save = function () { const v = M.petName(name.value); MQ.state.update(function (d) { if (v) d.village.pet[u.id] = v; else delete d.village.pet[u.id]; }); o.named(); };
     return [
-      h("h2", egg ? "🥚 " + t("pet.egg.title") : "🐲 " + called()), petLine(u), h("p", t(egg ? "pet.egg.how" : "pet.dragon.how")),
+      h("h2", egg ? "🥚 " + t("pet.egg.title") : "🐲 " + called(u)), petLine(u), h("p", t(egg ? "pet.egg.how" : "pet.dragon.how")),
       h("ul.pet-how", M.GIFTS.map(function (b) { return h("li", ICON[b] + " " + t("gift.long." + b)); })),
       egg ? null : h("form.pet-form", { onsubmit: function (e) { e.preventDefault(); save(); } }, [name, h("button.btn", { type: "submit" }, t("pet.name.save"))]),
       p.state === "feast" ? h("button.btn.big", { "data-act": "feast", onclick: o.feast }, "🏮 " + t("pet.feast")) : null
@@ -103,7 +103,7 @@
   function hub(u, goPet) {
     if (!has(u)) return null;
     const n = waiting(u).length, lit = u.sections.filter(function (s) { return of(u, s).state !== "dark"; }).length, cap = u.sections.filter(taught).length;
-    return h("div.lamp-hub", [h("p", [h("b", t("lamp.count", { n: lit, of: u.sections.length })), n ? " · " + t("lamp.waiting", { n: n }) : ""]), cap ? h("p", "🎓 " + t("teach.count", { n: cap, of: u.sections.length })) : null, petLine(u, goPet), h("p.tiny", t("lamp.about"))]);
+    return h("div.lamp-hub", [h("p", [h("b", t("lamp.count", { n: lit, of: u.sections.length })), n ? " · " + t("lamp.waiting", { n: n }) : ""]), cap ? h("p", "🎓 " + t("teach.count", { n: cap, of: u.sections.length })) : null, petLine(u, goPet), MQ.purse ? MQ.purse.village(u) : null, h("p.tiny", t("lamp.about"))]);
   }
   /** the top of a lesson's card. o = { ask(node): shows the question in the card, back(): the card again } */
   function card(u, sec, o) {
@@ -115,7 +115,7 @@
     if (canTeach(u, sec)) out.push(h("button.btn" + (out.length > 1 ? "" : ".big") + ".lamp-teach", { "data-act": "teach", onclick: function () { MQ.ui.go("teach", { id: u.id, sec: sec.id }); } }, [h("span.teach-mini", { svg: MQ.avatar.svg(friend(u, sec), "think"), "aria-hidden": "true" }), h("span", t("teach.open", { who: t("teach.who." + friend(u, sec).animal) }))]));
     else if (data.teach && taught(sec)) out.push(h("p.lamp-note", ["🎓 " + t("teach.done", { who: t("teach.who." + friend(u, sec).animal) }) + " ", h("button.teach-again", { type: "button", "data-act": "teach", onclick: function () { MQ.ui.go("teach", { id: u.id, sec: sec.id }); } }, t("teach.again"))]));
     if (r === "wait") out.push(h("p.lamp-note", "🧩 " + t("lamp.riddle.wait")));
-    if (l.state === "dark" || r === null) out.push(h("button.btn.big.lamp-learn", { "data-act": "light", onclick: function () { MQ.ui.go("lamp", { id: u.id, sec: sec.id }); } }, "🎬 " + t(l.state === "dark" ? "lamp.light" : "lamp.film")));
+    if (l.state === "dark" || r === null) out.push(h("button.btn.big.lamp-learn", { "data-act": "light", onclick: function () { MQ.ui.go("lamp", { id: u.id, sec: sec.id }); } }, (data.film ? "🎬 " : "🤔 ") + t(l.state === "dark" ? "lamp.light" : data.film ? "lamp.film" : "lamp.nofilm")));
     out.push(giftRow(u, sec));
     return h("div.lamp-card", out);
   }
@@ -135,7 +135,7 @@
   MQ.ui.route("lamp", function (p) {
     const u = MQ.unit(p.id), sec = u && secOf(u, p.sec), data = sec && dataOf(sec.id);
     if (!data) { setTimeout(function () { MQ.ui.go("map"); }, 0); return h("div"); }
-    const http = /^http/.test(location.protocol), steps = [http ? "film" : null, "recall", "practice", "end"].filter(Boolean);
+    const http = /^http/.test(location.protocol), steps = [http && data.film ? "film" : "guess", "recall", "practice", "end"];
     let step = Math.min(p.step || 0, steps.length - 1);
     MQ.state.opened(u.id, sec.id);
     const head = h("header.ss-head"), stage = h("div.ss-stage"), root = h("section.session.lamp", [head, stage]);
@@ -157,6 +157,24 @@
     }
 
     const VIEW = {
+      /** a lesson without a film: the guess, then what the book says */
+      guess: function () {
+        const g = data.guess, out = h("div", { "aria-live": "polite" }), had = MQ.state.get().village.guess[sec.id] != null;
+        const list = h("div.choices", g.choices.map(function (c, i) {
+          return h("button.choice", { type: "button", onclick: function () { if (!had) setVillage("guess", sec.id, i); tell(i); } }, [MQ.ui.bi("span", two(c.t))]);
+        }));
+        function tell(i) {
+          list.querySelectorAll("button").forEach(function (b, k) { b.disabled = true; if (g.choices[k].ok) b.classList.add("teach-ok"); });
+          const c = g.choices[i];
+          out.appendChild(h("div.lamp-compare" + (c.ok ? ".ok" : ""), [h("p.lamp-verdict", c.ok ? "🎯 " + t("lamp.guess.right") : "💡 " + t("lamp.guess.really")), MQ.ui.bi("p", two(g.after))]));
+          if ((sec.learn || []).length) out.appendChild(h("div.world-learn.lamp-keys", [h("p.kicker", "💡 " + t("learn.key")), h("ul", MQ.ui.biItems(I.pair(u, "s." + sec.id + ".learn", sec.learn)).slice(0, 4).map(function (x) { return MQ.learnSteps.biRich("li", x); }))]));
+          out.appendChild(h("div.ss-foot", [button(t("lamp.guess.next"), next)])); out.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+        return h("div", [
+          h("div.ss-title", [h("p.ss-kicker", t("home.lesson", { n: sec.id })), h("h1", name.main), name.sub ? h("p.ss-sub", { lang: "vi" }, name.sub) : null]),
+          h("p.lamp-kicker", "🤔 " + t("lamp.guess")), MQ.ui.bi("p.lamp-q", two(g.q)), list, out
+        ]);
+      },
       film: function () {
         const result = h("div", { "aria-live": "polite" }), go = button(t("lamp.film.next"), next);
         return h("div", [
@@ -202,7 +220,9 @@
 
   /** the line on the page of the book */
   function row(units) {
-    const u = units.find(has);
+    const all = units.filter(has), last = MQ.state.get().last, dark = function (x) { return x.sections.some(function (s) { return dataOf(s.id) && of(x, s).state === "dark"; }); };
+    // a friend who waits comes first, then the unit opened last, then the first one with a dark house
+    const u = all.find(function (x) { return waiting(x).length; }) || all.find(function (x) { return last && String(x.id) === String(last.u); }) || all.find(dark) || all[0];
     if (!u) return null;
     const n = waiting(u).length;
     return h("button.hp-review.lamp-row", { "data-act": "village", onclick: function () { MQ.ui.go("unit", { id: u.id }); } }, [h("span", "🏮 " + t("lamp.row", { u: u.id }) + (n ? " · " + t("lamp.waiting", { n: n }) : "")), h("b", t("lamp.row.go"))]);

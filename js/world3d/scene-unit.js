@@ -133,7 +133,7 @@ export function mount(canvas, labelsEl, desc) {
   function hatch(name) {
     if (baby) { baby.el.textContent = name; return; }
     if (nest) { nest.el.remove(); nest.g.traverse((x) => { x.visible = false; }); nest.g.removeFromParent(); nest = null; }
-    const g = pet(cloth, () => ({ x: H0.g.position.x, z: H0.g.position.z, yaw }), (x, z) => S.height(x, z)); tap(g, 0.9, 1.6); rest.add(g); g.userData.cheer(); if (open) engine.register(g);
+    const g = pet(cloth, [0xf0883a, 0x4aa3df, 0xb06ad4, 0xe2557a, 0x2fb5a0, 0xe0b020, 0x6a7fe0, 0xd9653a][(desc.unitId - 1) % 8], () => ({ x: H0.g.position.x, z: H0.g.position.z, yaw }), (x, z) => S.height(x, z)); tap(g, 0.9, 1.6); rest.add(g); g.userData.cheer(); if (open) engine.register(g);
     baby = { g, el: engine.label(g, name, { lift: 1.7, range: 26, cls: "quiet", always: true }) };
   }
   if (desc.pet && !desc.pet.egg) hatch(desc.pet.name);

@@ -51,12 +51,13 @@ MQ.memory = (function () {
   function pet(have, n) { const all = n * GIFTS.length, hatch = all / 2; return { have: have, all: all, hatch: hatch, state: have >= all ? "feast" : have >= hatch ? "dragon" : "egg" }; }
   const petName = function (x) { return typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, 14) : ""; };
 
-  const blank = function () { return { guess: {}, riddle: {}, told: {}, taught: {}, gift: {}, pet: "" }; };
+  const blank = function () { return { guess: {}, riddle: {}, told: {}, taught: {}, gift: {}, pet: {} }; };
   /** saved or imported data: small numbers under lesson numbers, nothing else */
   function clean(src) {
     const out = blank();
     if (!src || typeof src !== "object") return out;
-    out.pet = petName(src.pet);
+    if (typeof src.pet === "string") { if (petName(src.pet)) out.pet[1] = petName(src.pet); }            // the first version had one dragon only
+    else if (src.pet && typeof src.pet === "object") Object.keys(src.pet).forEach(function (u) { const n = petName(src.pet[u]); if (/^\d{1,2}$/.test(u) && n) out.pet[u] = n; });
     Object.keys(out).forEach(function (k) {
       if (k === "pet") return;
       const m = src[k];

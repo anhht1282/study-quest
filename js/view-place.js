@@ -83,7 +83,7 @@
       const bar = sh.card.querySelector(".pet-line"); if (bar) bar.replaceWith(MQ.lamp.petLine(u, bar.tagName === "BUTTON" ? function () { pick("pet"); } : null));
       if (was.state === "egg" && p.state !== "egg") {          // the card steps aside: the young dragon comes to the learner
         const mine = ++picked; V.showCard(sh.card, null); scene.focus("sec:" + news[news.length - 1].sec.id);
-        setTimeout(function () { if (sh.el.isConnected) { scene.hatch(MQ.lamp.called()); MQ.fx.banner("🐲 " + t("pet.hatched"), t("pet.hatched.sub"), "gold"); } }, 2600);
+        setTimeout(function () { if (sh.el.isConnected) { scene.hatch(MQ.lamp.called(u)); MQ.fx.banner("🐲 " + t("pet.hatched"), t("pet.hatched.sub"), "gold"); } }, 2600);
         if (p.state !== "feast") setTimeout(function () { if (mine === picked && sh.el.isConnected) pick("pet"); }, 7500);
       }
       if (was.state !== "feast" && p.state === "feast") { setTimeout(feast, was.state === "egg" ? 6500 : 3000); }
@@ -117,7 +117,7 @@
         const sec = u.sections.find(function (x) { return x.id === id.slice(4); });
         if (sec) kids = lessonCard(sec);
       } else if (id === "hub") kids = hubCard();
-      else if (id === "pet") kids = MQ.lamp.petCard(u, { named: function () { scene.hatch(MQ.lamp.called()); pick("pet"); }, feast: feast });
+      else if (id === "pet") kids = MQ.lamp.petCard(u, { named: function () { scene.hatch(MQ.lamp.called(u)); pick("pet"); }, feast: feast });
       else if (id === "boss") kids = [MQ.unitParts.boss(u)];
       else if (id === "glossary") { const g = MQ.unitParts.glossaryDeck(u); if (g) kids = [g]; }
       else if (id === "mindmap") kids = [MQ.unitParts.mindmap(u)];
@@ -169,7 +169,7 @@
             friend: MQ.lamp.friend(u, sec), gifts: MQ.lamp.on(sec) ? MQ.lamp.shown(sec) : null
           };
         }),
-        pet: !MQ.lamp.has(u) ? null : MQ.lamp.pet(u).state === "egg" ? { egg: MQ.lamp.pet(u).have + "/" + MQ.lamp.pet(u).hatch } : { name: MQ.lamp.called() },
+        pet: !MQ.lamp.has(u) ? null : MQ.lamp.pet(u).state === "egg" ? { egg: MQ.lamp.pet(u).have + "/" + MQ.lamp.pet(u).hatch } : { name: MQ.lamp.called(u) },
         boss: boss, extras: extras, at: seen || p.at ? "sec:" + (seen || p.at) : null,
         ambience: W.ambience(new Date()),
         char: MQ.ui.charOf(d.profile),
