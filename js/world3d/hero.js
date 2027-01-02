@@ -2,6 +2,7 @@
 // jumps, friends at the doors and the dragon at the castle. About 2.6 units tall, looking towards +z, standing on y = 0.
 // Each limb is one mesh with colours in its corners and all share one material: a character costs six draws, a friend two.
 import { THREE } from "./engine.js";
+import { actors, actor } from "./actor.js";
 
 const INK = 0x2a2d38, WHITE = 0xfffaf0, PINK = 0xf3a6ae;
 const S = (r, w) => new THREE.SphereGeometry(r, w || 20, Math.round((w || 20) * 0.7));
@@ -34,6 +35,7 @@ const both = (f) => [-1, 1].flatMap(f);
 const eyes = (y = 0.06, x = 0.25, z = 0.57) => both((k) => [[S(0.095, 12), INK, [k * x, y, z]], [S(0.032, 8), 0xffffff, [k * x + 0.03, y + 0.04, z + 0.085]]]);
 const cheeks = () => both((k) => [[S(0.1, 10), PINK, [k * 0.42, -0.13, 0.46], [0, 0, 0], [1, 0.7, 0.4]]]);
 const snout = (c, w = 0.27) => [[S(w), c, [0, -0.17, 0.52], [0, 0, 0], [1, 0.72, 0.7]], [S(0.075, 10), INK, [0, -0.08, 0.72], [0, 0, 0], [1.2, 0.8, 0.8]]];
+const BLENDER = ["cat", "fox", "panda", "bear", "bunny", "penguin", "dino", "robot"];   // vendor/actors/*.bin (tools/blender/actors.py)
 const KIND = {
   cat: (c) => ({ head: [...both((k) => [[cone(0.26, 0.5, 4), c, [k * 0.38, 0.62, 0], [0, Math.PI / 4, -k * 0.35]], [cone(0.15, 0.32, 4), PINK, [k * 0.37, 0.6, 0.09], [0, Math.PI / 4, -k * 0.35]]]), ...snout(tint(c, 0.75), 0.22), ...[-0.14, 0, 0.14].map((x) => [box(0.07, 0.26, 0.05), shade(c, 0.62), [x, 0.5, 0.43], [-0.75, 0, 0]])], tail: [[ring(0.42, 0.085, 2.6), c, [0, 0.95, -0.62], [0, Math.PI / 2, 0.5]]] }),
   fox: (c) => ({ head: [...both((k) => [[cone(0.27, 0.62, 4), c, [k * 0.4, 0.66, 0], [0, Math.PI / 4, -k * 0.3]], [cone(0.15, 0.36, 4), INK, [k * 0.39, 0.7, 0.08], [0, Math.PI / 4, -k * 0.3]], [S(0.3), WHITE, [k * 0.3, -0.2, 0.36], [0, 0, 0], [1, 0.8, 0.75]]]), ...snout(WHITE, 0.24)], tail: [[S(0.33), c, [0, 0.85, -0.85], [0.9, 0, 0], [1, 2, 1]], [S(0.2), WHITE, [0, 1.25, -1.28], [0.9, 0, 0], [1, 1.4, 1]]] }),
@@ -74,7 +76,17 @@ function parts(ch) {
 const HEAD = 2.12, HIP = 0.6, ARM = [0.6, 1.36];
 
 /** the learner's character: { g, step(dt, speed), wave(seconds), cheer() }; step() is called at every picture */
-export function hero(ch, m) {
+export function hero(ch, m) { return lively(ch, simpleHero(ch, m), m, true); }
+/** the furry character from Blender takes the place of the simple figure as soon as it is loaded (js/world3d/actor.js) */
+function lively(ch, old, m, near) {
+  if (!BLENDER.includes(ch.animal)) return old; const g = new THREE.Group(), low = Math.min(window.innerWidth, window.innerHeight) < 700; let now = null; old.g.visible = false; g.add(old.g);
+  actors(ch.animal).then((all) => {
+    if (!all[ch.animal]) { old.g.visible = true; now = old; return; }
+    const wear = ch.acc && WEAR[ch.acc] ? join(WEAR[ch.acc](), m) : null; now = actor(ch, { near, low, bagged: near, wear }); g.remove(old.g); g.add(under(0.95), now.g); now.step(0.016, 0);
+  });
+  return { g, wave(s) { if (now) now.wave(s); }, cheer() { if (now) now.cheer(); }, step(dt, v) { if (now) now.step(dt, v); } };
+}
+function simpleHero(ch, m) {
   const p = parts(ch), g = new THREE.Group(), all = new THREE.Group(); g.add(under(1.1), all);
   all.add(join(p.body.concat(p.pack), m));
   const head = join(p.head, m), tail = p.tail.length ? join(p.tail, m) : new THREE.Group(); head.position.y = HEAD; all.add(head, tail);
@@ -96,6 +108,10 @@ export function hero(ch, m) {
 
 /** somebody who stays at one place and waves: { g, tick(t), hello } (hello = true: waves both faster and higher) */
 export function friend(ch, m, seed) {
+  if (BLENDER.includes(ch.animal)) {                          // waves now and then; hello: waves at once and hops
+    const a = lively(Object.assign({ seed }, ch), simpleHero(ch, m), m, false); a.g.scale.setScalar(0.86); let last = null, next = 2 + seed * 1.3, was = false;
+    const f = { g: a.g, hello: false, tick(t) { const dt = last === null ? 0.016 : Math.min(0.1, t - last); last = t; if (f.hello && !was) a.cheer(); was = f.hello; if (f.hello) a.wave(0.5); else if ((next -= dt) < 0) { next = 6 + (seed * 2.7) % 5; a.wave(2.2); } a.step(dt, 0); } }; return f;
+  }
   const p = parts(ch), g = new THREE.Group(), all = new THREE.Group(), L = p.leg, A = p.arm, off = (list, x, y, r) => list.map(([a, c, q = [0, 0, 0], e = [0, 0, 0], s]) => { const v = new THREE.Vector3(...q).applyEuler(new THREE.Euler(0, 0, r || 0)); return [a, c, [v.x + x, v.y + y, v.z], [e[0], e[1], e[2] + (r || 0)], s]; });
   all.add(join([...p.body, ...p.tail, ...off(p.head, 0, HEAD), ...off(L, -0.27, HIP), ...off(L, 0.27, HIP), ...off(A, -ARM[0], ARM[1], -0.32)], m));
   const arm = join(A, m); arm.position.set(ARM[0], ARM[1], 0); all.add(arm); g.add(under(1), all); g.scale.setScalar(0.86);

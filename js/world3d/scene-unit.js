@@ -155,7 +155,7 @@ export function mount(canvas, labelsEl, desc) {
   const mark = (id) => { Object.keys(things).forEach((k) => { if (things[k].el) things[k].el.classList.toggle("on", k === id); }); };
   /** where the camera looks from; card: on a phone the card covers the lower half */
   const viewOf = (id, card) => {
-    const p = things[id].g.getWorldPosition(new THREE.Vector3()), h = id === "hub", phone = canvas.clientWidth < 720, d = h ? (phone ? 26 : 15) : phone && !card ? 17 : 14, drop = phone && card ? d * 0.33 : 0, out = Math.atan2(p.x, p.z);
+    const p = things[id].g.getWorldPosition(new THREE.Vector3()), h = id === "hub", phone = canvas.clientWidth < 720, d = h ? (phone ? 26 : 15) : phone && !card ? 16 : 12.5, drop = phone && card ? d * 0.33 : 0, out = Math.atan2(p.x, p.z);
     return { x: p.x, y: (h ? 2.6 : 2) - drop, z: p.z, drop, dist: d, polar: !h && Math.hypot(p.x, p.z) > 12 ? 0.86 : phone ? 1.0 : h ? 1.2 : 1.12, azimuth: h ? 0 : Math.hypot(p.x, p.z) > 12 ? out + Math.PI : out };
   };
 
