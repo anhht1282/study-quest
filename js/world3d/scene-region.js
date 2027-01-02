@@ -5,8 +5,8 @@
 //         sites: [{ id, kind, label }], secrets: [{ id, type, unit, strandUnits, ready, opened, isNew, color, emoji }],
 //         events: [{ type, unit, id, to }], ambience, avatarSvg, onPick(id|null), onEvent(e), onEventsDone(), onLost() }
 import { createEngine, THREE } from "./engine.js";
-import { beam, svgSprite, burst, resetKit } from "./kit.js";
-import { shape, ground, sky, sea, woods, boulders, square, rock, oldTree, SEA } from "./nature.js";
+import { svgSprite, burst, resetKit } from "./kit.js";
+import { shape, ground, sky, sea, woods, boulders, square, rock, oldTree, glowRing, SEA } from "./nature.js";
 import { thing, fit } from "./things.js";
 import * as P from "./places.js";
 import { theme } from "./themes.js";
@@ -28,7 +28,7 @@ export function mount(canvas, labelsEl, desc) {
   engine.cam.floor = (x, z) => S.height(x, z) + 1.6;
   const u = sky(engine, desc.ambience.time, low);
   engine.add(ground(S, { low, tone: th.tone })); sea(engine, S, u);
-  woods(engine, S, { count: Math.round((low ? 150 : 270) * th.woods), seed: 41 + th.seed, colours: th.leaves, conifers: th.conifers });
+  woods(engine, S, { count: Math.round((low ? 115 : 250) * th.woods), seed: 41 + th.seed, colours: th.leaves, conifers: th.conifers });
   const ready = engine.open(), rest = new THREE.Group();     // first the land; then everything that stands on it (rest), then the things of the units
   boulders({ add: (o) => rest.add(o) }, S, low ? 40 : 80);
 
@@ -47,7 +47,7 @@ export function mount(canvas, labelsEl, desc) {
     const css = "#" + ("000000" + n.color.toString(16)).slice(-6), flag = P.flag(css, 3.2), birds = P.gulls(6.2, 3.2, n.unitId), show = P.balloon(css, n.unitId), lamps = P.lanterns(SQ * 0.9), fog = P.mist(SQ * 0.95, dark ? 0.55 : 1, n.unitId);
     flag.position.set(SQ * 0.62, 0.2, -SQ * 0.62); show.position.set(-1.6, 7.6, -1.4); lamps.position.y = 0.05; g.add(paved.clone(), flag, birds, show, lamps, fog); hit(g, n.id, SQ, 4.6); rest.add(g);
     const el = engine.label(g, n.label, { lift: 6.2, range: 46, cls: n.next ? "next" : "", always: !!n.next, short: String(n.unitId) });
-    if (n.next) { const b = beam(0xffe27a, 15); g.add(b); }
+    if (n.next) { const b = glowRing(SQ * 1.25); b.position.y = 0.34; g.add(b); }
     let level = -1; const node = nodes[n.id] = { g, el, n };
     /** 0 mist · 1 clear · 2 lanterns · 3 flag and birds · 4 a balloon in the unit's colour */
     node.setLevel = (k, animate) => {

@@ -7,9 +7,10 @@
 //         extras: [{ id, kind: "glossary" | "mindmap" | "project" | "exams", label, board }],
 //         ambience, char: { animal, color, acc }, onPick(id|null), onLost() }
 import { createEngine, THREE } from "./engine.js";
-import { beam, resetKit } from "./kit.js";
+import { resetKit } from "./kit.js";
+import { meadow, bushes } from "./flora.js";
 import { hero, friend, dragon, skin } from "./hero.js";
-import { shape, ground, sky, sea, woods, boulders, square, oldTree, SEA } from "./nature.js";
+import { shape, ground, sky, sea, woods, boulders, square, oldTree, glowRing, SEA } from "./nature.js";
 import { thing, fit } from "./things.js";
 import * as P from "./places.js";
 import { lot } from "./lots.js";
@@ -20,6 +21,7 @@ import { theme } from "./themes.js";
 import { yacht } from "../film3d/m8-14-1.js";
 
 const ROAD = 12.4, HOUSES = 9.3, REAR = 15.8;            // distances from the middle
+const BODY = 0.52, FRIEND = 0.46;                       // people: about 1.5 high, a door is 1.2 to 1.5
 const rad = (deg) => deg * Math.PI / 180;
 const spot = (deg, r) => [Math.sin(rad(deg)) * r, Math.cos(rad(deg)) * r];   // 0° = the front (towards the visitor)
 
@@ -43,7 +45,10 @@ export function mount(canvas, labelsEl, desc) {
   const rest = new THREE.Group(); boulders({ add: (o) => rest.add(o) }, S, low ? 30 : 60, 5 + desc.unitId);   // rest: what stands on the land; it comes after the first picture
   // no trees between the camera and somebody who stands at a door (seen from outside) or at the castle (seen from the middle)
   const view = (x, z) => { const a = Math.atan2(x, z), r = Math.hypot(x, z), off = (b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) * r; return r > ROAD && r < 24 && desc.stations.some((s, i) => off(rad(deg(i))) < 3.4) || !!desc.boss && r < 15 && r > 3 && off(rad(140)) < 3; };
-  woods(engine, S, { count: Math.round((low ? 80 : 130) * th.woods), seed: 60 + desc.unitId, colours: th.leaves, conifers: th.conifers, reach: 32, free: view });
+  woods(engine, S, { count: Math.round((low ? 80 : 130) * th.woods), seed: 60 + desc.unitId, colours: th.leaves, conifers: th.conifers, reach: 32, free: view, size: 1.3 });
+  const clear = (x, z) => !desc.stations.some((s, i) => { const p = spot(deg(i), HOUSES); return Math.hypot(x - p[0], z - p[1]) < 2.1; }) && Math.hypot(x - 3.3, z + 0.4) > 3.4;
+  meadow(engine, S, { count: low ? 900 : 2200, flowers: low ? 110 : 260, reach: 21, seed: desc.unitId, free: clear, grass: th.leaves ? (th.tone || {}).grass : null });
+  bushes(engine, desc.stations.flatMap((s, i) => [[-1.95, -0.75, 0.34], [-1.9, -0.1, 0.26], [1.95, -0.6, 0.32]].map(([x, z, k]) => { const a = rad(deg(i)), p = spot(deg(i), HOUSES), X = p[0] + Math.cos(a) * x + Math.sin(a) * z, Z = p[1] - Math.sin(a) * x + Math.cos(a) * z; return [X, S.height(X, Z), Z, k]; })));
   for (let i = 0; i < 2; i++) {
     const b = new THREE.Group(), h = new THREE.Group(); yacht(h, desc.unitId + i); b.add(fit(h, 3, 4)); b.traverse((m) => { m.castShadow = false; });
     b.userData.tick = (t) => { const s = i ? -1 : 1, a = t / (60 + 20 * i) * s + i * 2.6, r = 36 + 7 * i; b.position.set(Math.cos(a) * r, SEA - 0.2 + 0.05 * Math.sin(t * 1.1 + i), Math.sin(a) * r); b.rotation.set(0.03 * Math.sin(t * 0.9 + i), -a - s * Math.PI / 2, 0); };
@@ -61,7 +66,7 @@ export function mount(canvas, labelsEl, desc) {
   // ---- the lessons: houses along the road, the first on the left ----
   desc.stations.forEach((s, i) => {
     const g = place(lot(desc.book, s.sign, i, desc.color, s), s.id, deg(i), HOUSES, s.label, { cls: (s.next ? "next" : "") + " quiet", always: !!s.next, out: true });
-    if (s.next) { const b = beam(0xffe27a, 11); g.add(b); }
+    if (s.next) { const b = glowRing(1.0); b.position.set(0, 0.06, ROAD - HOUSES + 0.5); g.add(b); }
     if (s.lamp != null) { const l = P.silk(s.lamp, g.children[0].userData.panes); g.add(l); lamps[s.id] = l.userData.light; }
     if (s.gifts != null) { gifts[s.id] = presents(cloth, s.gifts); g.add(gifts[s.id]); }
   });
@@ -81,19 +86,20 @@ export function mount(canvas, labelsEl, desc) {
   // ---- people: the learner's character, a friend at every door, the dragon at the castle ----
   const here = desc.stations.findIndex((s) => desc.at ? s.id === desc.at : s.next), me = desc.char || { animal: "fox", color: "#f28c38" }, DOOR = ROAD + 0.5, SIDE = -0.02;             // in front of the door: the number on the sign stays free
   const friends = desc.stations.map((s, i) => {
-    const f = friend(s.friend, cloth, i), a = rad(deg(i)) - 0.25, r = HOUSES + 2.4;
-    f.g.position.set(Math.sin(a) * r, S.height(Math.sin(a) * r, Math.cos(a) * r), Math.cos(a) * r); f.g.rotation.y = a + 0.25; f.g.userData.tick = f.tick; rest.add(f.g);
+    const f = friend(s.friend, cloth, i), a = rad(deg(i)) - 0.13, r = HOUSES + 2.2;
+    f.g.position.set(Math.sin(a) * r, S.height(Math.sin(a) * r, Math.cos(a) * r), Math.cos(a) * r); f.g.rotation.y = a + 0.13; f.g.scale.setScalar(FRIEND); f.g.userData.tick = f.tick; rest.add(f.g);
     if (s.lamp != null) {                                    // a friend with a question waves until it is answered; a tap on the friend is a tap on the house
       const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 3, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1.5; f.g.add(hit); engine.pickable(hit, s.id);
-      const q = engine.label(f.g, s.ask ? "?" : "💬", { lift: s.friend.acc === "none" ? 3.5 : 4.1, range: 90, cls: "ask" + (s.ask ? "" : s.teach ? " teach" : " off"), always: true });
+      const q = engine.label(f.g, s.ask ? "?" : "💬", { lift: s.friend.acc === "none" ? 1.75 : 2.05, range: 90, cls: "ask" + (s.ask ? "" : s.teach ? " teach" : " off"), always: true });
       asks[s.id] = (on, teach) => { q.textContent = on ? "?" : "💬"; q.classList.toggle("teach", !on && !!teach); q.classList.toggle("off", !on && !teach); };
     }
     return f;
   });
-  if (desc.boss) { const d = dragon(cloth, desc.boss.state === "locked"), q = spot(125, REAR - 1.2); d.position.set(q[0], S.height(q[0], q[1]), q[1]); d.rotation.y = rad(125) + Math.PI + 0.3; rest.add(d); }
+  if (desc.boss) { const d = dragon(cloth, desc.boss.state === "locked"), q = spot(125, REAR - 1.2); d.position.set(q[0], S.height(q[0], q[1]), q[1]); d.rotation.y = rad(125) + Math.PI + 0.3; d.scale.setScalar(0.72); rest.add(d); }
 
   // The way: along the ring road, by angle; at both ends a few steps to or from the door.
-  const H0 = hero(me, cloth), SPEED = 5.2, say = engine.label(H0.g, "", { lift: -0.7, range: 90, cls: "say off", always: true });
+  const H0 = hero(me, cloth), SPEED = 4.2, say = engine.label(H0.g, "", { lift: -1.0, range: 90, cls: "say off", always: true });
+  H0.g.scale.setScalar(BODY);
   const at = { a: rad(deg(Math.max(0, here))) - (here > 0 ? rad(deg(1) - deg(0)) : 0.75), r: ROAD }; let walk = null, yaw = 0, follow = null, tour = null, site = false;
   const stand = () => { const x = Math.sin(at.a) * at.r, z = Math.cos(at.a) * at.r; H0.g.position.set(x, S.height(x, z), z); };
   const stopOf = (id) => { const i = desc.stations.findIndex((s) => s.id === id); if (i >= 0) return { i, a: rad(deg(i)) + SIDE, r: DOOR }; const k = desc.extras.findIndex((x) => x.id === id); return desc.boss && id === desc.boss.id ? { i: -1, a: rad(140), r: ROAD } : k >= 0 ? { i: -1, a: rad(rear[k % 4]), r: ROAD } : null; };
@@ -113,7 +119,7 @@ export function mount(canvas, labelsEl, desc) {
       if (w.d < w.out) at.r = w.r0 + (ROAD - w.r0) * w.d / w.out;
       else if (w.d < w.out + w.arc) { at.r = ROAD; at.a = w.a0 + w.da * (w.d - w.out) / w.arc; }
       else { at.a = w.a0 + w.da; at.r = ROAD + (w.s.r - ROAD) * Math.min(1, (w.d - w.out - w.arc) / Math.max(0.01, w.long - w.out - w.arc)); }
-      stand(); const dx = H0.g.position.x - x, dz = H0.g.position.z - z; if (dx || dz) turn(Math.atan2(dx, dz), dt, 10); H0.step(dt, w.v);
+      stand(); const dx = H0.g.position.x - x, dz = H0.g.position.z - z; if (dx || dz) turn(Math.atan2(dx, dz), dt, 10); H0.step(dt, w.v * 1.35);
       if (w.d >= w.long - 0.001) { walk = null; at.a = w.s.a; if (w.s.i >= 0) { friends[w.s.i].hello = true; setTimeout(() => { friends[w.s.i].hello = false; }, 2600); } H0.cheer(); w.done(true); }
     } else { turn(at.a + (site ? Math.PI : 0), dt, 6); H0.step(dt, 0); }                             // at rest: towards the visitor
     if (follow) {                                                             // the camera goes along until the learner takes it
@@ -129,7 +135,7 @@ export function mount(canvas, labelsEl, desc) {
   // ---- the dragon egg on the grass in the middle, later the young dragon that flies along ----
   let nest = null, baby = null, open = false;           // open: what is added now must tell the engine that it moves
   const tap = (o, r, y) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y, 8), new THREE.MeshBasicMaterial({ visible: false })); c.position.y = y / 2; o.add(c); engine.pickable(c, "pet"); };
-  if (desc.pet && desc.pet.egg) { const q = spot(20, 5.6), g = egg(cloth); g.position.set(q[0], S.height(q[0], q[1]), q[1]); tap(g, 1.2, 2.4); rest.add(g); nest = { g, el: engine.label(g, "🥚 " + desc.pet.egg, { lift: 2.7, range: 90, cls: "site", always: true }) }; }
+  if (desc.pet && desc.pet.egg) { const q = spot(20, 5.6), g = egg(cloth); g.scale.setScalar(0.62); g.position.set(q[0], S.height(q[0], q[1]), q[1]); tap(g, 1.2, 2.4); rest.add(g); nest = { g, el: engine.label(g, "🥚 " + desc.pet.egg, { lift: 1.75, range: 90, cls: "site", always: true }) }; }
   function hatch(name) {
     if (baby) { baby.el.textContent = name; return; }
     if (nest) { nest.el.remove(); nest.g.traverse((x) => { x.visible = false; }); nest.g.removeFromParent(); nest = null; }

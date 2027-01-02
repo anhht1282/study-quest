@@ -2,8 +2,8 @@
 // of its units. Tap an island to look at it, then fly in. The labels carry the real names of the books.
 // desc: { lands: [{ id, label, started, current }], ambience, avatarSvg, onPick(id|null), onLost() }
 import { createEngine, THREE } from "./engine.js";
-import { beam, svgSprite, resetKit } from "./kit.js";
-import { isles, ground, sky, sea, woods, square, SEA } from "./nature.js";
+import { svgSprite, resetKit } from "./kit.js";
+import { isles, ground, sky, sea, woods, square, glowRing, SEA } from "./nature.js";
 import { thing, fit } from "./things.js";
 import * as P from "./places.js";
 import { theme, ISLANDS } from "./themes.js";
@@ -32,7 +32,7 @@ export function mount(canvas, labelsEl, desc) {
   const lands = {};
   desc.lands.forEach((l, i) => {
     const a = list[i], th = theme(l.id), g = new THREE.Group(); g.position.set(a.x, 0, a.z); rest.add(g);
-    woods(engine, S.one[i], { count: Math.round((low ? 34 : 60) * th.woods), seed: 7 + i, colours: th.leaves, conifers: th.conifers, at: [a.x, a.z], edge: 2.2, size: 0.62, reach: RADIUS * 1.3 });
+    woods(engine, S.one[i], { count: Math.round((low ? 25 : 56) * th.woods), seed: 7 + i, colours: th.leaves, conifers: th.conifers, at: [a.x, a.z], edge: 2.2, size: 0.62, reach: RADIUS * 1.3 });
     const body = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS * 0.95, RADIUS, 5, 16), new THREE.MeshBasicMaterial({ visible: false })); body.position.y = 1.4; g.add(body); engine.pickable(body, l.id);
     const birds = P.gulls(5.5, 3.6, i); g.add(birds);
     a.things.forEach(([unit, x, z, h]) => {
@@ -41,7 +41,7 @@ export function mount(canvas, labelsEl, desc) {
     });
     if (!l.started) { const m = P.mist(RADIUS * 0.72, dark ? 0.55 : 1, i); m.position.y = 0.6; m.userData.optional = true; g.add(m); }   // an island not yet visited lies in thin mist
     if (l.current) {
-      const b = beam(0xffe27a, 16); g.add(b);
+      const b = glowRing(3.4); b.position.y = 0.5; g.add(b);
       if (desc.avatarSvg) { const av = svgSprite(desc.avatarSvg, 2.6); av.position.set(0, 6.6, 0); g.add(av); }
     }
     lands[l.id] = { g, el: engine.label(g, l.label, { lift: l.current ? 8.6 : 6.4, always: true, cls: "land" + (l.current ? " next" : "") }) };

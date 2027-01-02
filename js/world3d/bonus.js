@@ -7,13 +7,14 @@ const S = (r, w = 10) => new THREE.SphereGeometry(r, w, Math.round(w * 0.7)), cy
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
 const PETAL = [0xe8432c, 0xffc83d, 0xf06595, 0x9b6bde, 0xffffff];
 
+const SIZE = { 1: 1, 2: 0.6, 4: 0.55, 8: 1 };                // flowers and tree as they are, pinwheel and balloons for small hands
 const MAKE = {
   /** 1: the lanterns were lit: flower beds on both sides of the house */
   1: (m) => {
     const p = [];
     [-1, 1].forEach((k) => { for (let i = 0; i < 9; i++) {
-      const x = k * (1.95 + 0.4 * rnd(i + k)), z = 1.0 - i * 0.24, h = 0.3 + 0.22 * rnd(i * 3 + k), c = PETAL[(i + (k > 0 ? 2 : 0)) % 5];
-      p.push([cyl(0.02, 0.025, h, 5), 0x3f8f3a, [x, h / 2, z]], [S(0.14, 8), c, [x, h, z], [0, 0, 0], [1, 0.55, 1]], [S(0.06, 6), 0xf2b705, [x, h + 0.07, z]], [S(0.15, 7), 0x4fa548, [x, 0.06, z], [0, 0, 0], [1, 0.6, 1]]);
+      const x = k * (1.72 + 0.34 * rnd(i + k)), z = 1.0 - i * 0.24, h = 0.16 + 0.14 * rnd(i * 3 + k), c = PETAL[(i + (k > 0 ? 2 : 0)) % 5];
+      p.push([cyl(0.02, 0.025, h, 5), 0x3f8f3a, [x, h / 2, z]], [S(0.085, 8), c, [x, h, z], [0, 0, 0], [1, 0.55, 1]], [S(0.035, 6), 0xf2b705, [x, h + 0.04, z]], [S(0.1, 7), 0x3f7d35, [x, 0.04, z], [0, 0, 0], [1, 0.6, 1]]);
     } });
     return join(p, m);
   },
@@ -41,7 +42,7 @@ const MAKE = {
 export function presents(m, bits) {
   const g = new THREE.Group(), have = {};
   g.userData.give = (bit, pop) => {
-    if (have[bit] || !MAKE[bit]) return null; const o = have[bit] = new THREE.Group(); o.add(MAKE[bit](m)); o.traverse((x) => { if (x.isMesh) x.castShadow = true; }); g.add(o);
+    if (have[bit] || !MAKE[bit]) return null; const o = have[bit] = new THREE.Group(); const made = MAKE[bit](m); made.scale.setScalar(SIZE[bit]); o.add(made); o.traverse((x) => { if (x.isMesh) x.castShadow = true; }); g.add(o);
     if (!pop) return o; let t0 = null, grown = false; o.scale.setScalar(0.001);
     o.userData.tick = (t) => { if (grown) return; if (t0 === null) t0 = t; const k = Math.min(1, (t - t0) / 0.9), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); o.scale.setScalar(Math.max(0.001, e)); grown = k === 1; };
     return o;
@@ -63,10 +64,10 @@ export function egg(m) {
 
 /** the young dragon: flies a little behind the learner's character. lead(): { x, z, y, yaw, go } */
 export function pet(m, colour, lead, ground) {
-  const g = new THREE.Group(), d = dragon(m, false, colour), at = { x: 0, z: 0, yaw: 0, set: false }; d.scale.setScalar(0.4); g.add(d);
+  const g = new THREE.Group(), d = dragon(m, false, colour), at = { x: 0, z: 0, yaw: 0, set: false }; d.scale.setScalar(0.25); g.add(d);
   let joy = 0; g.userData.cheer = () => { joy = 2.5; };
   g.userData.tick = (t, dt) => {
-    const l = lead(), side = l.yaw - 1.9, tx = l.x + 1.75 * Math.sin(side), tz = l.z + 1.75 * Math.cos(side), k = at.set ? Math.min(1, dt * 3.4) : 1;
+    const l = lead(), side = l.yaw - 1.9, tx = l.x + 1.15 * Math.sin(side), tz = l.z + 1.15 * Math.cos(side), k = at.set ? Math.min(1, dt * 3.4) : 1;
     const dx = tx - at.x, dz = tz - at.z; at.x += dx * k; at.z += dz * k; at.set = true; joy = Math.max(0, joy - dt);
     const moving = Math.hypot(dx, dz) > 0.4, want = moving ? Math.atan2(dx, dz) : l.yaw, turn = Math.atan2(Math.sin(want - at.yaw), Math.cos(want - at.yaw)); at.yaw += turn * Math.min(1, dt * 6);
     g.position.set(at.x, ground(at.x, at.z) + 0.55 + 0.14 * Math.sin(t * 2.6) + (joy ? 0.9 * Math.sin(Math.min(1, joy) * 1.57) : 0), at.z); g.rotation.y = at.yaw + (joy ? joy * 5.03 : 0);

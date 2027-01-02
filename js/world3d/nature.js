@@ -2,7 +2,7 @@
 // Everything is made in code. Heights: land about 0, sea level SEA. The patterns of the materials come from film3d/core.js.
 import { THREE } from "./engine.js";
 import { real, LOOKS, NOISE, rng } from "../film3d/core.js";
-import { broadleaf } from "../film3d/watercycle.js";
+import { plant, wind, leaves, limbs, bark } from "./flora.js";
 
 export const SEA = -1.2;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, p) => a + (b - a) * p, sm = (a, b, x) => { const p = clamp((x - a) / (b - a)); return p * p * (3 - 2 * p); };
@@ -46,8 +46,16 @@ export function isles(list) {
   return { one, road: [], squares: [], R: 30, near: () => 99, shore: (x, z) => best(x, z).shore(x, z), height: (x, z) => best(x, z).height(x, z), tone: (x, z) => best(x, z).L.tone };
 }
 
-LOOKS.mapLand = `float n = fbm(q * .9), f = vn(q * 7.), g = vn(q * 21.); hgt = .10 * n + .035 * f + .012 * g; tint = vec3(.70 + .45 * n) * (.80 + .36 * f) * (.90 + .2 * g);`;
-LOOKS.mapLeaf = `float n = vn(q * 9.), m = vn(q * 23.); hgt = .05 * n + .03 * m; tint = mix(vec3(.42, .48, .34), vec3(1.35, 1.3, .95), clamp(n * .7 + m * .5 - .1, 0., 1.));`;
+LOOKS.mapLand = `float n = fbm(q * .9), f = vn(q * 7.), g = vn(q * 21.); float e = length(fwidth(q)), e1 = 1. - smoothstep(.05, .16, e), e2 = 1. - smoothstep(.015, .05, e); f = mix(.5, f, e1); g = mix(.5, g, e2); hgt = .07 * n + .018 * f + .008 * g; tint = vec3(.74 + .38 * n) * (.84 + .3 * f) * (.90 + .2 * g);`;
+// walls and roofs: the alpha of the vertex colour says which (places.js, build): 9 bricks, 8 roof tiles, 7 boards, 6 plaster, 5 stone blocks, 4 slates
+LOOKS.mapWall = `float K = floor(vColor.a * 10. + .5), n = fbm(q * 1.6), f = vn(q * 16.); hgt = .008 * n + .005 * f; tint = vec3(.84 + .24 * n) * (.93 + .12 * f);
+  vec3 N = abs(normalize(cross(dFdx(q), dFdy(q)) + 1e-9)); float sl = max(.35, length(N.xz)), U = N.z > N.x ? q.x : q.z, V = q.y / sl; if (N.y > .93) { U = q.x; V = q.z; }
+  float w = length(fwidth(q)); vec2 b, c, id; float h, show;
+  if (K == 9.) { b = vec2(U / .22, V / .078); b.x += .5 * mod(floor(b.y), 2.); c = fract(b); id = floor(b); h = vn(vec3(id * 3.7, 1.)); show = 1. - smoothstep(.02, .05, w); float m = smoothstep(.0, .07, min(c.x, 1. - c.x)) * smoothstep(.0, .14, min(c.y, 1. - c.y)); tint *= mix(vec3(.96), mix(vec3(1.25, 1.55, 1.7), vec3(.72 + .55 * h, .74 + .48 * h, .76 + .44 * h), m), show); hgt += .012 * m * show; }
+  else if (K == 8. || K == 4.) { b = K == 8. ? vec2(U / .15, V / .13) : vec2(U / .19, V / .115); b.x += .5 * mod(floor(b.y), 2.); c = fract(b); id = floor(b); h = vn(vec3(id * 2.9, 7.)); show = 1. - smoothstep(.03, .08, w); float e = abs(c.x - .5) * 2.; tint *= mix(vec3(.9), vec3((.50 + .62 * smoothstep(.0, .3, c.y)) * (.74 + .5 * h) * (1. - .5 * smoothstep(.82, 1., e))), show); hgt += show * (.028 * (1. - c.y) + (K == 8. ? .016 * sqrt(max(0., 1. - e * e)) : .004 * h)); }
+  else if (K == 7.) { b = vec2(U / .14, V); c = fract(b); h = vn(vec3(floor(b.x) * 5.1, 2., 3.)); show = 1. - smoothstep(.02, .06, w); float g = fbm(vec3(U * 26., V * 2.2, h * 9.)); tint *= mix(vec3(.95), vec3((.78 + .3 * h) * (.78 + .44 * g) * (.55 + .45 * smoothstep(.0, .09, min(c.x, 1. - c.x)))), show); hgt += show * (.006 * g - .012 * (1. - smoothstep(.0, .09, min(c.x, 1. - c.x)))); }
+  else if (K == 6.) { tint *= (.86 + .2 * n) * mix(.80, 1., smoothstep(.28, .8, q.y + .3 * n)); hgt += .004 * vn(q * 40.) * (1. - smoothstep(.01, .03, w)); }
+  else if (K == 5.) { b = vec2(U / .40, V / .19); b.x += .5 * mod(floor(b.y), 2.) + .12 * sin(floor(b.y) * 5.); c = fract(b); id = floor(b); h = vn(vec3(id * 4.3, 3.)); show = 1. - smoothstep(.04, .10, w); float m = smoothstep(.0, .06, min(c.x, 1. - c.x)) * smoothstep(.0, .11, min(c.y, 1. - c.y)); tint *= mix(vec3(.95), mix(vec3(.62), vec3(.80 + .42 * h), m), show); hgt += .02 * m * show; }`;
 LOOKS.mapStone = `float n = fbm(q * 1.6), f = vn(q * 16.); hgt = .02 * n + .012 * f; tint = vec3(.68 + .5 * n) * (.86 + .24 * f);`;
 
 /** the ground: a fine grid with a painted map (sand, meadow, rock, snow, road) */
@@ -107,31 +115,15 @@ export function sea(engine, S, u) {
   o.position.y = SEA; o.renderOrder = 1; engine.add(o); return o;
 }
 
-/** a fir: skirts of drooping branches, dark inside and lighter at the tips */
-function fir() {
-  const P = [], C = [], q = rng(77), v = (r, a, y, c) => { P.push(Math.cos(a) * r, y, Math.sin(a) * r); C.push(...c); }, IN = [0.018, 0.045, 0.022], OUT = [0.09, 0.19, 0.075], BARK = [0.10, 0.062, 0.038];
-  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, b = a + Math.PI / 3; v(0.034, a, -0.02, BARK); v(0.026, a, 0.3, BARK); v(0.034, b, -0.02, BARK); v(0.034, b, -0.02, BARK); v(0.026, a, 0.3, BARK); v(0.026, b, 0.3, BARK); }
-  for (let k = 0; k < 9; k++) {
-    const p = k / 8, r = 0.235 * Math.pow(1 - p, 0.85) + 0.022, y = 0.17 + 0.80 * p, h = 0.17 - 0.05 * p, n = 11 - Math.floor(p * 4), t = q() * 6;
-    for (let i = 0; i < n; i++) { const a = t + (i + 0.3 * q()) * 6.2832 / n, w = 6.2832 / n * 0.56, R = r * (0.86 + 0.28 * q()), d = y - 0.035 - 0.03 * q(); // one branch: a roof of two faces, closed below
-      v(0.01, a, y + h, IN); v(R * 0.72, a - w, d - 0.012, OUT); v(R, a, d, OUT); v(0.01, a, y + h, IN); v(R, a, d, OUT); v(R * 0.72, a + w, d - 0.012, OUT); v(0.02, a, y + 0.02, IN); v(R, a, d, IN); v(R * 0.72, a - w, d - 0.012, IN); v(0.02, a, y + 0.02, IN); v(R * 0.72, a + w, d - 0.012, IN); v(R, a, d, IN); }
-  }
-  const G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); G.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); G.computeVertexNormals(); return G;
-}
-/** leaves without their green, so that a tree can take any colour (autumn, blossom) */
-function pale(G) { const c = G.attributes.color; for (let i = 0; i < c.count; i++) { const r = c.getX(i), g = c.getY(i), b = c.getZ(i); if (g > r && g > b) { const v = Math.min(1, 0.35 + 2.6 * g); c.setXYZ(i, v, v, v); } } }
 /** woods: leafy trees on the meadows, conifers towards the mountains, small bushes */
 export function woods(engine, S, { count = 260, seed = 41, leaf = "#ffffff", colours = null, conifers = 0, at = [0, 0], edge = 5.2, size = 1, reach = S.R + 20, free = null } = {}) {
-  const R = rng(seed * 7919 + 11), A = [], B = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), Sc = new THREE.Vector3();
+  const R = rng(seed * 7919 + 11), A = [], B = [];
   for (let k = 0; k < count * 14 && A.length + B.length < count; k++) {
     const a = R() * 6.2832, r = Math.sqrt(R()) * reach, x = at[0] + Math.cos(a) * r, z = at[1] + Math.sin(a) * r, d = S.shore(x, z); if (free && free(x, z)) continue; if (d < edge || S.near(x, z) < 2.3 || S.squares.some((q) => Math.hypot(x - q[0], z - q[1]) < q[2] + 1.5 * size)) continue;
     const grove = noise(x * 0.14 + 5, z * 0.14 + 2), h = S.height(x, z); if (grove < 0.42 + 0.2 * R() || h > 5.6) continue; if (A.concat(B).some((q) => Math.hypot(q[0] - x, q[2] - z) < 1.15 * size)) continue;
     (h > 1.5 || noise(x * 0.09 + 3, z * 0.09) > 0.60 - conifers ? B : A).push([x, h - 0.05, z, (1.9 + 1.5 * R()) * size, R() * 6.28]);
   }
-  const m = () => real("mapLeaf", leaf, { vertexColors: true, roughness: 0.85, side: THREE.DoubleSide });
-  for (const [L, G] of [[A, broadleaf(1)], [B, fir()]]) { if (!L.length) continue; G.computeBoundingBox(); const H = G.boundingBox.max.y, o = new THREE.InstancedMesh(G, m(), L.length), C = new THREE.Color(), q = rng(9), own = colours && L === A; if (own) pale(G);
-    L.forEach((t, i) => { const s = t[3] / H * (1); M.compose(P.set(t[0], t[1], t[2]), Q.setFromAxisAngle(Y, t[4]), Sc.set(s * (0.9 + 0.2 * q()), s, s * (0.9 + 0.2 * q()))); o.setMatrixAt(i, M); if (own) o.setColorAt(i, C.set(colours[Math.floor(q() * colours.length)]).multiplyScalar(0.8 + 0.4 * q())); else o.setColorAt(i, C.setHSL(0.23 + 0.06 * q(), 0.10 + 0.25 * q(), 0.62 + 0.25 * q())); });
-    o.castShadow = o.receiveShadow = true; o.computeBoundingSphere(); engine.add(o); }
+  plant(engine, A, "leafy", { colours, tint: leaf }); plant(engine, B, "fir", { tint: leaf }); engine.add(wind());
 }
 
 /** boulders on the beach and at the foot of the mountains */
@@ -146,14 +138,18 @@ const stoneGeo = (seed = 0) => { const G = new THREE.IcosahedronGeometry(1, 5), 
 /** one big rock in the sea */
 export function rock(x, y, z, s) { const o = new THREE.Mesh(stoneGeo(3), real("mapStone", "#8f877c", { roughness: 0.9 })); o.position.set(x, y, z); o.scale.set(s, s * 0.55, s * 0.9); o.castShadow = o.receiveShadow = true; return o; }
 
-/** the old tree in the middle: a thick trunk with roots, a crown of many small crowns */
+/** the old tree in the middle: a thick trunk with roots, a wide crown */
 export function oldTree() {
-  const g = new THREE.Group(), R = rng(4242), bark = real("mapStone", "#6b5038", { roughness: 0.95 }), P = [], pts = [[0, 0, 0, 0.95], [0.1, 1.4, 0, 0.62], [-0.05, 3, 0.1, 0.52], [0, 4.4, 0, 0.4]]; void P;
-  const limb = (A, r0, r1) => { const c = new THREE.CatmullRomCurve3(A.map((q) => new THREE.Vector3(...q))), G = new THREE.TubeGeometry(c, 24, 1, 12), p = G.attributes.position; for (let i = 0; i <= 24; i++) { const o = c.getPointAt(i / 24), w = lerp(r0, r1, i / 24); for (let j = 0; j <= 12; j++) { const k = i * 13 + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * w, o.y + (p.getY(k) - o.y) * w, o.z + (p.getZ(k) - o.z) * w); } } G.computeVertexNormals(); const m = new THREE.Mesh(G, bark); m.castShadow = m.receiveShadow = true; g.add(m); };
-  limb(pts.map((q) => q.slice(0, 3)), 0.8, 0.42); for (let i = 0; i < 6; i++) { const a = i * 1.047 + 0.3; limb([[Math.cos(a) * 1.7, -0.15, Math.sin(a) * 1.7], [Math.cos(a) * 0.8, 0.22, Math.sin(a) * 0.8], [Math.cos(a) * 0.25, 1.3, Math.sin(a) * 0.25]], 0.12, 0.4); limb([[0, 2.9 + 0.2 * i, 0], [Math.cos(a) * 1.4, 4.4, Math.sin(a) * 1.4], [Math.cos(a) * 2.7, 5.3 + 0.3 * (i % 2), Math.sin(a) * 2.7]], 0.3, 0.1); }
-  const G = broadleaf(1); G.computeBoundingBox(); const H = G.boundingBox.max.y, n = 64, o = new THREE.InstancedMesh(G, real("mapLeaf", "#ffffff", { vertexColors: true, roughness: 0.85 }), n), M = new THREE.Matrix4(), C = new THREE.Color();
-  for (let i = 0; i < n; i++) { const y = 1 - 1.45 * (i + 0.5) / n, a = i * 2.39996, r = Math.sqrt(1 - y * y), s = (2.0 + 0.7 * R()) / H, x = Math.cos(a) * r * 3.5, z = Math.sin(a) * r * 3.5; M.compose(new THREE.Vector3(x, 5.2 + y * 2.5 - 1.2, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a * 3), new THREE.Vector3(s, s, s)); o.setMatrixAt(i, M); o.setColorAt(i, C.setHSL(0.25 + 0.04 * R(), 0.2, 0.66 + 0.2 * R())); }
-  o.castShadow = o.receiveShadow = true; o.computeBoundingSphere(); g.add(o); return g;
+  const g = new THREE.Group(), R = rng(4242), W = [[[[0, -0.1, 0], [0.12, 1.4, 0], [-0.06, 3, 0.1], [0, 4.9, 0]], 0.74, 0.3]], B = [];
+  for (let i = 0; i < 7; i++) { const a = i * 0.8976 + 0.3; W.push([[[Math.cos(a) * 1.75, -0.15, Math.sin(a) * 1.75], [Math.cos(a) * 0.85, 0.2, Math.sin(a) * 0.85], [Math.cos(a) * 0.3, 1.3, Math.sin(a) * 0.3]], 0.1, 0.36]); W.push([[[0, 2.6 + 0.22 * i, 0], [Math.cos(a) * 1.3, 4.2 + 0.1 * i, Math.sin(a) * 1.3], [Math.cos(a) * 2.7, 5.2 + 0.4 * (i % 2), Math.sin(a) * 2.7]], 0.28, 0.07]); }
+  for (let i = 0; i < 30; i++) { const y = 1 - 1.35 * (i + 0.5) / 30, a = i * 2.39996, r = Math.sqrt(1 - y * y); B.push([Math.cos(a) * r * 3.3, 5.7 + y * 2.3, Math.sin(a) * r * 3.3, 1.0 + 0.3 * R()]); }
+  const t = new THREE.Mesh(limbs(W, 12), bark("#66503c")); t.castShadow = t.receiveShadow = true; g.add(t, leaves(B, 22, 0.52, "#5d8a35", 6, 0.1)); return g;
+}
+
+/** "go here": soft rings of light that open on the ground */
+export function glowRing(r, color = "#ffd34d") {
+  const g = new THREE.Group(), L = [0, 1].map((k) => { const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 56).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); g.add(m); return [m, k / 2]; });
+  g.userData.tick = (t) => L.forEach(([m, o]) => { const p = (t * 0.45 + o) % 1; m.scale.setScalar(r * (0.35 + 0.75 * p)); m.material.opacity = 0.85 * Math.sin(Math.PI * p); }); return g;
 }
 
 /** a paved round square on which a unit's object stands */

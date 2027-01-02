@@ -13,16 +13,17 @@ const lathe = (p, n = 40) => new THREE.LatheGeometry(p.map((q) => new THREE.Vect
 const WOOD = "#6e4a2c", OAK = "#8a6238", IRON = "#34363c", GOLD = "#e8b13a", PALE = "#e9dfcb", GREY = "#a9a093";
 
 /** joins many shapes into one mesh; part: [geometry, colour, x, y, z, turnY, turnX, turnZ] */
+const MADE = { brick: 0.9, tile: 0.8, wood: 0.7, plaster: 0.6, block: 0.5, slate: 0.4 };
 export function build(parts, o = {}) {
   const pos = [], nor = [], col = [], c = new THREE.Color();
   for (const [g0, color, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0] of parts) {
     const g = g0.index ? g0.toNonIndexed() : g0.clone();
     if (rz) g.rotateZ(rz); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); g.translate(x, y, z);
-    const p = g.attributes.position, n = g.attributes.normal; c.set(color);
-    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(c.r, c.g, c.b); }
+    const p = g.attributes.position, n = g.attributes.normal, k = typeof color === "string" ? color.indexOf(":") : -1, a = k > 0 ? MADE[color.slice(0, k)] : 1; c.set(k > 0 ? color.slice(k + 1) : color);
+    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(c.r, c.g, c.b, a); }
   }
-  const G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); G.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  const m = o.metal ? std("#ffffff", { vertexColors: true, metalness: 0.75, roughness: 0.35 }) : real("mapStone", "#ffffff", { vertexColors: true, roughness: o.rough || 0.85 });
+  const G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); G.setAttribute("color", new THREE.Float32BufferAttribute(col, 4));
+  const m = o.metal ? std("#ffffff", { vertexColors: true, metalness: 0.75, roughness: 0.35 }) : real("mapWall", "#ffffff", { vertexColors: true, roughness: o.rough || 0.85 });
   return mesh(G, m);
 }
 const moving = (g, tick) => { g.userData.tick = tick; return g; };
@@ -30,7 +31,7 @@ const flying = (g) => { g.traverse((m) => { m.castShadow = false; }); return g; 
 const picture = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 let soft = null;                                        // one soft round spot for mist, smoke and light
 const spot = () => soft || (soft = picture(64, 64, (g) => { const l = g.createRadialGradient(32, 32, 0, 32, 32, 32); l.addColorStop(0, "rgba(255,255,255,1)"); l.addColorStop(0.45, "rgba(255,255,255,.45)"); l.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = l; g.fillRect(0, 0, 64, 64); }));
-const puff = (color, opacity, size, add) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: spot(), color, transparent: true, opacity, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); s.scale.setScalar(size); return s; };
+export const puff = (color, opacity, size, add) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: spot(), color, transparent: true, opacity, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); s.scale.setScalar(size); return s; };
 /** forget the shared picture when a scene is left (its renderer is gone) */
 export const reset = () => { soft = null; };
 
@@ -51,12 +52,12 @@ export function lanterns(r) {
 
 /** two silk lanterns at the front of a lesson's house: how well the lesson is remembered. userData.light(v): brightness 0..1 (0: not lit yet) */
 export function silk(v, panes) {
-  const g = new THREE.Group(), iron = [], body = [], lit = std("#ffffff", { roughness: 0.55, emissive: "#ff8a2a", emissiveIntensity: 0 }), glow = [], X = 1.18, Y = 2.12, Z = 1.62;
+  const g = new THREE.Group(), iron = [], body = [], lit = std("#ffffff", { roughness: 0.55, emissive: "#ff8a2a", emissiveIntensity: 0 }), glow = [], X = 1.22, Y = 1.62, Z = 1.42;
   const COLD = new THREE.Color("#8b8f94"), WARM = new THREE.Color("#e8432c"), DAY = new THREE.Color("#4a5a68"), EVE = new THREE.Color("#ffe2a2");
   [-X, X].forEach((x) => {
-    iron.push([box(0.06, 0.06, 0.62), IRON, x, Y + 0.52, Z - 0.28], [tube(0.012, 0.012, 0.16, 6), IRON, x, Y + 0.44, Z], [tube(0.13, 0.13, 0.07, 14), GOLD, x, Y + 0.33, Z], [tube(0.13, 0.13, 0.07, 14), GOLD, x, Y - 0.33, Z], [tube(0.02, 0.05, 0.26, 8), GOLD, x, Y - 0.49, Z]);
-    body.push([lathe([[0.1, -0.31], [0.27, -0.2], [0.36, 0], [0.27, 0.2], [0.1, 0.31]], 14), "#ffffff", x, Y, Z]);
-    const s = puff("#ffb04a", 0, 1.9, true); s.position.set(x, Y, Z + 0.1); g.add(s); glow.push(s);
+    iron.push([box(0.035, 0.035, 0.44), IRON, x, Y + 0.33, Z - 0.2], [tube(0.008, 0.008, 0.14, 6), IRON, x, Y + 0.26, Z], [tube(0.08, 0.08, 0.045, 14), GOLD, x, Y + 0.19, Z], [tube(0.08, 0.08, 0.045, 14), GOLD, x, Y - 0.19, Z], [tube(0.012, 0.03, 0.16, 8), GOLD, x, Y - 0.29, Z]);
+    body.push([lathe([[0.06, -0.18], [0.14, -0.14], [0.19, -0.06], [0.2, 0], [0.19, 0.06], [0.14, 0.14], [0.06, 0.18]], 18), "#ffffff", x, Y, Z]);
+    const s = puff("#ffb04a", 0, 1.3, true); s.position.set(x, Y, Z + 0.1); g.add(s); glow.push(s);
   });
   g.add(build(iron)); const m = build(body); m.material = lit; m.castShadow = false; g.add(m);
   let now = v, goal = v;
@@ -220,7 +221,7 @@ export function dress(g, i, css, st, y) {
   let top = y;
   if (st.sign) {                                       // a wooden sign with the number of the lesson, on a post at the door
     const map = picture(256, 128, (x) => { x.fillStyle = "#7b532f"; x.fillRect(0, 0, 256, 128); const R = rng(5 + i); for (let k = 0; k < 26; k++) { x.fillStyle = `rgba(${R() > 0.5 ? "40,22,8" : "190,140,90"},.16)`; x.fillRect(0, R() * 128, 256, 1 + 3 * R()); } x.strokeStyle = "#3f2814"; x.lineWidth = 10; x.strokeRect(5, 5, 246, 118); x.fillStyle = "#fff6e2"; x.font = "800 78px 'Segoe UI',Arial,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(st.sign, 128, 68, 226); });
-    const b = mesh(box(1.25, 0.62, 0.08), [WOOD, WOOD, WOOD, WOOD, 0, 0].map((m) => m ? std(m, { roughness: 0.9 }) : std("#ffffff", { map, roughness: 0.8 })), g, 1.75, 1.45, 1.55); b.rotation.y = -0.12; g.add(build([[box(0.1, 1.6, 0.1), WOOD, 1.75, 0.75, 1.47]]));
+    const b = mesh(box(1.02, 0.51, 0.06), [WOOD, WOOD, WOOD, WOOD, 0, 0].map((m) => m ? std(m, { roughness: 0.9 }) : std("#ffffff", { map, roughness: 0.8 })), g, 1.75, 1.08, 1.75); b.rotation.y = -0.12; g.add(build([[box(0.08, 1.4, 0.08), "wood:" + WOOD, 1.75, 0.62, 1.68], [box(1.12, 0.05, 0.13), "wood:" + WOOD, 1.75, 1.37, 1.74, -0.12]]));
   }
   for (let s = 0; s < st.stars; s++) { const o = goldStar(0.3), x = (s - (st.stars - 1) / 2) * 0.75; o.position.set(x, (y + 0.7), 0); o.userData.tick = (t) => { o.rotation.y = 0.5 * Math.sin(t * 1.1 + s); o.position.y = (y + 0.7) + 0.07 * Math.sin(t * 2 + s); }; g.add(o); top = y + 1; }
   if (st.stars >= 3) { const f = flag(css, 3.2); f.position.set(-1.85, 0, 0.9); g.add(f); }

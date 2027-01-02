@@ -168,16 +168,6 @@ export function fogPuff(radius) {
   return g;
 }
 
-/** tall soft pillar of light marking a place */
-export function beam(color, h) {
-  const hh = h || 14;
-  const m = new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.5, hh, 12, 1, true), m);
-  b.position.y = hh / 2;
-  b.userData.tick = function (t) { m.opacity = 0.2 + 0.12 * Math.sin(t * 2.4); b.rotation.y = t * 0.5; };
-  return b;
-}
-
 /** a soft round spot for sparks */
 function spark() {
   const c = document.createElement("canvas"); c.width = c.height = 32;
